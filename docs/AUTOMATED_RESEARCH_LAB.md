@@ -23,6 +23,11 @@ The allowlisted task graph in `research/autolab/plan.json` executes:
    verify stored train-only normalization and ridge normal equations without
    solving or refitting. This arithmetic audit supplies no new observations and
    does not replay the multi-gigabyte original members in daily CI.
+   The [fixed cross-date replication](../reports/cross_date_forecast_20261130/README.md)
+   similarly verifies all three declared date dispositions and every published
+   loss from frozen September 1 models. September 2 stays source-blocked; the
+   overall replication is incomplete. Scientific unavailability is distinct
+   from a failed software/integrity check.
 3. Reaggregate every released latency/cost session and recompute the saved trace
    examples across all 24 fixed delay/fee cells. Verify the original replay source
    bindings. This is output-level replication, not another replay of all raw ticks.

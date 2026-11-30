@@ -139,8 +139,12 @@ def publish(runs, out, source_commit, code_commit):
         if result["status"] != "DESCRIPTIVE_ONLY":
             tables.append(
                 f"### {day}: blocked\n\n"
-                + "; ".join(result["gate_failures"])
-                + ". No features, forecasts or losses computed. No replacement date.\n"
+                + "; ".join(result.get("gate_failures", [result["status"]]))
+                + (
+                    ". No features, forecasts or losses computed. No replacement date.\n"
+                    if result["status"] == "BLOCKED_SOURCE_PROFILE"
+                    else ". Feature grid retained; no predictions or losses computed. No replacement date.\n"
+                )
             )
             continue
         available.append(day)

@@ -139,3 +139,29 @@ class SourceIdentityTests(unittest.TestCase):
         value["dates"].pop("2023-09-02")
         with self.assertRaisesRegex(ValueError, "date membership"):
             study.validate_source_manifest(value)
+
+
+class PublishedReplicationTests(unittest.TestCase):
+    def test_published_partial_result_verifies_without_solving(self):
+        from pathlib import Path
+
+        folder = Path(__file__).resolve().parents[1] / "reports/cross_date_forecast_20261130"
+        with patch.object(engine, "fit", side_effect=AssertionError("no fitting")):
+            with patch("numpy.linalg.solve", side_effect=AssertionError("no fitting solve")):
+                result = study.verify_published(folder)
+        self.assertEqual(result["status"], "BLOCKED_INCOMPLETE_REPLICATION")
+        self.assertEqual(result["dates_verified"], 3)
+        self.assertFalse(result["models_refitted"])
+
+    def test_blocked_date_cannot_gain_a_feature_artifact(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import shutil
+
+        original = Path(__file__).resolve().parents[1] / "reports/cross_date_forecast_20261130"
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "report"
+            shutil.copytree(original, folder)
+            (folder / "2023-09-02-features.npz").write_bytes(b"not an admitted experiment")
+            with self.assertRaisesRegex(ValueError, "blocked date"):
+                study.verify_published(folder)
