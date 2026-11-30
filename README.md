@@ -20,6 +20,7 @@ Read the [November 23 formal disposition](reports/formal_decision_20261123/READM
 | [Sustained-capture attempt](reports/formal_decision_20261123/long-capture.json) | Intended 30 minutes; stopped after about 297 seconds with a transport error | This host/route has not passed acquisition qualification |
 | [Partial-window activity](reports/formal_decision_20261123/activity.json) | 30 common-feature grid points; zero active decisions or contrasts | Feasibility remains unknown; no execution outcomes computed |
 | [Retained-source audit](reports/retained_decision_20261126/README.md) | 114 archive members verified; five process sessions; zero qualified captures for the new paired study | Incremental policy comparison remains unavailable |
+| [Frozen-model cross-date replication](reports/cross_date_forecast_20261130/README.md) | 163,736 additional points on two valid dates; the third declared date stays source-blocked | Same MAE/MSE tradeoff with unchanged models; planned three-date aggregate remains unavailable |
 | [Native-clock forecast ablation](reports/native_forecast_20261130/README.md) | 28,614 evaluation points; all four Binance variants worsen absolute error but improve squared error vs local | Metric-dependent, one-day forecast result; no execution estimate |
 | [Independent demo execution](reports/spot_validation_20261115/README.md) | Three prescribed spot round trips, reconciled fills and fees | Accounting/execution exercise, separate from perpetual alpha research |
 
@@ -81,6 +82,13 @@ the local model. A zero-return control also beats every fitted model on absolute
 error. This single-day, metric-dependent result does not establish a robust
 forecast improvement or execution value. The report retains the full calendar
 grid, all exclusions, hourly losses and train-only model bindings.
+The [fixed cross-date follow-up](reports/cross_date_forecast_20261130/README.md)
+then applies the original model weights and normalization to September 3–4,
+adding **163,736 evaluation points** with the same metric-dependent pattern.
+September 2 stays blocked by source gates, including a missing initial OKX
+snapshot. No date is replaced and no three-date aggregate is reported. These
+partial results support further investigation of loss sensitivity; they do not
+establish an execution edge or confirm a completed replication.
 The [November 27 discovery report](reports/historical_sources_20261127/README.md)
 preserves the earlier access-blocked snapshot.
 

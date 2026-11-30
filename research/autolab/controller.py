@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PLAN = Path(__file__).with_name('plan.json')
 REPORTS = ('formal_decision_20261123', 'missingness_frontier_20261123',
            'latency_cost_20261124', 'collector_gate_20261125', 'enrollment_evidence_20261125',
-           'retained_decision_20261126', 'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130', 'native_forecast_20261130')
+           'retained_decision_20261126', 'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130', 'native_forecast_20261130', 'cross_date_forecast_20261130')
 FROZEN = (('configs/successor/registered_study.json', 'source_files_sha256'),
           ('configs/study_v2_okx.json', 'analysis_files_sha256'),
           ('configs/study_v2_bybit.json', 'analysis_files_sha256'),
@@ -65,7 +65,7 @@ def load_plan():
 
 def bindings():
     paths = {*Path(__file__).parent.glob('*.json'), *Path(__file__).parent.glob('*.py')}
-    paths.add(ROOT/'research/historical/native_forecast_design_v1.json')
+    paths.update((ROOT/'research/historical').glob('*.json'))
     plan = load_plan()
     paired = paired_paths(plan)
     if paired:
@@ -235,7 +235,9 @@ def released_integrity(plan):
     discovery = verify_discovery(ROOT/'reports/historical_sources_20261127')
     from research.autolab.native_forecast import verify_published as verify_native_forecast
     native_forecast = verify_native_forecast(ROOT/'reports/native_forecast_20261130')
-    return {'native_price_forecast_audit': native_forecast, 'verified_files_by_report': counts, 'reversal_depth_reproduction': reproduction['depth_reproduction'],
+    from research.autolab.cross_date_forecast import verify_published as verify_cross_date
+    cross_date = verify_cross_date(ROOT/'reports/cross_date_forecast_20261130')
+    return {'cross_date_forecast_audit': cross_date, 'native_price_forecast_audit': native_forecast, 'verified_files_by_report': counts, 'reversal_depth_reproduction': reproduction['depth_reproduction'],
             'liquidation_bounds_reproduction': reproduction['bounds_reproduction'],
             'historical_source_discovery': discovery,
             'scope': 'Local committed evidence integrity and derived quote-ledger accounting, not a new remote restore.'}
@@ -359,6 +361,13 @@ def execute(store, plan, source_bindings, handlers, current_bindings=None):
         if statuses.get('released_integrity') == 'PASSED':
             item = state['attempts']['released_integrity'][-1]
             evidence = json.loads((run/item['file']).read_text())['result']
+            if 'cross_date_forecast_audit' in evidence:
+                cross_date = evidence['cross_date_forecast_audit']
+                summary += ['', '## Frozen-forecast cross-date replication', '',
+                    f"Status: **{cross_date['status']}**; all {cross_date['dates_verified']} declared date dispositions verified.",
+                    'Source failures remain blocked; valid dates use the original fixed models. No refitting, '
+                    'favorable date replacement, new market observations or complete-replication claim.',
+                    '[Per-date losses and source failures](https://github.com/evananann/crypto-exec-lab/blob/main/reports/cross_date_forecast_20261130/README.md).']
             if 'native_price_forecast_audit' in evidence:
                 native = evidence['native_price_forecast_audit']
                 summary += ['', '## Historical price-forecast audit', '',

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "study_id": "native-price-cross-date-20261130-v1",
+  "question": "Do the fixed September 1 local-plus-Binance price forecasts improve loss relative to the fixed local-only forecast on the next three complete UTC dates?",
+  "dates_utc": [
+    "2023-09-02",
+    "2023-09-03",
+    "2023-09-04"
+  ],
+  "date_selection": "Consecutive next three calendar dates after original fitting date, fixed before availability checks or outcome evaluation. Includes a weekend and Monday. No date replacement or extension.",
+  "base_design": "research/historical/native_forecast_design_v1.json",
+  "base_design_sha256": "d3dc87254c1b99147de5b63991af6f64ac30d49291e3d6f7868632435b4dcc79",
+  "frozen_model_result": "reports/native_forecast_20261130/result.json",
+  "frozen_model_result_sha256": "45a007e2cfd7956be485d215f461f8f2dbd2d26376ddcd5adf277dd572b3886b",
+  "frozen_training_features": "reports/native_forecast_20261130/features.npz",
+  "frozen_training_features_sha256": "4d4355a956b85adc02e0ce8d65cf24dc8d99de4c3763d9aa533ea4ad101cf80b",
+  "model_rule": "Use exactly the five published September 1 training-only model coefficients, centers and scales. No fitting, normalization updates, hyperparameter changes or lag selection. Zero and original-training-mean controls.",
+  "evaluation_window": "Each full UTC date, with the original six-second maximum feature lookback/lag and ten-second endpoint/embargo boundary rules. Calendar grid, freshness, book invalidation, target and common-support rules unchanged. Full-day evaluation differs from original within-day 16-24 evaluation and is reported separately.",
+  "minimum_eligible_per_date": 10000,
+  "aggregate_rule": "Primary summaries equal-weight the three per-date MAEs and MSEs. Also retain every per-date count, loss, all four lags, zero/training-mean controls and hourly descriptive differences. No favorable subset, date or metric selection.",
+  "missing_rule": "A failed archive, schema, replay, provenance or minimum-support gate blocks the overall replication summary. Retain failed date and reason. Other date results remain explicitly partial; never replace a date.",
+  "inference": "Descriptive retrospective replication on three adjacent dates, not a prospective or independent-regime holdout. Overlapping targets, unknown clock alignment and complete-case future availability preclude confirmatory p-values, confidence intervals, annualization or general alpha claims.",
+  "source_gate": "Official exact-day original Binance BTCUSDT bookTicker and OKX BTC-USDT-SWAP 400-level archives only. Binance publisher checksum, local hashes, bounded complete container/member scans, native dates/schema and no native event-time regressions. Commit acquired identities before feature reconstruction.",
+  "execution_value_computed": false,
+  "registered_study_eligible": false,
+  "deployment_authorized": false,
+  "bound_sources_sha256": {
+    "research/autolab/native_grid.py": "acdb1aac4834d748716e1f3e67010284026dd4540e94ddb12acb6e97cfe2d265",
+    "research/autolab/native_forecast.py": "ca371090d45ec045d8b4b307c41c7b536fa6a82494e897819fc5970d4a3db685",
+    "research/autolab/native_book_inspection.py": "1dce4e0f12c22161a3dcc6dcc80d6ccc010693a1d811bfc21f9aaeadc1e31b3e",
+    "research/autolab/binance_quote_inspection.py": "8dd2e7df3c787179375b50c6cba7496e16c7d70aa67521c681fdae7f9c019efe",
+    "research/autolab/historical_pair_inventory.py": "07b5cd68fc2917da119987bb180efcdfd492f7b443a4c6be254dfd32d5ce3d10",
+    "research/autolab/historical_sources.py": "7bbee7a235e630850ff3f94bc860ed66863e1149825794474b6b8600119f274d"
+  }
+}
