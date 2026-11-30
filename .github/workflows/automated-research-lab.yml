@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths:
       - 'research/autolab/**'
+      - 'research/historical/native_forecast_design_v1.json'
+      - 'tests/test_native_grid.py'
+      - 'tests/test_native_forecast.py'
+      - 'reports/native_forecast_20261130/**'
       - 'research/roadmap/**'
       - 'research/decision_study/**'
       - 'reports/latency_cost_20261124/**'
@@ -75,7 +79,7 @@ jobs:
           key: autolab-v1-main-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: autolab-v1-main-
       - name: Verify controller recovery and research boundaries
-        run: uv run --frozen python -m unittest tests.test_autolab tests.test_capture_qualification tests.test_paired_review tests.test_raw_replay tests.test_enrollment_evidence tests.test_cohort_controls tests.test_retained_audit tests.test_acquisition tests.test_disk_replay tests.test_feasibility tests.test_reversal_control tests.test_reversal_depth tests.test_liquidation_bounds tests.test_historical_sources tests.test_model_availability tests.test_native_book_inspection tests.test_binance_quote_inspection tests.test_historical_pair_inventory -v
+        run: uv run --frozen python -m unittest tests.test_autolab tests.test_capture_qualification tests.test_paired_review tests.test_raw_replay tests.test_enrollment_evidence tests.test_cohort_controls tests.test_retained_audit tests.test_acquisition tests.test_disk_replay tests.test_feasibility tests.test_reversal_control tests.test_reversal_depth tests.test_liquidation_bounds tests.test_historical_sources tests.test_model_availability tests.test_native_book_inspection tests.test_binance_quote_inspection tests.test_historical_pair_inventory tests.test_native_grid tests.test_native_forecast -v
       - name: Run bounded research queue
         run: >-
           uv run --frozen python -m research.autolab.controller

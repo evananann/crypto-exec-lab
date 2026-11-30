@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "study_id": "native-price-information-20261130-v1",
+  "scope": "Independent retrospective, within-day price-forecast ablation. Not a prospective holdout, execution study or replacement for any registered study.",
+  "question": "On the fixed 2023-09-01 native-event-time grid, does adding lagged Binance returns reduce OKX five-second forecast loss relative to an OKX-only linear model?",
+  "data_day_utc": "2023-09-01",
+  "archives": {
+    "binance": {"filename": "BTCUSDT-bookTicker-2023-09-01.zip", "sha256": "70aaac0305f2d6389835ac61faf7e61897851fa6a60ce0351a50a9beea5654d2", "records": 11711582},
+    "okx": {"filename": "BTC-USDT-SWAP-L2orderbook-400lv-2023-09-01.tar.gz", "sha256": "bcdcc8c8c49eb330a834fcb9250dc0c6bd287f0cb3cbcd3c0cca500eb9756b34", "records": 6788753}
+  },
+  "clock": "As-reported Binance event_time and OKX ts in milliseconds. A conditional alignment assumption, not verified receiver time or physical venue leadership.",
+  "grid_ms": 1000,
+  "lookbacks_ms": [1000, 5000],
+  "target_horizon_ms": 5000,
+  "maximum_native_quote_age_ms": 500,
+  "binance_information_lags_ms": [0, 100, 500, 1000],
+  "asof_rule": "Last native event strictly before each query time. Apply all updates at one timestamp only after sampling queries equal to that timestamp. No cross-venue same-ms ordering is inferred.",
+  "book_rule": "Initialize from snapshot; replace positive-quantity levels and delete zero-quantity levels. No BTC conversion. A crossed, empty or over-400-side book becomes unavailable until a new valid snapshot; never crop, sort records or repair invalid state.",
+  "common_support": "One mechanical eligibility mask across both models and every lag, including valid fresh feature/lookback quotes and a valid fresh future OKX target. Preserve all 86400 calendar points and rejection reasons. Eligibility depends on future target availability and is retrospective, not a deployable admission rule.",
+  "features": {
+    "baseline": ["OKX 1000ms mid return bps", "OKX 5000ms mid return bps", "OKX spread bps"],
+    "candidate": ["same baseline columns", "Binance 1000ms mid return bps at declared information lag", "Binance 5000ms mid return bps at declared information lag"]
+  },
+  "target": "10000*(OKX_mid(t+5000ms)/OKX_mid(t)-1)",
+  "splits_utc_hours": {"train": [0, 12], "validation": [12, 16], "evaluation": [16, 24]},
+  "boundary_rule": "Within each split, require the longest feature lookback plus maximum information lag to stay inside the split; target endpoint plus a 5000ms embargo must be strictly before split end.",
+  "embargo_ms": 5000,
+  "estimator": {"type": "ridge_with_intercept", "ridge_l2": 1.0, "intercept_penalized": false, "standardization": "Training means and population standard deviations only; constant-column scale=1."},
+  "minimum_eligible_points": {"train": 10000, "validation": 3000, "evaluation": 10000},
+  "training_rule": "Fit each fixed model on training only. Validation is diagnostic and cannot select lags, hyperparameters or refits. No training on validation/evaluation labels.",
+  "controls": ["zero-return forecast", "constant training-mean forecast", "zero-leader nested-model equivalence in tests"],
+  "metrics": ["mean absolute error bps", "mean squared error bps squared", "mean error bps", "MSE skill versus zero-return forecast", "paired baseline-minus-candidate MAE, positive means improvement", "hourly descriptive paired losses"],
+  "inference": "Descriptive only: one UTC date and overlapping five-second targets. No confidence interval, p-value, annualization, independent-observation or population-advantage claim.",
+  "selection_rule": "Report all four lags on the identical opportunity set. No winner selection or outcome-driven change. Positive forecast improvement is not execution value or profitability.",
+  "execution_value_computed": false,
+  "quantity_units_required": false,
+  "historical_quantity_conversion_authorized": false,
+  "registered_study_eligible": false,
+  "deployment_authorized": false
+}

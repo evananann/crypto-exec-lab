@@ -18,6 +18,11 @@ The allowlisted task graph in `research/autolab/plan.json` executes:
    depth audit and conditional liquidation bounds from its compact quote ledgers
    across all 24 fixed cases;
    this reuses retained quotes and does not restore raw archives on each run.
+   Verify the [native-clock price forecast study](../reports/native_forecast_20261130/README.md)
+   by recomputing committed feature-grid counts and losses. When models exist,
+   verify stored train-only normalization and ridge normal equations without
+   solving or refitting. This arithmetic audit supplies no new observations and
+   does not replay the multi-gigabyte original members in daily CI.
 3. Reaggregate every released latency/cost session and recompute the saved trace
    examples across all 24 fixed delay/fee cells. Verify the original replay source
    bindings. This is output-level replication, not another replay of all raw ticks.

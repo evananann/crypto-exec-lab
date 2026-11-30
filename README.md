@@ -7,7 +7,7 @@ OKX beyond information already available on OKX, after fees and latency?
 
 **Current trading decision: DO NOT DEPLOY.** The original registered study is
 formally **inconclusive because coverage/precision requirements failed**.
-Incremental Binance information has not been established.
+Incremental Binance execution value has not been established.
 
 Read the [November 23 formal disposition](reports/formal_decision_20261123/README.md),
 [structured evidence](reports/formal_decision_20261123/decision.json), or
@@ -20,6 +20,7 @@ Read the [November 23 formal disposition](reports/formal_decision_20261123/READM
 | [Sustained-capture attempt](reports/formal_decision_20261123/long-capture.json) | Intended 30 minutes; stopped after about 297 seconds with a transport error | This host/route has not passed acquisition qualification |
 | [Partial-window activity](reports/formal_decision_20261123/activity.json) | 30 common-feature grid points; zero active decisions or contrasts | Feasibility remains unknown; no execution outcomes computed |
 | [Retained-source audit](reports/retained_decision_20261126/README.md) | 114 archive members verified; five process sessions; zero qualified captures for the new paired study | Incremental policy comparison remains unavailable |
+| [Native-clock forecast ablation](reports/native_forecast_20261130/README.md) | 28,614 evaluation points; all four Binance variants worsen absolute error but improve squared error vs local | Metric-dependent, one-day forecast result; no execution estimate |
 | [Independent demo execution](reports/spot_validation_20261115/README.md) | Three prescribed spot round trips, reconciled fills and fees | Accounting/execution exercise, separate from perpetual alpha research |
 
 The [public archive receipts](reports/formal_decision_20261123/current-preservation.json) document independently verified Release readback. Transport and clock qualification remain unresolved.
@@ -70,7 +71,16 @@ The [November 30 run and source review](reports/run_review_20261130/README.md)
 fixes an unnecessary model-availability trigger and records complete structural
 scans of 24.36 million native rows. An independent September 2023 Binance/OKX
 candidate is downloaded and container-checked. Receive clocks, historical units
-and freshness/completeness remain unqualified; no policy comparison is claimed.
+and full completeness remain unqualified; no execution-policy comparison is claimed.
+
+The separate [native-clock forecast ablation](reports/native_forecast_20261130/README.md)
+now compares a fixed OKX-only ridge model with four declared Binance-lag variants
+on **28,614 chronological evaluation points** from September 1, 2023. Every Binance
+variant worsens mean absolute error, while slightly improving squared error versus
+the local model. A zero-return control also beats every fitted model on absolute
+error. This single-day, metric-dependent result does not establish a robust
+forecast improvement or execution value. The report retains the full calendar
+grid, all exclusions, hourly losses and train-only model bindings.
 The [November 27 discovery report](reports/historical_sources_20261127/README.md)
 preserves the earlier access-blocked snapshot.
 

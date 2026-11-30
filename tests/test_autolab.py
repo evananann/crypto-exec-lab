@@ -126,7 +126,12 @@ class AutolabTests(unittest.TestCase):
         self.assertEqual(set(released['verified_files_by_report']), {
             'formal_decision_20261123', 'missingness_frontier_20261123', 'latency_cost_20261124',
             'collector_gate_20261125', 'enrollment_evidence_20261125', 'retained_decision_20261126',
-            'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130'})
+            'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130', 'native_forecast_20261130'})
+        native = released['native_price_forecast_audit']
+        self.assertTrue(native['arithmetic_verified'])
+        self.assertFalse(native['refitted'])
+        self.assertFalse(native['raw_archives_replayed'])
+        self.assertFalse(native['execution_value_computed'])
         discovery = released['historical_source_discovery']
         self.assertFalse(discovery['historical_sample_qualified'])
         self.assertEqual(discovery['official_okx_archive_descriptions'], 2)

@@ -109,3 +109,30 @@ class StoredModelAuditTests(unittest.TestCase):
             study.assert_close(float("nan"), 1.0)
         with self.assertRaises(ValueError):
             study.assert_close(True, 1)
+
+
+class PublishedPriceStudyTests(unittest.TestCase):
+    def test_committed_evidence_reproduces_without_refit(self):
+        from pathlib import Path
+
+        folder = Path(__file__).resolve().parents[1] / "reports/native_forecast_20261130"
+        with patch.object(study, "fit", side_effect=AssertionError("daily audit cannot refit")):
+            result = study.verify_published(folder)
+        self.assertTrue(result["arithmetic_verified"])
+        self.assertFalse(result["refitted"])
+        self.assertFalse(result["execution_value_computed"])
+
+    def test_modified_derived_features_fail_before_evaluation(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import shutil
+
+        original = Path(__file__).resolve().parents[1] / "reports/native_forecast_20261130"
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "publication"
+            shutil.copytree(original, folder)
+            with (folder / "features.npz").open("ab") as stream:
+                stream.write(b"corruption")
+            with patch.object(study, "evaluate", side_effect=AssertionError("hash gate first")):
+                with self.assertRaisesRegex(ValueError, "bindings changed"):
+                    study.verify_published(folder)
