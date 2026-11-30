@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "WORKFLOW_REVIEW_AND_NATIVE_STRUCTURE_INSPECTION",
+  "reviewed_run_count": 123,
+  "run_conclusions": {
+    "success": 122,
+    "failure": 1
+  },
+  "review_snapshot_utc": "2026-11-30T07:01:51.309235+00:00",
+  "failed_run_ids": [
+    "46263597624"
+  ],
+  "failed_workflow": "released secondary model availability",
+  "failure_observation": "GitHub Release download exited 1 before producing a report; underlying download cause not established by captured stderr.",
+  "trigger_defect": "An upstream workflow conclusion of success was accepted even when that run skipped released analysis and produced no report artifact.",
+  "corrected_trigger_decision": {
+    "active": false,
+    "reason": "UPSTREAM_RELEASE_REPORT_NOT_PRODUCED"
+  },
+  "model_availability": "unavailable_data_integrity",
+  "required_input_ordering_regressions": 3,
+  "native_archives_scanned": 3,
+  "native_records_scanned": 24358793,
+  "common_2023_candidate": {
+    "day_utc": "2023-09-01",
+    "downloaded_originals": 2,
+    "binance_records": 11711582,
+    "okx_records": 6788753,
+    "binance_maximum_successive_event_gap_ms": 3196,
+    "okx_maximum_successive_event_gap_ms": 594,
+    "historical_pair_qualified": false,
+    "qualification_blockers": [
+      "No receiver-clock observations or cross-venue clock-comparability evidence.",
+      "Native historical quantity-unit and instrument-specification provenance unverified.",
+      "Native-gap and missing-sequence completeness review required; no automatic forward-fill.",
+      "Separate historical design required; one date is not the prospective test calendar."
+    ]
+  },
+  "models_fitted": 0,
+  "policy_outcomes_computed": 0,
+  "new_live_collection_observations": 0,
+  "registered_study_eligible": false,
+  "deployment_authorized": false,
+  "original_scientific_conclusion": "inconclusive_missing_coverage_or_precision",
+  "implementation_commit": "70019a9d60cc57c3516a2621fe744229ab3b8e80",
+  "implementation_sha256": {
+    "research/autolab/model_availability.py": "9aac620fb4718712cb57aa41aa0209fe7cfed4299807549667de93f694b3348e",
+    "research/autolab/native_book_inspection.py": "1dce4e0f12c22161a3dcc6dcc80d6ccc010693a1d811bfc21f9aaeadc1e31b3e",
+    "research/autolab/binance_quote_inspection.py": "8dd2e7df3c787179375b50c6cba7496e16c7d70aa67521c681fdae7f9c019efe",
+    "research/autolab/historical_pair_inventory.py": "07b5cd68fc2917da119987bb180efcdfd492f7b443a4c6be254dfd32d5ce3d10",
+    ".github/workflows/model-comparison-availability.yml": "d233fdc85ba3247dc2b35df3228cf99b79294d6a928b1a0864a50e18464172a2"
+  }
+}

@@ -1,0 +1,1109 @@
+[
+  {
+    "run_id": "46351673881",
+    "workflow": "released empirical research note",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-30T04:11:36Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46342624632",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-30T02:43:21Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46342597566",
+    "workflow": "successor registered study",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-30T02:43:04Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46321481417",
+    "workflow": "released empirical research note",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T23:06:37Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46321295085",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T23:04:45Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46321207429",
+    "workflow": "durable study preservation",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T23:03:49Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46320410270",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T22:55:04Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46320284557",
+    "workflow": "study operations monitor",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T22:53:36Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46316374501",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T22:11:26Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46316323100",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T22:10:54Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46316223797",
+    "workflow": "durable study preservation",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T22:09:56Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46316223748",
+    "workflow": "study operations monitor",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T22:09:56Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46316203569",
+    "workflow": "preregistered replication collection",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T22:09:43Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46316054869",
+    "workflow": "automated research lab",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T22:08:11Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46291549760",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T17:47:22Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46291520538",
+    "workflow": "successor registered study",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T17:47:04Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46271422816",
+    "workflow": "released empirical research note",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T14:11:11Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46271151407",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T14:08:13Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46271089489",
+    "workflow": "durable study preservation",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T14:07:32Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46269419370",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T13:48:40Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46269281869",
+    "workflow": "study operations monitor",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T13:47:04Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46263597627",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T12:41:33Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46263597711",
+    "workflow": "released empirical research note",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T12:41:33Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46263597624",
+    "workflow": "released secondary model availability",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at_utc": "2026-11-29T12:41:33Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46263575674",
+    "workflow": "successor released study report",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T12:41:18Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46260476897",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T12:05:44Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46260424487",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T12:05:09Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46260344283",
+    "workflow": "durable study preservation",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T12:04:13Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46260344277",
+    "workflow": "study operations monitor",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T12:04:13Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46260328188",
+    "workflow": "preregistered replication collection",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T12:04:02Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46240391621",
+    "workflow": "continuous research review",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T07:58:21Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46221596692",
+    "workflow": "released empirical research note",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T03:42:47Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46214151979",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T02:05:28Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46214120852",
+    "workflow": "successor registered study",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T02:05:07Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46198220649",
+    "workflow": "released empirical research note",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T22:45:18Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46198169724",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T22:44:41Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46198110458",
+    "workflow": "durable study preservation",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T22:43:55Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46197616274",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T22:37:50Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46197507546",
+    "workflow": "study operations monitor",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T22:36:29Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46195307287",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T22:10:31Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46195279253",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T22:10:12Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46195184684",
+    "workflow": "durable study preservation",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T22:09:07Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46195184602",
+    "workflow": "study operations monitor",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T22:09:07Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46195167225",
+    "workflow": "preregistered replication collection",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T22:08:56Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46195035677",
+    "workflow": "automated research lab",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T22:07:23Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46170901010",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T17:31:09Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46170875482",
+    "workflow": "successor registered study",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T17:30:53Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46153146934",
+    "workflow": "released empirical research note",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T14:08:52Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46152916310",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T14:06:10Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46152858537",
+    "workflow": "durable study preservation",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T14:05:28Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46150631137",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T13:38:39Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46150507135",
+    "workflow": "study operations monitor",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T13:37:05Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46144768147",
+    "workflow": "released secondary model availability",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T12:27:41Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46144768209",
+    "workflow": "released empirical research note",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T12:27:41Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46144768215",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T12:27:41Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46144752848",
+    "workflow": "successor released study report",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T12:27:30Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46142213766",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T11:56:24Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46142182272",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T11:55:59Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46142107496",
+    "workflow": "durable study preservation",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T11:55:02Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46142107465",
+    "workflow": "study operations monitor",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T11:55:02Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46142090408",
+    "workflow": "preregistered replication collection",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T11:54:48Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46126025424",
+    "workflow": "continuous research review",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T08:29:07Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46102267660",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T03:19:06Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46102251637",
+    "workflow": "successor registered study",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T03:18:54Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46088303375",
+    "workflow": "released empirical research note",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T00:31:03Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46088182293",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T00:29:55Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46088125594",
+    "workflow": "durable study preservation",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T00:29:12Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46086928350",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T00:15:41Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46086817483",
+    "workflow": "study operations monitor",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T00:14:28Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46082771007",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T23:29:29Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46082725241",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T23:28:57Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46082627172",
+    "workflow": "durable study preservation",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T23:27:51Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46082627165",
+    "workflow": "study operations monitor",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T23:27:51Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46082612881",
+    "workflow": "preregistered replication collection",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T23:27:41Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46082309803",
+    "workflow": "automated research lab",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T23:24:20Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46053102653",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T18:56:25Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46053078385",
+    "workflow": "successor registered study",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T18:56:12Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46020745117",
+    "workflow": "released empirical research note",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T14:58:51Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46020524155",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T14:57:18Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46020362736",
+    "workflow": "durable study preservation",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T14:56:10Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46015417804",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T14:22:57Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46015170432",
+    "workflow": "study operations monitor",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T14:21:19Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46005017530",
+    "workflow": "released secondary model availability",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T13:11:50Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46005017594",
+    "workflow": "released empirical research note",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T13:11:50Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46005017640",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T13:11:50Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46004988774",
+    "workflow": "successor released study report",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T13:11:38Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46000198523",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T12:37:32Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "46000126480",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T12:37:01Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "45999989642",
+    "workflow": "durable study preservation",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T12:36:01Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "45999989595",
+    "workflow": "study operations monitor",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T12:36:01Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "45999958411",
+    "workflow": "preregistered replication collection",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T12:35:47Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "45971068479",
+    "workflow": "continuous research review",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T09:07:27Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "45935370902",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T03:38:42Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "45935344215",
+    "workflow": "successor registered study",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T03:38:26Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "45933667925",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T03:21:13Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "45933467751",
+    "workflow": "test",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T03:19:12Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "45933467594",
+    "workflow": "optional engineering audits",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T03:19:11Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "45933467562",
+    "workflow": "automated research lab",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T03:19:11Z",
+    "source_commit": "544e99b5131ae789d101dc75695d1c8509153c4b"
+  },
+  {
+    "run_id": "45933042267",
+    "workflow": "test",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T03:14:58Z",
+    "source_commit": "2fb1fde44f9794a094c0bd0cd543a448ec63cd0d"
+  },
+  {
+    "run_id": "45933042262",
+    "workflow": "optional engineering audits",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T03:14:58Z",
+    "source_commit": "2fb1fde44f9794a094c0bd0cd543a448ec63cd0d"
+  },
+  {
+    "run_id": "45933030375",
+    "workflow": "optional engineering audits",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T03:14:50Z",
+    "source_commit": "2fb1fde44f9794a094c0bd0cd543a448ec63cd0d"
+  },
+  {
+    "run_id": "45933030376",
+    "workflow": "test",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T03:14:50Z",
+    "source_commit": "2fb1fde44f9794a094c0bd0cd543a448ec63cd0d"
+  },
+  {
+    "run_id": "45931440515",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:58:37Z",
+    "source_commit": "d1cb6b5309d6fe7c65788b704e6335809df0b76c"
+  },
+  {
+    "run_id": "45931231116",
+    "workflow": "automated research lab",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:56:18Z",
+    "source_commit": "d1cb6b5309d6fe7c65788b704e6335809df0b76c"
+  },
+  {
+    "run_id": "45931231096",
+    "workflow": "test",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:56:18Z",
+    "source_commit": "d1cb6b5309d6fe7c65788b704e6335809df0b76c"
+  },
+  {
+    "run_id": "45931231090",
+    "workflow": "optional engineering audits",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:56:18Z",
+    "source_commit": "d1cb6b5309d6fe7c65788b704e6335809df0b76c"
+  },
+  {
+    "run_id": "45930953642",
+    "workflow": "test",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:53:22Z",
+    "source_commit": "5a764f50d7954a53ed6a8cd77334a81c075f39cf"
+  },
+  {
+    "run_id": "45930953507",
+    "workflow": "optional engineering audits",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:53:22Z",
+    "source_commit": "5a764f50d7954a53ed6a8cd77334a81c075f39cf"
+  },
+  {
+    "run_id": "45930932460",
+    "workflow": "test",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:53:08Z",
+    "source_commit": "5a764f50d7954a53ed6a8cd77334a81c075f39cf"
+  },
+  {
+    "run_id": "45930932465",
+    "workflow": "optional engineering audits",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:53:08Z",
+    "source_commit": "5a764f50d7954a53ed6a8cd77334a81c075f39cf"
+  },
+  {
+    "run_id": "45928966159",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:32:50Z",
+    "source_commit": "97bfc93891e5faaee8ac0050cb0312d07cd2d071"
+  },
+  {
+    "run_id": "45928779796",
+    "workflow": "automated research lab",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:30:57Z",
+    "source_commit": "97bfc93891e5faaee8ac0050cb0312d07cd2d071"
+  },
+  {
+    "run_id": "45928779801",
+    "workflow": "test",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:30:57Z",
+    "source_commit": "97bfc93891e5faaee8ac0050cb0312d07cd2d071"
+  },
+  {
+    "run_id": "45928779800",
+    "workflow": "optional engineering audits",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:30:57Z",
+    "source_commit": "97bfc93891e5faaee8ac0050cb0312d07cd2d071"
+  },
+  {
+    "run_id": "45928370495",
+    "workflow": "test",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:26:49Z",
+    "source_commit": "3bcae143d20469c6021f5013867637a93e9a19ee"
+  },
+  {
+    "run_id": "45928370435",
+    "workflow": "optional engineering audits",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:26:49Z",
+    "source_commit": "3bcae143d20469c6021f5013867637a93e9a19ee"
+  },
+  {
+    "run_id": "45928356545",
+    "workflow": "test",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:26:40Z",
+    "source_commit": "3bcae143d20469c6021f5013867637a93e9a19ee"
+  },
+  {
+    "run_id": "45928356517",
+    "workflow": "optional engineering audits",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T02:26:40Z",
+    "source_commit": "3bcae143d20469c6021f5013867637a93e9a19ee"
+  },
+  {
+    "run_id": "45920007367",
+    "workflow": "released empirical research note",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T01:00:10Z",
+    "source_commit": "e49c7413365ca524746ae8b9d6cd0c2520278f37"
+  },
+  {
+    "run_id": "45920007921",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T01:00:10Z",
+    "source_commit": "e49c7413365ca524746ae8b9d6cd0c2520278f37"
+  },
+  {
+    "run_id": "45919911266",
+    "workflow": "durable study preservation",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T00:59:07Z",
+    "source_commit": "e49c7413365ca524746ae8b9d6cd0c2520278f37"
+  },
+  {
+    "run_id": "45919009831",
+    "workflow": "project status",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T00:49:45Z",
+    "source_commit": "e49c7413365ca524746ae8b9d6cd0c2520278f37"
+  },
+  {
+    "run_id": "45918900679",
+    "workflow": "study operations monitor",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-27T00:48:37Z",
+    "source_commit": "e49c7413365ca524746ae8b9d6cd0c2520278f37"
+  }
+]

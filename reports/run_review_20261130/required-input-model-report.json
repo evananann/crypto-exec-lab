@@ -1,0 +1,49 @@
+{
+  "status": "unavailable_data_integrity",
+  "synthetic": false,
+  "opportunities": null,
+  "common_primary_eligible_opportunities": null,
+  "folds": [],
+  "analysis_source_lock": {
+    "source_commit": "52fb996d52f07191f6545a48884249302bff3c16",
+    "locked_at_utc": "2026-10-22T10:42:40.509575+00:00",
+    "scope": "Secondary comparison only; do not regenerate for an already registered scientific study. Original primary source maps are unchanged.",
+    "files": {
+      "research/model_engine.py": "6c84a028c6dbd408c115c7f399aef97cf7403992a81239a73674cf485fd41a88",
+      "research/model_comparison.py": "3459e56567b78795a26f16946379d6ad1a201043c4eeb28456ea3146c5ff0629",
+      "research/model_protocol.json": "9ebe2aa4755154a50ba9896cf408c03f249079fd3c030f0940ebf71056ffeb78",
+      ".github/workflows/model-comparison.yml": "dd8a614de42c9ed58f97289353dd07b37e9af387fb18d30f2489b257401c3a1f",
+      "uv.lock": "0e4d843c3c53685af45dafca003f7d0944ba4fe324b6c44509b74e4024810cf7"
+    }
+  },
+  "protocol_sha256": "9ebe2aa4755154a50ba9896cf408c03f249079fd3c030f0940ebf71056ffeb78",
+  "study_id": "btc-successor-v3-20261025",
+  "failure": "receive timestamps regress; do not repair by sorting",
+  "scope": "Authenticated required-input integrity preflight; not a full scientific comparison rerun.",
+  "required_original": {
+    "slot_id": "2026-11-13-am",
+    "archive_name": "study-btc-successor-v3-20261025-2026-11-13-am-43347886215-1.tar.gz",
+    "archive_sha256": "3c0fd793010076f30221b86b3281db8f69aa723c3879e26e27c9652db1801513",
+    "source_commit": "70661226ead9eae8869baedae384308771f748d3",
+    "eligible": true
+  },
+  "ordering_audit": {
+    "source_sha256": "7ff1580d56297ff3465bdb0d71397b5fc38963fa5c637a7e74527e2e2c408d52",
+    "source_bytes": 482355918,
+    "records": 1839966,
+    "local_ts_adjacent_regressions": 3,
+    "first_regression": {
+      "previous_line_1based": 169729,
+      "current_line_1based": 169730,
+      "previous_local_ts_ms": 1794539929523,
+      "current_local_ts_ms": 1794539929522
+    }
+  },
+  "reference_sha256": "05c70ffc83094d2a8344039b2269175b86985efe70f236d7e5c1d0c0b59e009c",
+  "required_originals_replayed": 1,
+  "other_originals_replayed": 0,
+  "models_fitted": 0,
+  "strategy_outcomes_computed": 0,
+  "deployment_authorized": false,
+  "interpretation": "UNAVAILABLE: an authenticated required original reproduces the frozen receive-order veto. That input alone prevents the entire secondary comparison. No inputs were sorted, repaired or selected for favorable results; no features, labels or models were computed. Only this required input was replayed. Transport failures remain operational failures, not scientific unavailability verdicts. Original primary study is unchanged."
+}

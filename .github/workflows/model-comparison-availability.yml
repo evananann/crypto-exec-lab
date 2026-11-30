@@ -3,7 +3,7 @@ name: released secondary model availability
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/model-comparison-availability.yml', 'research/release_recovery.py']
+    paths: ['.github/workflows/model-comparison-availability.yml', 'research/autolab/model_availability.py', 'research/roadmap/released_sources.py']
   workflow_dispatch:
   workflow_run:
     workflows: [successor released study report]
@@ -33,19 +33,21 @@ jobs:
           persist-credentials: false
       - name: Gate before scientific archives or numerical imports
         id: gate
-        run: python -S -m research.model_comparison gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -S -m research.autolab.model_availability gate
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         if: steps.gate.outputs.active == 'true'
         with:
           python-version: '3.12'
-      - name: Install frozen dependencies and compare every fixed candidate
+      - name: Install frozen dependencies and verify required-input availability
         if: steps.gate.outputs.active == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python -m pip install uv==0.12.23
           uv sync --frozen --python 3.12
-          uv run --frozen python -m research.release_recovery model --output data/raw/model-comparison
+          uv run --frozen python -m research.autolab.model_availability --out data/raw/model-comparison
       - name: Preserve unique immutable analysis and verify remote bytes
         if: steps.gate.outputs.active == 'true'
         env:
@@ -53,7 +55,7 @@ jobs:
         run: |
           asset="secondary-model-comparison-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.tar.gz"
           cat data/raw/model-comparison/comparison.md >> "$GITHUB_STEP_SUMMARY"
-          tar -czf "$asset" -C data/raw/model-comparison comparison.json comparison.md checksums.json release_recovery.py
+          tar -czf "$asset" -C data/raw/model-comparison comparison.json comparison.md checksums.json model_availability.py required-input-audit.json started.json
           sha256sum "$asset" > "$asset.sha256"
           gh release upload study-archive-btc-execution-v1 "$asset" "$asset.sha256" --repo "$GITHUB_REPOSITORY"
           mkdir -p data/raw/model-readback

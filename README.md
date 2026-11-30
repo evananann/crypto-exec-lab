@@ -66,10 +66,13 @@ The largest candidate score was 0.825 bps against a 12-bps trigger. This short,
 unqualified sample establishes neither signal frequency nor incremental value;
 qualified activity evidence is needed before a long policy comparison.
 
-The [historical-source discovery report](reports/historical_sources_20261127/README.md)
-identifies official OKX depth archives and records the current download-access
-blocker. The proposed Binance counterpart and both files’ contents remain
-unverified; no paired historical dataset or new policy result is claimed.
+The [November 30 run and source review](reports/run_review_20261130/README.md)
+fixes an unnecessary model-availability trigger and records complete structural
+scans of 24.36 million native rows. An independent September 2023 Binance/OKX
+candidate is downloaded and container-checked. Receive clocks, historical units
+and freshness/completeness remain unqualified; no policy comparison is claimed.
+The [November 27 discovery report](reports/historical_sources_20261127/README.md)
+preserves the earlier access-blocked snapshot.
 
 ## Automated research lab
 

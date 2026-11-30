@@ -137,3 +137,20 @@ dated quantity specifications, complete coverage and timestamp domains still nee
 qualification. Exchange-time data requires a separate historical design and
 cannot be substituted into the receive-time prospective study. The scheduled lab
 checks the committed discovery evidence offline; it does not perform downloads.
+
+
+## Native originals acquired on November 30
+
+The [run/source review](../reports/run_review_20261130/README.md) records full
+structural scans of an independently dated 2023 Binance/OKX candidate and a
+separate 2026 OKX file. These are native exchange-time histories, with quantities
+kept in unverified native units. Container integrity and per-venue timestamp
+ordering do not establish cross-venue receive-clock causality or execution fills.
+A 3,196 ms native Binance event gap remains visible; it is not interpolated or
+labeled packet loss. No file enters the frozen prospective study.
+
+The same review explains why green scheduled jobs can contain skipped collection
+or analysis, and why the secondary availability workflow now requires an actual
+upstream report artifact. Its authenticated single-required-input preflight
+establishes the existing ordering veto without allocating the whole study or
+fitting any model. Operational errors remain failures with diagnostic receipts.
