@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -216,6 +217,52 @@ def run(sample_dir, out):
     return result
 
 
+def assert_close(actual, expected):
+    """Permit documented roundoff across supported NumPy/BLAS platforms only."""
+    if isinstance(expected, dict):
+        if not isinstance(actual, dict) or actual.keys() != expected.keys():
+            raise ValueError("published result keys differ")
+        for key in expected:
+            assert_close(actual[key], expected[key])
+    elif isinstance(expected, list):
+        if not isinstance(actual, list) or len(actual) != len(expected):
+            raise ValueError("published result sequence differs")
+        for a, e in zip(actual, expected):
+            assert_close(a, e)
+    elif type(expected) is float:
+        if (
+            type(actual) not in (int, float)
+            or not math.isfinite(actual)
+            or not math.isclose(actual, expected, rel_tol=1e-10, abs_tol=1e-10)
+        ):
+            raise ValueError("published arithmetic differs beyond 1e-10 tolerance")
+    elif type(actual) is not type(expected) or actual != expected:
+        raise ValueError("published result value differs")
+
+
+def verify_training_equations(data, spec, models):
+    """Check stored normalization and ridge equations without solving or refitting."""
+    train = data["eligible"] & (data["phase"] == 1)
+    xs = {"local": data["baseline"]}
+    for i, lag in enumerate(spec["binance_information_lags_ms"]):
+        xs[f"local_plus_binance_lag_{lag}"] = np.column_stack([data["baseline"], data["leader"][i]])
+    for name, x in xs.items():
+        x = x[train]
+        model = models[name]
+        center = x.mean(axis=0)
+        scale = x.std(axis=0)
+        scale = np.where(scale == 0, 1.0, scale)
+        assert_close(model["center"], center.tolist())
+        assert_close(model["scale"], scale.tolist())
+        z = np.column_stack([np.ones(len(x)), (x - center) / scale])
+        beta = np.array(model["beta"])
+        penalty = np.diag([0.0, *([spec["estimator"]["ridge_l2"]] * x.shape[1])])
+        left = (z.T @ z + penalty) @ beta
+        right = z.T @ data["target"][train]
+        if not np.allclose(left, right, rtol=1e-9, atol=1e-8):
+            raise ValueError("stored training normal equations differ")
+
+
 def verify_published(out):
     spec = design()
     result = json.loads((out / "result.json").read_bytes())
@@ -228,10 +275,12 @@ def verify_published(out):
         or result["feature_sha256"] != digest(out / "features.npz")
     ):
         raise ValueError("published price-study bindings changed")
-    reproduced = evaluate(load_features(out / "features.npz"), spec, result.get("models"))
+    data = load_features(out / "features.npz")
+    if result.get("models"):
+        verify_training_equations(data, spec, result["models"])
+    reproduced = evaluate(data, spec, result.get("models"))
     for k, v in reproduced.items():
-        if v != result[k]:
-            raise ValueError(f"published price-study result differs: {k}")
+        assert_close(v, result[k])
     return dict(
         status=result["status"],
         arithmetic_verified=True,

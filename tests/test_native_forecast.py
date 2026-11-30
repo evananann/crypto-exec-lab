@@ -88,3 +88,24 @@ class ForecastTests(unittest.TestCase):
             result = study.evaluate(data, spec)
         self.assertEqual(result["status"], "BLOCKED_INSUFFICIENT_COMMON_SUPPORT")
         self.assertNotIn("models", result)
+
+
+class StoredModelAuditTests(unittest.TestCase):
+    def test_training_equations_reject_modified_coefficients(self):
+        spec, arrays = synthetic()
+        data = study.build_features(arrays["okx"], arrays["binance"], spec)
+        result = study.evaluate(data, spec)
+        with patch.object(study, "fit", side_effect=AssertionError("no refitting")):
+            study.verify_training_equations(data, spec, result["models"])
+        result["models"]["local"]["beta"][0] += 0.01
+        with self.assertRaisesRegex(ValueError, "normal equations"):
+            study.verify_training_equations(data, spec, result["models"])
+
+    def test_roundoff_tolerance_does_not_mask_material_changes(self):
+        study.assert_close({"x": [1.0 + 1e-12]}, {"x": [1.0]})
+        with self.assertRaises(ValueError):
+            study.assert_close({"x": [1.001]}, {"x": [1.0]})
+        with self.assertRaises(ValueError):
+            study.assert_close(float("nan"), 1.0)
+        with self.assertRaises(ValueError):
+            study.assert_close(True, 1)
