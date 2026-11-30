@@ -172,3 +172,14 @@ schedule and weights the retained dates identically. The released-evidence task
 recomputes the envelopes after verifying the source depth ledgers; its conditional
 finding appears in the Actions summary. This supplies no actual fill evidence or
 formal conclusion for the original missing-data study.
+
+
+## Run and native-source review
+
+The [November 30 review](../reports/run_review_20261130/README.md) records the
+workflow trigger repair, authenticated required-input order veto and complete
+native archive inspection results. The lab verifies the committed evidence and
+runs small structural/gating fixtures. It does not redownload or rescan native
+archives during scheduled checks and does not convert their timestamps to local
+receive times. Archived original-data availability is separate from eligibility
+for a prospective comparison.

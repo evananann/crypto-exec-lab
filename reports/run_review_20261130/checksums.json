@@ -1,0 +1,21 @@
+{
+  "README.md": "499e3f0a0c61ca255c50df6430ccd231cff2967d91b038e140abef6d76e054c0",
+  "access-september-2026.json": "dcd0c05a752b49f3d2613ed0b0ce90bd92b1ab93bfc501ab67d916803d6b6c46",
+  "acquisition_implementation.py": "ba89a79c52b53db7f2feb73d0f4d953e606c408a54edfb567b739b66f6d41b16",
+  "additional-availability.json": "39b61d98f4a8467edfd2bc69217c6e2ff53143ff6158892e542d685310cc111f",
+  "native-binance-2023-inspection.json": "4fdfe0c79f1cda62160d369f5a17214de6c9fb2915feb243524f686e917d1e23",
+  "native-okx-2023-inspection.json": "2e9d9d9ba6bd42eb8422b6f0b479ced63499e99192a324643afa5c8c634bed2e",
+  "native-okx-2026-inspection.json": "84ac4a537e54a20bffbc18a51c39cda0d702dcfa86cb90f12fbca3b0514c6a09",
+  "okx-2026-module4-catalog.json": "5f25523ccf53c0950a6d66b8322e0d7c26c9d2f935c68ee78ea4bbd3558ee758",
+  "okx-2026-module5-catalog.json": "e84d35c12b408fb18d12aa95c9790341e4f22ef0aa18d5865478163f73844d6b",
+  "pair-2023-binance.CHECKSUM": "f49a62d4f102943cc2cf9671c20e14abe0b186d25ad3e39b8791598230bd2699",
+  "pair-2023-downloads.json": "e0347f4469073e8485ad4a23f8f9b9dcfffea38274598a521a6e1f20cae2ea3a",
+  "pair-2023-okx-catalog.json": "fa1d44d41d0dba056bc88b2111f5a0eb4f15df7b44451a293460f4a8f7fd7aec",
+  "pair-2023-selection.json": "e82ec7bec78611476d9c0d6c531a999387af7b1158ebd3cb1911683ddc341736",
+  "preflight_implementation.py": "699d2dd71a837fab322e64d0026ab6aac35ab6e1d2bacc6abbdd457020fc5004",
+  "required-input-model-report.json": "1619d5f725b3706260ea0e552bf576efc3dc6e35994e6410668bbdd4e6254592",
+  "required-input-order.json": "4ee03ec6fb0d455c208239e793cc548b845146c3dcad30b1b04e3426c80b0511",
+  "review.json": "f98511f4ba991e410e490fd0feaaeb70f4a36cfa229ab635e8a908d490886cce",
+  "reviewed-runs.json": "c715083fde471c4942d16caadfa243599402d2680c43818d5faeabf1f6837fd2",
+  "upstream-gate.json": "c451ce202f9b121f87dad967674411e900002dc124ce4541323c4b10c84075e7"
+}

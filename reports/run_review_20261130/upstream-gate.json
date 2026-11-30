@@ -1,0 +1,9 @@
+{
+  "upstream_run_id": 46263575674,
+  "upstream_name": "successor released study report",
+  "upstream_conclusion": "success",
+  "decision": {
+    "active": false,
+    "reason": "UPSTREAM_RELEASE_REPORT_NOT_PRODUCED"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "first_regression": {
+    "current_line_1based": 169730,
+    "current_local_ts_ms": 1794539929522,
+    "previous_line_1based": 169729,
+    "previous_local_ts_ms": 1794539929523
+  },
+  "local_ts_adjacent_regressions": 3,
+  "records": 1839966,
+  "source_bytes": 482355918,
+  "source_sha256": "7ff1580d56297ff3465bdb0d71397b5fc38963fa5c637a7e74527e2e2c408d52"
+}

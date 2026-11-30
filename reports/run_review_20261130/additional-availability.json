@@ -1,0 +1,19 @@
+[
+  {
+    "name": "binance_bbo_2023-09-01",
+    "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-09-01.zip",
+    "status": 200,
+    "bytes": "135078846"
+  },
+  {
+    "name": "binance_bbo_2024-09-01",
+    "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2024-09-01.zip",
+    "status": 404
+  },
+  {
+    "name": "binance_aggtrade_control_2026-09-01",
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2026-09-01.zip",
+    "status": 200,
+    "bytes": "16134016"
+  }
+]
