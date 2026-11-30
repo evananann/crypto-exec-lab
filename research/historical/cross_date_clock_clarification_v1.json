@@ -1,0 +1,17 @@
+{
+  "clarification_id": "transaction-date-versus-native-publication-clock-v1",
+  "forecast_boundary_rule": "All features, target query endpoints and the ten-second ending embargo remain unchanged on the selected native-clock calendar grid. No row is trimmed, sorted, shifted, remapped to receive time or silently reassigned to another file.",
+  "initial_gate_implementation_commit": "88322e7",
+  "models_or_hyperparameters_changed": false,
+  "no_dates_replaced": true,
+  "observation": "The September 2 original has exactly one event_time at September 3 00:00:00.000Z, while every transaction_time is inside September 2. No event-time regression exists. This does not establish the publisher partition contract.",
+  "observed_profile_sha256": "0317aece9ee3d726366b5885926b7e6fa3140b5f710f40dc3802260e8fb5856c",
+  "outcomes_observed_before_clarification": false,
+  "parent_protocol_sha256": "7b599d54b101489f43ef6e7ed1ddeea1131d2fc60f641cd505dfde9565d338a4",
+  "schema_version": 1,
+  "scope": "Recorded source-admission clarification before any cross-date features or forecast losses are computed. Not an independently registered amendment or evidence that clocks are accurate.",
+  "why": "The two native timestamp columns represent different clocks. The initial extra implementation gate required both columns to stay inside the archive date. That condition is not necessary to evaluate strictly-before, boundary-purged queries and was not specified as an economic hypothesis rule.",
+  "status": "OBSERVATION_ONLY_NOT_APPLIED",
+  "possible_future_admission_rule": "Require all transaction_time values inside the declared archive date. Record event_time date spillovers, but do not reject solely on that count. Native publication times must remain monotone; source-date filenames, instrument/schema, archive integrity and all other gates remain enforced. Full raw file identity is preserved.",
+  "disposition": "The original gate remains binding in this replication. Independent OKX prefix inspection also fails the required initial snapshot. September 2 stays blocked; no gate relaxation is used to admit it."
+}
