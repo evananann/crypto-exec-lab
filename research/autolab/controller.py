@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PLAN = Path(__file__).with_name('plan.json')
 REPORTS = ('formal_decision_20261123', 'missingness_frontier_20261123',
            'latency_cost_20261124', 'collector_gate_20261125', 'enrollment_evidence_20261125',
-           'retained_decision_20261126', 'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130')
+           'retained_decision_20261126', 'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130', 'native_forecast_20261130')
 FROZEN = (('configs/successor/registered_study.json', 'source_files_sha256'),
           ('configs/study_v2_okx.json', 'analysis_files_sha256'),
           ('configs/study_v2_bybit.json', 'analysis_files_sha256'),
@@ -65,6 +65,7 @@ def load_plan():
 
 def bindings():
     paths = {*Path(__file__).parent.glob('*.json'), *Path(__file__).parent.glob('*.py')}
+    paths.add(ROOT/'research/historical/native_forecast_design_v1.json')
     plan = load_plan()
     paired = paired_paths(plan)
     if paired:
@@ -232,7 +233,9 @@ def released_integrity(plan):
     reproduction = verify_published()
     from research.autolab.historical_sources import verify_discovery
     discovery = verify_discovery(ROOT/'reports/historical_sources_20261127')
-    return {'verified_files_by_report': counts, 'reversal_depth_reproduction': reproduction['depth_reproduction'],
+    from research.autolab.native_forecast import verify_published as verify_native_forecast
+    native_forecast = verify_native_forecast(ROOT/'reports/native_forecast_20261130')
+    return {'native_price_forecast_audit': native_forecast, 'verified_files_by_report': counts, 'reversal_depth_reproduction': reproduction['depth_reproduction'],
             'liquidation_bounds_reproduction': reproduction['bounds_reproduction'],
             'historical_source_discovery': discovery,
             'scope': 'Local committed evidence integrity and derived quote-ledger accounting, not a new remote restore.'}
@@ -356,6 +359,13 @@ def execute(store, plan, source_bindings, handlers, current_bindings=None):
         if statuses.get('released_integrity') == 'PASSED':
             item = state['attempts']['released_integrity'][-1]
             evidence = json.loads((run/item['file']).read_text())['result']
+            if 'native_price_forecast_audit' in evidence:
+                native = evidence['native_price_forecast_audit']
+                summary += ['', '## Historical price-forecast audit', '',
+                    f"Published study status: **{native['status']}**. Derived-grid counts and loss arithmetic verified.",
+                    'Stored training normalization and ridge equations are checked when models exist; no refitting, '
+                    'original archive replay, new observations or execution-value claim.',
+                    '[All lag cases and controls](https://github.com/evananann/crypto-exec-lab/blob/main/reports/native_forecast_20261130/README.md).']
             if 'liquidation_bounds_reproduction' in evidence:
                 bounds = evidence['liquidation_bounds_reproduction']
                 summary += ['', '## Conditional liquidation finding', '',
