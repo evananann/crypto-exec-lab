@@ -1,0 +1,36 @@
+name: supervised pilot archive preservation
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_blob:
+        description: 'Exact staged public pilot manifest Git blob SHA'
+        required: true
+      manifest_sha256:
+        description: 'Locally verified manifest SHA256'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: supervised-pilot-preservation
+  cancel-in-progress: false
+jobs:
+  preserve:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Verify published pilot, preserve without replacement and read back
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOB: ${{ inputs.manifest_blob }}
+          DIGEST: ${{ inputs.manifest_sha256 }}
+        run: python -m research.bot.pilot_archive receive --manifest-blob "$BLOB" --manifest-sha256 "$DIGEST" --out data/raw/pilot-preservation
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: supervised-pilot-preservation-receipt
+          path: data/raw/pilot-preservation/preservation.json
+          if-no-files-found: error
+          retention-days: 90
