@@ -1,5 +1,16 @@
 # Portfolio Pages publication
 
+The default landing page presents the completed V1 case study: question, final
+memo, evidence, limitations, reproduction command and decision. The earlier
+overview is preserved at `legacy-overview.html`; cost and workbench tools retain
+their existing URLs and labels. The builder verifies the checksum-bound V1 package
+before copying its allowlisted presentation files. No scientific results change.
+
+Pull requests build an artifact preview without configuring or deploying Pages.
+Main-branch publication uses the exact workflow commit and the existing GitHub
+Pages connection. A preview is not a published site. The historical publication
+records and earlier supporting-tool description are retained below.
+
 The site consists of an overview, the existing interactive exit-cost lab, and
 synthetic maker/correlation examples, and the decision workbench. The workbench
 includes the separate exploratory October22 pilot and metadata-only collection

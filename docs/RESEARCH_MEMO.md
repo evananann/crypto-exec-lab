@@ -1,5 +1,7 @@
 # Released research decision — November 22, 2026
 
+**V1 closeout — December 1, 2026:** use the [final case-study memo](../reports/v1_closeout_20261201/README.md), [two-page PDF](../reports/v1_closeout_20261201/final-memo.pdf) and [reproduction guide](V1_CLOSEOUT.md) as the current reading path. The dated interpretation below remains history; no scientific disposition is revised.
+
 **Current November 23 disposition:** [formal decision and original timestamp/capture
 diagnosis](../reports/formal_decision_20261123/README.md). Deployment remains rejected;
 the original frozen conclusion below is unchanged. Incremental Binance value is

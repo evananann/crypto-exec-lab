@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/portfolio-pages.yml'
       - 'research/portfolio_site.py'
+      - 'research/v1_closeout.py'
+      - 'research/presentation/**'
+      - 'reports/v1_closeout_20261201/**'
       - 'research/decision_study/**'
       - 'research/roadmap/**'
       - 'reports/roadmap_20261114/**'
@@ -19,11 +22,20 @@ on:
       - 'reports/collection_delivery_20261109/**'
       - 'reports/opportunity/**'
       - 'reports/trading_decision/**'
+  pull_request:
+    paths:
+      - '.github/workflows/portfolio-pages.yml'
+      - 'research/portfolio_site.py'
+      - 'research/v1_closeout.py'
+      - 'research/presentation/**'
+      - 'reports/v1_closeout_20261201/**'
+      - 'tests/test_portfolio_site.py'
+      - 'tests/test_v1_closeout.py'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: portfolio-pages
+  group: portfolio-pages-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
@@ -37,7 +49,7 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -49,12 +61,13 @@ jobs:
           path: data/raw/portfolio-site
       - name: Configure Pages if repository permissions permit
         id: pages
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -S -m research.portfolio_site pages-gate
   deploy:
     needs: build
-    if: needs.build.outputs.ready == 'true'
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.ready == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment:

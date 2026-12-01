@@ -126,7 +126,9 @@ class AutolabTests(unittest.TestCase):
         self.assertEqual(set(released['verified_files_by_report']), {
             'formal_decision_20261123', 'missingness_frontier_20261123', 'latency_cost_20261124',
             'collector_gate_20261125', 'enrollment_evidence_20261125', 'retained_decision_20261126',
-            'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130', 'native_forecast_20261130', 'cross_date_forecast_20261130', 'error_attribution_20261201'})
+            'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130', 'native_forecast_20261130', 'cross_date_forecast_20261130', 'error_attribution_20261201', 'v1_closeout_20261201'})
+        self.assertEqual(released['v1_closeout']['project_lifecycle'], 'V1_CLOSED_WITH_LIMITATIONS')
+        self.assertEqual(released['v1_closeout']['scientific_conclusion'], 'inconclusive_missing_coverage_or_precision')
         attribution = released['forecast_error_attribution']
         self.assertEqual(attribution['windows_verified'], 3)
         self.assertTrue(attribution['attribution_verified'])

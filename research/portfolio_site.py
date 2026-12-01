@@ -111,6 +111,14 @@ body{font:17px/1.65 system-ui,sans-serif;color:#142238;background:#f6f8fb;margin
         '<a href="https://github.com/evananann/crypto-exec-lab/blob/main/docs/AUTOMATED_RESEARCH_LAB.md">'
         'Scope and operating guide</a>.</p>'
         '<h2>What is established?</h2>'))
+    # V1 is the public front door; preserve earlier tools and their evidence pages.
+    from research.v1_closeout import PACKAGE, verify_package
+    verify_package(PACKAGE)
+    shutil.copyfile(output/'index.html', output/'legacy-overview.html')
+    for original, published in (('index.html', 'index.html'), ('README.md', 'v1-memo.md'),
+                                ('final-memo.pdf', 'final-memo.pdf'), ('v1-decision.json', 'v1-decision.json'),
+                                ('loss-contributions.svg', 'loss-contributions.svg')):
+        shutil.copyfile(PACKAGE/original, output/published)
     files = sorted(p.name for p in output.iterdir())
     (output/'site-checksums.json').write_text(json.dumps({name: hashlib.sha256((output/name).read_bytes()).hexdigest() for name in files}, indent=2)+'\n')
 
