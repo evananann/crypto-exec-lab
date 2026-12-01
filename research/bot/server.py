@@ -1,0 +1,249 @@
+"""Loopback-only research UI with bounded uploads, private runs and checked recovery."""
+
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import os
+from pathlib import Path
+import re
+from threading import Lock
+from uuid import uuid4
+
+from research.bot import core
+
+MAX_JOBS = 100
+
+
+def handler(store):
+    store = Path(store)
+    if store.is_symlink():
+        raise ValueError("use a private regular run directory")
+    store.mkdir(parents=True, exist_ok=True, mode=0o700)
+    gate = Lock()
+
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "ResearchLab/1"
+
+        def log_message(self, *args):
+            pass  # Never log uploaded ledgers, questions, headers or credentials.
+
+        def send(self, status, body, mime="application/json"):
+            self.send_response(status)
+            self.send_header("Content-Type", mime)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header(
+                "Content-Security-Policy",
+                "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+            )
+            self.end_headers()
+            self.wfile.write(body)
+
+        def response(self, status, value):
+            self.send(status, core.encoded(value))
+
+        def local(self):
+            port = self.server.server_address[1]
+            hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+            return self.headers.get("Host") in hosts and self.headers.get("Origin") in (
+                None,
+                *("http://" + h for h in hosts),
+            )
+
+        def do_GET(self):
+            if not self.local():
+                self.response(403, {"error": "Local origin required."})
+                return
+            if self.path == "/":
+                self.send(
+                    200,
+                    Path(__file__).with_name("ui.html").read_bytes(),
+                    "text/html; charset=utf-8",
+                )
+                return
+            match = re.fullmatch(
+                r"/examples/(synthetic_forecasts|synthetic_quotes)\.(csv|json)", self.path
+            )
+            if match:
+                path = Path(__file__).with_name("examples") / self.path.rsplit("/", 1)[-1]
+                self.send(200, path.read_bytes(), "text/plain; charset=utf-8")
+                return
+            match = re.fullmatch(
+                r"/runs/([0-9a-f]{32})/(report\.html|report\.md|result\.json|protocol\.json|checksums\.json)",
+                self.path,
+            )
+            if match:
+                path = store / match[1] / "run" / match[2]
+                if path.is_file() and not path.is_symlink():
+                    mime = (
+                        "text/html; charset=utf-8"
+                        if path.suffix == ".html"
+                        else "application/json"
+                        if path.suffix == ".json"
+                        else "text/plain; charset=utf-8"
+                    )
+                    self.send(200, path.read_bytes(), mime)
+                    return
+            self.response(404, {"error": "No such published result."})
+
+        def do_POST(self):
+            if not self.local():
+                self.response(403, {"error": "Local origin required."})
+                return
+            if self.path not in ("/prepare", "/run"):
+                self.response(404, {"error": "Unsupported endpoint."})
+                return
+            if (
+                self.headers.get("Transfer-Encoding")
+                or len(self.headers.get_all("Content-Length", [])) != 1
+                or self.headers.get("Content-Type") != "application/json"
+            ):
+                self.response(
+                    400, {"error": "A bounded JSON request with one content length is required."}
+                )
+                return
+            try:
+                length = int(self.headers["Content-Length"])
+                if not 0 < length <= core.MAX_BYTES:
+                    raise core.StudyError("INVALID_REQUEST", "Request exceeds the byte budget.")
+                value = core.strict_json(self.rfile.read(length))
+                if not isinstance(value, dict):
+                    raise core.StudyError("INVALID_REQUEST", "JSON object required.")
+                if not gate.acquire(blocking=False):
+                    self.response(
+                        409, {"error": "Another request is running; retry after it completes."}
+                    )
+                    return
+                try:
+                    if self.path == "/prepare":
+                        if set(value) != {
+                            "question",
+                            "family",
+                            "source",
+                            "parameters",
+                            "csv",
+                            "metadata",
+                        }:
+                            raise core.StudyError("INVALID_REQUEST", "Unexpected request fields.")
+                        if sum(p.is_dir() for p in store.iterdir()) >= MAX_JOBS:
+                            raise core.StudyError(
+                                "STORAGE_LIMIT",
+                                "Run store is full; preserve/archive existing runs before using a new store.",
+                            )
+                        job_id = uuid4().hex
+                        root = store / job_id
+                        root.mkdir(mode=0o700)
+                        data = meta = None
+                        if value["source"] == "published" and (
+                            value["csv"] is not None or value["metadata"] is not None
+                        ):
+                            raise core.StudyError(
+                                "NEEDS_SPECIFICATION", "Choose CSV mode to evaluate uploaded data."
+                            )
+                        if value["source"] == "csv" and (
+                            (value["csv"] is None) != (value["metadata"] is None)
+                        ):
+                            raise core.StudyError("NEEDS_DATA", "Upload both CSV and metadata.")
+                        if (
+                            value["source"] == "csv"
+                            and value["csv"] is not None
+                            and value["metadata"] is not None
+                        ):
+                            if not isinstance(value["csv"], str) or not isinstance(
+                                value["metadata"], dict
+                            ):
+                                raise core.StudyError(
+                                    "INVALID_REQUEST", "Upload CSV text and a metadata object."
+                                )
+                            data = root / "input.csv"
+                            meta = root / "metadata.json"
+                            data.write_text(value["csv"])
+                            core.save(meta, value["metadata"])
+                        p = core.prepare(
+                            value["question"],
+                            value["family"],
+                            value["source"],
+                            value["parameters"],
+                            data,
+                            meta,
+                        )
+                        core.save(root / "protocol.json", p)
+                        self.response(200, dict(job_id=job_id, protocol=p))
+                    else:
+                        if set(value) != {"job_id"} or not re.fullmatch(
+                            "[0-9a-f]{32}", str(value["job_id"])
+                        ):
+                            raise core.StudyError(
+                                "INVALID_REQUEST",
+                                "Use the job ID returned by protocol preparation.",
+                            )
+                        root = store / value["job_id"]
+                        if not (root / "protocol.json").is_file():
+                            raise core.StudyError(
+                                "INVALID_REQUEST", "No prepared protocol with this ID."
+                            )
+                        lock = root / ".lock"
+                        try:
+                            descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+                        except FileExistsError:
+                            raise core.StudyError(
+                                "INCOMPLETE_RUN",
+                                "A prior writer or interrupted request needs inspection; do not reset it.",
+                            ) from None
+                        try:
+                            os.close(descriptor)
+                            out = root / "run"
+                            reused = out.exists()
+                            if reused and not (out / "checksums.json").is_file():
+                                raise core.StudyError(
+                                    "INCOMPLETE_RUN",
+                                    "A prior incomplete run is retained; inspect it and prepare a new request.",
+                                )
+                            result = (
+                                core.verify_completed(out)
+                                if reused
+                                else core.run(root / "protocol.json", out)
+                            )
+                        finally:
+                            lock.unlink()
+                        self.response(
+                            200,
+                            dict(
+                                result=result,
+                                reused=reused,
+                                report_url=f"/runs/{value['job_id']}/report.html",
+                            ),
+                        )
+                finally:
+                    gate.release()
+            except (core.StudyError, ValueError, TypeError, OSError, KeyError) as error:
+                self.response(
+                    400,
+                    dict(
+                        conclusion=error.code
+                        if isinstance(error, core.StudyError)
+                        else "INVALID_REQUEST",
+                        message=str(error)
+                        if isinstance(error, core.StudyError)
+                        else "Request or run integrity failed. Original files were preserved.",
+                    ),
+                )
+
+    return Handler
+
+
+def serve(host, port, store):
+    if (
+        host not in ("127.0.0.1", "localhost")
+        or not 1024 <= port <= 65535
+        or port in (8000, 8001, 8080, 8081, 8082, 8083, 8085, 9222, 31460, 50002)
+    ):
+        raise ValueError("Choose a nonreserved loopback port, e.g. 3000.")
+    server = ThreadingHTTPServer((host, port), handler(store))
+    print(f"Research bot: http://{host}:{port} — local process; stop with Ctrl+C.", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()

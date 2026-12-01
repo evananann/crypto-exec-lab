@@ -13,6 +13,23 @@ source failures and the limits of each comparison.
 - **[Open the portfolio](https://evananann.github.io/crypto-exec-lab/)**
 - **[Reproduce V1](docs/V1_CLOSEOUT.md)** · [Structured decision and source hashes](reports/v1_closeout_20261201/v1-decision.json)
 
+## Research bot MVP
+
+**Hypothesis → frozen protocol → checked evidence → scoped conclusion.** Run a local
+web interface or CLI for incremental forecast value and quoted execution-cost
+feasibility. Use audited V1 examples or supply a new full-calendar CSV ledger.
+Missing inputs, unsupported questions and integrity failures produce explicit
+states. Reports include calculations, source hashes and interpretation limits.
+
+```bash
+uv sync --frozen
+uv run --frozen python -m research.bot serve
+```
+
+Open `http://127.0.0.1:3000` on the same computer. [Setup, schemas and CLI examples](docs/RESEARCH_BOT.md).
+This local MVP produces exploratory research reports, without fitting models,
+statistical significance claims or trading. It does not change the closed V1 findings.
+
 ## Final findings
 
 | Evidence | Actual finding | Decision limit |

@@ -1,0 +1,93 @@
+# Quant research bot MVP
+
+The product goal is **economic hypothesis → explicit protocol → checked evidence → scoped conclusion**. This first local version supports two bounded study families, new CSV ledgers and the completed V1 evidence. It is not a universal question-answering system or an autonomous strategy optimizer.
+
+## Start the interface
+
+From the repository, with Python 3.11–3.13 and the locked environment installed:
+
+```bash
+uv sync --frozen
+uv run --frozen python -m research.bot serve
+```
+
+Open **http://127.0.0.1:3000** on the computer running the command. Select a family and evidence source, set the structured parameters, then **Prepare protocol → inspect contract → Run frozen study**. The page shows a plain-language answer, limitations, full calculations and a saved report. In CSV mode, **Load synthetic example** exercises the pipeline with clearly labeled invented observations.
+
+This is a working local application, not an internet-hosted dashboard. A remote shell's loopback address is not automatically accessible from another computer. Stop with **Ctrl+C**. Restart the same command and retain `data/raw/research-bot/`; checked result URLs remain readable, and repeated requests for the same job reuse completed reports. The interface does not list prior private jobs: retain the report URL/job ID. Interrupted runs are preserved for inspection, not silently retried or overwritten. A changed method or changed source requires a fresh protocol.
+
+## Supported contracts
+
+| Family | Required specification | Output | What it cannot establish |
+| --- | --- | --- | --- |
+| `forecast_information_value` | Primary loss `mae` or `mse`, decision-relative label horizon, common baseline/candidate calendar | Mean paired loss reduction, both MAE/MSE and zero-forecast control | Execution profitability; independently authenticated feature/training provenance; statistical significance |
+| `execution_cost_feasibility` | Entry delay, decision-relative exit horizon, per-fill commissions, fixed base quantity, quote age, required mean surplus | Long/short quoted round trips, two-fill fees, per-opportunity ledger and mean entry-notional bps | Real fills, queue competition, extra slippage, funding/borrow, portfolio capacity or incremental Binance value |
+
+The displayed structured contract defines the test. Intent recognition is deterministic keyword matching; it is not unrestricted language interpretation. Ambiguous forecast/profit questions and unsupported mechanisms return a specification or unsupported result. Check instrument, timestamps, units and estimand in the preview. Do not interpret a supported-family match as semantic verification of every claim in the question.
+
+Published mode verifies and reuses the existing source-bound results. Forecasts retain all four fixed candidate lags on all valid dates, both metrics, controls and the blocked replication date. Cost mode retains all 24 original cells; it supports only the original delay/fee choices, 0.001 BTC, 1,000 ms horizon and 2,000 ms quote-age bound. It preserves original equal-day weighting. No new market observations, fitting or validation are claimed.
+
+CSV mode computes a new **exploratory** descriptive study. Its forecast mean weights eligible opportunities equally; its cost mean weights independently evaluated quote opportunities equally. These differ from published cost equal-day weighting and must not be pooled. Thirty observations is an administrative reporting floor, not a power calculation. No confidence intervals, significance claims or automated deployment decision are implemented.
+
+## CLI and reproducible receipts
+
+Preview a protocol before any outcome calculation:
+
+```bash
+uv run --frozen python -m research.bot prepare \
+  --question 'Does Binance information improve an OKX forecast?' \
+  --metric mae --horizon-ms 5000 --out data/raw/bot-contract
+uv run --frozen python -m research.bot run \
+  --protocol data/raw/bot-contract/protocol.json --out data/raw/bot-result
+```
+
+Or use `ask`, which writes the protocol before evaluating the evidence:
+
+```bash
+uv run --frozen python -m research.bot ask \
+  --question 'Does taker execution survive commissions after a 50 ms entry delay?' \
+  --horizon-ms 1000 --delay-ms 50 --fee-bps-per-fill 5 \
+  --out data/raw/bot-cost
+```
+
+Every output directory must be fresh. A completed execution contains `protocol.json`, `started.json`, `result.json`, `report.md`, `report.html` and `checksums.json`. Checksums detect changed bytes; they are not signatures or independent preregistration. Preparing before evaluation does not prove that supplied data was unseen. CLI exits 2 for blocked, unsupported or missing-input requests; inconclusive completed research is a valid result, not an execution failure.
+
+## Supply a new ledger
+
+```bash
+uv run --frozen python -m research.bot ask \
+  --question 'Does the candidate improve a forecast over the local baseline?' \
+  --source csv --metric mae --horizon-ms 5000 \
+  --data research/bot/examples/synthetic_forecasts.csv \
+  --metadata research/bot/examples/synthetic_forecasts.json \
+  --out data/raw/bot-synthetic
+```
+
+Replace both files with your own compatible exports. Missing both produces `NEEDS_DATA`; supplying only one is rejected. Examples are **synthetic pipeline demonstrations, not empirical market findings**. Questions do not execute code, fetch URLs or fit models.
+
+The exact ordered UTF-8 CSV headers are:
+
+```text
+opportunity_id,decision_time_ms,eligible,exclusion_reason,feature_cutoff_ms,baseline_prediction_bps,candidate_prediction_bps,target_bps
+```
+
+```text
+opportunity_id,decision_time_ms,eligible,exclusion_reason,signal_time_ms,entry_quote_time_ms,entry_bid,entry_ask,entry_bid_size,entry_ask_size,exit_quote_time_ms,exit_bid,exit_ask,exit_bid_size,exit_ask_size,side
+```
+
+Each row must occur exactly once on the declared half-open calendar `[start_ms,end_ms)` with `grid_ms` spacing, in original order. No sorting, filling gaps or silently dropping unavailable rows. IDs must be unique. Use `eligible=0`, a reason and empty measurement cells to retain an unavailable opportunity. Any exclusion makes the overall conclusion coverage-inconclusive. Use `eligible=1` and an empty reason otherwise. All measurements must be finite. Quote prices are quote units per base asset; displayed sizes and requested quantity are base units. `side` is `buy` or `sell`.
+
+Metadata uses the exact fields shown in the corresponding [forecast](../research/bot/examples/synthetic_forecasts.json) or [cost](../research/bot/examples/synthetic_quotes.json) example:
+
+- `schema_version: 1`, matching `family`, explicit `instrument` and nonempty `limitations`.
+- `evidence_kind`: `user_supplied` or `synthetic`. Clocks: `native_publisher_time_ms`, `declared_receive_time_ms` or `synthetic_time_ms`. Synthetic evidence and clocks must match.
+- `calendar` with integer `start_ms`, `end_ms`, `grid_ms`; `data_end_ms` must cover every eligible target/exit.
+- Forecasts: `model_training_end_ms` strictly before calendar start, matching `horizon_ms`; each feature cutoff must precede/equal its decision. Training/tuning purity remains a declaration, not independently audited raw provenance.
+- Costs: `quantity_unit: "base_asset"`; no derivative contract-size conversion is inferred. Signal must be available by decision; entry quote must be available by decision+delay, exit quote by decision+horizon. Both quotes must satisfy age limits. Available sizes must cover the whole fixed quantity; otherwise that opportunity is unavailable, not a zero return or invented fill.
+
+Spread is embedded by buying the ask/selling the bid. Commissions apply to both entry and exit notionals. They are not charged as an additional spread line item. Long and short cash arithmetic uses decimal calculations; summaries are floating-point bps. Opportunities are independent quote counterfactuals, not a portfolio with replenished inventory or depth.
+
+## Privacy and operational scope
+
+No credentials are needed. Uploads, questions and complete reports remain in the local run directory; protect that directory and do not commit private exports. The server binds loopback, rejects foreign browser origins, restricts served files and upload sizes, and serializes writes. It is not a multiuser hosting service. Maximum 100 prepared jobs per store; archive completed runs before choosing a fresh store. Never delete an interrupted run merely to force reuse.
+
+The closed V1 study, its 184 frozen source bindings and scientific decision remain unchanged. MVP completion means two supported families work end to end with verifiable inputs and honest failure states. Broader economic questions require new study designs and independently validated adapters rather than increasingly confident wording.
