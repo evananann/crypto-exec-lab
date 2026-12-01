@@ -18,7 +18,7 @@ source failures and the limits of each comparison.
 | Evidence | Actual finding | Decision limit |
 | --- | --- | --- |
 | [Registered primary](reports/formal_decision_20261123/README.md) | −4.6954 bps observed entry-net markout; 23/56 eligible sessions, three holdout dates | Unfavorable observed subset; coverage and precision requirements failed. It is not a realized round trip. |
-| [Separate cost replay](reports/latency_cost_20261124/MEMO.md) | At 50 ms: +0.2604 bps before commissions and −9.7397 bps with 5 bps per fill | Hypothetical quote-price round trips on a common subset; different cohort and denominator from the primary. |
+| [Separate cost replay](reports/latency_cost_20261124/MEMO.md) | At 50 ms: +0.2604 bps before commissions and −9.7397 bps with 5 bps per fill | Hypothetical quote-price round trips on a common subset; different cohort and return definition from the primary. |
 | [Fixed historical forecasts](reports/cross_date_forecast_20261130/README.md) | All four Binance variants worsen MAE and improve MSE versus local on every valid evaluation window | Native clocks, limited dates and one source-blocked replication date; no complete three-date aggregate. |
 | [Post-hoc attribution](reports/error_attribution_20261201/README.md) | Ordinary moves worsen MSE in 12/12 comparisons; training p90–p99 moves improve it in 12/12; extremes are mixed | Explains existing errors. Realized future-move groups cannot select trades in advance. |
 

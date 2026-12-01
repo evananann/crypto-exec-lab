@@ -70,7 +70,7 @@ cannot serve as a trading filter because it uses realized future targets.
 
 These findings justify withholding deployment. They do not prove that all forms
 of cross-venue information are worthless or that maker quote defense is profitable.
-The source studies, their different denominators and their limitations stay separate.
+The source studies, their respective estimands and limitations stay separate.
 
 ## Maintenance and the V2 boundary
 
