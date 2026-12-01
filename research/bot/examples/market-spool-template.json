@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "mode": "sealed_spool",
+  "spool": "data/raw/your-capture/spool",
+  "metadata": "data/raw/your-capture/metadata",
+  "question": "Does adding Binance information improve the local OKX forecast?",
+  "train": {"start_ms": 10000, "end_ms": 400000, "grid_ms": 1000},
+  "test": {"start_ms": 410000, "end_ms": 700000, "grid_ms": 1000},
+  "horizon_ms": 5000,
+  "lookback_ms": 1000,
+  "leader_lag_ms": 100,
+  "max_quote_age_ms": 500,
+  "embargo_ms": 5000,
+  "metric": "mae",
+  "evidence_kind": "user_supplied",
+  "inference": null
+}

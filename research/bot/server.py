@@ -54,6 +54,20 @@ def handler(store):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path == "/evidence":
+                from research.bot.evidence import catalog
+
+                try:
+                    self.response(200, catalog())
+                except (core.StudyError, OSError, ValueError, KeyError):
+                    self.response(
+                        400,
+                        {
+                            "conclusion": "BLOCKED_INTEGRITY",
+                            "message": "Existing evidence did not verify.",
+                        },
+                    )
+                return
             if self.path == "/":
                 self.send(
                     200,

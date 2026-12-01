@@ -122,3 +122,47 @@ Required gates:
 If the entire interval exceeds the minimum effect, the result is `EXPLORATORY_POSITIVE_INCREMENT`. If it lies below the hurdle, it is `EXPLORATORY_BELOW_REQUIRED_INCREMENT`; an interval overlapping the hurdle is inconclusive. These concern **incremental forecast loss**, not absolute forecast quality or P&L. The zero forecast can still outperform both models. Required-effect units are **bps for MAE** and **bps² for MSE**, never a trading-return threshold.
 
 Interpretation is conditional on approximate stationarity and a block long enough to capture dependence. Overlapping labels induce dependence; merely covering their horizon does not guarantee an adequate block. Choose duration using domain knowledge or separate training/pilot data, not whichever evaluation setting yields a positive result. Repeated questions, inspected data, model selection, multiple metrics and post-hoc threshold choices are not corrected by this interval. Declared training/feature timestamps remain unauthenticated. No result becomes a formal preregistered conclusion or deployment clearance; `formal_conclusion_authorized` and `deployment_authorized` stay false.
+
+## Market data and the existing OKX connection
+
+The demo API integration already exists. Its private order/fill accounting and the public cross-venue quote streams answer different questions. The bot now exposes both without submitting orders:
+
+```bash
+uv run --frozen python -m research.bot evidence
+uv run --frozen python -m research.bot evidence --check-account --region eea
+```
+
+The first command verifies retained evidence, including the three-round-trip, six-fill cash-spot demo batch and the original historical forecast arithmetic. It makes no account request. The second additionally uses existing secure `OKX_DEMO_API_KEY`, `OKX_DEMO_API_SECRET`, `OKX_DEMO_PASSPHRASE` settings for a GET-only account-config authentication check; credentials and account identifiers are suppressed. This does not verify current trading permissions or submit/cancel orders. A successful connection does not establish a predictive edge. The local web interface has a **Check existing evidence** panel; that panel never authenticates to the account or exposes credentials.
+
+### One-command historical market-data example
+
+```bash
+uv run --frozen python -m research.bot market-example --out data/raw/market-demo
+uv run --frozen python -m research.bot market-verify --path data/raw/market-demo/run
+```
+
+This works offline from a fresh clone with the locked environment. The roughly 3 MB [checkpoint](../research/bot/examples/retained-native/README.md) contains sampled public quotes, timestamps, original line numbers and validity states. It contains no private account data. The sampling receipt must exactly match the original published source bindings; both NPZ file hashes and structured-array hashes are checked. The command reconstructs features and predictions using **all four original frozen models**, generates full-calendar CSVs plus metadata, passes them through the bot's ledger checks, and produces JSON/Markdown/HTML reports. `--samples-dir` can point to the exact original external checkpoint instead of the packaged copy.
+
+This is **already-inspected historical evidence**. No fitting, new observations, inference upgrade, winner selection or fresh holdout claim is allowed in this mode. Its original finding remains: all four candidates worsen MAE and improve MSE relative to the local model, conditional on native clock alignment and retained common support. Missing opportunities remain in each ledger with compact mask indices; `native-features.npz` contains the full rejection-mask names and values. Original multi-gigabyte archives are not downloaded/replayed by this convenience command; use the original study procedure for that reconstruction. The checkpoint does not certify local receive-time causality.
+
+### Train and evaluate directly from a sealed recording
+
+```bash
+uv run --frozen python -m research.bot market-prepare \
+  --config /path/to/declared-market-config.json --out data/raw/market-contract
+uv run --frozen python -m research.bot market-run \
+  --protocol data/raw/market-contract/protocol.json --out data/raw/market-result
+uv run --frozen python -m research.bot market-verify --path data/raw/market-result
+```
+
+Or use `market-study --config ... --out ...` to save the contract and run in one command. Start with the [configuration template](../research/bot/examples/market-spool-template.json); its paths and illustrative times must be replaced with the actual recording's declared clock calendars before evaluation. Times are **recorded writer monotonic milliseconds**, not UTC. For synthetic captures set `evidence_kind` to `synthetic`; synthetic source checksums do not make data empirical.
+
+This adapter consumes the existing `research.continuous_capture` sealed spool format and original public before/after instrument responses. It reuses the existing source-linked `empirical_pipeline.load_session` reader and unit/identity checks. It requires one sealed fault-free session, no connection replacement, no per-connection receive/sequence regression, valid writer availability order, and metadata that brackets the capture. It never sorts timestamps, merges capture attempts, substitutes current contract specs or places trades. Decompression is bounded at two million records / 512 MB; raw-line and inventory sizes are bounded as well. Missing data, invalid metadata and insufficient training return a blocked report.
+
+The training recipe is fixed: ridge λ=1 with an unpenalized intercept and training-only means/scales. The baseline uses local OKX lookback return and quoted spread; the candidate adds the declared lagged Binance return. Both use the same eligible training/test opportunities. No sweep, validation selection or outcome-based lag changes occur. A separate training-mean prediction control and the bot's zero-return control are retained.
+
+At least 100 eligible training points are required as an administrative fitting floor, not a power claim. Training labels plus the declared embargo must end strictly before training end; evaluation starts after a further declared separation. Historical quotes before the evaluation start can legitimately supply past-looking features, but evaluation labels never enter fitting or normalization. Feature sampling is strictly before the query on the conservative recorded writer clock. Stale/missing quotes and target gaps become explicit unavailable calendar rows. Repeated inspections or an already-seen recording do not become a prospective holdout because a new contract was saved.
+
+Outputs include models and training counts/rejections, source-line/byte-offset traces for features and targets, a generated evaluation ledger, source/method inventories and the bot report. `market-verify` checks saved bytes and current input/method bindings without fitting or placing orders; checksums are not signatures or independent authentication. Keep the complete run and original inputs at their recorded paths. Source or method changes require a fresh contract; interrupted output directories are preserved and never overwritten.
+
+The optional `inference` object uses the paired clock-block settings documented above. Covering a label horizon alone does not prove an adequate block. Independent UTC accuracy, physical propagation latency, execution profitability, formal enrollment and deployment remain unestablished. A mechanically readable capture is not automatically eligible for the separate registered study. The closed V1 files and conclusions remain unchanged.

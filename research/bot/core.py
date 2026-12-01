@@ -203,6 +203,7 @@ def metadata(value, family, params):
     if value["evidence_kind"] not in ("user_supplied", "synthetic") or value["clock"] not in (
         "native_publisher_time_ms",
         "declared_receive_time_ms",
+        "recorded_writer_time_ms",
         "synthetic_time_ms",
     ):
         raise StudyError(
