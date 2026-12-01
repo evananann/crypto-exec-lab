@@ -111,6 +111,17 @@ class MarketBridgeTests(unittest.TestCase):
         with patch.object(market, "spool_study", side_effect=check):
             self.assertTrue(market.run(path, self.root / "run")["models_fitted"])
 
+    def test_total_decompression_budget_precedes_inherited_verification(self):
+        with (
+            patch.object(market, "MAX_UNCOMPRESSED", 100),
+            patch.object(
+                market, "verify_spool", side_effect=AssertionError("inherited verifier ran first")
+            ),
+        ):
+            result = self.execute()
+        self.assertEqual(result["conclusion"], "BLOCKED_DATA_QUALITY")
+        self.assertFalse((self.root / "one/models.json").exists())
+
     def test_missing_instrument_metadata_blocks_before_fitting(self):
         (self.root / "metadata/binance-before.json").unlink()
         with patch.object(market.native_forecast, "fit", side_effect=AssertionError("fit")):

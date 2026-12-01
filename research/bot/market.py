@@ -331,22 +331,14 @@ def bounded_spool(config):
             "BLOCKED_INSTRUMENT_METADATA",
             "Original before/after instrument metadata is missing; records cannot be qualified by substituting current specifications.",
         )
-    inventory = verify_spool(spool)
-    segments = inventory["verified_segments"]
-    if (
-        inventory["integrity_state"] != "verified"
-        or inventory["pending_session_status"]
-        or inventory["reported_capture_faults"]
-        or len({s["session_id"] for s in segments}) != 1
-    ):
-        raise core.StudyError(
-            "BLOCKED_RECORDING",
-            "A single sealed, fault-free capture is required; incomplete or mixed attempts are not merged.",
-        )
     count = size = 0
     connections, closed = {}, set()
-    for item in sorted(segments, key=lambda s: s["file"]):
-        with gzip.open(spool / item["file"], "rb") as stream:
+    # Bound every compressed input before the inherited verifier decompresses it.
+    # Unreferenced segments are also bounded here and rejected by inventory below.
+    for path in sorted(spool.glob("*.jsonl.gz")):
+        if path.is_symlink() or not path.is_file():
+            raise core.StudyError("BLOCKED_DATA_QUALITY", "Regular original segments required.")
+        with gzip.open(path, "rb") as stream:
             while raw := stream.readline(2_000_001):
                 count += 1
                 size += len(raw)
@@ -378,6 +370,18 @@ def bounded_spool(config):
                     raise core.StudyError(
                         "BLOCKED_RECORDING", "Wire record after connection close."
                     )
+    inventory = verify_spool(spool)
+    segments = inventory["verified_segments"]
+    if (
+        inventory["integrity_state"] != "verified"
+        or inventory["pending_session_status"]
+        or inventory["reported_capture_faults"]
+        or len({s["session_id"] for s in segments}) != 1
+    ):
+        raise core.StudyError(
+            "BLOCKED_RECORDING",
+            "A single sealed, fault-free capture is required; incomplete or mixed attempts are not merged.",
+        )
     return empirical_pipeline.load_session(spool, Path(config["metadata"]), max_records=MAX_RECORDS)
 
 
