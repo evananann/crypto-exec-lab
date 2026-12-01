@@ -44,12 +44,84 @@ def main():
     cli.add_argument("--host", choices=("127.0.0.1", "localhost"), default="127.0.0.1")
     cli.add_argument("--port", type=int, default=3000)
     cli.add_argument("--store", type=Path, default=Path("data/raw/research-bot"))
+    for action in ("market-prepare", "market-study"):
+        cli = sub.add_parser(action)
+        cli.add_argument("--config", type=Path, required=True)
+        cli.add_argument("--out", type=Path, required=True)
+    cli = sub.add_parser("market-run")
+    cli.add_argument("--protocol", type=Path, required=True)
+    cli.add_argument("--out", type=Path, required=True)
+    cli = sub.add_parser("market-example")
+    cli.add_argument(
+        "--samples-dir", type=Path, default=Path(__file__).with_name("examples") / "retained-native"
+    )
+    cli.add_argument("--out", type=Path, required=True)
+    cli = sub.add_parser("market-verify")
+    cli.add_argument("--path", type=Path, required=True)
+    cli = sub.add_parser("evidence")
+    cli.add_argument("--check-account", action="store_true")
+    cli.add_argument("--region", choices=("eea", "global"), default="eea")
     args = parser.parse_args()
     if args.action == "serve":
         from research.bot.server import serve
 
         serve(args.host, args.port, args.store)
         return 0
+    if args.action == "evidence":
+        from research.bot.evidence import catalog, account_status
+
+        try:
+            result = catalog()
+            if args.check_account:
+                result["current_demo_connection"] = account_status(args.region)
+            print(core.encoded(result).decode(), end="")
+            return 0
+        except (core.StudyError, OSError, ValueError, KeyError):
+            print("BLOCKED_INTEGRITY: Existing evidence could not be verified.")
+            return 2
+    if args.action == "market-verify":
+        from research.bot.market import verify
+
+        try:
+            result = verify(args.path)
+            print("Market report inventory and input bindings verified:", result["conclusion"])
+            return 0
+        except (core.StudyError, OSError, ValueError, KeyError, TypeError):
+            print("BLOCKED_INTEGRITY: Saved market workflow did not verify.")
+            return 2
+    if args.action.startswith("market-"):
+        from research.bot import market
+
+        if args.out.exists():
+            parser.error("choose a fresh output directory; prior runs are preserved")
+        try:
+            if args.action == "market-run":
+                result = market.run(args.protocol, args.out)
+            else:
+                config = (
+                    dict(
+                        schema_version=1, mode="retained_native", samples_dir=str(args.samples_dir)
+                    )
+                    if args.action == "market-example"
+                    else core.strict_json(args.config.read_bytes())
+                )
+                protocol = market.prepare(config)
+                args.out.mkdir(parents=True, exist_ok=False)
+                core.save(args.out / "protocol.json", protocol)
+                if args.action == "market-prepare":
+                    print("Market protocol frozen:", args.out / "protocol.json")
+                    return 0
+                result = market.run(args.out / "protocol.json", args.out / "run")
+            print(result["conclusion"])
+            print(result["answer"])
+            print("Output:", args.out)
+            return 2 if result["conclusion"].startswith("BLOCKED") else 0
+        except (core.StudyError, OSError, ValueError, KeyError, TypeError) as error:
+            print(error.code if isinstance(error, core.StudyError) else "BLOCKED_RECORDING")
+            print(
+                "Market workflow stopped; check the documented source schema and retained outputs."
+            )
+            return 2
     if args.out.exists():
         parser.error("choose a fresh output directory; prior runs are preserved")
     try:

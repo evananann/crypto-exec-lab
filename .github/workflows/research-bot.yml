@@ -3,9 +3,9 @@ name: research-bot
 on:
   push:
     branches: [main]
-    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'docs/RESEARCH_BOT.md', '.github/workflows/research-bot.yml']
+    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'tests/test_market_bridge.py', 'docs/RESEARCH_BOT.md', '.github/workflows/research-bot.yml']
   pull_request:
-    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'docs/RESEARCH_BOT.md', '.github/workflows/research-bot.yml']
+    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'tests/test_market_bridge.py', 'docs/RESEARCH_BOT.md', '.github/workflows/research-bot.yml']
 
 permissions:
   contents: read
@@ -30,13 +30,18 @@ jobs:
           python -m pip install uv==0.12.23
           uv sync --frozen --extra dev
       - name: Research contracts and recovery tests
-        run: uv run --frozen --extra dev python -m unittest tests.test_research_bot tests.test_bot_uncertainty -v
+        run: uv run --frozen --extra dev python -m unittest tests.test_research_bot tests.test_bot_uncertainty tests.test_market_bridge -v
       - name: Produce both published-evidence reports and a synthetic example
         run: |
           uv run --frozen python -m research.bot ask --question 'Does Binance improve the local OKX forecast?' --metric mae --horizon-ms 5000 --out data/raw/bot-ci-forecast
           uv run --frozen python -m research.bot ask --question 'Does taker execution survive commissions?' --horizon-ms 1000 --delay-ms 50 --fee-bps-per-fill 5 --out data/raw/bot-ci-cost
           uv run --frozen python -m research.bot ask --question 'Does the candidate improve a forecast?' --source csv --metric mae --horizon-ms 5000 --data research/bot/examples/synthetic_forecasts.csv --metadata research/bot/examples/synthetic_forecasts.json --out data/raw/bot-ci-synthetic
           uv run --frozen python -m research.bot ask --question 'Does the candidate improve a forecast?' --source csv --metric mae --horizon-ms 5000 --data research/bot/examples/synthetic_forecasts.csv --metadata research/bot/examples/synthetic_forecasts.json --block-ms 5000 --replications 2000 --seed 42 --minimum-effect 0 --out data/raw/bot-ci-interval-gate
+      - name: Rebuild source-backed market ledgers and existing demo evidence
+        run: |
+          uv run --frozen python -m research.bot market-example --out data/raw/bot-ci-market
+          uv run --frozen python -m research.bot market-verify --path data/raw/bot-ci-market/run
+          uv run --frozen python -m research.bot evidence > data/raw/bot-ci-market/evidence.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: research-bot-reports

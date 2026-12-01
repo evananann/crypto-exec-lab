@@ -29,8 +29,18 @@ uv run --frozen python -m research.bot serve
 ```
 
 Open `http://127.0.0.1:3000` on the same computer. [Setup, schemas and CLI examples](docs/RESEARCH_BOT.md).
-This local MVP produces exploratory research reports, without fitting models,
-statistical significance claims or trading. It does not change the closed V1 findings.
+The separate market workflow can now train a fixed paired forecast comparison from
+sealed recordings, or regenerate all historical prediction ledgers from the packaged
+public-quote checkpoint:
+
+```bash
+uv run --frozen python -m research.bot market-example --out data/raw/market-demo
+uv run --frozen python -m research.bot evidence
+```
+
+CSV and published-evidence evaluators do not fit models. Market fitting is isolated
+to the explicitly declared training split. These workflows produce exploratory
+reports without formal significance claims or trading. The closed V1 findings remain unchanged.
 
 ## Final findings
 
