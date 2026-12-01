@@ -12,6 +12,8 @@ import math
 from pathlib import Path
 import re
 
+from research.bot import uncertainty
+
 ROOT = Path(__file__).resolve().parents[2]
 FAMILIES = ("forecast_information_value", "execution_cost_feasibility")
 MAX_BYTES = 16 * 1024 * 1024
@@ -249,10 +251,21 @@ def metadata(value, family, params):
     return value
 
 
-def prepare(question, family=None, source="published", params=None, data=None, meta=None):
+def prepare(
+    question, family=None, source="published", params=None, data=None, meta=None, inference=None
+):
     """Read metadata/hash bytes only; do not inspect evaluation outcomes here."""
     selected = identify(question, family)
     values = parameters(selected, params or {})
+    if inference is not None and (selected != FAMILIES[0] or source != "csv"):
+        raise StudyError(
+            "UNSUPPORTED_CONTRACT",
+            "Intervals support supplied forecast ledgers only; published evidence and cost studies retain their existing scope.",
+        )
+    try:
+        inference = uncertainty.contract(inference, values["horizon_ms"])
+    except ValueError as error:
+        raise StudyError("NEEDS_SPECIFICATION", str(error)) from None
     stated = re.findall(
         r"\b(\d+(?:\.\d+)?)\s*(milliseconds?|ms|seconds?|secs?|minutes?|mins?|hours?|[sh])\b",
         question.lower(),
@@ -284,6 +297,8 @@ def prepare(question, family=None, source="published", params=None, data=None, m
         source=source,
         minimum_points=MIN_POINTS,
         source_bindings={},
+        inference=inference,
+        uncertainty_method_sha256=sha(Path(uncertainty.__file__)),
         method_sha256=sha(Path(__file__)),
         evidence_scope="EXPLORATORY_NOT_INDEPENDENTLY_PREREGISTERED",
         protocol_freeze="Written before this run evaluates outcomes; this is not proof of an untouched holdout.",
@@ -342,6 +357,10 @@ def prepare(question, family=None, source="published", params=None, data=None, m
             raise StudyError("BLOCKED_INTEGRITY", "Metadata changed while preparing the protocol.")
         value = strict_json(raw_meta)
         metadata(value, selected, values)
+        try:
+            uncertainty.contract(inference, values["horizon_ms"], value["calendar"])
+        except ValueError as error:
+            raise StudyError("NEEDS_SPECIFICATION", str(error)) from None
         protocol["metadata"] = value
     else:
         raise StudyError("NEEDS_SPECIFICATION", "Choose published or csv evidence.")
@@ -362,7 +381,15 @@ def validate_protocol(p):
     paths = p.get("source_bindings", {})
     data = paths.get("data", {}).get("path") if source == "csv" else None
     meta = paths.get("metadata", {}).get("path") if source == "csv" else None
-    fresh = prepare(p.get("question"), p.get("family"), source, p.get("parameters"), data, meta)
+    fresh = prepare(
+        p.get("question"),
+        p.get("family"),
+        source,
+        p.get("parameters"),
+        data,
+        meta,
+        p.get("inference"),
+    )
     if fresh != p:
         raise StudyError(
             "BLOCKED_INTEGRITY", "Contract or input bytes changed after protocol freeze."
@@ -504,11 +531,15 @@ def supplied_forecast(p, rows):
                 "mse_bps_squared": math.fsum(e * e for e in errors) / n,
             }
     key = "mae_bps" if p["parameters"]["metric"] == "mae" else "mse_bps_squared"
-    delta = None if not pairs else metrics["baseline"][key] - metrics["candidate"][key]
+    losses = [
+        (abs(b - y) - abs(c - y)) if key == "mae_bps" else ((b - y) ** 2 - (c - y) ** 2)
+        for b, c, y in pairs
+    ]
+    delta = None if not pairs else math.fsum(losses) / len(pairs)
     state = coverage(len(pairs), len(rows)) or classify(
         delta, "DESCRIPTIVE_IMPROVEMENT", "DESCRIPTIVE_DETERIORATION"
     )
-    return dict(
+    result = dict(
         conclusion=state,
         primary_metric=key,
         paired_loss_reduction=delta,
@@ -517,6 +548,24 @@ def supplied_forecast(p, rows):
         eligible_opportunities=len(pairs),
         excluded_opportunities=len(rows) - len(pairs),
     )
+    if p.get("inference") is not None:
+        interval = uncertainty.evaluate(
+            losses,
+            calendar=p["metadata"]["calendar"],
+            horizon_ms=p["parameters"]["horizon_ms"],
+            settings=p["inference"],
+            total_opportunities=len(rows),
+            unit=key,
+        )
+        result["uncertainty"] = interval
+        result["statistical_inference_performed"] = interval["performed"]
+        result["descriptive_conclusion"] = state
+        result["conclusion"] = (
+            interval["status"]
+            if interval["performed"]
+            else (coverage(len(pairs), len(rows)) or "INCONCLUSIVE_UNCERTAINTY")
+        )
+    return result
 
 
 def supplied_cost(p, rows):
@@ -730,9 +779,18 @@ def answer(p, result):
         delta = result.get("paired_loss_reduction")
         if delta is None:
             return "No eligible forecast pairs are available; missing outcomes remain unknown."
+        interval = result.get("uncertainty")
+        detail = ""
+        if interval is not None:
+            detail = (
+                f" Exploratory 95% clock-block interval: [{interval['ci_95'][0]:+.8f}, {interval['ci_95'][1]:+.8f}] {interval['unit']}; required improvement {interval['decision_hurdle']:.8f}. Its stationarity/dependence assumptions remain unverified."
+                if interval["performed"]
+                else f" No interval computed: {interval['status']}."
+            )
         return (
             f"On {result['eligible_opportunities']} supplied comparable points, baseline minus candidate {p['parameters']['metric'].upper()} is {delta:+.8f}. "
             f"Disposition: {result['conclusion']}. Positive means lower candidate loss. MAE, MSE and the zero control are retained; this is not execution value."
+            + detail
         )
     selected = result.get("selected_case", result)
     mean = selected.get("mean_net_bps")
@@ -830,7 +888,9 @@ def run(protocol_path, out):
         )
     result["limitations"] = [
         "A locally frozen protocol is not independent preregistration or proof of untouched data.",
-        "No confidence interval, significance, population advantage or deployment readiness is established.",
+        "The optional exploratory interval is conditional on stationarity and the chosen block capturing dependence; formal significance, a population advantage and deployment readiness are not established."
+        if p.get("inference") is not None
+        else "No confidence interval, significance, population advantage or deployment readiness is established.",
         "Ledger timestamps and training boundaries are declarations, not independently authenticated raw-data provenance."
         if p.get("source") == "csv"
         else "Retained source exclusions and historical clock assumptions remain; no date is replaced.",

@@ -20,6 +20,8 @@ web interface or CLI for incremental forecast value and quoted execution-cost
 feasibility. Use audited V1 examples or supply a new full-calendar CSV ledger.
 Missing inputs, unsupported questions and integrity failures produce explicit
 states. Reports include calculations, source hashes and interpretation limits.
+Supplied forecast ledgers can also produce a prespecified exploratory paired
+clock-block interval; missing data or too few blocks keep inference inconclusive.
 
 ```bash
 uv sync --frozen
