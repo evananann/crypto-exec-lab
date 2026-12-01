@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "study_id": "forecast-error-attribution-20261201-v1",
+  "question": "Which realized-move groups account for the fixed Binance forecasts improving squared error while worsening absolute error?",
+  "scope": "Post-hoc descriptive attribution of already inspected evaluation data. Not new market evidence, an untouched holdout, confirmation, or an execution study.",
+  "input_sha256": {
+    "reports/native_forecast_20261130/result.json": "45a007e2cfd7956be485d215f461f8f2dbd2d26376ddcd5adf277dd572b3886b",
+    "reports/native_forecast_20261130/features.npz": "4d4355a956b85adc02e0ce8d65cf24dc8d99de4c3763d9aa533ea4ad101cf80b",
+    "reports/cross_date_forecast_20261130/2023-09-02-result.json": "c1a23656528844ebf28b1359dd1ae4d53871d4197053abde51a8cee141517bd7",
+    "reports/cross_date_forecast_20261130/2023-09-03-result.json": "faedd75556f69ae5d057be37f45539afdafb69f9ab825038d863d24e28fb8e13",
+    "reports/cross_date_forecast_20261130/2023-09-03-features.npz": "6df2cc9522b43073fd9c3f2269e71c18ee1448913ed4dc66dc143450ba27ca5a",
+    "reports/cross_date_forecast_20261130/2023-09-04-result.json": "dcd39b176f3a2eb9930271d018069c8bad0f30edc55190b68b972f560f662c3f",
+    "reports/cross_date_forecast_20261130/2023-09-04-features.npz": "149c2b445c3dabcd64cb500f2f2fbfef1849dcad3343677451c07a7f76ad0a25",
+    "reports/cross_date_forecast_20261130/summary.json": "f305bd8367f0407e8cacf6a89a4ee5d0b4b5cccab63962a2648ea22c195c56e6",
+    "research/autolab/native_forecast.py": "ca371090d45ec045d8b4b307c41c7b536fa6a82494e897819fc5970d4a3db685",
+    "research/autolab/native_grid.py": "acdb1aac4834d748716e1f3e67010284026dd4540e94ddb12acb6e97cfe2d265",
+    "research/autolab/cross_date_forecast.py": "5b3dd171e409c1bf45665da79cec93256c56244adcc2584d791ace5ca00d1580",
+    "research/autolab/replication_sources.py": "a5c7c9363dc4fca7e37115e35ec4d58d336af332d06fd644b2b462832c8157dc"
+  },
+  "threshold_rule": {
+    "source": "Original September 1 eligible training targets only (phase=1 and eligible=true).",
+    "statistic": "Absolute five-second target return, bps",
+    "quantiles": [
+      0.9,
+      0.99
+    ],
+    "method": "linear",
+    "ties": "Lower bin includes its upper edge; duplicate cutoffs retain an empty middle bin."
+  },
+  "bins": [
+    "abs(target) <= training p90",
+    "training p90 < abs(target) <= training p99",
+    "abs(target) > training p99"
+  ],
+  "windows": {
+    "2023-09-01": "Original evaluation only: eligible and phase=3, 16-24 UTC.",
+    "2023-09-03": "All eligible points in the existing full-day fixed-model replication.",
+    "2023-09-04": "All eligible points in the existing full-day fixed-model replication."
+  },
+  "blocked_date": "2023-09-02: keep original source-blocked record, unknown eligible count and zero evaluated points. Never replace or infer its outcomes.",
+  "models": "All five original fitted models, zero-return forecast and original-training-mean control. No fitting, coefficient changes, normalization updates or lag selection.",
+  "comparisons": "Every Binance lag versus local and versus zero; local and training mean versus zero.",
+  "outputs": "Each bin count/share, conditional model MAE/MSE, unconditional contributions to total loss, paired signed loss contributions, gross improvement/harm contributions, and exact squared-loss decomposition.",
+  "contribution_rule": "For bin G, sum paired losses over G divided by full valid-window N. Contributions add to that window total; never sum conditional means without weights. Positive means lower candidate loss.",
+  "squared_loss_identity": "With d=candidate-reference and r=target-reference: reference_error^2-candidate_error^2 = 2*d*r-d^2. Report alignment and nonnegative adjustment penalty separately.",
+  "controls_and_checks": "Reproduce every source window overall metric and count; retain all bins including empty bins; assert contribution, count and algebra conservation. No date pooling or aggregates over the incomplete replication.",
+  "inference": "No p-values, confidence intervals, annualization, independent-observation claim or threshold selection from evaluation outcomes.",
+  "interpretation": "Bins use future realized targets and are diagnostic only. They cannot select trades, cancel quotes in advance or establish economic value. Improvements on larger realized moves alone do not prove an ex-ante tail detector.",
+  "execution_value_computed": false,
+  "registered_study_eligible": false,
+  "deployment_authorized": false
+}

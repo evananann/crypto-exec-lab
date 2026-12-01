@@ -20,6 +20,7 @@ Read the [November 23 formal disposition](reports/formal_decision_20261123/READM
 | [Sustained-capture attempt](reports/formal_decision_20261123/long-capture.json) | Intended 30 minutes; stopped after about 297 seconds with a transport error | This host/route has not passed acquisition qualification |
 | [Partial-window activity](reports/formal_decision_20261123/activity.json) | 30 common-feature grid points; zero active decisions or contrasts | Feasibility remains unknown; no execution outcomes computed |
 | [Retained-source audit](reports/retained_decision_20261126/README.md) | 114 archive members verified; five process sessions; zero qualified captures for the new paired study | Incremental policy comparison remains unavailable |
+| [Forecast error attribution](reports/error_attribution_20261201/README.md) | Training-defined ordinary moves worsen MSE in 12/12 comparisons; the p90–p99 group improves it in 12/12; extremes are mixed | Post-hoc explanation of the MAE/MSE tradeoff; realized-target bins cannot select trades |
 | [Frozen-model cross-date replication](reports/cross_date_forecast_20261130/README.md) | 163,736 additional points on two valid dates; the third declared date stays source-blocked | Same MAE/MSE tradeoff with unchanged models; planned three-date aggregate remains unavailable |
 | [Native-clock forecast ablation](reports/native_forecast_20261130/README.md) | 28,614 evaluation points; all four Binance variants worsen absolute error but improve squared error vs local | Metric-dependent, one-day forecast result; no execution estimate |
 | [Independent demo execution](reports/spot_validation_20261115/README.md) | Three prescribed spot round trips, reconciled fills and fees | Accounting/execution exercise, separate from perpetual alpha research |
@@ -89,6 +90,12 @@ September 2 stays blocked by source gates, including a missing initial OKX
 snapshot. No date is replaced and no three-date aggregate is reported. These
 partial results support further investigation of loss sensitivity; they do not
 establish an execution edge or confirm a completed replication.
+A [post-hoc loss attribution](reports/error_attribution_20261201/README.md) now
+explains that tradeoff using thresholds derived solely from the original training
+targets. Ordinary moves worsen MSE while the p90–p99 group improves
+squared loss across all 12 valid window/lag comparisons. Extreme-move effects are
+mixed. The report preserves all controls and checks exact loss conservation;
+its future-realized-move groups are diagnostic and cannot act as trading filters.
 The [November 27 discovery report](reports/historical_sources_20261127/README.md)
 preserves the earlier access-blocked snapshot.
 
