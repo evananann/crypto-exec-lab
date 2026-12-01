@@ -116,7 +116,7 @@ def handler(store):
                     return
                 try:
                     if self.path == "/prepare":
-                        if set(value) != {
+                        if set(value) - {"inference"} != {
                             "question",
                             "family",
                             "source",
@@ -166,6 +166,7 @@ def handler(store):
                             value["parameters"],
                             data,
                             meta,
+                            value.get("inference"),
                         )
                         core.save(root / "protocol.json", p)
                         self.response(200, dict(job_id=job_id, protocol=p))

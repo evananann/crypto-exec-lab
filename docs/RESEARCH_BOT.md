@@ -26,7 +26,7 @@ The displayed structured contract defines the test. Intent recognition is determ
 
 Published mode verifies and reuses the existing source-bound results. Forecasts retain all four fixed candidate lags on all valid dates, both metrics, controls and the blocked replication date. Cost mode retains all 24 original cells; it supports only the original delay/fee choices, 0.001 BTC, 1,000 ms horizon and 2,000 ms quote-age bound. It preserves original equal-day weighting. No new market observations, fitting or validation are claimed.
 
-CSV mode computes a new **exploratory** descriptive study. Its forecast mean weights eligible opportunities equally; its cost mean weights independently evaluated quote opportunities equally. These differ from published cost equal-day weighting and must not be pooled. Thirty observations is an administrative reporting floor, not a power calculation. No confidence intervals, significance claims or automated deployment decision are implemented.
+CSV mode computes a new **exploratory** descriptive study. Its forecast mean weights eligible opportunities equally; its cost mean weights independently evaluated quote opportunities equally. These differ from published cost equal-day weighting and must not be pooled. Thirty observations is an administrative reporting floor, not a power calculation. Optional exploratory clock-block intervals are available for supplied forecast ledgers only (below). No formal significance claim or automated deployment decision is produced.
 
 ## CLI and reproducible receipts
 
@@ -91,3 +91,34 @@ Spread is embedded by buying the ask/selling the bid. Commissions apply to both 
 No credentials are needed. Uploads, questions and complete reports remain in the local run directory; protect that directory and do not commit private exports. The server binds loopback, rejects foreign browser origins, restricts served files and upload sizes, and serializes writes. It is not a multiuser hosting service. Maximum 100 prepared jobs per store; archive completed runs before choosing a fresh store. Never delete an interrupted run merely to force reuse.
 
 The closed V1 study, its 184 frozen source bindings and scientific decision remain unchanged. MVP completion means two supported families work end to end with verifiable inputs and honest failure states. Broader economic questions require new study designs and independently validated adapters rather than increasingly confident wording.
+
+## Optional paired uncertainty assessment
+
+A positive point estimate alone does not establish a reliable improvement. In supplied-forecast mode, enable **Add an exploratory paired interval**, or freeze the following CLI settings before running:
+
+```bash
+uv run --frozen python -m research.bot ask \
+  --question 'Does the candidate improve a forecast over the local baseline?' \
+  --source csv --metric mae --horizon-ms 5000 \
+  --data research/bot/examples/synthetic_forecasts.csv \
+  --metadata research/bot/examples/synthetic_forecasts.json \
+  --block-ms 5000 --replications 2000 --seed 42 --minimum-effect 0 \
+  --out data/raw/bot-interval-demo
+```
+
+The short 40-row example deliberately returns `NOT_RUN_TOO_FEW_BLOCKS`: eight blocks cannot pass the 20-block administrative floor. It still produces descriptive metrics. Use your own complete, sufficiently long calendar to evaluate a real interval. Invented data never becomes market evidence by increasing its size.
+
+The frozen protocol includes block duration, number of replications, seed, minimum effect and a hash of the interval implementation. Changing any of these requires a fresh protocol; old runs remain preserved. The interval is **opt-in**. Published evidence and cost studies reject interval requests rather than changing their existing analyses. The local HTTP `/prepare` body accepts an optional `inference` object with exactly `block_ms`, `replications`, `seed`, `minimum_effect`; omit it or use `null` for the original descriptive mode.
+
+For each decision, the paired quantity is baseline loss minus candidate loss in the selected primary metric. Preserve the pairing and original clock order. Partition the complete calendar into equal, nonoverlapping blocks anchored at calendar start, then resample whole block means with replacement using the frozen seed. The report gives the mean, bootstrap standard error, two-sided 95% percentile interval, fixed hurdle and assumptions. Equal-length complete blocks preserve the opportunity-weighted mean. This is a fixed-clock-block percentile bootstrap, not an IID row bootstrap, stationary bootstrap or automatic dependence-length estimator.
+
+Required gates:
+
+- Block duration must be at least the label horizon and an exact multiple of the calendar grid. The whole calendar must divide into complete blocks; no trimming a remainder or shrinking a block after seeing results.
+- Every calendar opportunity must have an eligible paired outcome. Exclusions are retained and block inference instead of becoming zero returns or disappearing.
+- At least 20 blocks are required. This is a minimum reporting rule, **not** proof of power, independence or interval coverage. Identical block means produce an explicit degenerate-data result, not a misleading zero-width interval.
+- Replications must be 500–10,000; a two-million block-draw budget bounds runtime. No settings are chosen from evaluation losses.
+
+If the entire interval exceeds the minimum effect, the result is `EXPLORATORY_POSITIVE_INCREMENT`. If it lies below the hurdle, it is `EXPLORATORY_BELOW_REQUIRED_INCREMENT`; an interval overlapping the hurdle is inconclusive. These concern **incremental forecast loss**, not absolute forecast quality or P&L. The zero forecast can still outperform both models. Required-effect units are **bps for MAE** and **bps² for MSE**, never a trading-return threshold.
+
+Interpretation is conditional on approximate stationarity and a block long enough to capture dependence. Overlapping labels induce dependence; merely covering their horizon does not guarantee an adequate block. Choose duration using domain knowledge or separate training/pilot data, not whichever evaluation setting yields a positive result. Repeated questions, inspected data, model selection, multiple metrics and post-hoc threshold choices are not corrected by this interval. Declared training/feature timestamps remain unauthenticated. No result becomes a formal preregistered conclusion or deployment clearance; `formal_conclusion_authorized` and `deployment_authorized` stay false.

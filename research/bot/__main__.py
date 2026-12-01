@@ -23,6 +23,19 @@ def main():
         cli.add_argument("--hurdle-bps", type=float, default=0.0)
         cli.add_argument("--data", type=Path)
         cli.add_argument("--metadata", type=Path)
+        cli.add_argument(
+            "--block-ms",
+            type=int,
+            help="Optional exploratory forecast interval; freeze a clock block at least as long as the label horizon",
+        )
+        cli.add_argument("--replications", type=int, default=2000)
+        cli.add_argument("--seed", type=int, default=42)
+        cli.add_argument(
+            "--minimum-effect",
+            type=float,
+            default=0.0,
+            help="Required loss reduction, in selected primary metric units",
+        )
         cli.add_argument("--out", type=Path, required=True)
     cli = sub.add_parser("run")
     cli.add_argument("--protocol", type=Path, required=True)
@@ -55,8 +68,24 @@ def main():
                     max_quote_age_ms=args.max_quote_age_ms,
                     hurdle_bps=args.hurdle_bps,
                 )
+            if args.block_ms is None and (
+                args.replications != 2000 or args.seed != 42 or args.minimum_effect != 0
+            ):
+                raise core.StudyError(
+                    "NEEDS_SPECIFICATION", "Interval settings require --block-ms."
+                )
+            inference = (
+                None
+                if args.block_ms is None
+                else dict(
+                    block_ms=args.block_ms,
+                    replications=args.replications,
+                    seed=args.seed,
+                    minimum_effect=args.minimum_effect,
+                )
+            )
             p = core.prepare(
-                args.question, args.family, args.source, values, args.data, args.metadata
+                args.question, args.family, args.source, values, args.data, args.metadata, inference
             )
             args.out.mkdir(parents=True, exist_ok=False)
             core.save(args.out / "protocol.json", p)
