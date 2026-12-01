@@ -110,3 +110,28 @@ class AttributionTests(unittest.TestCase):
         self.assertIn("Post-hoc", value["scope"])
         self.assertEqual(len(value["windows"]), 3)
         self.assertFalse(value["deployment_authorized"])
+
+
+class PublishedAttributionTests(unittest.TestCase):
+    def test_actual_report_reproduces_without_fitting(self):
+        from pathlib import Path
+        from research.autolab import native_forecast as engine
+
+        folder = Path(__file__).resolve().parents[1] / "reports/error_attribution_20261201"
+        with patch.object(engine, "fit", side_effect=AssertionError("no model fitting")):
+            with patch("numpy.linalg.solve", side_effect=AssertionError("no fitting solve")):
+                value = study.verify_published(folder)
+        self.assertEqual(value["windows_verified"], 3)
+        self.assertTrue(value["blocked_date_retained"])
+        self.assertEqual(value["new_market_observations"], 0)
+
+    def test_changed_protocol_copy_fails_before_recomputation(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "protocol.json").write_bytes(study.PROTOCOL.read_bytes() + b" ")
+            with patch.object(study, "compute", side_effect=AssertionError("hash check first")):
+                with self.assertRaisesRegex(ValueError, "protocol copy changed"):
+                    study.verify_published(folder)

@@ -28,6 +28,11 @@ The allowlisted task graph in `research/autolab/plan.json` executes:
    loss from frozen September 1 models. September 2 stays source-blocked; the
    overall replication is incomplete. Scientific unavailability is distinct
    from a failed software/integrity check.
+   Reproduce the [forecast error attribution](../reports/error_attribution_20261201/README.md)
+   from fixed training quantiles and the same three evaluation windows. Verify
+   bin membership, weighted contributions, zero/mean controls and exact squared-loss
+   identities. This is post-hoc diagnosis of existing observations, with no model
+   fitting or claim that realized-target groups form a deployable signal.
 3. Reaggregate every released latency/cost session and recompute the saved trace
    examples across all 24 fixed delay/fee cells. Verify the original replay source
    bindings. This is output-level replication, not another replay of all raw ticks.

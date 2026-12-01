@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PLAN = Path(__file__).with_name('plan.json')
 REPORTS = ('formal_decision_20261123', 'missingness_frontier_20261123',
            'latency_cost_20261124', 'collector_gate_20261125', 'enrollment_evidence_20261125',
-           'retained_decision_20261126', 'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130', 'native_forecast_20261130', 'cross_date_forecast_20261130')
+           'retained_decision_20261126', 'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130', 'native_forecast_20261130', 'cross_date_forecast_20261130', 'error_attribution_20261201')
 FROZEN = (('configs/successor/registered_study.json', 'source_files_sha256'),
           ('configs/study_v2_okx.json', 'analysis_files_sha256'),
           ('configs/study_v2_bybit.json', 'analysis_files_sha256'),
@@ -237,7 +237,9 @@ def released_integrity(plan):
     native_forecast = verify_native_forecast(ROOT/'reports/native_forecast_20261130')
     from research.autolab.cross_date_forecast import verify_published as verify_cross_date
     cross_date = verify_cross_date(ROOT/'reports/cross_date_forecast_20261130')
-    return {'cross_date_forecast_audit': cross_date, 'native_price_forecast_audit': native_forecast, 'verified_files_by_report': counts, 'reversal_depth_reproduction': reproduction['depth_reproduction'],
+    from research.autolab.error_attribution import verify_published as verify_attribution
+    attribution = verify_attribution(ROOT/'reports/error_attribution_20261201')
+    return {'forecast_error_attribution': attribution, 'cross_date_forecast_audit': cross_date, 'native_price_forecast_audit': native_forecast, 'verified_files_by_report': counts, 'reversal_depth_reproduction': reproduction['depth_reproduction'],
             'liquidation_bounds_reproduction': reproduction['bounds_reproduction'],
             'historical_source_discovery': discovery,
             'scope': 'Local committed evidence integrity and derived quote-ledger accounting, not a new remote restore.'}
@@ -361,6 +363,13 @@ def execute(store, plan, source_bindings, handlers, current_bindings=None):
         if statuses.get('released_integrity') == 'PASSED':
             item = state['attempts']['released_integrity'][-1]
             evidence = json.loads((run/item['file']).read_text())['result']
+            if 'forecast_error_attribution' in evidence:
+                attribution = evidence['forecast_error_attribution']
+                summary += ['', '## Forecast error attribution', '',
+                    f"Status: **{attribution['status']}**; {attribution['windows_verified']} existing evaluation windows verified.",
+                    'Training-only cutoffs, every lag/control and additive squared-loss identities reproduced. '
+                    'Post-hoc realized-target groups cannot select trades in advance; no new observations or model fitting.',
+                    '[Contributions, algebra and source limits](https://github.com/evananann/crypto-exec-lab/blob/main/reports/error_attribution_20261201/README.md).']
             if 'cross_date_forecast_audit' in evidence:
                 cross_date = evidence['cross_date_forecast_audit']
                 summary += ['', '## Frozen-forecast cross-date replication', '',
