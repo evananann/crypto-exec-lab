@@ -1,0 +1,101 @@
+{
+  "archive": {
+    "download_url": "https://github.com/evananann/crypto-exec-lab/releases/download/supervised-forecast-20261201-v1/supervised-public-capture-20261201.zip",
+    "files": 63,
+    "name": "supervised-public-capture-20261201.zip",
+    "release_tag": "supervised-forecast-20261201-v1",
+    "sha256": "7a30d887037730b7cb0c029ac913744d6e6dc801b4a11b45b79290998a5b487a"
+  },
+  "bindings": {
+    "capture_plan_sha256": "2ce8b7d7f758955291a1b77f26b8c1848741322255a3364bd05987e1fd1d0c0e",
+    "forecast_result_sha256": "3b2fddebaf6affaa832455eab36f2e35365c7cec99fd858ffa9bf6f7e39c6a93",
+    "renderer_sha256": "e1cc32758dfe60aee12dcf13370369ca47bacb1ac4ad06c28709d72ea631c69f",
+    "study_result_sha256": "2d6a5183e66940e5276f87e050d54a377ef7f53c31fe34fae22fc22a14fe899b"
+  },
+  "capture_attempts": 1,
+  "capture_seconds": 360,
+  "decision": "DO_NOT_DEPLOY",
+  "decision_reason": "CANDIDATE_FAILS_OBSERVED_ZERO_FORECAST_CONTROL",
+  "deployment_authorized": false,
+  "eligible_opportunities": 130,
+  "estimator_sources_unchanged": true,
+  "evaluation_opportunities": 130,
+  "evidence_class": "EXPLORATORY_SUPERVISED_CAPTURE",
+  "execution_value_computed": false,
+  "formal_conclusion_authorized": false,
+  "independent_utc_accuracy_verified": false,
+  "limitations": [
+    "One six-minute supervised capture; the 130-second evaluation is not a multi-day replication.",
+    "The block interval is exploratory and assumes stationarity and adequate dependence capture; neither is independently established.",
+    "Twenty-six five-second blocks are not a power calculation or a population guarantee.",
+    "Observed relative MAE improvement over a weak local model does not establish absolute forecasting skill or execution value.",
+    "Single-writer software availability is causal within the recorder; independent UTC accuracy, physical venue leadership and a qualified always-on host are not established.",
+    "The local numeric recipe and estimator hashes were saved before collection, without independent preregistration or a formal enrollment."
+  ],
+  "metrics": {
+    "baseline": {
+      "mae_bps": 1.1733305945856431,
+      "mse_bps_squared": 1.9451729696418498
+    },
+    "candidate": {
+      "mae_bps": 1.0999159248436041,
+      "mse_bps_squared": 1.7816337662279493
+    },
+    "zero": {
+      "mae_bps": 0.7356557040989387,
+      "mse_bps_squared": 1.1644548648151478
+    }
+  },
+  "model_comparison": "EXPLORATORY_POSITIVE_INCREMENT",
+  "orders_submitted": 0,
+  "paired_loss_reduction": 0.0734146697420391,
+  "pre_capture_numeric_settings_unchanged": true,
+  "primary_metric": "mae_bps",
+  "raw_records": 149743,
+  "recognized_quotes": {
+    "binance": 140352,
+    "okx": 9388
+  },
+  "schema_version": 1,
+  "study_id": "supervised-writer-clock-20261201",
+  "training_mean_control": {
+    "mae_bps": 0.7971542091441548,
+    "mean_error_bps": 0.17970504123063247,
+    "mse_bps_squared": 1.194996208634147,
+    "mse_skill_vs_zero": -0.02622801857060164
+  },
+  "training_points": 170,
+  "uncertainty": {
+    "assumptions": [
+      "Paired loss differences are approximately stationary within the evaluated calendar.",
+      "Fixed clock blocks adequately capture serial dependence, including overlapping labels; covering the horizon alone does not establish this.",
+      "Model selection, repeated inspections and multiple questions are not adjusted by this exploratory interval.",
+      "Twenty blocks is an administrative floor, not a power or coverage guarantee."
+    ],
+    "block_points": 5,
+    "bootstrap_se": 0.01445963976255551,
+    "calendar_anchor_ms": 24257000,
+    "ci_95": [
+      0.04636319467347188,
+      0.10397889316228195
+    ],
+    "complete_blocks": 26,
+    "confidence_level": 0.95,
+    "decision_hurdle": 0,
+    "eligible_opportunities": 130,
+    "formal_conclusion_authorized": false,
+    "mean_paired_loss_reduction": 0.0734146697420391,
+    "method": "paired_nonoverlapping_fixed_clock_block_percentile_bootstrap",
+    "minimum_blocks": 20,
+    "performed": true,
+    "settings": {
+      "block_ms": 5000,
+      "minimum_effect": 0,
+      "replications": 2000,
+      "seed": 42
+    },
+    "status": "EXPLORATORY_POSITIVE_INCREMENT",
+    "total_opportunities": 130,
+    "unit": "mae_bps"
+  }
+}

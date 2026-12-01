@@ -54,6 +54,9 @@ def catalog():
     from research.autolab.native_forecast import verify_published
     from research.decision_study.okx_demo import KEY_NAMES
 
+    from research.bot.recording_note import verify_note
+
+    supervised = verify_note()
     demo = demo_evidence()
     verify_published(core.ROOT / "reports/native_forecast_20261130")
     result = core.strict_json(
@@ -62,6 +65,14 @@ def catalog():
     return dict(
         schema_version=1,
         demo=demo,
+        supervised_forecast=dict(
+            status=supervised["model_comparison"],
+            decision=supervised["decision"],
+            decision_reason=supervised["decision_reason"],
+            evaluation_opportunities=supervised["evaluation_opportunities"],
+            metrics=supervised["metrics"],
+            scope="Separate short public-feed pilot. Relative improvement does not beat the zero-return control; not a formal holdout conclusion.",
+        ),
         historical_forecasts=dict(
             status="RETAINED_NATIVE_EVIDENCE",
             eligible_evaluation_points=result["phases"]["evaluation"]["count"],
@@ -71,7 +82,7 @@ def catalog():
         demo_credentials_available=all(bool(os.environ.get(k)) for k in KEY_NAMES),
         fresh_account_authentication_checked=False,
         deployment_authorized=False,
-        next_step="Use market-example for the retained sampled quotes, or market-prepare/market-run for a new sealed recording. Account fills alone do not provide paired cross-venue forecasts.",
+        next_step="Audit a recording with recording-audit, convert an explicit timing recipe with recording-plan, then use market-prepare/market-run. Account fills alone do not provide paired cross-venue forecasts.",
     )
 
 

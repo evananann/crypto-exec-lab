@@ -42,6 +42,12 @@ CSV and published-evidence evaluators do not fit models. Market fitting is isola
 to the explicitly declared training split. These workflows produce exploratory
 reports without formal significance claims or trading. The closed V1 findings remain unchanged.
 
+A separate [supervised public-feed pilot](reports/supervised_forecast_20261201/MEMO.md)
+now exercises the recording-to-model path on new observations: the candidate improves
+MAE over the local model, but both lose to the zero-return control. The decision is
+**DO NOT DEPLOY**. The small exploratory result is separate from V1 and is archived
+with its source tape, fixed timing recipe and reproduction command.
+
 ## Final findings
 
 | Evidence | Actual finding | Decision limit |

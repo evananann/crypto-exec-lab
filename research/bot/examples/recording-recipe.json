@@ -1,0 +1,14 @@
+{
+  "question": "Does adding Binance information improve the local OKX forecast?",
+  "train_offsets_ms": [10000, 190000],
+  "test_offsets_ms": [200000, 330000],
+  "grid_ms": 1000,
+  "horizon_ms": 5000,
+  "lookback_ms": 1000,
+  "leader_lag_ms": 100,
+  "max_quote_age_ms": 2000,
+  "embargo_ms": 5000,
+  "metric": "mae",
+  "evidence_kind": "user_supplied",
+  "inference": {"block_ms": 5000, "replications": 2000, "seed": 42, "minimum_effect": 0}
+}
