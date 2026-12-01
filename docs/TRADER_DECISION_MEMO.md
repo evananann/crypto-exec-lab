@@ -1,5 +1,7 @@
 # Trader decision — November 22, 2026
 
+**V1 closeout — December 1, 2026:** use the [final case-study memo](../reports/v1_closeout_20261201/README.md), [two-page PDF](../reports/v1_closeout_20261201/final-memo.pdf) and [reproduction guide](V1_CLOSEOUT.md) as the current reading path. The dated interpretation below remains history; no scientific disposition is revised.
+
 **Do not deploy live capital from this evidence.** The frozen study is formally
 inconclusive; the recorded subset has negative entry-net markouts. See the
 [current research memo](RESEARCH_MEMO.md) and

@@ -1,5 +1,7 @@
 # Reproduce the research package
 
+The finished V1 case study is reproduced with `uv run --frozen python -m research.v1_closeout --out data/raw/v1-demo`. See the [V1 closeout guide](V1_CLOSEOUT.md). The earlier synthetic and full-archive workflows remain below as supporting tools.
+
 Use Python 3.11–3.13 and the committed dependency lock:
 
 ```bash

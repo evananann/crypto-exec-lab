@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PLAN = Path(__file__).with_name('plan.json')
 REPORTS = ('formal_decision_20261123', 'missingness_frontier_20261123',
            'latency_cost_20261124', 'collector_gate_20261125', 'enrollment_evidence_20261125',
-           'retained_decision_20261126', 'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130', 'native_forecast_20261130', 'cross_date_forecast_20261130', 'error_attribution_20261201')
+           'retained_decision_20261126', 'disk_replay_capacity_20261126', 'policy_feasibility_20261126', 'reversal_control_20261126', 'reversal_depth_20261127', 'liquidation_bounds_20261127', 'historical_sources_20261127', 'run_review_20261130', 'native_forecast_20261130', 'cross_date_forecast_20261130', 'error_attribution_20261201', 'v1_closeout_20261201')
 FROZEN = (('configs/successor/registered_study.json', 'source_files_sha256'),
           ('configs/study_v2_okx.json', 'analysis_files_sha256'),
           ('configs/study_v2_bybit.json', 'analysis_files_sha256'),
@@ -51,6 +51,8 @@ def load_plan():
         raise ValueError('mandatory integrity dependencies changed')
     if plan.get('replay_storage', 'memory') not in ('memory', 'disk'):
         raise ValueError('unsupported replay storage')
+    if plan.get('project_lifecycle') != 'V1_CLOSED_WITH_LIMITATIONS' or plan.get('future_work_policy') != 'SEPARATE_V2_SCOPE_REQUIRED':
+        raise ValueError('V1 is closed; new experiments require a separate V2 scope')
     capture_paths(plan)
     paired_paths(plan)
     if cohort_path(plan) and plan.get('collector_evidence') is not None:
@@ -66,6 +68,8 @@ def load_plan():
 def bindings():
     paths = {*Path(__file__).parent.glob('*.json'), *Path(__file__).parent.glob('*.py')}
     paths.update((ROOT/'research/historical').glob('*.json'))
+    paths.add(ROOT/'research/v1_closeout.py')
+    paths.update((ROOT/'research/presentation').glob('*'))
     plan = load_plan()
     paired = paired_paths(plan)
     if paired:
@@ -239,7 +243,9 @@ def released_integrity(plan):
     cross_date = verify_cross_date(ROOT/'reports/cross_date_forecast_20261130')
     from research.autolab.error_attribution import verify_published as verify_attribution
     attribution = verify_attribution(ROOT/'reports/error_attribution_20261201')
-    return {'forecast_error_attribution': attribution, 'cross_date_forecast_audit': cross_date, 'native_price_forecast_audit': native_forecast, 'verified_files_by_report': counts, 'reversal_depth_reproduction': reproduction['depth_reproduction'],
+    from research.v1_closeout import verify_package
+    closeout = verify_package(ROOT/'reports/v1_closeout_20261201')
+    return {'v1_closeout': closeout, 'forecast_error_attribution': attribution, 'cross_date_forecast_audit': cross_date, 'native_price_forecast_audit': native_forecast, 'verified_files_by_report': counts, 'reversal_depth_reproduction': reproduction['depth_reproduction'],
             'liquidation_bounds_reproduction': reproduction['bounds_reproduction'],
             'historical_source_discovery': discovery,
             'scope': 'Local committed evidence integrity and derived quote-ledger accounting, not a new remote restore.'}
@@ -353,10 +359,12 @@ def execute(store, plan, source_bindings, handlers, current_bindings=None):
         state['status'] = 'COMPLETE' if all(s == 'PASSED' for s in statuses.values()) else 'FAILED'
         state['deployment_authorized'] = False
         state['research_status'] = 'BLOCKED_PENDING_QUALIFIED_DATA_AND_PROTOCOL'
+        state['project_lifecycle'] = plan.get('project_lifecycle', 'UNSPECIFIED')
         state['research_queue'] = plan['research_queue']
         save(state_file, state)
         summary = ['# Automated research lab', '', f"Run: `{run_id}`", '', f"Execution status: **{state['status']}**", '',
-                   f"Research status: **{state['research_status']}**", '',
+                   f"Project lifecycle: **{state['project_lifecycle']}**", '',
+                   f"Prospective experiment status: **{state['research_status']}**", '',
                    'Evidence maintenance and synthetic checks only. Original scientific decision unchanged. No trading deployment.', '',
                    '| Task | Status | Execution |', '| --- | --- | --- |']
         summary += [f'| {task} | {status} | {modes[task]} |' for task, status in statuses.items()]
@@ -420,10 +428,11 @@ def execute(store, plan, source_bindings, handlers, current_bindings=None):
                         f"State: **{evidence['draft']['state']}**; clock diagnostics: **{evidence['clock_review']['status']}**.",
                         'Archive comparison is a retained historical receipt, not a new scheduled download.',
                         'No new host is qualified and no evaluation dates are activated.']
-        summary += ['', '## Research queue', '']
+        heading = 'Deferred V2 proposals — not enrolled' if state['project_lifecycle'] == 'V1_CLOSED_WITH_LIMITATIONS' else 'Research queue'
+        summary += ['', '## '+heading, '']
         for item in plan['research_queue']:
             summary += [f"- **{item['id']} — {item['state']}**: {item['question']}",
-                        f"  Next: {item['next_action']}", '  Requires: '+ '; '.join(item['requires'])]
+                        f"  V2 prerequisite: {item['next_action']}", '  Requires: '+ '; '.join(item['requires'])]
         (run/'README.md').write_text('\n'.join(summary)+'\n')
         return run, state
     finally:

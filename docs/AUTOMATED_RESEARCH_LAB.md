@@ -1,4 +1,6 @@
-# Automated research lab — first operational layer
+# Automated research lab — V1 evidence maintenance
+
+**V1 is closed with limitations.** The [final memo and demonstration](V1_CLOSEOUT.md) are the finished case study. The daily queue maintains existing evidence; proposals below are deferred V2 work.
 
 The economic question is whether Binance information improves an OKX execution
 decision over OKX-only information, after costs. The controller automates evidence
@@ -101,7 +103,7 @@ restricted common quote subset. The controller does not turn that into a fresh
 holdout result, evidence of incremental Binance value, or verified realized P&L.
 Original coverage and source-quality exclusions remain visible in the reports.
 
-Two explicit BLOCKED proposals are kept in the research queue:
+Two blocked proposals are retained as deferred V2 work:
 
 - **Incremental Binance value:** needs qualified sustained acquisition, original
   instrument responses, a prospective protocol, untouched observations, and
@@ -109,8 +111,7 @@ Two explicit BLOCKED proposals are kept in the research queue:
 - **Maker quote defense:** needs cancellation/queue observations and a validated
   counterfactual including missed-fill opportunity cost. Maker savings are unproven.
 
-The next expansion is a prospective paired-policy experiment after those gates
-are satisfied, followed by cross-date replication and a formal economic decision.
+A prospective paired-policy experiment would require a separate V2 scope after those gates are satisfied. It is not unfinished V1 acceptance work.
 The controller does not modify strategies, tune parameters, rewrite frozen studies,
 submit orders, read exchange secrets, or enable trading. Adding an experiment
 requires a reviewed task implementation and explicit evidence requirements;

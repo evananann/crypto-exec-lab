@@ -1,0 +1,106 @@
+{
+  "as_of": "2026-12-01",
+  "attribution": {
+    "comparisons": 12,
+    "extreme_mse_gain": 10,
+    "extreme_mse_harm": 2,
+    "large_mse_gain": 12,
+    "ordinary_mse_harm": 12,
+    "scope": "POSTHOC_DESCRIPTIVE_ATTRIBUTION",
+    "thresholds": {
+      "p90_bps": 1.037693246346283,
+      "p99_bps": 2.9623645054877024,
+      "training_points": 42680
+    }
+  },
+  "automatic_new_experiments": false,
+  "case_study_version": "V1",
+  "closure_boundary": "V1 scope is complete. New models, data, hypotheses and source-admission rules require a separately scoped V2.",
+  "deployment_authorized": false,
+  "deployment_decision": "DO_NOT_DEPLOY",
+  "economic_execution_value": "UNESTABLISHED",
+  "forecasts": {
+    "blocked_date": {
+      "calendar_points": 86400,
+      "day_utc": "2023-09-02",
+      "eligible_points": null,
+      "evaluated_points": 0,
+      "gate_failures": [
+        "binance_STRUCTURE_GATE_FAILED",
+        "okx_INITIAL_SNAPSHOT_MISSING"
+      ],
+      "implementation_sha256": "5b3dd171e409c1bf45665da79cec93256c56244adcc2584d791ace5ca00d1580",
+      "note": "No features, forecasts or losses computed for this date. No date replacement.",
+      "plan_sha256": "7b599d54b101489f43ef6e7ed1ddeea1131d2fc60f641cd505dfde9565d338a4",
+      "source_manifest_sha256": "d28e16768320662659bba1cbfb5b8669b5b133feda95fc95c0a8eb77551e8004",
+      "status": "BLOCKED_SOURCE_PROFILE"
+    },
+    "initial_evaluation_points": 28614,
+    "replication_status": "BLOCKED_INCOMPLETE_REPLICATION",
+    "valid_replication_points": {
+      "2023-09-03": 82487,
+      "2023-09-04": 81249
+    }
+  },
+  "frozen_source_bindings": 184,
+  "holdout": {
+    "available_primary_means": 3,
+    "ci95_bps": null,
+    "eligible_slots": 3,
+    "equal_day_mean_bps": -4.647123319973564,
+    "occupied_days": 3,
+    "planned_slots": 14,
+    "precision_goal_met": false
+  },
+  "inputs_sha256": {
+    "configs/study_v2_bybit.json": "cd4605e0c51843058e96a3f3c8448021d0a90a7b3c89b836a89989c77ad44a56",
+    "configs/study_v2_okx.json": "793075d10cbd14f9bc471b7df256ae648d2b427f9105c8993a4ce96d21ee72d9",
+    "configs/successor/registered_study.json": "a88368184d02eac11180ef878518fa9d11a103fe907a41a464c741270b86fb21",
+    "reports/cross_date_forecast_20261130/2023-09-02-result.json": "c1a23656528844ebf28b1359dd1ae4d53871d4197053abde51a8cee141517bd7",
+    "reports/cross_date_forecast_20261130/2023-09-03-result.json": "faedd75556f69ae5d057be37f45539afdafb69f9ab825038d863d24e28fb8e13",
+    "reports/cross_date_forecast_20261130/2023-09-04-result.json": "dcd39b176f3a2eb9930271d018069c8bad0f30edc55190b68b972f560f662c3f",
+    "reports/cross_date_forecast_20261130/checksums.json": "4d3c394d301ad5800fe7835c47fb01c5e6fc94c54dc09a4a77d5b535ec4e2931",
+    "reports/cross_date_forecast_20261130/summary.json": "f305bd8367f0407e8cacf6a89a4ee5d0b4b5cccab63962a2648ea22c195c56e6",
+    "reports/error_attribution_20261201/checksums.json": "b292ccf3c4f4cd413a1502368aa2d9bb685bc38f9fec05850e905e24195584fd",
+    "reports/error_attribution_20261201/contributions.svg": "060d13a1ac9770be64d6d854343c37bf1d9ff7e90ec48c67a33e431ad0a04426",
+    "reports/error_attribution_20261201/result.json": "51c6e284366a2edae1902ba0560e6bcfcd705338ce1a7d978fdc6b1940e1f2bc",
+    "reports/formal_decision_20261123/checksums.json": "c5a00fe49b5ae5db1d3425fd71a221729f797b0b12aa6ecb0ad353017069694e",
+    "reports/formal_decision_20261123/decision.json": "d6ac3b5da4ef0f2782ab97458956d27cc8a651e3b357c804ba74365a8c10f248",
+    "reports/latency_cost_20261124/analysis.json": "56b93de2575201c904a8917e5dce7b819e7612e740750263e89b0565858ccd71",
+    "reports/latency_cost_20261124/checksums.json": "67f754e903a6ca5cc4833b3edccdd75187df73858de9472185f57d0c4c7b50ca",
+    "reports/native_forecast_20261130/checksums.json": "54b055cf38f533e338d5063b8ec049aba26aa25deb4c9b8d9993e20340df7266",
+    "reports/native_forecast_20261130/result.json": "45a007e2cfd7956be485d215f461f8f2dbd2d26376ddcd5adf277dd572b3886b",
+    "research/model_source_lock.json": "22f42e61e9793fcd792a8e0d869c3b2e8cf2baa60cb32cc210085d423c5e4782",
+    "research/presentation/v1_index.html": "5c18be0b35840f9c16999c3a903acfa78c71978fea5ae5cec83fbce053295adc",
+    "research/presentation/v1_memo.md": "c7aeb8e9f2b41b80be05aef64fd5c7b76bc1d8d621ce9ad04f5205ddae95653c",
+    "research/v1_closeout.py": "6f631d6cfb848f17271b4ca3a3963cc43a9e7280b9c54c1aa9fc18877aa2aad0"
+  },
+  "models_refitted": false,
+  "new_market_observations": 0,
+  "primary": {
+    "available_primary_means": 23,
+    "ci95_bps": [
+      -4.7474920800204625,
+      -4.6480759671933205
+    ],
+    "eligible_slots": 23,
+    "equal_day_mean_bps": -4.695432237570627,
+    "occupied_days": 22,
+    "planned_slots": 56,
+    "precision_goal_met": false
+  },
+  "project_lifecycle": "V1_CLOSED_WITH_LIMITATIONS",
+  "question": "Does Binance information improve an OKX execution decision after costs compared with OKX alone?",
+  "round_trip": {
+    "after_fee_bps": -9.73966721646677,
+    "before_fee_bps": 0.2603643045870017,
+    "common_points": 11441,
+    "dates": 21,
+    "delay_ms": 50,
+    "denominator": "entry-price notional",
+    "fee_bps_per_fill": 5,
+    "scope": "POST_RELEASE_EXPLORATORY_QUOTE_COUNTERFACTUAL"
+  },
+  "schema_version": 1,
+  "scientific_conclusion": "inconclusive_missing_coverage_or_precision"
+}

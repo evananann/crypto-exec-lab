@@ -70,5 +70,7 @@
   ],
   "collector_evidence": null,
   "paired_evidence": null,
-  "cohort_manifest": null
+  "cohort_manifest": null,
+  "project_lifecycle": "V1_CLOSED_WITH_LIMITATIONS",
+  "future_work_policy": "SEPARATE_V2_SCOPE_REQUIRED"
 }

@@ -2,171 +2,102 @@
 
 [![CI](https://github.com/evananann/crypto-exec-lab/actions/workflows/test.yml/badge.svg)](https://github.com/evananann/crypto-exec-lab/actions/workflows/test.yml)
 
-**Research question:** does Binance information improve execution decisions on
-OKX beyond information already available on OKX, after fees and latency?
+**V1 is closed with limitations. Scientific disposition: inconclusive. Decision: DO NOT DEPLOY.**
 
-**Current trading decision: DO NOT DEPLOY.** The original registered study is
-formally **inconclusive because coverage/precision requirements failed**.
-Incremental Binance execution value has not been established.
+Does Binance information improve an OKX execution decision, after costs, compared
+with using OKX information alone? This BTC perpetual research case study separates
+predictive information from execution economics and preserves missing data,
+source failures and the limits of each comparison.
 
-Read the [November 23 formal disposition](reports/formal_decision_20261123/README.md),
-[structured evidence](reports/formal_decision_20261123/decision.json), or
-[portfolio](https://evananann.github.io/crypto-exec-lab/).
+- **[Read the final two-page memo](reports/v1_closeout_20261201/final-memo.pdf)**
+- **[Open the portfolio](https://evananann.github.io/crypto-exec-lab/)**
+- **[Reproduce V1](docs/V1_CLOSEOUT.md)** · [Structured decision and source hashes](reports/v1_closeout_20261201/v1-decision.json)
 
-| Evidence | Actual finding | What it establishes |
+## Final findings
+
+| Evidence | Actual finding | Decision limit |
 | --- | --- | --- |
-| [Released original study](reports/released_successor_20261122/README.md) | −4.6954 bps entry-net; 23/56 eligible slots; three holdout dates | Unfavorable observed subset; insufficient confirmatory coverage |
-| [Original timestamp diagnosis](reports/formal_decision_20261123/original-order-audit.json) | 19 eligible tapes / 7,978,965 records examined through November 13 AM; three cross-venue 1 ms reversals in that slot | Secondary model unavailable; raw bytes and frozen guards preserved |
-| [Sustained-capture attempt](reports/formal_decision_20261123/long-capture.json) | Intended 30 minutes; stopped after about 297 seconds with a transport error | This host/route has not passed acquisition qualification |
-| [Partial-window activity](reports/formal_decision_20261123/activity.json) | 30 common-feature grid points; zero active decisions or contrasts | Feasibility remains unknown; no execution outcomes computed |
-| [Retained-source audit](reports/retained_decision_20261126/README.md) | 114 archive members verified; five process sessions; zero qualified captures for the new paired study | Incremental policy comparison remains unavailable |
-| [Forecast error attribution](reports/error_attribution_20261201/README.md) | Training-defined ordinary moves worsen MSE in 12/12 comparisons; the p90–p99 group improves it in 12/12; extremes are mixed | Post-hoc explanation of the MAE/MSE tradeoff; realized-target bins cannot select trades |
-| [Frozen-model cross-date replication](reports/cross_date_forecast_20261130/README.md) | 163,736 additional points on two valid dates; the third declared date stays source-blocked | Same MAE/MSE tradeoff with unchanged models; planned three-date aggregate remains unavailable |
-| [Native-clock forecast ablation](reports/native_forecast_20261130/README.md) | 28,614 evaluation points; all four Binance variants worsen absolute error but improve squared error vs local | Metric-dependent, one-day forecast result; no execution estimate |
-| [Independent demo execution](reports/spot_validation_20261115/README.md) | Three prescribed spot round trips, reconciled fills and fees | Accounting/execution exercise, separate from perpetual alpha research |
+| [Registered primary](reports/formal_decision_20261123/README.md) | −4.6954 bps observed entry-net markout; 23/56 eligible sessions, three holdout dates | Unfavorable observed subset; coverage and precision requirements failed. It is not a realized round trip. |
+| [Separate cost replay](reports/latency_cost_20261124/MEMO.md) | At 50 ms: +0.2604 bps before commissions and −9.7397 bps with 5 bps per fill | Hypothetical quote-price round trips on a common subset; different cohort and denominator from the primary. |
+| [Fixed historical forecasts](reports/cross_date_forecast_20261130/README.md) | All four Binance variants worsen MAE and improve MSE versus local on every valid evaluation window | Native clocks, limited dates and one source-blocked replication date; no complete three-date aggregate. |
+| [Post-hoc attribution](reports/error_attribution_20261201/README.md) | Ordinary moves worsen MSE in 12/12 comparisons; training p90–p99 moves improve it in 12/12; extremes are mixed | Explains existing errors. Realized future-move groups cannot select trades in advance. |
 
-The [public archive receipts](reports/formal_decision_20261123/current-preservation.json) document independently verified Release readback. Transport and clock qualification remain unresolved.
+**Economically useful incremental execution value remains unestablished.** This
+justifies withholding deployment; it does not prove cross-venue information can
+never be useful. Forecast loss, entry-net markout and quoted round-trip returns
+are different estimands and are never pooled. No profitable strategy, maker
+savings, verified capacity or production fill calibration is claimed.
 
-The original primary is entry-to-mid markout after an assumed 50 ms delay and
-one 5 bps entry fee, not a realized round-trip return. Missing observations stay
-unknown. A narrow interval on the observed dates cannot repair selection or
-missing coverage. No profitable strategy, maker savings or deployable model is claimed.
+## One supported demonstration
 
-The [AM/PM missing-data frontier](reports/missingness_frontier_20261123/README.md)
-quantifies the selection uncertainty: if missing AM sessions matched observed AM,
-the 27 missing PM sessions would need **+5.0488 bps entry-net** on average to make
-the complete schedule break even. This is conditional arithmetic, not estimated
-missing performance, and it leaves the frozen conclusion unchanged.
+Use Python 3.11–3.13 with the committed dependency lock:
 
-The [latency and cost memo](reports/latency_cost_20261124/MEMO.md) measures a
-separate post-release round trip on 11,441 overlapping signals across 22 usable
-slots / 21 dates. At 50 ms, the equal-day quote-price mean is **+0.2604 bps before
-commissions** and **−9.7397 bps with 5 bps per fill**. Even the zero-delay reference
-is negative after those fees. Ex-post quote/depth eligibility and a large rejected
-slot limit this result; it does not establish incremental Binance value.
-
-
-The [retained-evidence decision report](reports/retained_decision_20261126/README.md)
-checks every archived rehearsal session before attempting the paired comparison
-and distinguishes unavailable incremental estimates from reproduced legacy costs.
-
-A separate offline [direction-reversal control](reports/reversal_control_20261126/README.md)
-asks whether inverting the fixed trade rescues the economics. On the same retained
-quote set at 50 ms, the reversed commission-free mean is **−0.2909 bps per signal-mid
-notional**. Nonnegative fees worsen that full-fill quote-price result. The subsequent
-[full retained-set depth audit](reports/reversal_depth_20261127/README.md) checks
-opposite-side displayed liquidity on every original common opportunity. Unsupported
-exits retain unknown P&L and residual inventory. The daily lab recomputes the
-committed quote ledgers; these remain hypothetical outcomes, with actual fills
-unverified. A [conditional liquidation analysis](reports/liquidation_bounds_20261127/README.md)
-then bounds the unsupported exits under fixed-entry, immediate-liquidation
-assumptions. Its optimistic retained-set mean remains negative at every fixed
-delay even without commissions; exact depth-aware P&L remains unknown.
-
-The [fixed-policy feasibility audit](reports/policy_feasibility_20261126/README.md)
-finds zero decision contrasts in 32 feature points from two failed captures.
-The largest candidate score was 0.825 bps against a 12-bps trigger. This short,
-unqualified sample establishes neither signal frequency nor incremental value;
-qualified activity evidence is needed before a long policy comparison.
-
-The [November 30 run and source review](reports/run_review_20261130/README.md)
-fixes an unnecessary model-availability trigger and records complete structural
-scans of 24.36 million native rows. An independent September 2023 Binance/OKX
-candidate is downloaded and container-checked. Receive clocks, historical units
-and full completeness remain unqualified; no execution-policy comparison is claimed.
-
-The separate [native-clock forecast ablation](reports/native_forecast_20261130/README.md)
-now compares a fixed OKX-only ridge model with four declared Binance-lag variants
-on **28,614 chronological evaluation points** from September 1, 2023. Every Binance
-variant worsens mean absolute error, while slightly improving squared error versus
-the local model. A zero-return control also beats every fitted model on absolute
-error. This single-day, metric-dependent result does not establish a robust
-forecast improvement or execution value. The report retains the full calendar
-grid, all exclusions, hourly losses and train-only model bindings.
-The [fixed cross-date follow-up](reports/cross_date_forecast_20261130/README.md)
-then applies the original model weights and normalization to September 3–4,
-adding **163,736 evaluation points** with the same metric-dependent pattern.
-September 2 stays blocked by source gates, including a missing initial OKX
-snapshot. No date is replaced and no three-date aggregate is reported. These
-partial results support further investigation of loss sensitivity; they do not
-establish an execution edge or confirm a completed replication.
-A [post-hoc loss attribution](reports/error_attribution_20261201/README.md) now
-explains that tradeoff using thresholds derived solely from the original training
-targets. Ordinary moves worsen MSE while the p90–p99 group improves
-squared loss across all 12 valid window/lag comparisons. Extreme-move effects are
-mixed. The report preserves all controls and checks exact loss conservation;
-its future-realized-move groups are diagnostic and cannot act as trading filters.
-The [November 27 discovery report](reports/historical_sources_20261127/README.md)
-preserves the earlier access-blocked snapshot.
-
-## Automated research lab
-
-The [research controller](docs/AUTOMATED_RESEARCH_LAB.md) runs a daily, bounded
-queue: frozen-source checks, released-evidence verification, latency/cost
-reproduction and 1,000 synthetic execution checks. The
-[hypothesis interface and collector gate](docs/HYPOTHESIS_TO_CONCLUSION.md) assess
-staged recordings before any new experiment; missing data produces an explicit
-evidence decision. The [paired-ledger reviewer](docs/PAIRED_LEDGER_REVIEW.md)
-audits policy rules and execution accounting before reporting scoped results.
-[Raw reconstruction and grid verification](docs/RAW_GRID_VERIFICATION.md) check
-that supplied decisions follow the provided recordings and include missing periods.
-[Retained-source and clock review](docs/ENROLLMENT_EVIDENCE.md) binds archive bytes
-and records the outstanding requirements for prospective enrollment. Content-addressed journals
-support checked resume and preserve failures. GitHub run summaries expose findings
-and blocked experiments. This automates research operations; new market evidence
-and the OKX-only versus OKX + Binance experiment still require qualified data.
-
-## What the code does
-
-- Preserves public market recordings, hashes, source identities and release gates.
-- Replays quoted execution with explicit latency, spread, depth and fee assumptions.
-- Audits event order and execution accounting without sorting broken tapes.
-- Builds paired opportunities from sealed public-feed spools and original
-  bracketing instrument responses. [Pipeline scope](docs/EMPIRICAL_PIPELINE.md).
-- Keeps failed capture attempts visible and restricts them to outcome-free activity.
-- Tests mechanics using synthetic and adversarial cases, clearly separated from market evidence.
-
-The future paired design compares identically scaled **L/2** and **L/2+B/2**
-policies on a common grid. Its implementation and new conservative
-writer-availability clock need a complete future source freeze and enrollment.
-The existing [design v1](research/roadmap/matched_design_v1.json) stays unchanged
-and **not enrolled**. No historical recordings become its discovery or holdout data.
-
-## Reproduce
-
-```sh
+```bash
 python -m pip install uv==0.12.23
+uv sync --frozen
+uv run --frozen python -m research.v1_closeout --out data/raw/v1-demo
+```
+
+Choose a fresh output directory. After dependency installation, the command works
+offline. It verifies all 184 frozen source bindings, committed evidence inventories
+and existing calculations, then rebuilds the memo, PDF, portfolio page, chart copy
+and structured decision. It does not acquire new market data, fit models or trade.
+Full original-archive reconstruction remains documented in the source reports.
+[Scope and reproduction details](docs/V1_CLOSEOUT.md).
+
+## What is finished
+
+V1 delivers a specific economic question, source-bound evidence, a scoped decision
+and a reproducible presentation. The framework supports specific study types;
+an unavailable comparison produces an explicit inconclusive or blocked result.
+It does not force a positive or binary conclusion from insufficient evidence.
+
+The [daily research lab](docs/AUTOMATED_RESEARCH_LAB.md) maintains evidence integrity,
+reproduces existing arithmetic and preserves restartable receipts. Its remaining
+proposals are deferred V2 work. New models, collectors, source-admission rules,
+hypotheses and evaluation dates require a separately defined V2 scope. They are
+not unfinished V1 acceptance work.
+
+## Review the implementation
+
+- [Final memo and evidence map](reports/v1_closeout_20261201/README.md).
+- [Question, data, findings and interview presentation](docs/RECRUITING.md).
+- [Hypothesis interface](docs/HYPOTHESIS_TO_CONCLUSION.md) and [paired-ledger review](docs/PAIRED_LEDGER_REVIEW.md).
+- [Execution accounting and sandbox evidence](docs/DECISION_STUDY.md).
+- [Source, timestamp and missingness limitations](docs/ENROLLMENT_EVIDENCE.md).
+
+For the software checks:
+
+```bash
 uv sync --frozen --extra dev
 uv run --frozen --extra dev python -m unittest discover -s tests
 uv run --frozen --extra dev ruff check .
-uv run --frozen python -m cel.experiments --demo --out data/raw/new-synthetic-bundle
 ```
 
-The demo needs no exchange credentials. It generates synthetic evidence only.
-The raw-source pipeline needs the original spool and instrument snapshots;
-commands and gates are in the [pipeline guide](docs/EMPIRICAL_PIPELINE.md).
+The separate synthetic demonstration remains available through
+`uv run --frozen python -m cel.experiments --demo --out data/raw/synthetic-demo`.
+Its generated tape and simulated results are labelled synthetic and add no market
+evidence. The portfolio retains the interactive cost lab and decision workbench
+as supporting tools.
 
-## Reading order for a reviewer
+<details>
+<summary>Source studies and supporting audit trail</summary>
 
-1. [Formal decision and measured limitations](reports/formal_decision_20261123/README.md).
-2. [Authenticated original study and dated two-page PDF](reports/released_successor_20261122/README.md).
-3. [Paired pipeline and timestamp evidence](docs/EMPIRICAL_PIPELINE.md).
-4. [Execution accounting and demo evidence](docs/DECISION_STUDY.md).
-5. [Interview case study](docs/INTERVIEW_CASE_STUDY.md).
+- [Authenticated original publication and dated PDF](reports/released_successor_20261122/README.md).
+- [Original source-order and capture diagnosis](reports/formal_decision_20261123/decision.json).
+- [Missing-data frontier](reports/missingness_frontier_20261123/README.md).
+- [Retained-source audit](reports/retained_decision_20261126/README.md).
+- [Fixed-policy feasibility](reports/policy_feasibility_20261126/README.md).
+- [Direction-reversal control](reports/reversal_control_20261126/README.md).
+- [Depth audit](reports/reversal_depth_20261127/README.md) and [conditional liquidation bounds](reports/liquidation_bounds_20261127/README.md).
+- [Archive discovery](reports/historical_sources_20261127/README.md) and [run/source review](reports/run_review_20261130/README.md).
+- [Native-clock forecast ablation](reports/native_forecast_20261130/README.md).
+- [Independent sandbox accounting exercise](reports/spot_validation_20261115/README.md).
+- [Durable archive receipts](reports/formal_decision_20261123/current-preservation.json).
 
-The [decision workbench](https://evananann.github.io/crypto-exec-lab/workbench.html),
-[synthetic cost lab](reports/trading_decision/decision.html),
-[maker counterfactuals](docs/MAKER_OPPORTUNITY.md), and
-[continuous verification](docs/CONTINUOUS_REVIEW.md) remain supporting material.
-Continuous verification is not automatic strategy tuning or a profitability guarantee.
-Historical memos are retained with their original dates. Current status takes precedence
-for what has actually completed. [November 23 workflow incident and repairs](docs/RELEASE_JOB_INCIDENT_20261123.md).
+The original primary uses an assumed 50 ms delay, one 5 bps entry fee and a
+one-second signal-relative horizon. Its missing sessions remain unknown.
+Historical native publisher timestamps do not become measured receive times.
+Unqualified recordings and source failures never become registered holdout data.
 
-Daily recording batches can now be reviewed with the [cohort and fixed-controls
-interface](docs/COHORT_AND_CONTROLS.md), preserving missing dates and reporting
-all 18 delay/holding cases without selecting a favorable configuration.
-
-The optional [disk-backed replay](docs/DISK_REPLAY.md) preserves the memory
-oracle’s economics while avoiding all-quote arrays. A [synthetic capacity
-measurement](reports/disk_replay_capacity_20261126/README.md) indexed 2,000,002
-quotes with 25.53 MiB peak worker RSS; it adds no market evidence.
+</details>
