@@ -3,9 +3,9 @@ name: research-bot
 on:
   push:
     branches: [main]
-    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'tests/test_market_bridge.py', 'docs/RESEARCH_BOT.md', '.github/workflows/research-bot.yml']
+    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'tests/test_market_bridge.py', 'tests/test_recording_diagnostics.py', 'tests/test_supervised_recording_note.py', 'reports/supervised_forecast_20261201/**', 'docs/RESEARCH_BOT.md', '.github/workflows/research-bot.yml']
   pull_request:
-    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'tests/test_market_bridge.py', 'docs/RESEARCH_BOT.md', '.github/workflows/research-bot.yml']
+    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'tests/test_market_bridge.py', 'tests/test_recording_diagnostics.py', 'tests/test_supervised_recording_note.py', 'reports/supervised_forecast_20261201/**', 'docs/RESEARCH_BOT.md', '.github/workflows/research-bot.yml']
 
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
           python -m pip install uv==0.12.23
           uv sync --frozen --extra dev
       - name: Research contracts and recovery tests
-        run: uv run --frozen --extra dev python -m unittest tests.test_research_bot tests.test_bot_uncertainty tests.test_market_bridge -v
+        run: uv run --frozen --extra dev python -m unittest tests.test_research_bot tests.test_bot_uncertainty tests.test_market_bridge tests.test_recording_diagnostics tests.test_supervised_recording_note -v
       - name: Produce both published-evidence reports and a synthetic example
         run: |
           uv run --frozen python -m research.bot ask --question 'Does Binance improve the local OKX forecast?' --metric mae --horizon-ms 5000 --out data/raw/bot-ci-forecast

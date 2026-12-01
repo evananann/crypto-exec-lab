@@ -61,12 +61,59 @@ def main():
     cli = sub.add_parser("evidence")
     cli.add_argument("--check-account", action="store_true")
     cli.add_argument("--region", choices=("eea", "global"), default="eea")
+    cli = sub.add_parser("recording-audit")
+    cli.add_argument("--spool", type=Path, required=True)
+    cli.add_argument("--metadata", type=Path, required=True)
+    cli.add_argument("--out", type=Path, required=True)
+    cli = sub.add_parser("recording-plan")
+    cli.add_argument("--audit", type=Path, required=True)
+    cli.add_argument("--recipe", type=Path, required=True)
+    cli.add_argument("--out", type=Path, required=True)
+    cli = sub.add_parser("recording-verify")
+    cli.add_argument("--path", type=Path, required=True)
+    cli = sub.add_parser("recording-reproduce")
+    cli.add_argument("--archive", type=Path, required=True)
+    cli.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.action == "serve":
         from research.bot.server import serve
 
         serve(args.host, args.port, args.store)
         return 0
+    if args.action == "recording-reproduce":
+        from research.bot.recording_note import reproduce
+
+        try:
+            print(reproduce(args.archive, args.out)["status"])
+            return 0
+        except (core.StudyError, OSError, ValueError, KeyError, TypeError):
+            print(
+                "BLOCKED_INTEGRITY: Archived pilot did not reproduce; preserve the original files."
+            )
+            return 2
+    if args.action.startswith("recording-"):
+        from research.bot import recordings
+
+        try:
+            if args.action == "recording-audit":
+                result = recordings.write(args.spool, args.metadata, args.out)
+                print(result["status"])
+                for issue in result["issues"]:
+                    print(issue["code"] + ": " + issue["action"])
+                return 0 if result["status"] == "READY_FOR_EXPLORATORY_PLANNING" else 2
+            if args.action == "recording-verify":
+                print("Verified recording audit:", recordings.verify(args.path)["status"])
+                return 0
+            recordings.plan(args.audit, args.recipe, args.out)
+            print(
+                "Explicit recipe converted to writer-clock plan:", args.out / "market-config.json"
+            )
+            return 0
+        except (core.StudyError, OSError, ValueError, KeyError, TypeError, ArithmeticError):
+            print(
+                "BLOCKED_RECORDING: Audit or recipe did not verify. Preserve original inputs and use a fresh output directory."
+            )
+            return 2
     if args.action == "evidence":
         from research.bot.evidence import catalog, account_status
 

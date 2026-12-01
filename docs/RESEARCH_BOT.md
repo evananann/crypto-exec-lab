@@ -166,3 +166,64 @@ At least 100 eligible training points are required as an administrative fitting 
 Outputs include models and training counts/rejections, source-line/byte-offset traces for features and targets, a generated evaluation ledger, source/method inventories and the bot report. `market-verify` checks saved bytes and current input/method bindings without fitting or placing orders; checksums are not signatures or independent authentication. Keep the complete run and original inputs at their recorded paths. Source or method changes require a fresh contract; interrupted output directories are preserved and never overwritten.
 
 The optional `inference` object uses the paired clock-block settings documented above. Covering a label horizon alone does not prove an adequate block. Independent UTC accuracy, physical propagation latency, execution profitability, formal enrollment and deployment remain unestablished. A mechanically readable capture is not automatically eligible for the separate registered study. The closed V1 files and conclusions remain unchanged.
+
+## Diagnose recording failures and prepare a declared study
+
+A connected demo account does not imply that a recording is complete or usable. Diagnose the actual retained bytes before fitting:
+
+```bash
+uv run --frozen python -m research.bot recording-audit \
+  --spool /path/to/original/spool --metadata /path/to/original/metadata \
+  --out data/raw/recording-readiness
+uv run --frozen python -m research.bot recording-verify --path data/raw/recording-readiness
+```
+
+The audit computes **no forecast returns, target labels, models, strategy outcomes or hypothesis conclusion**. It reports original-order clock and connection checks, safe counts, source/method hashes and strict-reader readiness. Read and decompression budgets apply before inherited verification. It does not sort, drop errors, repair timestamps, fetch replacement instrument metadata or retry a connection.
+
+Blocking codes have explicit actions and an original file/line witness where available:
+
+| Code | Meaning / required action |
+| --- | --- |
+| `TRANSPORT_ERROR`, `CAPTURE_FAULTS` | Preserve the failed attempt; investigate connectivity and collect a new separately declared session. Removing the error or selecting a convenient prefix is not a fix. |
+| `METADATA_MISSING`, `METADATA_NOT_BRACKETING` | Recover the exact original before/after responses; if unavailable, recapture with contemporaneous metadata. Current specifications cannot qualify an old recording. |
+| `RECEIVE_REGRESSION`, `WRITER_REGRESSION`, `INVALID_CLOCK` | Investigate recorder ordering/clock fields. Never sort or impute the original times. |
+| `CONNECTION_REPLACED`, `WIRE_AFTER_CLOSE`, `SEQUENCE_REGRESSION` | Investigate connection lifecycle; this adapter does not stitch/reset streams. |
+| `INTEGRITY_FAILURE`, `UNSEALED_RECORDING` | Restore original completed segment/manifest/status files if available; do not relabel an interrupted attempt as complete. |
+| `READ_BUDGET_EXCEEDED` | Review the declared scope or bound; do not trim observations to obtain a passing result. |
+
+A report can list several blockers. It does not promise an exhaustive diagnosis after corruption or a budget failure prevents further safe inspection. A successful diagnostic is only `READY_FOR_EXPLORATORY_PLANNING`, not scientific eligibility or independent source authentication. Unsealed/changing captures cannot produce a usable saved audit. `recording-audit` exits 2 for blockers; this is an expected diagnostic outcome and is tested without turning CI red. `recording-verify` checks saved bytes, unchanged inputs and method bindings, not the truth of venue observations.
+
+After a successful audit, supply an explicit relative-window recipe:
+
+```bash
+uv run --frozen python -m research.bot recording-plan \
+  --audit data/raw/recording-readiness \
+  --recipe research/bot/examples/recording-recipe.json --out data/raw/recording-plan
+uv run --frozen python -m research.bot market-prepare \
+  --config data/raw/recording-plan/market-config.json --out data/raw/recording-study-contract
+uv run --frozen python -m research.bot market-run \
+  --protocol data/raw/recording-study-contract/protocol.json --out data/raw/recording-study
+```
+
+The [example recipe](../research/bot/examples/recording-recipe.json) fixes one-second opportunities, five-second labels, a 100 ms leader lag, training offsets 10–190 seconds, evaluation offsets 200–330 seconds, a five-second embargo, MAE and optional fixed five-second bootstrap blocks. It requires a recording extending past the final target. **These are illustrative exploratory settings, not calibrated research defaults or a power calculation.** Declare your recipe before viewing evaluation outcomes. Change `evidence_kind` to `synthetic` for invented captures.
+
+The anchor is the first original writer timestamp rounded up to the declared grid, preserving its monotonic clock rather than inventing UTC. `recording-plan` converts the supplied offsets exactly; it never searches for an active window, adjusts a threshold, selects a winner or shortens the evaluation. It rejects coverage beyond the original common quote interval, impossible training floors, overlapping windows, stale/tampered audits and incompatible recipes. The planning receipt binds the source audit, recipe and resulting config with zero outcomes computed. Existing `market-prepare`/`market-run` still perform their full independent source and ledger checks.
+
+A local recipe/hash is not independent preregistration, proof of unseen data, formal power, a qualified always-on host or a profitable trading decision. An ephemeral supervised capture can demonstrate the exploratory pipeline, but cannot certify long-term collection reliability or replace registered study requirements.
+
+## Completed supervised pilot and archived replay
+
+The [December 1 pilot memo](../reports/supervised_forecast_20261201/MEMO.md) demonstrates the complete path on one new six-minute public-feed recording. It used the fixed numeric windows and estimator source hashes saved before collection, one capture attempt, 170 eligible training points and all 130 declared evaluation points. The candidate reduced MAE relative to the local model, but the zero-return control beat both fitted models. **The decision is DO NOT DEPLOY.** The short conditional block interval does not establish a population advantage, and no trading P&L or execution edge was measured.
+
+The exact source tape, original public instrument responses, capture plan, declared recipe, models, source-linked ledgers and reports are archived in the [GitHub Release](https://github.com/evananann/crypto-exec-lab/releases/tag/supervised-forecast-20261201-v1). This archive contains public market-data observations and no account credentials or private fill exports. It is separate from the already-published historical native-clock checkpoint and from the closed V1 registered study.
+
+```bash
+gh release download supervised-forecast-20261201-v1 \
+  --repo evananann/crypto-exec-lab \
+  --pattern supervised-public-capture-20261201.zip --dir data/raw/pilot-download
+uv run --frozen python -m research.bot recording-reproduce \
+  --archive data/raw/pilot-download/supervised-public-capture-20261201.zip \
+  --out data/raw/pilot-reproduction
+```
+
+Replay verifies the published ZIP hash and exact member inventory, rejects traversal/symlinks/duplicates/oversized members, restores original bytes into a fresh directory, checks the captured estimator implementation hashes, reruns readiness and the unchanged timing recipe, refits on the original training split, and compares reproduced forecast metrics and the exploratory interval with published values. Numerical tolerance is the existing `1e-10` cross-platform publication tolerance; raw source hashes must match exactly. Use the publication's source revision if later estimator changes intentionally invalidate the freeze. No archive driver script is executed and no network or account request occurs during replay. It reproduces the same inspected pilot, not new observations or a fresh holdout.
