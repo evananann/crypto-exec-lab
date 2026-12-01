@@ -1,0 +1,80 @@
+"""Research bot: prepare, execute or serve two bounded research study families."""
+
+import argparse
+from pathlib import Path
+
+from research.bot import core
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    for action in ("prepare", "ask"):
+        cli = sub.add_parser(action)
+        cli.add_argument("--question", required=True)
+        cli.add_argument("--family", choices=core.FAMILIES)
+        cli.add_argument("--source", choices=("published", "csv"), default="published")
+        cli.add_argument("--metric", choices=("mae", "mse"))
+        cli.add_argument("--horizon-ms", type=int, required=True)
+        cli.add_argument("--delay-ms", type=int, default=50)
+        cli.add_argument("--fee-bps-per-fill", type=float)
+        cli.add_argument("--quantity-base", type=float, default=0.001)
+        cli.add_argument("--max-quote-age-ms", type=int, default=2000)
+        cli.add_argument("--hurdle-bps", type=float, default=0.0)
+        cli.add_argument("--data", type=Path)
+        cli.add_argument("--metadata", type=Path)
+        cli.add_argument("--out", type=Path, required=True)
+    cli = sub.add_parser("run")
+    cli.add_argument("--protocol", type=Path, required=True)
+    cli.add_argument("--out", type=Path, required=True)
+    cli = sub.add_parser("serve")
+    cli.add_argument("--host", choices=("127.0.0.1", "localhost"), default="127.0.0.1")
+    cli.add_argument("--port", type=int, default=3000)
+    cli.add_argument("--store", type=Path, default=Path("data/raw/research-bot"))
+    args = parser.parse_args()
+    if args.action == "serve":
+        from research.bot.server import serve
+
+        serve(args.host, args.port, args.store)
+        return 0
+    if args.out.exists():
+        parser.error("choose a fresh output directory; prior runs are preserved")
+    try:
+        if args.action == "run":
+            result = core.run(args.protocol, args.out)
+        else:
+            family = core.identify(args.question, args.family)
+            values = {"horizon_ms": args.horizon_ms}
+            if family == core.FAMILIES[0]:
+                values["metric"] = args.metric
+            else:
+                values.update(
+                    delay_ms=args.delay_ms,
+                    fee_bps_per_fill=args.fee_bps_per_fill,
+                    quantity_base=args.quantity_base,
+                    max_quote_age_ms=args.max_quote_age_ms,
+                    hurdle_bps=args.hurdle_bps,
+                )
+            p = core.prepare(
+                args.question, args.family, args.source, values, args.data, args.metadata
+            )
+            args.out.mkdir(parents=True, exist_ok=False)
+            core.save(args.out / "protocol.json", p)
+            if args.action == "prepare":
+                print("Protocol frozen:", args.out / "protocol.json")
+                print("Data state:", p["data_state"])
+                return 0
+            result = core.run(args.out / "protocol.json", args.out / "run")
+    except core.StudyError as error:
+        if args.out.exists():
+            print(error.code + ": " + str(error))
+            return 2
+        result = core.reject(args.out, args.question if hasattr(args, "question") else "", error)
+    print(result["conclusion"])
+    print(result.get("answer", result.get("message", "")))
+    print("Output:", args.out)
+    return 2 if result["conclusion"].startswith(("BLOCKED", "NEEDS", "UNSUPPORTED")) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
