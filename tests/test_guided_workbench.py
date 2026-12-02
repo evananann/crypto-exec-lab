@@ -60,6 +60,19 @@ class GuidedWorkbenchTests(unittest.TestCase):
         self.assertEqual(result["status"], "PREPARED", result)
         return result
 
+    def test_malformed_recipe_or_saved_contract_does_not_break_lists(self):
+        (self.recording / "recipe.json").write_text("[]")
+        status, body = self.request("/recordings")
+        self.assertEqual(status, 200, body)
+        self.assertEqual(body["recordings"][0]["status"], "NEEDS_INPUTS")
+        folder = self.store / ("a" * 32)
+        folder.mkdir()
+        (folder / "protocol.json").write_text("[]")
+        status, body = self.request("/jobs")
+        self.assertEqual(status, 200, body)
+        self.assertEqual(body["jobs"][0]["state"], "NEEDS_INSPECTION")
+        self.assertEqual(self.request("/jobs/" + folder.name)[0], 400)
+
     def test_recording_audit_freeze_run_and_verified_restart_in_one_interface(self):
         with patch(
             "research.autolab.native_forecast.fit",

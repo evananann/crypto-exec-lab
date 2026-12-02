@@ -43,6 +43,8 @@ def inventory(root):
                 try:
                     folder = recording(root, path.name)
                     recipe = core.strict_json((folder / "recipe.json").read_bytes())
+                    if not isinstance(recipe, dict):
+                        raise ValueError("Recipe object required")
                     question = recipe.get("question")
                     if not isinstance(question, str) or not 1 <= len(question) <= 2000:
                         raise ValueError("Invalid question")
@@ -80,6 +82,8 @@ def campaign():
     expected = {p.name for p in CAMPAIGN.iterdir() if p.is_file() and p.name != "checksums.json"}
     if CAMPAIGN.is_symlink() or set(files) != expected:
         raise core.StudyError("BLOCKED_INTEGRITY", "Campaign publication inventory differs.")
+    if not isinstance(files, dict):
+        raise core.StudyError("BLOCKED_INTEGRITY", "Campaign inventory must be an object.")
     for name, digest in files.items():
         if (
             Path(name).name != name
@@ -121,7 +125,11 @@ def jobs(store):
             if protocol.is_symlink() or protocol.stat().st_size > core.MAX_BYTES:
                 raise ValueError("Invalid protocol")
             p = core.strict_json(protocol.read_bytes())
+            if not isinstance(p, dict):
+                raise ValueError("Protocol object required")
             inner = p.get("evaluation", p)
+            if not isinstance(inner, dict) or not isinstance(inner.get("config", inner), dict):
+                raise ValueError("Evaluation object required")
             question = inner.get("config", inner).get("question", "Retained study")
             if not isinstance(question, str):
                 question = "Retained study"

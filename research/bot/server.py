@@ -107,6 +107,8 @@ def handler(store, recordings_dir=None):
                     ):
                         raise ValueError("Invalid saved contract")
                     p = core.strict_json(path.read_bytes())
+                    if not isinstance(p, dict):
+                        raise ValueError("Protocol object required")
                     if p.get("product") in (decisions.PRODUCT, decisions.MARKET_PRODUCT):
                         decisions.validate(p)
                     elif p.get("workflow") == "market_evidence_bridge":
