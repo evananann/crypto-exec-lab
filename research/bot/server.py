@@ -81,6 +81,20 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path == "/execution":
+                from research.bot.execution import published
+
+                try:
+                    self.response(200, published())
+                except (core.StudyError, OSError, ValueError, KeyError, TypeError, ArithmeticError):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_INTEGRITY",
+                            message="Published execution observations did not reproduce.",
+                        ),
+                    )
+                return
             if self.path == "/evidence":
                 from research.bot.evidence import catalog
 

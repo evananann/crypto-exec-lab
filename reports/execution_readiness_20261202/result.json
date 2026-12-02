@@ -1,0 +1,337 @@
+{
+  "accounting_reconciled": true,
+  "accounting_scope": "Redacted fill cash flows reconcile to reported native balance changes. Public calculations do not independently authenticate original balance snapshots or private execution identities.",
+  "assumed_delay_sensitivity": [
+    {
+      "assumed_delay_ms": 0,
+      "cutoffs_after_observed_http_response": 0,
+      "evaluable_price_errors": 6,
+      "fee_mismatch_orders": 1,
+      "fill_state_disagreement_orders": 0,
+      "maximum_absolute_error_bps": "5.009338396269588986876770275",
+      "maximum_signed_adverse_error_bps": "0.1082672902862587155168680438",
+      "mean_signed_error_bps": "-0.8168451843305550452266503718",
+      "orders": [
+        {
+          "order_key": "attempt-1-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-1-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        },
+        {
+          "order_key": "attempt-2-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-2-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0.1082672902862587155168680438"
+        },
+        {
+          "order_key": "attempt-3-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-5.009338396269588986876770275"
+        },
+        {
+          "order_key": "attempt-3-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        }
+      ],
+      "prediction_status_counts": {
+        "PREDICTED_FULL": 6
+      },
+      "quantity_mismatch_orders": 0,
+      "submitted_orders": 6
+    },
+    {
+      "assumed_delay_ms": 25,
+      "cutoffs_after_observed_http_response": 0,
+      "evaluable_price_errors": 6,
+      "fee_mismatch_orders": 1,
+      "fill_state_disagreement_orders": 0,
+      "maximum_absolute_error_bps": "5.009338396269588986876770275",
+      "maximum_signed_adverse_error_bps": "0.1082672902862587155168680438",
+      "mean_signed_error_bps": "-0.8168451843305550452266503718",
+      "orders": [
+        {
+          "order_key": "attempt-1-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-1-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        },
+        {
+          "order_key": "attempt-2-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-2-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0.1082672902862587155168680438"
+        },
+        {
+          "order_key": "attempt-3-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-5.009338396269588986876770275"
+        },
+        {
+          "order_key": "attempt-3-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        }
+      ],
+      "prediction_status_counts": {
+        "PREDICTED_FULL": 6
+      },
+      "quantity_mismatch_orders": 0,
+      "submitted_orders": 6
+    },
+    {
+      "assumed_delay_ms": 50,
+      "cutoffs_after_observed_http_response": 0,
+      "evaluable_price_errors": 6,
+      "fee_mismatch_orders": 1,
+      "fill_state_disagreement_orders": 0,
+      "maximum_absolute_error_bps": "5.009338396269588986876770275",
+      "maximum_signed_adverse_error_bps": "0.1082672902862587155168680438",
+      "mean_signed_error_bps": "-0.8168451843305550452266503718",
+      "orders": [
+        {
+          "order_key": "attempt-1-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-1-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        },
+        {
+          "order_key": "attempt-2-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-2-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0.1082672902862587155168680438"
+        },
+        {
+          "order_key": "attempt-3-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-5.009338396269588986876770275"
+        },
+        {
+          "order_key": "attempt-3-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        }
+      ],
+      "prediction_status_counts": {
+        "PREDICTED_FULL": 6
+      },
+      "quantity_mismatch_orders": 0,
+      "submitted_orders": 6
+    },
+    {
+      "assumed_delay_ms": 100,
+      "cutoffs_after_observed_http_response": 0,
+      "evaluable_price_errors": 6,
+      "fee_mismatch_orders": 1,
+      "fill_state_disagreement_orders": 0,
+      "maximum_absolute_error_bps": "5.009338396269588986876770275",
+      "maximum_signed_adverse_error_bps": "0.1082672902862587155168680438",
+      "mean_signed_error_bps": "-0.8168451843305550452266503718",
+      "orders": [
+        {
+          "order_key": "attempt-1-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-1-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        },
+        {
+          "order_key": "attempt-2-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-2-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0.1082672902862587155168680438"
+        },
+        {
+          "order_key": "attempt-3-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-5.009338396269588986876770275"
+        },
+        {
+          "order_key": "attempt-3-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        }
+      ],
+      "prediction_status_counts": {
+        "PREDICTED_FULL": 6
+      },
+      "quantity_mismatch_orders": 0,
+      "submitted_orders": 6
+    },
+    {
+      "assumed_delay_ms": 250,
+      "cutoffs_after_observed_http_response": 0,
+      "evaluable_price_errors": 6,
+      "fee_mismatch_orders": 1,
+      "fill_state_disagreement_orders": 0,
+      "maximum_absolute_error_bps": "3.200989677968067421811574593",
+      "maximum_signed_adverse_error_bps": "0",
+      "mean_signed_error_bps": "-0.5386539366802302575278092597",
+      "orders": [
+        {
+          "order_key": "attempt-1-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-1-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        },
+        {
+          "order_key": "attempt-2-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-2-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0.03093394211331412335528096526"
+        },
+        {
+          "order_key": "attempt-3-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-3.200989677968067421811574593"
+        },
+        {
+          "order_key": "attempt-3-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        }
+      ],
+      "prediction_status_counts": {
+        "PREDICTED_FULL": 6
+      },
+      "quantity_mismatch_orders": 0,
+      "submitted_orders": 6
+    },
+    {
+      "assumed_delay_ms": 500,
+      "cutoffs_after_observed_http_response": 6,
+      "evaluable_price_errors": 6,
+      "fee_mismatch_orders": 1,
+      "fill_state_disagreement_orders": 0,
+      "maximum_absolute_error_bps": "3.200989677968067421811574593",
+      "maximum_signed_adverse_error_bps": "0",
+      "mean_signed_error_bps": "-0.5386539366802302575278092597",
+      "orders": [
+        {
+          "order_key": "attempt-1-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-1-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        },
+        {
+          "order_key": "attempt-2-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "0"
+        },
+        {
+          "order_key": "attempt-2-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0.03093394211331412335528096526"
+        },
+        {
+          "order_key": "attempt-3-buy",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-3.200989677968067421811574593"
+        },
+        {
+          "order_key": "attempt-3-sell",
+          "prediction_status": "PREDICTED_FULL",
+          "price_error_bps": "-0"
+        }
+      ],
+      "prediction_status_counts": {
+        "PREDICTED_FULL": 6
+      },
+      "quantity_mismatch_orders": 0,
+      "submitted_orders": 6
+    }
+  ],
+  "blockers": [
+    "Cash spot evidence does not validate BTC perpetual execution.",
+    "One short, already-inspected batch supplies no untouched temporal validation.",
+    "REST snapshots leave the book between observations unknown.",
+    "Local HTTP round trips do not identify one-way wire arrival or matching-engine time.",
+    "Successful fills alone cannot establish rejection, cancel-race, partial-fill or timeout probabilities."
+  ],
+  "completed_round_trips": 3,
+  "conclusion": "INSUFFICIENT_EXECUTION_VALIDATION",
+  "declared_attempt_count": 3,
+  "delay_identifiability_assessed": true,
+  "deployment_authorized": false,
+  "evidence_kind": "redacted_observed_demo",
+  "formal_conclusion_authorized": false,
+  "indistinguishable_price_comparison_delays_ms": [
+    0,
+    25,
+    50,
+    100
+  ],
+  "latency_calibrated": false,
+  "local_http_round_trip_ms": {
+    "maximum": 331.108703,
+    "minimum": 313.46426
+  },
+  "native_balance_changes": [
+    {
+      "BTC": "0E-8",
+      "USDT": "-0.010340309344"
+    },
+    {
+      "BTC": "0E-8",
+      "USDT": "-0.010562311344"
+    },
+    {
+      "BTC": "0E-8",
+      "USDT": "-0.010341112544"
+    }
+  ],
+  "observed_conditions": {
+    "full_fill_orders": 6,
+    "terminal_partial_orders": 0,
+    "terminal_unfilled_orders": 0
+  },
+  "observed_orders": 6,
+  "production_calibrated": false,
+  "quote_snapshots": 55,
+  "reference_delay_ms": 50,
+  "scope": "Post-hoc same-submitted-order sensitivity. Observed fills and submitted quantities stay fixed; these are not fills that would have occurred under alternative latency, not strategy P&L, empirical latency draws or calibrated tail probabilities. No delay is selected as optimal. Some hypothetical quote cutoffs occur after observed HTTP responses; these are retrospective comparisons, not pre-fill forecasts. Reanalysis adds zero independent observations."
+}

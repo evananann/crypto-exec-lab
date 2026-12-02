@@ -1,0 +1,23 @@
+{
+  "analysis": "Post-hoc descriptive diagnostics, not an unseen calibration study",
+  "assumed_delays_ms": [
+    0,
+    25,
+    50,
+    100,
+    250,
+    500
+  ],
+  "bundle_sha256": "2a75a2cf25f6bc7e96a9b8d2ad116f372bacabfe797356ea99f416f3f9f97162",
+  "deployment_authorized": false,
+  "implementation_sha256": "83a7e0f8a9b36f1d39832c9af6144e5f70c2dff183bec95f0f55ad4a40b0b6b2",
+  "methods": {
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/execution.py": "83a7e0f8a9b36f1d39832c9af6144e5f70c2dff183bec95f0f55ad4a40b0b6b2",
+    "research/decision_study/okx_demo.py": "2852c67dc31f680d8675091833b2ce6c6a02de371421d2936d7755f9188edfa1",
+    "research/decision_study/okx_demo_trial.py": "f0994b7fff48e6d3dc3e38dbef4f80d84d5c9a0d86e06d9e759919583ac7c464",
+    "research/decision_study/okx_spot_audit.py": "d09bd354fe82de0f83eb108cb98178b97b79f94a108e17230c7f46cd4d31368e",
+    "research/decision_study/spot_validation.py": "7000570d42a3fb6f83bb1593ae56ecf664f71f9b558aa790ef858a49ad1af548"
+  },
+  "schema_version": 1
+}

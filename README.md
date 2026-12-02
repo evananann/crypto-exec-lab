@@ -60,6 +60,11 @@ for the candidate, 0.999 for local and 0.983 for zero. Both adjusted intervals
 include zero. The December 3–4 sessions remain pending; no completed multi-day
 result or autonomous collection service is claimed.
 
+The [execution-validation diagnostic](reports/execution_readiness_20261202/README.md)
+now reproduces redacted actual demo fills and native accounting, and shows why
+the sparse quote tape cannot identify a 50 ms arrival delay. It does not validate
+perpetual or production execution.
+
 ## Final findings
 
 | Evidence | Actual finding | Decision limit |
