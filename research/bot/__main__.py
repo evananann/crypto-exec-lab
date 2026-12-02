@@ -44,6 +44,11 @@ def main():
     cli.add_argument("--host", choices=("127.0.0.1", "localhost"), default="127.0.0.1")
     cli.add_argument("--port", type=int, default=3000)
     cli.add_argument("--store", type=Path, default=Path("data/raw/research-bot"))
+    cli.add_argument(
+        "--recordings-dir",
+        type=Path,
+        help="Explicit local inbox containing recording folders with spool/, metadata/, recipe.json",
+    )
     for action in ("market-prepare", "market-study"):
         cli = sub.add_parser(action)
         cli.add_argument("--config", type=Path, required=True)
@@ -78,7 +83,7 @@ def main():
     if args.action == "serve":
         from research.bot.server import serve
 
-        serve(args.host, args.port, args.store)
+        serve(args.host, args.port, args.store, args.recordings_dir)
         return 0
     if args.action == "recording-reproduce":
         from research.bot.recording_note import reproduce

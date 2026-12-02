@@ -1,0 +1,77 @@
+# Research bot delivery roadmap
+
+The finish line is a reproducible decision system for supported economic questions:
+**hypothesis → frozen experiment → audited evidence → benchmark comparison →
+uncertainty → conclusion and next action**. A research verdict never authorizes orders.
+
+## Delivery gates
+
+| Stage | Completion criterion | Current state and next action |
+|---|---|---|
+| 1. Close one complete campaign | Every declared session has a final disposition; publish the combined decision without replacing failures or extending the campaign for a favorable outcome. | December 2 completed; December 3–4 remain pending in the published snapshot. A suitable acquisition host is unavailable. Missing sessions must remain missing if their dates pass. |
+| 2. One interface | Select evidence, audit a recording, review its frozen recipe, execute, read the verdict and verify a saved result after restart without editing Python. | Implemented in the local workbench. Original recordings use an explicitly configured inbox. Collection and campaign enrollment remain separate operations. |
+| 3. Small hypothesis library | Each supported template defines inputs, controls, units, assumptions and decision rules. | Forecast information and quoted taker-cost templates are available. Maker defense is a future template; it needs cancel latency, adverse-fill and missed-opportunity evidence before an economic savings claim. |
+| 4. Validate execution | Reconcile matching orders, acknowledgments, fills, fees and inventory; quantify unexplained differences and held-out simulation error. | Retained demo accounting evidence is available through the evidence panel. Full execution calibration and validation bounds remain unestablished; do not infer them from forecast replay. |
+| 5. Unattended lifecycle | One approved finite campaign runs on a verified host, preserves source data, handles restart recovery and stops at its endpoint. | Blocked on a suitable host. The observed GitHub runner could not retrieve required official Binance metadata. The local workbench is not an installed scheduler. |
+| 6. Controlled improvement | Record all challengers, use development data for diagnosis, freeze bounded tests and evaluate untouched data before advancement. | Freeze and benchmark gates exist. Automated challenger proposals and a complete selection registry are not implemented. No automatic model tuning or deployment is enabled. |
+| 7. Portfolio demonstration | A reviewer can reproduce a source-backed result, inspect a readable decision and explain its limits. | Source archive, numeric replay, campaign report and guided local workbench are available. See the walkthrough below. A profitable strategy is not claimed. |
+
+The next software extension should be driven by an actual research or execution
+validation gap. Completing the interface does not complete the pending campaign,
+qualify a host or create new independent observations.
+
+## Walkthrough: a real dataset and an explicit decision
+
+1. Download `qualification.tar.gz` from the
+   [December 2 public source release](https://github.com/evananann/crypto-exec-lab/releases/tag/qualification-cloud-forecast-replication-20261202).
+2. Restore and verify the exact published experiment. Use a fresh output directory:
+
+   ```bash
+   uv sync --frozen
+   uv run --frozen python -m research.bot.replication_replay \
+     --archive /path/to/qualification.tar.gz \
+     --out data/raw/workbench-recordings/december-2
+   ```
+
+3. Start the local interface with that parent folder as its explicit inbox:
+
+   ```bash
+   uv run --frozen python -m research.bot serve \
+     --recordings-dir data/raw/workbench-recordings
+   ```
+
+4. Open `http://127.0.0.1:3000`. Read the dated campaign snapshot. Under evidence
+   source, choose **Local sealed recording + fixed recipe**, then `december-2`.
+   Prepare the protocol: the complete recording is audited, original faults are
+   retained and the supplied timing recipe is frozen before fitting.
+5. Review the contract, then run it. Inspect both local and zero controls and the
+   saved report. The workbench's standalone exploratory comparison declares two
+   benchmark comparisons. The published campaign replay above retains its original
+   six-comparison family across three planned sessions; these are distinct protocols.
+6. Reload the page or restart the same server/store. Use **Saved studies** to review
+   a prepared contract or **Verify and reopen result**. Verification checks source,
+   method and saved-report bindings. A changed input or partial run prevents reuse.
+
+The published first-session MAE is 1.009088 bps for the candidate, 0.999015 for
+local and 0.982956 for predicting zero. Both adjusted campaign intervals include
+zero. The observed benchmark hurdle fails; a population-level detriment is not
+established. The complete three-session conclusion is still unavailable.
+
+Running the workbench on these same observations is retrospective and adds no
+independent sessions. It cannot fill a missing frozen campaign slot. Replaying
+an archived result also does not establish execution profit, capacity or fill
+calibration.
+
+## Local recording contract
+
+The `--recordings-dir` parent contains direct child directories such as
+`session-01/`, each with original `spool/`, bracketing `metadata/` and a
+`recipe.json` using the schema in
+[recording-recipe.json](../research/bot/examples/recording-recipe.json).
+No directory path can be supplied through the browser. Symlink recordings,
+missing originals and invalid recipes are rejected; the audit is retained under
+the request's private run directory. Listing a recording is not qualification.
+
+The web server remains loopback-only. It submits no orders, reads no private
+exchange credentials and starts no capture service. Stop it with Ctrl+C; preserve
+the run store and original recordings for checked recovery.

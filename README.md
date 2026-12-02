@@ -32,6 +32,8 @@ uv run --frozen python -m research.bot serve
 ```
 
 Open `http://127.0.0.1:3000` on the same computer. [Setup, schemas and CLI examples](docs/RESEARCH_BOT.md).
+The interface includes a dated campaign panel, guided recording audit/freeze/run,
+and saved-study verification after restart. [Roadmap and real-data walkthrough](docs/RESEARCH_BOT_ROADMAP.md).
 The separate market workflow can now train a fixed paired forecast comparison from
 sealed recordings, or regenerate all historical prediction ledgers from the packaged
 public-quote checkpoint:
