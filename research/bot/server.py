@@ -7,7 +7,7 @@ import re
 from threading import Lock
 from uuid import uuid4
 
-from research.bot import core, decisions
+from research.bot import core, decisions, challengers
 
 MAX_JOBS = 100
 
@@ -123,7 +123,9 @@ def handler(store, recordings_dir=None):
                     p = core.strict_json(path.read_bytes())
                     if not isinstance(p, dict):
                         raise ValueError("Protocol object required")
-                    if p.get("product") in (decisions.PRODUCT, decisions.MARKET_PRODUCT):
+                    if p.get("product") == challengers.PRODUCT:
+                        challengers.validate(p)
+                    elif p.get("product") in (decisions.PRODUCT, decisions.MARKET_PRODUCT):
                         decisions.validate(p)
                     elif p.get("workflow") == "market_evidence_bridge":
                         from research.bot import market
@@ -146,6 +148,15 @@ def handler(store, recordings_dir=None):
                     200,
                     Path(__file__).with_name("ui.html").read_bytes(),
                     "text/html; charset=utf-8",
+                )
+                return
+            if self.path == "/examples/challengers_synthetic.json":
+                self.send(
+                    200,
+                    Path(__file__)
+                    .with_name("examples")
+                    .joinpath("challengers_synthetic.json")
+                    .read_bytes(),
                 )
                 return
             match = re.fullmatch(
@@ -177,7 +188,7 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
-            if self.path not in ("/prepare", "/market/prepare", "/run"):
+            if self.path not in ("/prepare", "/market/prepare", "/challengers/prepare", "/run"):
                 self.response(404, {"error": "Unsupported endpoint."})
                 return
             if (
@@ -202,7 +213,21 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
-                    if self.path == "/market/prepare":
+                    if self.path == "/challengers/prepare":
+                        if set(value) != {"bundle"}:
+                            raise core.StudyError(
+                                "INVALID_REQUEST", "Supply one complete challenger bundle."
+                            )
+                        if sum(p.is_dir() for p in store.iterdir()) >= MAX_JOBS:
+                            raise core.StudyError(
+                                "STORAGE_LIMIT", "Preserve existing runs and use a new store."
+                            )
+                        job_id = uuid4().hex
+                        root = store / job_id
+                        root.mkdir(mode=0o700)
+                        p = challengers.prepare(value["bundle"], root)
+                        self.response(200, dict(job_id=job_id, protocol=p))
+                    elif self.path == "/market/prepare":
                         from research.bot import workbench
 
                         if set(value) != {"recording_id"} or not isinstance(
@@ -307,10 +332,16 @@ def handler(store, recordings_dir=None):
                                     "INCOMPLETE_RUN",
                                     "A prior incomplete run is retained; inspect it and prepare a new request.",
                                 )
+                            p = core.strict_json((root / "protocol.json").read_bytes())
+                            engine = (
+                                challengers
+                                if isinstance(p, dict) and p.get("product") == challengers.PRODUCT
+                                else decisions
+                            )
                             result = (
-                                decisions.verify(out)
+                                engine.verify(out)
                                 if reused
-                                else decisions.run(root / "protocol.json", out)
+                                else engine.run(root / "protocol.json", out)
                             )
                         finally:
                             lock.unlink()

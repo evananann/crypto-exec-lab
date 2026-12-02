@@ -356,3 +356,17 @@ The fixed delay grid is a post-hoc diagnostic, not observed alternate-delay fill
 a fitted latency model or an optimal parameter recommendation. Quotes selected
 after observed HTTP responses are explicitly counted. Missing quotes remain
 unavailable, and broken cash/quantity identities block aggregate analysis.
+
+## Frozen challenger sets
+
+The workbench can prepare and run one declared set of 1–10 forecast candidates,
+with shared targets/baseline and a correction family spanning every candidate
+and both controls. Upload a complete bundle or load the labeled synthetic example.
+The bundle's own question and settings define the test; the single-study form
+does not override them. Saved-study verification supports these sets after restart.
+
+The [challenger guide](CHALLENGER_STUDIES.md) describes the CLI and schema.
+A [retrospective four-model demonstration](../reports/challenger_comparison_20261202/README.md)
+retains the original full calendar, excluded rows and descriptive-only scope.
+No model is ranked or deployed, and repeated unplanned studies remain outside
+this declared comparison family's correction.

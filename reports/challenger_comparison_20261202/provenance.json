@@ -1,0 +1,27 @@
+{
+  "challenger_implementation_sha256": "1f21c01f44ad901c02b546a55a78b978719a3dcc0ca433f4131762aaf2fe0493",
+  "models_fitted": false,
+  "native_method_bindings": {
+    "research/autolab/native_forecast.py": "ca371090d45ec045d8b4b307c41c7b536fa6a82494e897819fc5970d4a3db685",
+    "research/autolab/native_grid.py": "acdb1aac4834d748716e1f3e67010284026dd4540e94ddb12acb6e97cfe2d265",
+    "research/autolab/qualification.py": "8548a6b030278623faf880a35f8c58b6d3b294279a60c929eacd0e8349217a47",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/market.py": "4a2f9ad3fec69158ac1c1480e05c09e587f969752ccb5e9d63601e7a6fce8242",
+    "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e",
+    "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
+    "research/roadmap/empirical_pipeline.py": "00de5fa27129bbe65d23d63a8df2dd67f7621cf61b3f048426d29ea9d5586f87",
+    "research/roadmap/feed_activity.py": "c0b323369ded11496c33a2503babd2dd83f16a59eb9a02ef3343f944d562c33c",
+    "research/roadmap/public_instruments.py": "0edbb84279d511ac41c761b9e87fa5eee89aca7c131d169b9d1906d344e5a9cd"
+  },
+  "native_source_sha256": {
+    "binance.npz": "ff2b436d3c342a3d9dc46e857ff211c5865bb78b6554dd85b29cec3dc82d7adf",
+    "design": "d3dc87254c1b99147de5b63991af6f64ac30d49291e3d6f7868632435b4dcc79",
+    "okx.npz": "aa8a22504487205b75788e055fd71fe10771807507ebb9149a6422f31d6f6c1c",
+    "published/checksums.json": "54b055cf38f533e338d5063b8ec049aba26aa25deb4c9b8d9993e20340df7266",
+    "published/features.npz": "4d4355a956b85adc02e0ce8d65cf24dc8d99de4c3763d9aa533ea4ad101cf80b",
+    "published/result.json": "45a007e2cfd7956be485d215f461f8f2dbd2d26376ddcd5adf277dd572b3886b",
+    "sampling.json": "789611e3bb4d96b3e0447f0ef0736517c2afb56f79d38ef6ef7c4cc2f946a052"
+  },
+  "new_market_observations": 0,
+  "scope": "Retrospective reuse of the packaged 2023-09-01 checkpoint, original frozen models and complete original evaluation calendar. Native-clock alignment is assumed; no independent receive-time validation or original large-archive replay."
+}
