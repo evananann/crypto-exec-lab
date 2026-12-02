@@ -305,3 +305,32 @@ archive and every original member before extraction, reruns recording audits,
 refits only the declared training window and requires exact equality of metrics,
 benchmark decisions, intervals and coverage. Relocated replay is retrospective;
 it never counts toward the pending December 3–4 slots.
+
+## Guided workbench
+
+The local interface now shows the verified, dated campaign publication and saved
+request history. It distinguishes incomplete campaign evidence from a completed
+first-session benchmark decision. The snapshot is not live collection status.
+
+To prepare original recordings in the same interface:
+
+```bash
+uv run --frozen python -m research.bot serve \
+  --recordings-dir /path/to/local-recording-parent
+```
+
+Each direct child recording directory needs `spool/`, `metadata/` and `recipe.json`.
+Choose **Local sealed recording + fixed recipe**, select the recording, prepare,
+review the frozen contract and run. Preparation audits sources without fitting.
+The recording recipe supplies the question and timing/settings; the ordinary CSV
+form fields are not substituted for it. Invalid recordings retain diagnostic
+witnesses and never reach training. This standalone comparison uses a two-control
+family; it is separate from the frozen daily campaign's six-comparison family.
+
+**Saved studies** reads the retained disk store. Prepared contracts can be reviewed
+before running. Completed reports must pass source/method/inventory verification
+before reopening; incomplete runs are retained for inspection. The browser accepts
+recording IDs from the configured inbox, never arbitrary server paths.
+
+See the [delivery roadmap and real-data walkthrough](RESEARCH_BOT_ROADMAP.md) for
+the remaining research, execution-validation and hosting gates.

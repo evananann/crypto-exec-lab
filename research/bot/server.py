@@ -12,11 +12,14 @@ from research.bot import core, decisions
 MAX_JOBS = 100
 
 
-def handler(store):
+def handler(store, recordings_dir=None):
     store = Path(store)
     if store.is_symlink():
         raise ValueError("use a private regular run directory")
     store.mkdir(parents=True, exist_ok=True, mode=0o700)
+    inbox = Path(recordings_dir) if recordings_dir is not None else store / "recordings"
+    if inbox.is_symlink():
+        raise ValueError("use a regular recording inbox")
     gate = Lock()
 
     class Handler(BaseHTTPRequestHandler):
@@ -36,8 +39,11 @@ def handler(store):
                 "Content-Security-Policy",
                 "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
             )
-            self.end_headers()
-            self.wfile.write(body)
+            try:
+                self.end_headers()
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # A closed browser does not invalidate or restart a retained request.
 
         def response(self, status, value):
             self.send(status, core.encoded(value))
@@ -54,6 +60,27 @@ def handler(store):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path in ("/campaign", "/recordings", "/jobs"):
+                from research.bot import workbench
+
+                try:
+                    value = (
+                        workbench.campaign()
+                        if self.path == "/campaign"
+                        else workbench.inventory(inbox)
+                        if self.path == "/recordings"
+                        else workbench.jobs(store)
+                    )
+                    self.response(200, value)
+                except (core.StudyError, OSError, ValueError, KeyError, TypeError):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_INTEGRITY",
+                            message="Workbench evidence did not verify; original inputs were preserved.",
+                        ),
+                    )
+                return
             if self.path == "/evidence":
                 from research.bot.evidence import catalog
 
@@ -66,6 +93,36 @@ def handler(store):
                             "conclusion": "BLOCKED_INTEGRITY",
                             "message": "Existing evidence did not verify.",
                         },
+                    )
+                return
+            job_match = re.fullmatch(r"/jobs/([0-9a-f]{32})", self.path)
+            if job_match:
+                try:
+                    root = store / job_match[1]
+                    path = root / "protocol.json"
+                    if (
+                        root.is_symlink()
+                        or path.is_symlink()
+                        or path.stat().st_size > core.MAX_BYTES
+                    ):
+                        raise ValueError("Invalid saved contract")
+                    p = core.strict_json(path.read_bytes())
+                    if p.get("product") in (decisions.PRODUCT, decisions.MARKET_PRODUCT):
+                        decisions.validate(p)
+                    elif p.get("workflow") == "market_evidence_bridge":
+                        from research.bot import market
+
+                        market.validate(p)
+                    else:
+                        core.validate_protocol(p)
+                    self.response(200, dict(job_id=job_match[1], protocol=p))
+                except (core.StudyError, OSError, ValueError, KeyError, TypeError):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_INTEGRITY",
+                            message="Saved contract or original source did not verify.",
+                        ),
                     )
                 return
             if self.path == "/":
@@ -104,7 +161,7 @@ def handler(store):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
-            if self.path not in ("/prepare", "/run"):
+            if self.path not in ("/prepare", "/market/prepare", "/run"):
                 self.response(404, {"error": "Unsupported endpoint."})
                 return
             if (
@@ -129,7 +186,27 @@ def handler(store):
                     )
                     return
                 try:
-                    if self.path == "/prepare":
+                    if self.path == "/market/prepare":
+                        from research.bot import workbench
+
+                        if set(value) != {"recording_id"} or not isinstance(
+                            value["recording_id"], str
+                        ):
+                            raise core.StudyError(
+                                "INVALID_REQUEST",
+                                "Choose one recording ID from the configured inbox.",
+                            )
+                        workbench.recording(inbox, value["recording_id"])
+                        if sum(p.is_dir() for p in store.iterdir()) >= MAX_JOBS:
+                            raise core.StudyError(
+                                "STORAGE_LIMIT", "Preserve existing runs and use a new store."
+                            )
+                        job_id = uuid4().hex
+                        root = store / job_id
+                        root.mkdir(mode=0o700)
+                        result = workbench.prepare(inbox, value["recording_id"], root)
+                        self.response(200, dict(job_id=job_id, **result))
+                    elif self.path == "/prepare":
                         if set(value) - {"inference"} != {
                             "question",
                             "family",
@@ -247,14 +324,14 @@ def handler(store):
     return Handler
 
 
-def serve(host, port, store):
+def serve(host, port, store, recordings_dir=None):
     if (
         host not in ("127.0.0.1", "localhost")
         or not 1024 <= port <= 65535
         or port in (8000, 8001, 8080, 8081, 8082, 8083, 8085, 9222, 31460, 50002)
     ):
         raise ValueError("Choose a nonreserved loopback port, e.g. 3000.")
-    server = ThreadingHTTPServer((host, port), handler(store))
+    server = ThreadingHTTPServer((host, port), handler(store, recordings_dir))
     print(f"Research bot: http://{host}:{port} — local process; stop with Ctrl+C.", flush=True)
     try:
         server.serve_forever()

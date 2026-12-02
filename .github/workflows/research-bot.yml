@@ -3,9 +3,9 @@ name: research-bot
 on:
   push:
     branches: [main]
-    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'tests/test_market_bridge.py', 'tests/test_recording_diagnostics.py', 'tests/test_supervised_recording_note.py', 'tests/test_pilot_archive.py', 'tests/test_benchmark_decisions.py', 'tests/test_bot_replication.py', 'reports/supervised_forecast_20261201/**', 'docs/RESEARCH_BOT.md', '.github/workflows/research-bot.yml']
+    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'tests/test_market_bridge.py', 'tests/test_recording_diagnostics.py', 'tests/test_supervised_recording_note.py', 'tests/test_pilot_archive.py', 'tests/test_benchmark_decisions.py', 'tests/test_bot_replication.py', 'tests/test_guided_workbench.py', 'reports/supervised_forecast_20261201/**', 'docs/RESEARCH_BOT.md', 'docs/RESEARCH_BOT_ROADMAP.md', '.github/workflows/research-bot.yml']
   pull_request:
-    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'tests/test_market_bridge.py', 'tests/test_recording_diagnostics.py', 'tests/test_supervised_recording_note.py', 'tests/test_pilot_archive.py', 'tests/test_benchmark_decisions.py', 'tests/test_bot_replication.py', 'reports/supervised_forecast_20261201/**', 'docs/RESEARCH_BOT.md', '.github/workflows/research-bot.yml']
+    paths: ['research/bot/**', 'tests/test_research_bot.py', 'tests/test_bot_uncertainty.py', 'tests/test_market_bridge.py', 'tests/test_recording_diagnostics.py', 'tests/test_supervised_recording_note.py', 'tests/test_pilot_archive.py', 'tests/test_benchmark_decisions.py', 'tests/test_bot_replication.py', 'tests/test_guided_workbench.py', 'reports/supervised_forecast_20261201/**', 'docs/RESEARCH_BOT.md', 'docs/RESEARCH_BOT_ROADMAP.md', '.github/workflows/research-bot.yml']
 
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
           python -m pip install uv==0.12.23
           uv sync --frozen --extra dev
       - name: Research contracts and recovery tests
-        run: uv run --frozen --extra dev python -m unittest tests.test_research_bot tests.test_bot_uncertainty tests.test_market_bridge tests.test_recording_diagnostics tests.test_supervised_recording_note tests.test_pilot_archive tests.test_benchmark_decisions tests.test_bot_replication -v
+        run: uv run --frozen --extra dev python -m unittest tests.test_research_bot tests.test_bot_uncertainty tests.test_market_bridge tests.test_recording_diagnostics tests.test_supervised_recording_note tests.test_pilot_archive tests.test_benchmark_decisions tests.test_bot_replication tests.test_guided_workbench -v
       - name: Check official public source capability without collecting outcomes
         run: uv run --frozen python -m research.bot.source_probe --out data/raw/bot-ci-source/probe.json
       - name: Produce both published-evidence reports and a synthetic example
