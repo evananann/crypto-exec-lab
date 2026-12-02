@@ -51,6 +51,13 @@ MAE over the local model, but both lose to the zero-return control. The decision
 **DO NOT DEPLOY**. The small exploratory result is separate from V1 and is archived
 with its source tape, fixed timing recipe and reproduction command.
 
+The next [prospective daily replication](reports/forecast_replication_20261202/report.md)
+uses the unchanged recipe and automatic dual-control decisions. Its first session
+has complete 130-point coverage but fails both observed MAE benchmarks: 1.009 bps
+for the candidate, 0.999 for local and 0.983 for zero. Both adjusted intervals
+include zero. The December 3–4 sessions remain pending; no completed multi-day
+result or autonomous collection service is claimed.
+
 ## Final findings
 
 | Evidence | Actual finding | Decision limit |

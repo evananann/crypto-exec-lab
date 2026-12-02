@@ -72,6 +72,21 @@ class BenchmarkDecisionTests(unittest.TestCase):
         core.save(path, p)
         return decisions.run(path, self.root / "run")
 
+    def test_original_capture_format_is_gated_after_training_and_ledger_audit(self):
+        from tests.test_capture_qualification import fixture
+        from tests.test_market_bridge import config
+
+        fixture(self.root, seconds=800)
+        p = decisions.prepare_market(config(self.root), family_size=6)
+        path = self.root / "market-protocol.json"
+        core.save(path, p)
+        result = decisions.run(path, self.root / "market-run")
+        self.assertTrue(result["models_fitted"], result)
+        self.assertEqual(result["conclusion"], "OBSERVED_BENCHMARK_FAILURE")
+        self.assertEqual(result["evaluation_conclusion"], "NUMERICALLY_EQUAL")
+        self.assertEqual(set(result["benchmark_decision"]["benchmarks"]), {"baseline", "zero"})
+        self.assertEqual(decisions.verify(self.root / "market-run"), result)
+
     def test_local_win_with_zero_failure_is_never_a_positive_verdict(self):
         result = self.execute(self.contract("weak_baseline"))
         self.assertEqual(result["conclusion"], "OBSERVED_BENCHMARK_FAILURE")
