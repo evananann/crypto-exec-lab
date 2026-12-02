@@ -296,3 +296,12 @@ A connected host must run it on each planned date. CI publishes an outcome-free
 official-source metadata capability receipt; a successful receipt alone does not
 qualify WebSockets, host continuity or market evidence. Unreachable sources are
 reported as an operational state, not disguised as passing research evidence.
+
+The [first December 2 session report](../reports/forecast_replication_20261202/report.md)
+is preserved with its source archive and a verified reproduction receipt. Replay
+that exact published asset with `python -m research.bot.replication_replay --archive
+/path/to/qualification.tar.gz --out fresh/output`. This command checks the pinned
+archive and every original member before extraction, reruns recording audits,
+refits only the declared training window and requires exact equality of metrics,
+benchmark decisions, intervals and coverage. Relocated replay is retrospective;
+it never counts toward the pending December 3–4 slots.

@@ -18,6 +18,20 @@ class ReplicationTests(unittest.TestCase):
         self.recipe = Path(replication.__file__).parent / "examples/recording-recipe.json"
         self.plan = replication.freeze(self.recipe, self.days, self.plan_path)
 
+    def test_replay_rejects_changed_archive_before_decompression_or_output(self):
+        from research.bot import replication_replay
+
+        archive = self.root / "changed.tar.gz"
+        archive.write_bytes(b"not the published archive")
+        with patch.object(
+            replication_replay,
+            "checked_archive",
+            side_effect=AssertionError("parsed unverified data"),
+        ):
+            with self.assertRaises(ValueError):
+                replication_replay.reproduce(archive, self.root / "replay")
+        self.assertFalse((self.root / "replay").exists())
+
     def test_plan_binds_unchanged_recipe_and_six_comparisons(self):
         self.assertEqual(replication.load(self.plan_path), self.plan)
         self.assertEqual(self.plan["policy"]["family_size"], 6)
