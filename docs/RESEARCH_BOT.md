@@ -334,3 +334,25 @@ recording IDs from the configured inbox, never arbitrary server paths.
 
 See the [delivery roadmap and real-data walkthrough](RESEARCH_BOT_ROADMAP.md) for
 the remaining research, execution-validation and hosting gates.
+
+## Execution-validation evidence
+
+The **Check execution validation** button recomputes the public redacted demo
+observations, verifies the published reference and shows delay-assumption
+sensitivity. It performs no broker I/O. Accounting reconciliation is separate
+from model validation: the retained cash-spot batch cannot establish perpetual
+execution quality, one-way latency or failure probabilities.
+
+Reproduce the diagnostics offline with:
+
+```bash
+uv run --frozen python -m research.bot.execution run \
+  --bundle reports/execution_readiness_20261202/observations.json \
+  --out data/raw/execution-readiness-replay
+```
+
+Read the [execution decision and next evidence gate](../reports/execution_readiness_20261202/README.md).
+The fixed delay grid is a post-hoc diagnostic, not observed alternate-delay fills,
+a fitted latency model or an optimal parameter recommendation. Quotes selected
+after observed HTTP responses are explicitly counted. Missing quotes remain
+unavailable, and broken cash/quantity identities block aggregate analysis.
