@@ -22,6 +22,9 @@ Missing inputs, unsupported questions and integrity failures produce explicit
 states. Reports include calculations, source hashes and interpretation limits.
 Supplied forecast ledgers can also produce a prespecified exploratory paired
 clock-block interval; missing data or too few blocks keep inference inconclusive.
+New forecast decisions must clear both the local baseline and predicting zero,
+with adjusted intervals when requested. A finite daily replication runner retains
+every declared date, including failures, and produces a combined research verdict.
 
 ```bash
 uv sync --frozen

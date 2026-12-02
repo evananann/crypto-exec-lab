@@ -7,7 +7,7 @@ import re
 from threading import Lock
 from uuid import uuid4
 
-from research.bot import core
+from research.bot import core, decisions
 
 MAX_JOBS = 100
 
@@ -173,7 +173,7 @@ def handler(store):
                             meta = root / "metadata.json"
                             data.write_text(value["csv"])
                             core.save(meta, value["metadata"])
-                        p = core.prepare(
+                        p = decisions.prepare(
                             value["question"],
                             value["family"],
                             value["source"],
@@ -215,9 +215,9 @@ def handler(store):
                                     "A prior incomplete run is retained; inspect it and prepare a new request.",
                                 )
                             result = (
-                                core.verify_completed(out)
+                                decisions.verify(out)
                                 if reused
-                                else core.run(root / "protocol.json", out)
+                                else decisions.run(root / "protocol.json", out)
                             )
                         finally:
                             lock.unlink()

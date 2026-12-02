@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from research.bot import core
+from research.bot import core, decisions
 
 
 def main():
@@ -127,7 +127,7 @@ def main():
             print("BLOCKED_INTEGRITY: Existing evidence could not be verified.")
             return 2
     if args.action == "market-verify":
-        from research.bot.market import verify
+        from research.bot.decisions import verify
 
         try:
             result = verify(args.path)
@@ -137,13 +137,11 @@ def main():
             print("BLOCKED_INTEGRITY: Saved market workflow did not verify.")
             return 2
     if args.action.startswith("market-"):
-        from research.bot import market
-
         if args.out.exists():
             parser.error("choose a fresh output directory; prior runs are preserved")
         try:
             if args.action == "market-run":
-                result = market.run(args.protocol, args.out)
+                result = decisions.run(args.protocol, args.out)
             else:
                 config = (
                     dict(
@@ -152,13 +150,13 @@ def main():
                     if args.action == "market-example"
                     else core.strict_json(args.config.read_bytes())
                 )
-                protocol = market.prepare(config)
+                protocol = decisions.prepare_market(config)
                 args.out.mkdir(parents=True, exist_ok=False)
                 core.save(args.out / "protocol.json", protocol)
                 if args.action == "market-prepare":
                     print("Market protocol frozen:", args.out / "protocol.json")
                     return 0
-                result = market.run(args.out / "protocol.json", args.out / "run")
+                result = decisions.run(args.out / "protocol.json", args.out / "run")
             print(result["conclusion"])
             print(result["answer"])
             print("Output:", args.out)
@@ -173,7 +171,7 @@ def main():
         parser.error("choose a fresh output directory; prior runs are preserved")
     try:
         if args.action == "run":
-            result = core.run(args.protocol, args.out)
+            result = decisions.run(args.protocol, args.out)
         else:
             family = core.identify(args.question, args.family)
             values = {"horizon_ms": args.horizon_ms}
@@ -203,7 +201,7 @@ def main():
                     minimum_effect=args.minimum_effect,
                 )
             )
-            p = core.prepare(
+            p = decisions.prepare(
                 args.question, args.family, args.source, values, args.data, args.metadata, inference
             )
             args.out.mkdir(parents=True, exist_ok=False)
@@ -212,7 +210,7 @@ def main():
                 print("Protocol frozen:", args.out / "protocol.json")
                 print("Data state:", p["data_state"])
                 return 0
-            result = core.run(args.out / "protocol.json", args.out / "run")
+            result = decisions.run(args.out / "protocol.json", args.out / "run")
     except core.StudyError as error:
         if args.out.exists():
             print(error.code + ": " + str(error))
