@@ -1,0 +1,19 @@
+{
+  "receipt": {
+    "models_fitted": false,
+    "outcomes_computed": 0,
+    "scope": "Connectivity only; no WebSocket, data-quality, host-uptime or scientific qualification guarantee.",
+    "sources": {
+      "binance": {
+        "available": false,
+        "reason": "OFFICIAL_PUBLIC_METADATA_UNAVAILABLE"
+      },
+      "okx": {
+        "available": true
+      }
+    },
+    "status": "SOURCE_HOST_NOT_READY"
+  },
+  "run_url": "https://github.com/evananann/crypto-exec-lab/actions/runs/46859005603",
+  "source": "Exact JSON receipt from the public completed Actions log; not a downloaded artifact."
+}

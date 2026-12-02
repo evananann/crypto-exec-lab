@@ -1,0 +1,56 @@
+{
+  "answer": "Advance only to further research if every declared day clears both benchmark hurdles and adjusted intervals. A missing or failed day prevents a complete replication claim. Forecast accuracy does not establish tradable value.",
+  "completed_sessions": 1,
+  "conclusion": "INCONCLUSIVE_INCOMPLETE_REPLICATION",
+  "deployment_authorized": false,
+  "expected_sessions": 3,
+  "formal_conclusion_authorized": false,
+  "plan_sha256": "2388af1b8cd86ec0ba5a056064ad60232baabe0e58305516eab2fcb4201a24db",
+  "policy": {
+    "benchmarks": [
+      "baseline",
+      "zero"
+    ],
+    "deployment_authorized": false,
+    "family_size": 6,
+    "familywise_confidence": 0.95,
+    "formal_conclusion_authorized": false,
+    "interval_method": "Paired fixed-clock blocks, shared resampling indices, Bonferroni two-sided percentile intervals",
+    "minimum_effect": 0,
+    "policy_sha256": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",
+    "positive_verdict": "FURTHER_RESEARCH_ONLY",
+    "scope": "Exploratory benchmark screening; no deployment, independent preregistration, power or population guarantee.",
+    "version": 1
+  },
+  "scope": "Exploratory fixed-recipe daily replication. Local timestamps and hashes do not prove independent preregistration or unseen data. No pooling across days; all declared slots retained.",
+  "slots": [
+    {
+      "attempts": 1,
+      "benchmarks": {
+        "baseline": {
+          "loss_reduction": -0.010073315066066957,
+          "observed_clear": false
+        },
+        "zero": {
+          "loss_reduction": -0.02613163910546943,
+          "observed_clear": false
+        }
+      },
+      "conclusion": "OBSERVED_BENCHMARK_FAILURE",
+      "day": "2026-12-02",
+      "ended_at": "2026-12-02T10:19:51.693433+00:00",
+      "plan_sha256": "2388af1b8cd86ec0ba5a056064ad60232baabe0e58305516eab2fcb4201a24db",
+      "result_sha256": "5db3a8252d6c34c311956de5cdd2cbe14e4b9e42ed39d229913534e8ad685d9c",
+      "started_at": "2026-12-02T10:13:30.821004+00:00",
+      "status": "COMPLETED"
+    },
+    {
+      "day": "2026-12-03",
+      "status": "PENDING"
+    },
+    {
+      "day": "2026-12-04",
+      "status": "PENDING"
+    }
+  ]
+}

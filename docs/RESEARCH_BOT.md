@@ -229,3 +229,79 @@ uv run --frozen python -m research.bot recording-reproduce \
 Replay verifies the published ZIP hash and exact member inventory, rejects traversal/symlinks/duplicates/oversized members, restores original bytes into a fresh directory, checks the captured estimator implementation hashes, reruns readiness and the unchanged timing recipe, refits on the original training split, and compares reproduced forecast metrics and the exploratory interval with published values. Numerical tolerance is the existing `1e-10` cross-platform publication tolerance; raw source hashes must match exactly. Use the publication's source revision if later estimator changes intentionally invalidate the freeze. No archive driver script is executed and no network or account request occurs during replay. It reproduces the same inspected pilot, not new observations or a fresh holdout.
 
 Archive publishing uses the existing repository-worker pattern when a managed cloud connection authenticates to `api.github.com` but cannot authenticate to `uploads.github.com`. `research.bot.pilot_archive` stages the **exact already-published ZIP hash** as bounded unreferenced Git API blobs; these raw bytes never enter commit history. The manually dispatched `supervised-pilot-preservation.yml` worker uses its own repository-scoped token, verifies every part and archive member, uploads to the fixed existing pilot release without replacement, and downloads/read-checks the asset. The worker accepts no arbitrary release tag, destination or archive hash. No credentials are moved out of the worker. Its receipt establishes remote readback, not WORM storage or independent scientific validity.
+
+## Benchmark decisions and finite daily replication
+
+New forecast CLI and web runs require improvement against **both** the local
+baseline and predicting zero. A weak local model cannot make a worse-than-zero
+candidate look successful. The required improvement is frozen in the primary
+metric's units: MAE bps or MSE bps². Complete coverage and observation floors apply
+before interpreting a benchmark difference.
+
+With intervals requested, both paired loss differences use the same fixed-clock
+block resamples. Bonferroni-adjusted two-sided percentile intervals cover the
+declared comparison family conditionally on the bootstrap approximation. For one
+window, each interval has nominal 97.5% coverage (95% familywise for two). This is
+exploratory inference: stationarity and sufficient block duration remain
+assumptions. No setting or observed result authorizes deployment.
+
+| Verdict | Meaning |
+|---|---|
+| `OBSERVED_BENCHMARK_FAILURE` | At least one observed primary-loss improvement fails the declared hurdle. |
+| `INCONCLUSIVE_UNCERTAINTY` | Observed gains do not clear both adjusted intervals, or valid intervals are unavailable. |
+| `FURTHER_RESEARCH_ONLY` | Both observed gains and adjusted lower bounds clear the hurdle on this window. |
+| `INCONCLUSIVE_DATA_SCOPE` | Published/retained evidence remains retrospective; the new dual-control gate has not evaluated a new attached ledger. |
+
+These new reports retain the original evaluation and its conclusion under
+`evaluation/`; the top-level report makes the benchmark decision explicit. Legacy
+protocols still use their original evaluators. The December 1 archive, its fitter,
+source bindings, reproduction command and published results are unchanged.
+
+A separate bounded runner freezes the unchanged six-minute acquisition and
+train/test recipe before collecting new sessions on 2–10 different UTC dates:
+
+```bash
+uv run --frozen python -m research.bot.replication freeze \
+  --recipe research/bot/examples/recording-recipe.json \
+  --days 2026-12-02 2026-12-03 2026-12-04 \
+  --out data/raw/daily-replication/plan.json
+uv run --frozen python -m research.bot.replication capture \
+  --plan data/raw/daily-replication/plan.json --root data/raw/daily-replication/sessions
+uv run --frozen python -m research.bot.replication summarize \
+  --plan data/raw/daily-replication/plan.json --root data/raw/daily-replication/sessions \
+  --out data/raw/daily-replication/summary-01
+```
+
+The dates above illustrate this bounded campaign; choose future dates for a new
+campaign. Capture accepts today's declared UTC day only. There is **one attempt
+per slot**, reserved before network access. Restarting an interrupted slot does
+not replace it. Use one process and one shared durable root per campaign; copies
+of state on separate hosts do not coordinate reservations. Preserve the full plan,
+sessions, raw spool and metadata. Summaries use fresh output directories and
+verify original sources, recipe, methods, attempt dates and unique session IDs.
+Original capture wall-clock witnesses must fall within their reserved attempt;
+software clocks do not independently authenticate UTC or unseen observations.
+
+For three days the frozen family contains six comparisons. Every declared day
+must clear both adjusted intervals to produce
+`CONSISTENT_FURTHER_RESEARCH_ONLY`. Missing, failed or interrupted days yield
+`INCONCLUSIVE_INCOMPLETE_REPLICATION`. Outcomes are never filled with zeros,
+sessions are never selected for favorable results, and points from separate days
+are never pooled into an IID significance claim. Three short windows still do
+not establish stability across market regimes or a trading edge. The December 1
+pilot is development evidence and cannot fill a prospective slot.
+
+This CLI is a bounded process, **not an installed scheduler or always-on service**.
+A connected host must run it on each planned date. CI publishes an outcome-free
+official-source metadata capability receipt; a successful receipt alone does not
+qualify WebSockets, host continuity or market evidence. Unreachable sources are
+reported as an operational state, not disguised as passing research evidence.
+
+The [first December 2 session report](../reports/forecast_replication_20261202/report.md)
+is preserved with its source archive and a verified reproduction receipt. Replay
+that exact published asset with `python -m research.bot.replication_replay --archive
+/path/to/qualification.tar.gz --out fresh/output`. This command checks the pinned
+archive and every original member before extraction, reruns recording audits,
+refits only the declared training window and requires exact equality of metrics,
+benchmark decisions, intervals and coverage. Relocated replay is retrospective;
+it never counts toward the pending December 3–4 slots.
