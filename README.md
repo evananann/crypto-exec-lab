@@ -65,6 +65,12 @@ now reproduces redacted actual demo fills and native accounting, and shows why
 the sparse quote tape cannot identify a 50 ms arrival delay. It does not validate
 perpetual or production execution.
 
+A [controlled challenger comparison](docs/CHALLENGER_STUDIES.md) now evaluates a
+frozen set of forecast variants on shared opportunities, retains every result and
+adjusts requested intervals across all declared controls. The
+[four-model retrospective example](reports/challenger_comparison_20261202/README.md)
+keeps the original missing rows and advances no candidate.
+
 ## Final findings
 
 | Evidence | Actual finding | Decision limit |

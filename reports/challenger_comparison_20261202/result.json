@@ -1,0 +1,230 @@
+{
+  "answer": "Every declared candidate is retained. Further-research eligibility requires both local and zero controls and all adjusted interval hurdles. Missing coverage or an integrity failure blocks a complete positive comparison. Benchmark failures remain visible. No best model is selected; independent validation remains required.",
+  "candidates": [
+    {
+      "benchmark_decision": {
+        "benchmarks": {
+          "baseline": {
+            "loss_reduction": -0.00754843279245198,
+            "observed_clear": false
+          },
+          "zero": {
+            "loss_reduction": -0.015372804136010474,
+            "observed_clear": false
+          }
+        },
+        "minimum_effect": 0,
+        "primary_metric": "mae_bps",
+        "research_candidate": false,
+        "simultaneous_uncertainty": {
+          "assumptions": [
+            "Stationary paired loss differences and clock blocks long enough to capture dependence are unverified assumptions.",
+            "Bonferroni coverage is conditional on the marginal bootstrap approximation; block/observation floors are not power guarantees.",
+            "Repeated model selection or unplanned questions are not corrected by this declared family."
+          ],
+          "family_size": 8,
+          "familywise_confidence": 0.95,
+          "intervals": {},
+          "performed": false,
+          "status": "NOT_REQUESTED"
+        },
+        "verdict": "INCONCLUSIVE_INCOMPLETE_COVERAGE"
+      },
+      "conclusion": "INCONCLUSIVE_INCOMPLETE_COVERAGE",
+      "eligible_opportunities": 28614,
+      "id": "lag-0",
+      "metrics": {
+        "baseline": {
+          "mae_bps": 1.1220028007938987,
+          "mse_bps_squared": 4.499961009250721
+        },
+        "candidate": {
+          "mae_bps": 1.1295512335863507,
+          "mse_bps_squared": 4.466946662597688
+        },
+        "zero": {
+          "mae_bps": 1.11417842945034,
+          "mse_bps_squared": 4.48300241406174
+        }
+      },
+      "primary_metric": "mae_bps",
+      "report": "lag-0/report.html",
+      "total_opportunities": 28800
+    },
+    {
+      "benchmark_decision": {
+        "benchmarks": {
+          "baseline": {
+            "loss_reduction": -0.009018002211587562,
+            "observed_clear": false
+          },
+          "zero": {
+            "loss_reduction": -0.01684237355514606,
+            "observed_clear": false
+          }
+        },
+        "minimum_effect": 0,
+        "primary_metric": "mae_bps",
+        "research_candidate": false,
+        "simultaneous_uncertainty": {
+          "assumptions": [
+            "Stationary paired loss differences and clock blocks long enough to capture dependence are unverified assumptions.",
+            "Bonferroni coverage is conditional on the marginal bootstrap approximation; block/observation floors are not power guarantees.",
+            "Repeated model selection or unplanned questions are not corrected by this declared family."
+          ],
+          "family_size": 8,
+          "familywise_confidence": 0.95,
+          "intervals": {},
+          "performed": false,
+          "status": "NOT_REQUESTED"
+        },
+        "verdict": "INCONCLUSIVE_INCOMPLETE_COVERAGE"
+      },
+      "conclusion": "INCONCLUSIVE_INCOMPLETE_COVERAGE",
+      "eligible_opportunities": 28614,
+      "id": "lag-100",
+      "metrics": {
+        "baseline": {
+          "mae_bps": 1.1220028007938987,
+          "mse_bps_squared": 4.499961009250721
+        },
+        "candidate": {
+          "mae_bps": 1.1310208030054862,
+          "mse_bps_squared": 4.482155844867052
+        },
+        "zero": {
+          "mae_bps": 1.11417842945034,
+          "mse_bps_squared": 4.48300241406174
+        }
+      },
+      "primary_metric": "mae_bps",
+      "report": "lag-100/report.html",
+      "total_opportunities": 28800
+    },
+    {
+      "benchmark_decision": {
+        "benchmarks": {
+          "baseline": {
+            "loss_reduction": -0.006875200309567764,
+            "observed_clear": false
+          },
+          "zero": {
+            "loss_reduction": -0.014699571653126261,
+            "observed_clear": false
+          }
+        },
+        "minimum_effect": 0,
+        "primary_metric": "mae_bps",
+        "research_candidate": false,
+        "simultaneous_uncertainty": {
+          "assumptions": [
+            "Stationary paired loss differences and clock blocks long enough to capture dependence are unverified assumptions.",
+            "Bonferroni coverage is conditional on the marginal bootstrap approximation; block/observation floors are not power guarantees.",
+            "Repeated model selection or unplanned questions are not corrected by this declared family."
+          ],
+          "family_size": 8,
+          "familywise_confidence": 0.95,
+          "intervals": {},
+          "performed": false,
+          "status": "NOT_REQUESTED"
+        },
+        "verdict": "INCONCLUSIVE_INCOMPLETE_COVERAGE"
+      },
+      "conclusion": "INCONCLUSIVE_INCOMPLETE_COVERAGE",
+      "eligible_opportunities": 28614,
+      "id": "lag-500",
+      "metrics": {
+        "baseline": {
+          "mae_bps": 1.1220028007938987,
+          "mse_bps_squared": 4.499961009250721
+        },
+        "candidate": {
+          "mae_bps": 1.1288780011034665,
+          "mse_bps_squared": 4.492125087990423
+        },
+        "zero": {
+          "mae_bps": 1.11417842945034,
+          "mse_bps_squared": 4.48300241406174
+        }
+      },
+      "primary_metric": "mae_bps",
+      "report": "lag-500/report.html",
+      "total_opportunities": 28800
+    },
+    {
+      "benchmark_decision": {
+        "benchmarks": {
+          "baseline": {
+            "loss_reduction": -0.007698799595260295,
+            "observed_clear": false
+          },
+          "zero": {
+            "loss_reduction": -0.01552317093881879,
+            "observed_clear": false
+          }
+        },
+        "minimum_effect": 0,
+        "primary_metric": "mae_bps",
+        "research_candidate": false,
+        "simultaneous_uncertainty": {
+          "assumptions": [
+            "Stationary paired loss differences and clock blocks long enough to capture dependence are unverified assumptions.",
+            "Bonferroni coverage is conditional on the marginal bootstrap approximation; block/observation floors are not power guarantees.",
+            "Repeated model selection or unplanned questions are not corrected by this declared family."
+          ],
+          "family_size": 8,
+          "familywise_confidence": 0.95,
+          "intervals": {},
+          "performed": false,
+          "status": "NOT_REQUESTED"
+        },
+        "verdict": "INCONCLUSIVE_INCOMPLETE_COVERAGE"
+      },
+      "conclusion": "INCONCLUSIVE_INCOMPLETE_COVERAGE",
+      "eligible_opportunities": 28614,
+      "id": "lag-1000",
+      "metrics": {
+        "baseline": {
+          "mae_bps": 1.1220028007938987,
+          "mse_bps_squared": 4.499961009250721
+        },
+        "candidate": {
+          "mae_bps": 1.129701600389159,
+          "mse_bps_squared": 4.497172732640338
+        },
+        "zero": {
+          "mae_bps": 1.11417842945034,
+          "mse_bps_squared": 4.48300241406174
+        }
+      },
+      "primary_metric": "mae_bps",
+      "report": "lag-1000/report.html",
+      "total_opportunities": 28800
+    }
+  ],
+  "comparison_family_size": 8,
+  "conclusion": "INCONCLUSIVE_EVIDENCE",
+  "declared_candidate_ids": [
+    "lag-0",
+    "lag-100",
+    "lag-500",
+    "lag-1000"
+  ],
+  "deployment_authorized": false,
+  "equivalent_prediction_groups": [],
+  "formal_conclusion_authorized": false,
+  "limitations": [
+    "Supplied ledgers do not independently prove causal model construction or unseen data.",
+    "Joint intervals are conditional on the block-bootstrap approximation and unverified dependence assumptions.",
+    "Repeated unplanned studies and model selection outside this frozen family are not corrected.",
+    "Forecast loss is not execution profit; no winner, model update or deployment is authorized."
+  ],
+  "models_fitted": false,
+  "new_observations": 0,
+  "protocol_sha256": "1e7af90134a05cdc2e35ccf2f098bc18f5491700e19049005e6963dac80744cf",
+  "question": "Does adding Binance information improve the local OKX forecast?",
+  "research_candidates": [],
+  "scope": "Already-inspected 2023-09-01 checkpoint and original frozen models, all four lags and every evaluation row retained. No new observations, fitting, holdout or interval inference; no winner selection. Native-clock alignment is assumed, receive-time causality unverified. The original descriptive scope remains unchanged.",
+  "shared_eligible_opportunities": 28614,
+  "total_opportunities": 28800
+}
