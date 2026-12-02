@@ -187,10 +187,12 @@ def evaluate(bundle):
         ) < dec(q["bid"]):
             raise ValueError("Invalid public book observation.")
     keys, orders, balances = set(), [], []
+    completed_round_trips = 0
     for attempt in bundle["attempts"]:
         if [o["intent"]["side"] for o in attempt["orders"]] != ["buy", "sell"]:
             raise ValueError("Missing, duplicated or reordered submitted order.")
         changes = {"BTC": Decimal(0), "USDT": Decimal(0)}
+        quantities = []
         for order in attempt["orders"]:
             key, intent = order["key"], order["intent"]
             if not isinstance(key, str) or not key or key in keys:
@@ -199,11 +201,13 @@ def evaluate(bundle):
             if (
                 intent["instId"] != "BTC-USDT"
                 or intent["tdMode"] != "cash"
-                or intent["ordType"] not in ("fok", "market")
+                or intent["ordType"] != ("fok" if intent["side"] == "buy" else "market")
                 or (intent["ordType"] == "market" and intent.get("tgtCcy") != "base_ccy")
                 or order["state"] not in ("filled", "canceled")
             ):
                 raise ValueError("Unsupported or unresolved order.")
+            if intent["side"] == "buy" and dec(intent["px"]) <= 0:
+                raise ValueError("A positive FOK limit price is required.")
             send, receive = order["send_ns"], order["receive_ns"]
             if type(send) is not int or type(receive) is not int or send < 0 or receive < send:
                 raise ValueError("Invalid local submission/response clock.")
@@ -226,6 +230,7 @@ def evaluate(bundle):
                 raise ValueError("Submitted, terminal and executed quantities do not reconcile.")
             if intent["ordType"] == "fok" and qty not in (Decimal(0), submitted):
                 raise ValueError("A FOK order cannot be represented as an accepted partial fill.")
+            quantities.append(qty)
             sign = 1 if intent["side"] == "buy" else -1
             changes["BTC"] += sign * qty + fees["BTC"]
             changes["USDT"] += -sign * notional + fees["USDT"]
@@ -247,12 +252,16 @@ def evaluate(bundle):
             raise ValueError(
                 "Fill-derived native cash/inventory changes differ from the audited balance changes."
             )
+        if changes["BTC"] < 0:
+            raise ValueError("A round-trip attempt cannot consume pre-existing BTC inventory.")
+        completed_round_trips += all(q > 0 for q in quantities) and changes["BTC"] == 0
         balances.append({c: str(v) for c, v in changes.items()})
     cells = []
     for delay in DELAYS:
         outcomes = []
         errors = []
         statuses = Counter()
+        fill_state_disagreements = 0
         fee_mismatches = 0
         quantity_mismatches = 0
         for order in orders:
@@ -263,6 +272,12 @@ def evaluate(bundle):
                 dict(protocol, modeled_send_to_arrival_ms=delay),
             )
             statuses[predicted["status"]] += 1
+            if predicted["status"] == "PREDICTED_FULL" and order["quantity"] != dec(
+                order["intent"]["sz"]
+            ):
+                fill_state_disagreements += 1
+            elif predicted["status"] == "PREDICTED_UNFILLED" and order["quantity"] > 0:
+                fill_state_disagreements += 1
             point = dict(
                 order_key=order["key"], prediction_status=predicted["status"], price_error_bps=None
             )
@@ -292,6 +307,7 @@ def evaluate(bundle):
                 mean_signed_error_bps=None if not errors else str(sum(errors) / len(errors)),
                 maximum_absolute_error_bps=None if not errors else str(max(abs(v) for v in errors)),
                 maximum_signed_adverse_error_bps=None if not errors else str(max(errors)),
+                fill_state_disagreement_orders=fill_state_disagreements,
                 fee_mismatch_orders=fee_mismatches,
                 quantity_mismatch_orders=quantity_mismatches,
                 orders=outcomes,
@@ -316,7 +332,8 @@ def evaluate(bundle):
         accounting_reconciled=True,
         accounting_scope="Redacted fill cash flows reconcile to reported native balance changes. Public calculations do not independently authenticate original balance snapshots or private execution identities.",
         evidence_kind=bundle["evidence_kind"],
-        completed_round_trips=3,
+        completed_round_trips=completed_round_trips,
+        declared_attempt_count=len(bundle["declared_attempts"]),
         observed_orders=len(orders),
         quote_snapshots=len(quotes),
         native_balance_changes=balances,
@@ -381,7 +398,7 @@ def run(bundle_path, out):
         result = evaluate(read(bundle_path))
         if core.sha(Path(bundle_path)) != protocol["bundle_sha256"]:
             raise ValueError("Source changed during analysis.")
-    except (OSError, ValueError, KeyError, TypeError, ArithmeticError):
+    except (OSError, ValueError, KeyError, TypeError, ArithmeticError, DemoError):
         result = dict(
             conclusion="BLOCKED_INTEGRITY",
             accounting_reconciled=False,

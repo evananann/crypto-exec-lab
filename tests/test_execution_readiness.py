@@ -23,6 +23,36 @@ class ExecutionReadinessTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
 
+    def test_canceled_attempts_are_not_counted_as_completed_round_trips(self):
+        b = deepcopy(self.bundle)
+        b["evidence_kind"] = "synthetic"
+        for a in b["attempts"]:
+            a["net_balance_changes"] = {"BTC": "0", "USDT": "0"}
+            for o in a["orders"]:
+                o.update(state="canceled", accumulated_qty_btc="0", fills=[])
+        result = execution.evaluate(b)
+        self.assertEqual(result["declared_attempt_count"], 3)
+        self.assertEqual(result["completed_round_trips"], 0)
+        for c in result["assumed_delay_sensitivity"]:
+            self.assertEqual(c["fill_state_disagreement_orders"], 6)
+            self.assertIsNone(c["maximum_absolute_error_bps"])
+        self.assertFalse(result["production_calibrated"])
+
+    def test_invalid_limit_and_unsupported_order_type_fail_before_replay(self):
+        for kind in ("limit", "order_type"):
+            b = deepcopy(self.bundle)
+            o = b["attempts"][0]["orders"][0]
+            if kind == "limit":
+                o["intent"]["px"] = "NaN"
+            else:
+                o["intent"]["ordType"] = "market"
+            path = self.root / (kind + ".json")
+            core.save(path, b)
+            result = execution.run(path, self.root / kind)
+            self.assertEqual(result["conclusion"], "BLOCKED_INTEGRITY")
+            self.assertFalse(result["accounting_reconciled"])
+            self.assertEqual(result["assumed_delay_sensitivity"], [])
+
     def test_published_data_reproduces_and_never_authorizes_calibration(self):
         result = execution.published()
         self.assertEqual(result["conclusion"], "INSUFFICIENT_EXECUTION_VALIDATION")
