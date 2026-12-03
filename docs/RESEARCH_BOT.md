@@ -377,3 +377,24 @@ A [retrospective four-model demonstration](../reports/challenger_comparison_2026
 retains the original full calendar, excluded rows and descriptive-only scope.
 No model is ranked or deployed, and repeated unplanned studies remain outside
 this declared comparison family's correction.
+
+## Explain an observed forecast failure
+
+The [forecast-error attribution](../reports/forecast_diagnostics_20261203/README.md)
+checks exact released prediction/metadata bytes, reuses the original calendar,
+exclusion and causal-feature gates, and reconciles every loss to the historical
+session result. In the workbench, **Explain forecast errors** shows each session
+and model separately. This is a descriptive MSE identity, not a new MAE test,
+calibration fit, signal filter or campaign advancement. The current capture,
+estimator and uncertainty files remain frozen.
+
+```bash
+uv run --frozen python -m research.bot.forecast_diagnostics \
+  --published --out data/raw/forecast-attribution
+```
+
+For supplied ledgers, replace `--published` with `--data predictions.csv
+--metadata metadata.json`. Outputs retain source/implementation hashes, exclusion
+counts, mean errors, explicit directional denominators, and unavailable metrics
+when no rows are eligible. Generic supplied data is not authenticated by a public
+Release. No threshold, correction factor, prediction or trading order is produced.

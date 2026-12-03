@@ -1,0 +1,21 @@
+{
+  "calendar": {
+    "end_ms": 365000,
+    "grid_ms": 1000,
+    "start_ms": 235000
+  },
+  "clock": "recorded_writer_time_ms",
+  "data_end_ms": 394173,
+  "evidence_kind": "user_supplied",
+  "family": "forecast_information_value",
+  "horizon_ms": 5000,
+  "instrument": "BTC-USDT-SWAP",
+  "limitations": [
+    "Recorded single-writer availability is used conservatively after receipt; independent UTC accuracy and physical venue leadership are not verified.",
+    "Raw segment and instrument metadata hashes plus source-line pointers are retained; checksums do not authenticate exchange responses.",
+    "A fixed ridge comparison fitted on training only; test eligibility is retrospective and requires both venues and the future target.",
+    "No execution, fill simulation, profitability, model selection or prospective enrollment. See parent models.json for training provenance."
+  ],
+  "model_training_end_ms": 219000,
+  "schema_version": 1
+}
