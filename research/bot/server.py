@@ -123,6 +123,20 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path == "/fee-frontier":
+                from research.bot.fee_frontier import published
+
+                try:
+                    self.response(200, published())
+                except (core.StudyError, OSError, ValueError, KeyError, TypeError, ArithmeticError):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_INTEGRITY",
+                            message="Published execution fee frontier did not verify.",
+                        ),
+                    )
+                return
             if self.path == "/evidence":
                 from research.bot.evidence import catalog
 
