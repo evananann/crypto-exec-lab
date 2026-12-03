@@ -409,3 +409,21 @@ attempts visible. It never reads prepared targets, refits models or reruns
 intervals. Within-family pairing is shown separately from cross-request reuse.
 Independent replication count stays unknown; complete selection history and
 cross-study multiplicity correction are not claimed.
+
+## Inspect the conditional execution fee frontier
+
+Expand **Could the recorded move pay the trading costs?** in the workbench and
+verify the source. The [fee-frontier guide](FEE_FRONTIER.md) explains the original
+common set, entry-notional denominator, both commission legs and the hypothetical
+additional-cost budget. All fixed delays stay visible; positive arithmetic never
+overrides missing coverage or changes DO NOT DEPLOY.
+
+```bash
+uv run --frozen python -m research.bot.fee_frontier \
+  --fee-bps-per-fill 5 --additional-cost-bps 0 \
+  --out data/raw/fee-frontier
+```
+
+This reaggregates saved session outputs and checks selected trace arithmetic; it
+does not acquire data, refit a forecast or replay all raw messages. Forecast loss
+metrics are not trading returns and are never used as inputs to this calculator.

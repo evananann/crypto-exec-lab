@@ -72,6 +72,12 @@ it flags exact declared-outcome reuse across completed studies while preserving
 failed and unfinished requests. Repeated runs remain research history, not new
 independent replications; cross-study selection is not statistically corrected.
 
+A [conditional execution fee frontier](docs/FEE_FRONTIER.md) makes the original
+book-replay economics interactive: at 50 ms the full available-set fee budget is
+about **0.13018 bps per fill**, before extra penalties. Both recorded spread
+crosses and the distinct entry/exit fee notionals are retained. This algebraic
+boundary is not a fee tier, a new holdout result or deployment clearance.
+
 The [execution-validation diagnostic](reports/execution_readiness_20261202/README.md)
 now reproduces redacted actual demo fills and native accounting, and shows why
 the sparse quote tape cannot identify a 50 ms arrival delay. It does not validate
