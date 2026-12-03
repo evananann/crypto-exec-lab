@@ -2,6 +2,7 @@
 
 from http.server import ThreadingHTTPServer
 import json
+import shutil
 from pathlib import Path
 import tempfile
 from threading import Thread
@@ -142,12 +143,76 @@ class GuidedWorkbenchTests(unittest.TestCase):
         status, body = self.request("/campaign")
         self.assertEqual(status, 200, body)
         self.assertEqual(body["status"], "VERIFIED_PUBLISHED_SNAPSHOT")
-        self.assertEqual((body["completed_sessions"], body["expected_sessions"]), (1, 3))
+        self.assertEqual(body["expected_sessions"], len(body["slots"]))
+        self.assertEqual(
+            body["completed_sessions"], sum(s["status"] == "COMPLETED" for s in body["slots"])
+        )
+        self.assertEqual(len(body["completed_session_results"]), body["completed_sessions"])
+        self.assertEqual(
+            [s["day"] for s in body["completed_session_results"]],
+            [s["day"] for s in body["slots"] if s["status"] == "COMPLETED"],
+        )
         self.assertFalse(body["live_status"])
         self.assertFalse(body["collection_installed"])
         self.assertEqual(body["first_session"]["conclusion"], "OBSERVED_BENCHMARK_FAILURE")
         with patch.object(workbench, "CAMPAIGN", self.root):
             self.assertEqual(self.request("/campaign")[0], 400)
+
+    def test_snapshot_rejects_missing_session_and_mismatched_receipt_even_with_new_index(self):
+        for kind in ("missing", "receipt", "metric"):
+            folder = self.root / ("publication-" + kind)
+            shutil.copytree(workbench.CAMPAIGN, folder)
+            if kind == "missing":
+                (folder / "session-2026-12-03.json").unlink()
+            elif kind == "receipt":
+                receipt = core.strict_json((folder / "latest-attempt.json").read_bytes())
+                receipt["ended_at"] = "2000-01-01T00:00:00+00:00"
+                (folder / "latest-attempt.json").write_bytes(core.encoded(receipt))
+            else:
+                session = core.strict_json((folder / "session-2026-12-03.json").read_bytes())
+                session["metrics"]["candidate"]["mae_bps"] = 0
+                (folder / "session-2026-12-03.json").write_bytes(core.encoded(session))
+            (folder / "checksums.json").write_bytes(
+                core.encoded(
+                    {
+                        p.name: core.sha(p)
+                        for p in folder.iterdir()
+                        if p.is_file() and p.name != "checksums.json"
+                    }
+                )
+            )
+            with self.subTest(kind=kind), patch.object(workbench, "CAMPAIGN", folder):
+                self.assertEqual(self.request("/campaign")[0], 400)
+
+    def test_completed_analysis_with_unavailable_metrics_is_not_reported_as_zero(self):
+        folder = self.root / "blocked-analysis"
+        shutil.copytree(workbench.CAMPAIGN, folder)
+        session = core.strict_json((folder / "session-2026-12-03.json").read_bytes())
+        session.pop("metrics")
+        session["conclusion"] = "BLOCKED_INSUFFICIENT_TRAINING"
+        (folder / "session-2026-12-03.json").write_bytes(core.encoded(session))
+        digest = core.sha(folder / "session-2026-12-03.json")
+        summary = core.strict_json((folder / "result.json").read_bytes())
+        slot = next(s for s in summary["slots"] if s["day"] == "2026-12-03")
+        slot.update(conclusion=session["conclusion"], result_sha256=digest)
+        receipt = core.strict_json((folder / "latest-attempt.json").read_bytes())
+        receipt.update(conclusion=session["conclusion"], result_sha256=digest)
+        (folder / "latest-attempt.json").write_bytes(core.encoded(receipt))
+        (folder / "result.json").write_bytes(core.encoded(summary))
+        (folder / "checksums.json").write_bytes(
+            core.encoded(
+                {
+                    p.name: core.sha(p)
+                    for p in folder.iterdir()
+                    if p.is_file() and p.name != "checksums.json"
+                }
+            )
+        )
+        with patch.object(workbench, "CAMPAIGN", folder):
+            status, body = self.request("/campaign")
+        self.assertEqual(status, 200, body)
+        self.assertIsNone(body["completed_session_results"][-1]["metrics"])
+        self.assertEqual(body["conclusion"], "INCONCLUSIVE_INCOMPLETE_REPLICATION")
 
     def test_saved_result_tamper_fails_checked_reopen_and_partial_run_is_retained(self):
         p = self.prepare()

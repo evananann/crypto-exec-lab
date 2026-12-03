@@ -1,0 +1,35 @@
+{
+  "archive_sha256": "0e5e75c0a0be0b7411f0d11453f277a1a35802f133b6a28b7006a54034979e40",
+  "conclusion": "OBSERVED_BENCHMARK_FAILURE",
+  "deployment_authorized": false,
+  "independent_replication_count_increment": 0,
+  "matched_fields": [
+    "metrics",
+    "benchmark_decision",
+    "conclusion",
+    "eligible_opportunities",
+    "total_opportunities"
+  ],
+  "metrics": {
+    "baseline": {
+      "mae_bps": 1.1205304416787467,
+      "mse_bps_squared": 2.101889359018923
+    },
+    "candidate": {
+      "mae_bps": 1.1114961895649973,
+      "mse_bps_squared": 2.0829085828878617
+    },
+    "zero": {
+      "mae_bps": 1.0245633472163413,
+      "mse_bps_squared": 2.0177628940619834
+    }
+  },
+  "model_refitted_from_training_only": true,
+  "new_observations": 0,
+  "preservation_run_url": "https://github.com/evananann/crypto-exec-lab/actions/runs/47012516684",
+  "release_url": "https://github.com/evananann/crypto-exec-lab/releases/tag/qualification-cloud-forecast-replication-20261203",
+  "scope": "Retrospective relocated replay of the same 2026-12-03 observations; no new evidence, deployment or immutable storage claim.",
+  "session_day": "2026-12-03",
+  "status": "RELEASED_SOURCE_NUMERICALLY_REPRODUCED",
+  "verified_members": 72
+}

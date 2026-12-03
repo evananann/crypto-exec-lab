@@ -1,0 +1,10 @@
+{
+  "attempts": 1,
+  "conclusion": "OBSERVED_BENCHMARK_FAILURE",
+  "day": "2026-12-02",
+  "ended_at": "2026-12-02T10:19:51.693433+00:00",
+  "plan_sha256": "2388af1b8cd86ec0ba5a056064ad60232baabe0e58305516eab2fcb4201a24db",
+  "result_sha256": "5db3a8252d6c34c311956de5cdd2cbe14e4b9e42ed39d229913534e8ad685d9c",
+  "started_at": "2026-12-02T10:13:30.821004+00:00",
+  "status": "COMPLETED"
+}

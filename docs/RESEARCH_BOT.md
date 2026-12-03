@@ -304,7 +304,14 @@ that exact published asset with `python -m research.bot.replication_replay --arc
 archive and every original member before extraction, reruns recording audits,
 refits only the declared training window and requires exact equality of metrics,
 benchmark decisions, intervals and coverage. Relocated replay is retrospective;
-it never counts toward the pending December 3–4 slots.
+it never counts as a new session. The default command continues to reproduce December 2.
+
+The [December 3 publication](../reports/forecast_replication_20261203/report.md)
+adds the second fresh capture. Download its separately linked Release archive and
+select it explicitly with `--session-day 2026-12-03`. Archive hashes are bound to
+each date; the helper rejects a mismatched archive. The campaign is 2/3 complete,
+with December 4 pending. Both completed sessions are shown separately in the
+workbench; neither a pooled significance result nor a live collection status is inferred.
 
 ## Guided workbench
 

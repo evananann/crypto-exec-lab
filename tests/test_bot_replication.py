@@ -18,6 +18,24 @@ class ReplicationTests(unittest.TestCase):
         self.recipe = Path(replication.__file__).parent / "examples/recording-recipe.json"
         self.plan = replication.freeze(self.recipe, self.days, self.plan_path)
 
+    def test_replay_session_selector_is_explicit_and_archive_bound(self):
+        from research.bot import replication_replay
+
+        archive = self.root / "wrong-session.tar.gz"
+        archive.write_bytes(b"not an original archive")
+        for day in ("2026-12-02", "2026-12-03", "../../outside"):
+            with (
+                self.subTest(day=day),
+                patch.object(
+                    replication_replay,
+                    "checked_archive",
+                    side_effect=AssertionError("parsed wrong session"),
+                ),
+            ):
+                with self.assertRaises(ValueError):
+                    replication_replay.reproduce(archive, self.root / "replay", day)
+        self.assertFalse((self.root / "replay").exists())
+
     def test_replay_rejects_changed_archive_before_decompression_or_output(self):
         from research.bot import replication_replay
 
