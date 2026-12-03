@@ -78,6 +78,11 @@ about **0.13018 bps per fill**, before extra penalties. Both recorded spread
 crosses and the distinct entry/exit fee notionals are retained. This algebraic
 boundary is not a fee tier, a new holdout result or deployment clearance.
 
+For one coherent handoff, read the [dated decision brief](reports/reviewer_brief_20261203/brief.md)
+or export it from the workbench. The [reviewer brief](docs/REVIEWER_BRIEF.md) includes
+exact evidence, source verification and remaining gates, while keeping forecasts,
+book counterfactuals and spot-demo accounting separate.
+
 The [execution-validation diagnostic](reports/execution_readiness_20261202/README.md)
 now reproduces redacted actual demo fills and native accounting, and shows why
 the sparse quote tape cannot identify a 50 ms arrival delay. It does not validate

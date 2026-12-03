@@ -95,6 +95,27 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/decision-brief", "/decision-brief.zip", "/decision-brief.html"):
+                from research.bot import brief
+
+                try:
+                    if self.path.endswith(".zip"):
+                        self.send(200, brief.archive(), "application/zip")
+                    elif self.path.endswith(".html"):
+                        self.send(
+                            200, brief.render(brief.build())[1].encode(), "text/html; charset=utf-8"
+                        )
+                    else:
+                        self.response(200, brief.build())
+                except (core.StudyError, OSError, ValueError, KeyError, TypeError, ArithmeticError):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_INTEGRITY",
+                            message="Reviewer evidence did not verify; no brief was exported.",
+                        ),
+                    )
+                return
             if self.path == "/forecast-diagnostics":
                 from research.bot.forecast_diagnostics import published
 

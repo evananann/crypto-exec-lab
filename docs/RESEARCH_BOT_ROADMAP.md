@@ -14,11 +14,21 @@ uncertainty → conclusion and next action**. A research verdict never authorize
 | 4. Validate execution | Reconcile matching orders, acknowledgments, fills, fees and inventory; quantify unexplained differences and held-out simulation error. | Source-checked, publicly reproducible redacted demo diagnostics and a delay-identifiability check are available in the workbench. All original journal comparisons and accounting were rechecked privately. Target-instrument, out-of-time execution calibration and validation bounds remain unestablished. See [the evidence gate](../reports/execution_readiness_20261202/README.md). |
 | 5. Unattended lifecycle | One approved finite campaign runs on a verified host, preserves source data, handles restart recovery and stops at its endpoint. | Blocked on a suitable host. The observed GitHub runner could not retrieve required official Binance metadata. The local workbench is not an installed scheduler. |
 | 6. Controlled improvement | Record all challengers, use development data for diagnosis, freeze bounded tests and evaluate untouched data before advancement. | A [bounded challenger runner](CHALLENGER_STUDIES.md) now freezes a finite set, enforces shared opportunities and controls, retains every result and adjusts requested intervals across the full family. A [released-ledger error diagnosis](../reports/forecast_diagnostics_20261203/README.md) explains observed forecast failures without fitting corrections or changing campaign verdicts. A [local history audit](RESEARCH_HISTORY.md) now exposes exact declared-outcome reuse across retained requests, with failed and unfinished attempts visible. Automated proposals, complete cross-campaign history, cross-study multiplicity correction and independent promotion remain unimplemented. No automatic tuning or deployment is enabled. |
-| 7. Portfolio demonstration | A reviewer can reproduce a source-backed result, inspect a readable decision and explain its limits. | Source archive, numeric replay, campaign report and guided local workbench are available. See the walkthrough below. A profitable strategy is not claimed. |
+| 7. Portfolio demonstration | A reviewer can reproduce a source-backed result, inspect a readable decision and explain its limits. | Delivered: [one source-verified reviewer brief](REVIEWER_BRIEF.md), downloadable from the workbench and reproducible offline, with exact evidence and remaining gates. Source archives and numeric replay remain separate checks. The [dated example](../reports/reviewer_brief_20261203/brief.md) preserves the pending slot; a profitable strategy is not claimed. |
 
 The next software extension should be driven by an actual research or execution
 validation gap. Completing the interface does not complete the pending campaign,
 qualify a host or create new independent observations.
+
+## Immediate finish line
+
+The reviewer handoff is implemented. The next campaign milestone is **evidence**,
+not another interface or model: retain the original December 4 slot and publish
+the frozen three-date decision, including any failure or missed collection.
+Do not extend it, replace an unfavorable attempt or tune on its outcomes.
+Target-matched execution validation and unattended collection remain separate
+blocked evidence gates. A new challenger protocol requires fresh evaluation
+data after this campaign; local diagnostics and repeated exports do not supply it.
 
 ## Walkthrough: a real dataset and an explicit decision
 
