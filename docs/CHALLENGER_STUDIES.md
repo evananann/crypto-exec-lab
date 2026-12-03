@@ -90,7 +90,10 @@ without ranking. The next evidence gate is an untouched, prospectively defined
 evaluation; changing the candidate set, primary metric, hurdle or inference
 settings requires a new protocol and does not erase earlier results.
 
-This implements controlled evaluation of supplied challengers. Automated model
-proposals, cross-campaign multiplicity accounting, a complete selection-history
-registry and production promotion remain future work. Repeated unplanned studies
+This implements controlled evaluation of supplied challengers. A separate
+[local research-history audit](RESEARCH_HISTORY.md) detects exact declared-outcome
+reuse across retained requests, including changed candidate predictions or loss
+metrics. It does not count independent trials or correct cross-study selection.
+Automated model proposals, cross-campaign multiplicity accounting, a complete
+selection-history registry and production promotion remain future work. Repeated unplanned studies
 and selection outside the frozen family are not corrected by this runner.

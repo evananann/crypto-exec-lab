@@ -398,3 +398,14 @@ For supplied ledgers, replace `--published` with `--data predictions.csv
 counts, mean errors, explicit directional denominators, and unavailable metrics
 when no rows are eligible. Generic supplied data is not authenticated by a public
 Release. No threshold, correction factor, prediction or trading order is produced.
+
+## Review local evidence reuse
+
+Select **Audit local research history** in the workbench, or run
+`python -m research.bot.history --store /path/to/existing/store --out fresh/audit`.
+The [local history audit](RESEARCH_HISTORY.md) verifies completed reports, flags
+exact declared-outcome matches across requests and keeps failed or unfinished
+attempts visible. It never reads prepared targets, refits models or reruns
+intervals. Within-family pairing is shown separately from cross-request reuse.
+Independent replication count stays unknown; complete selection history and
+cross-study multiplicity correction are not claimed.

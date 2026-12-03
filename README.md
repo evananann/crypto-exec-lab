@@ -67,6 +67,11 @@ aligned with realized returns; December 3 alignment was positive but insufficien
 to offset forecast size. The exact squared-error breakdown reproduces offline
 and changes neither the primary MAE test nor the frozen model.
 
+The workbench also includes a [local research-history audit](docs/RESEARCH_HISTORY.md):
+it flags exact declared-outcome reuse across completed studies while preserving
+failed and unfinished requests. Repeated runs remain research history, not new
+independent replications; cross-study selection is not statistically corrected.
+
 The [execution-validation diagnostic](reports/execution_readiness_20261202/README.md)
 now reproduces redacted actual demo fills and native accounting, and shows why
 the sparse quote tape cannot identify a 50 ms arrival delay. It does not validate
