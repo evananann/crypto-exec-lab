@@ -1,0 +1,718 @@
+{
+  "as_of": "2026-12-03T01:29:06.758683+00:00",
+  "campaign": {
+    "completed_sessions": 2,
+    "conclusion": "INCONCLUSIVE_INCOMPLETE_REPLICATION",
+    "expected_sessions": 3,
+    "report_url": "https://github.com/evananann/crypto-exec-lab/blob/main/reports/forecast_replication_20261203/report.md",
+    "sessions": [
+      {
+        "benchmark_decision": {
+          "benchmarks": {
+            "baseline": {
+              "loss_reduction": -0.010073315066066957,
+              "observed_clear": false
+            },
+            "zero": {
+              "loss_reduction": -0.02613163910546943,
+              "observed_clear": false
+            }
+          },
+          "minimum_effect": 0,
+          "primary_metric": "mae_bps",
+          "research_candidate": false,
+          "simultaneous_uncertainty": {
+            "assumptions": [
+              "Stationary paired loss differences and clock blocks long enough to capture dependence are unverified assumptions.",
+              "Bonferroni coverage is conditional on the marginal bootstrap approximation; block/observation floors are not power guarantees.",
+              "Repeated model selection or unplanned questions are not corrected by this declared family."
+            ],
+            "block_points": 5,
+            "family_size": 6,
+            "familywise_confidence": 0.95,
+            "intervals": {
+              "baseline": {
+                "bootstrap_se": 0.012897897447825626,
+                "lower": -0.05140559438415174,
+                "upper": 0.018902846904742795
+              },
+              "zero": {
+                "bootstrap_se": 0.039742212276459764,
+                "lower": -0.12575545748992153,
+                "upper": 0.07848710761140693
+              }
+            },
+            "per_comparison_confidence": 0.9916666666666667,
+            "performed": true,
+            "planned_blocks": 26,
+            "replications": 2000,
+            "seed": 42,
+            "status": "EXPLORATORY_SIMULTANEOUS_INTERVALS"
+          },
+          "verdict": "OBSERVED_BENCHMARK_FAILURE"
+        },
+        "conclusion": "OBSERVED_BENCHMARK_FAILURE",
+        "day": "2026-12-02",
+        "eligible_opportunities": 130,
+        "metrics": {
+          "baseline": {
+            "mae_bps": 0.9990146137044635,
+            "mse_bps_squared": 1.774602650806099
+          },
+          "candidate": {
+            "mae_bps": 1.0090879287705306,
+            "mse_bps_squared": 1.8371373929393413
+          },
+          "zero": {
+            "mae_bps": 0.9829562896650611,
+            "mse_bps_squared": 1.6995784137683603
+          }
+        },
+        "total_opportunities": 130
+      },
+      {
+        "benchmark_decision": {
+          "benchmarks": {
+            "baseline": {
+              "loss_reduction": 0.00903425211374942,
+              "observed_clear": true
+            },
+            "zero": {
+              "loss_reduction": -0.08693284234865593,
+              "observed_clear": false
+            }
+          },
+          "minimum_effect": 0,
+          "primary_metric": "mae_bps",
+          "research_candidate": false,
+          "simultaneous_uncertainty": {
+            "assumptions": [
+              "Stationary paired loss differences and clock blocks long enough to capture dependence are unverified assumptions.",
+              "Bonferroni coverage is conditional on the marginal bootstrap approximation; block/observation floors are not power guarantees.",
+              "Repeated model selection or unplanned questions are not corrected by this declared family."
+            ],
+            "block_points": 5,
+            "family_size": 6,
+            "familywise_confidence": 0.95,
+            "intervals": {
+              "baseline": {
+                "bootstrap_se": 0.006364435677486515,
+                "lower": -0.006815084373082034,
+                "upper": 0.02568122650893282
+              },
+              "zero": {
+                "bootstrap_se": 0.06079848641753178,
+                "lower": -0.2395592127510671,
+                "upper": 0.07119075100069519
+              }
+            },
+            "per_comparison_confidence": 0.9916666666666667,
+            "performed": true,
+            "planned_blocks": 26,
+            "replications": 2000,
+            "seed": 42,
+            "status": "EXPLORATORY_SIMULTANEOUS_INTERVALS"
+          },
+          "verdict": "OBSERVED_BENCHMARK_FAILURE"
+        },
+        "conclusion": "OBSERVED_BENCHMARK_FAILURE",
+        "day": "2026-12-03",
+        "eligible_opportunities": 130,
+        "metrics": {
+          "baseline": {
+            "mae_bps": 1.1205304416787467,
+            "mse_bps_squared": 2.101889359018923
+          },
+          "candidate": {
+            "mae_bps": 1.1114961895649973,
+            "mse_bps_squared": 2.0829085828878617
+          },
+          "zero": {
+            "mae_bps": 1.0245633472163413,
+            "mse_bps_squared": 2.0177628940619834
+          }
+        },
+        "total_opportunities": 130
+      }
+    ],
+    "slots": [
+      {
+        "conclusion": "OBSERVED_BENCHMARK_FAILURE",
+        "day": "2026-12-02",
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "OBSERVED_BENCHMARK_FAILURE",
+        "day": "2026-12-03",
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": null,
+        "day": "2026-12-04",
+        "status": "PENDING"
+      }
+    ]
+  },
+  "decision": "DO_NOT_DEPLOY",
+  "deployment_authorized": false,
+  "economics": {
+    "decision": "DO_NOT_DEPLOY",
+    "denominator": "Entry-price notional; equal observed-date mean",
+    "deployment_authorized": false,
+    "exit_horizon_from_signal_ms": 1000,
+    "formal_conclusion_authorized": false,
+    "implementation_sha256": "400713ea1b17cf8f88c2636c68e4ce7a81506fba4376014fb92526f45620d2bd",
+    "limitations": [
+      "Already-inspected post-release counterfactuals on an ex-post common set; no new holdout, independent trades or population claim.",
+      "Returns use entry notional and equal observed-date weights. Missing slots are not zero returns; overlapping signals are not independent trades.",
+      "Both recorded spread crosses are already embedded in price-only return. Additional cost is a hypothetical round-trip penalty, not another automatic spread deduction.",
+      "Commission applies to entry and exit notionals. The slope is not assumed to be exactly two; the signed boundary is not an available account fee tier.",
+      "Changing fees keeps recorded prices, eligibility and fills fixed. Races, depth competition, impact, funding and margin remain uncalibrated.",
+      "MAE improvements cannot be inserted as gross trading returns. This calculator does not evaluate maker rebates or authorize deployment.",
+      "No delay, fee or phase is selected as an optimum. Historical holdout results are already inspected."
+    ],
+    "models_fitted": false,
+    "new_observations": 0,
+    "original_scientific_conclusion": "inconclusive_missing_coverage_or_precision",
+    "phases": {
+      "development": {
+        "available_slots": 19,
+        "curves": [
+          {
+            "break_even_fee_bps_per_fill": 0.284527223129392,
+            "commission_exposure_factor": 2.000003159041707,
+            "delay_ms": 0,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.5690553450921486
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.4309478139495582
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.430954132032971
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.430960450116382
+              }
+            ],
+            "price_only_mean_bps": 0.5690553450921486
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.18692562308866975,
+            "commission_exposure_factor": 2.000006163723583,
+            "delay_ms": 25,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.37385239833521083
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.6261537653883722
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.626166092835537
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.626178420282706
+              }
+            ],
+            "price_only_mean_bps": 0.37385239833521083
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.1232728020966348,
+            "commission_exposure_factor": 2.000007242082389,
+            "delay_ms": 50,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.2465464969450587
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.7534607451373303
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.753475229302108
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.753489713466887
+              }
+            ],
+            "price_only_mean_bps": 0.2465464969450587
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.10355760037408708,
+            "commission_exposure_factor": 2.0000072241715037,
+            "delay_ms": 100,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.20711594886603976
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.7928912753054638
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.792905723648471
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.79292017199148
+              }
+            ],
+            "price_only_mean_bps": 0.20711594886603976
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.05799535046422382,
+            "commission_exposure_factor": 2.0000049382735394,
+            "delay_ms": 250,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.11599098732535225
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.8840139509481872
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.884023827495267
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.88403370404235
+              }
+            ],
+            "price_only_mean_bps": 0.11599098732535225
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.019556472487250266,
+            "commission_exposure_factor": 2.000006018247774,
+            "delay_ms": 500,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.03911306267019755
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.9608929555775763
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.960904992073125
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.960917028568677
+              }
+            ],
+            "price_only_mean_bps": 0.03911306267019755
+          }
+        ],
+        "observed_dates": 18,
+        "overlapping_signals": 8345,
+        "planned_slots": 42
+      },
+      "full": {
+        "available_slots": 22,
+        "curves": [
+          {
+            "break_even_fee_bps_per_fill": 0.293965204991091,
+            "commission_exposure_factor": 2.0000031848339446,
+            "delay_ms": 0,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.5879313462125454
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.412071838621399
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.412078208289287
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.412084577957174
+              }
+            ],
+            "price_only_mean_bps": 0.5879313462125454
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.19300150546718384,
+            "commission_exposure_factor": 2.000005445443414,
+            "delay_ms": 25,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.3860040619131445
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.6140013835302693
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.614012274417097
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.614023165303928
+              }
+            ],
+            "price_only_mean_bps": 0.3860040619131445
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.13018174194693205,
+            "commission_exposure_factor": 2.0000063042107543,
+            "delay_ms": 50,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.2603643045870017
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.7396419996237524
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.73965460804526
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.73966721646677
+              }
+            ],
+            "price_only_mean_bps": 0.2603643045870017
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.10835384603806372,
+            "commission_exposure_factor": 2.000006112172054,
+            "delay_ms": 100,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.21670835435347713
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.7832977578185767
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.7833099821626845
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.783322206506796
+              }
+            ],
+            "price_only_mean_bps": 0.21670835435347713
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.06073977661777409,
+            "commission_exposure_factor": 2.0000040211262133,
+            "delay_ms": 250,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.12147979747785613
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.8785242236483572
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.878532265900786
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.878540308153216
+              }
+            ],
+            "price_only_mean_bps": 0.12147979747785613
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.0226983750925371,
+            "commission_exposure_factor": 2.0000047999442145,
+            "delay_ms": 500,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.045396859136008404
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.9546079408082062
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.9546175406966375
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.954627140585071
+              }
+            ],
+            "price_only_mean_bps": 0.045396859136008404
+          }
+        ],
+        "observed_dates": 21,
+        "overlapping_signals": 11441,
+        "planned_slots": 56
+      },
+      "holdout": {
+        "available_slots": 3,
+        "curves": [
+          {
+            "break_even_fee_bps_per_fill": 0.350593091049334,
+            "commission_exposure_factor": 2.0000033395873706,
+            "delay_ms": 0,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.7011873529349271
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.2988159866524436
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.298822665827184
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.298829345001927
+              }
+            ],
+            "price_only_mean_bps": 0.7011873529349271
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.22945689138611844,
+            "commission_exposure_factor": 2.0000011357624015,
+            "delay_ms": 25,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.45891404338074687
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.5410870923816544
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.541089363906451
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.541091635431265
+              }
+            ],
+            "price_only_mean_bps": 0.45891404338074687
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.17163551712234243,
+            "commission_exposure_factor": 2.000000676980946,
+            "delay_ms": 50,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.3432711504386596
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.6567295265422866
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.656730880504174
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.656732234466068
+              }
+            ],
+            "price_only_mean_bps": 0.3432711504386596
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.13713143202382827,
+            "commission_exposure_factor": 1.999999440175356,
+            "delay_ms": 100,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.27426278727810144
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.7257366528972546
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.725735533247963
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.725734413598682
+              }
+            ],
+            "price_only_mean_bps": 0.27426278727810144
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.07720638639702018,
+            "commission_exposure_factor": 1.999998518242256,
+            "delay_ms": 250,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.15441265839287943
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.8455858598493764
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.845582896333895
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.845579932818419
+              }
+            ],
+            "price_only_mean_bps": 0.15441265839287943
+          },
+          {
+            "break_even_fee_bps_per_fill": 0.04154987110797262,
+            "commission_exposure_factor": 1.9999974901228585,
+            "delay_ms": 500,
+            "original_fixed_cells": [
+              {
+                "fee_bps_per_fill": 0,
+                "mean_net_bps": 0.08309963793087351
+              },
+              {
+                "fee_bps_per_fill": 1,
+                "mean_net_bps": -1.916897852191985
+              },
+              {
+                "fee_bps_per_fill": 3,
+                "mean_net_bps": -5.91689283243771
+              },
+              {
+                "fee_bps_per_fill": 5,
+                "mean_net_bps": -9.91688781268343
+              }
+            ],
+            "price_only_mean_bps": 0.08309963793087351
+          }
+        ],
+        "observed_dates": 3,
+        "overlapping_signals": 3096,
+        "planned_slots": 14
+      }
+    },
+    "quantity_btc": "0.001",
+    "reproduction": {
+      "dates": 21,
+      "mean_entry_notional_bps_50ms_5bps_per_fill": -9.73966721646677,
+      "overlapping_signals": 11441,
+      "scope": "Reaggregates all saved sessions and recomputes selected trace examples; does not replay raw tapes or establish new alpha.",
+      "slots": 56,
+      "trace_cells_recomputed": 528,
+      "trace_examples_recomputed": 22,
+      "usable_slots": 22
+    },
+    "source_analysis_sha256": "56b93de2575201c904a8917e5dce7b819e7612e740750263e89b0565858ccd71",
+    "statistical_inference_performed": false,
+    "status": "VERIFIED_CONDITIONAL_FEE_FRONTIER"
+  },
+  "evidence_gates": [
+    {
+      "detail": "Retain every frozen slot; unresolved dates: 2026-12-04. No retries, replacement observations or outcome-driven tuning.",
+      "id": "campaign",
+      "state": "PENDING"
+    },
+    {
+      "detail": "Target-matched, out-of-time execution validation remains unestablished; spot demo accounting does not validate perpetual fills.",
+      "id": "execution",
+      "state": "NOT_VALIDATED"
+    },
+    {
+      "detail": "Supervised recordings do not qualify an always-on acquisition host; no collection service is installed by this brief.",
+      "id": "host",
+      "state": "NOT_QUALIFIED"
+    },
+    {
+      "detail": "Retain earlier failures and inspected data as development history. Any new candidate family needs a new declared protocol and untouched evaluation, separate from this frozen campaign.",
+      "id": "improvement",
+      "state": "NEW_EVIDENCE_REQUIRED"
+    }
+  ],
+  "execution": {
+    "accounting_reconciled": true,
+    "blockers": [
+      "Cash spot evidence does not validate BTC perpetual execution.",
+      "One short, already-inspected batch supplies no untouched temporal validation.",
+      "REST snapshots leave the book between observations unknown.",
+      "Local HTTP round trips do not identify one-way wire arrival or matching-engine time.",
+      "Successful fills alone cannot establish rejection, cancel-race, partial-fill or timeout probabilities."
+    ],
+    "completed_round_trips": 3,
+    "conclusion": "INSUFFICIENT_EXECUTION_VALIDATION",
+    "evidence_kind": "redacted_observed_demo",
+    "latency_calibrated": false,
+    "observed_orders": 6,
+    "production_calibrated": false,
+    "quote_snapshots": 55
+  },
+  "formal_conclusion_authorized": false,
+  "implementation_sha256": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+  "models_fitted": false,
+  "new_observations": 0,
+  "question": "Does Binance information improve OKX forecasts, and does the available evidence justify aggressive execution?",
+  "research_action": "WITHHOLD_ADVANCEMENT",
+  "schema_version": 1,
+  "scope": [
+    "This brief consolidates separate experiments; forecast losses, historical book counterfactuals and spot-demo fills are not one combined backtest.",
+    "The dated campaign is exploratory and incomplete until all declared dispositions are retained. Software receive clocks and local hashes do not prove independent preregistration or unseen data.",
+    "No pooled significance, executable alpha, capital growth, full raw-tape replay or independent replication is produced by this export.",
+    "Public evidence only: no account authentication, private journals, uploaded studies, local request history or credentials are read or bundled."
+  ],
+  "source_sha256": {
+    "reports/execution_readiness_20261202/checksums.json": "fb5ae5faec1452bd2ac84568b75c9821be788a43a6cf7c1bab645e7be82ea500",
+    "reports/execution_readiness_20261202/observations.json": "2a75a2cf25f6bc7e96a9b8d2ad116f372bacabfe797356ea99f416f3f9f97162",
+    "reports/execution_readiness_20261202/protocol.json": "7084c91b3aeb6fc16281648be1b8fd0e4263db99799e0953fbc48c73a0e00780",
+    "reports/execution_readiness_20261202/result.json": "44b747f7e10e69a07fb5d9a6f71925395375bcd7e5f390e853f576d19d8fcf30",
+    "reports/forecast_replication_20261203/checksums.json": "2691819589bbb52ddfbb124f55af22a284c5b92f187d065e5a1cb61305170a80",
+    "reports/forecast_replication_20261203/result.json": "9f866732917e65ee2522c322f87d394702d2e7d7e6ce8dd94ad20348a5b8f6d9",
+    "reports/forecast_replication_20261203/session-2026-12-02.json": "5db3a8252d6c34c311956de5cdd2cbe14e4b9e42ed39d229913534e8ad685d9c",
+    "reports/forecast_replication_20261203/session-2026-12-03.json": "4676e49a6266317179acf368d69dab9140f3c6168333c0ffd99f74600be2cfbb",
+    "reports/latency_cost_20261124/analysis.json": "56b93de2575201c904a8917e5dce7b819e7612e740750263e89b0565858ccd71",
+    "reports/latency_cost_20261124/checksums.json": "67f754e903a6ca5cc4833b3edccdd75187df73858de9472185f57d0c4c7b50ca",
+    "reports/latency_cost_20261124/protocol.json": "f7594cb3acb05970dafc7147faee129ba9a9563417e2a808e7f456ca67b9546c",
+    "reports/latency_cost_20261124/session-results.json": "066b3e5625ce5331c47a09f405584424fe9322c68008f9f775d550efcbca927c"
+  },
+  "statistical_inference_performed": false,
+  "status": "VERIFIED_REVIEWER_BRIEF"
+}

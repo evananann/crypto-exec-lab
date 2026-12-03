@@ -427,3 +427,18 @@ uv run --frozen python -m research.bot.fee_frontier \
 This reaggregates saved session outputs and checks selected trace arithmetic; it
 does not acquire data, refit a forecast or replay all raw messages. Forecast loss
 metrics are not trading returns and are never used as inputs to this calculator.
+
+## Export the reviewer decision brief
+
+Use **Build decision brief**, then download the verified ZIP or open its printable
+HTML. The [reviewer guide](REVIEWER_BRIEF.md) explains the four-file package, offline
+verification and evidence boundaries. It reads only public source-backed reports;
+no uploaded study, local history, private journal or runtime credential is bundled.
+
+```bash
+uv run --frozen python -m research.bot.brief export --out data/raw/reviewer-brief
+uv run --frozen python -m research.bot.brief verify --path data/raw/reviewer-brief
+```
+
+The brief is a dated research handoff. Separate forecast, recorded-book and spot
+demo experiments never become a combined P&L backtest or deployment clearance.
