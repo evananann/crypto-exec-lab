@@ -53,12 +53,13 @@ MAE over the local model, but both lose to the zero-return control. The decision
 **DO NOT DEPLOY**. The small exploratory result is separate from V1 and is archived
 with its source tape, fixed timing recipe and reproduction command.
 
-The next [prospective daily replication](reports/forecast_replication_20261202/report.md)
-uses the unchanged recipe and automatic dual-control decisions. Its first session
-has complete 130-point coverage but fails both observed MAE benchmarks: 1.009 bps
-for the candidate, 0.999 for local and 0.983 for zero. Both adjusted intervals
-include zero. The December 3–4 sessions remain pending; no completed multi-day
-result or autonomous collection service is claimed.
+The [prospective daily replication](reports/forecast_replication_20261203/report.md)
+now contains two completed sessions, each with 130/130 evaluation points. On December
+3 the candidate MAE was 1.1115 bps versus 1.1205 for the local model and 1.0246 for
+zero. Both adjusted intervals include zero. The candidate loses to the zero-return
+control in both observed sessions; advancement is withheld. December 4 remains
+pending. These short windows do not establish multi-regime performance or trading P&L,
+and no autonomous collection service is claimed.
 
 The [execution-validation diagnostic](reports/execution_readiness_20261202/README.md)
 now reproduces redacted actual demo fills and native accounting, and shows why

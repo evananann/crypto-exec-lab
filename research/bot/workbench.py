@@ -5,7 +5,7 @@ import re
 
 from research.bot import core, decisions, recordings
 
-CAMPAIGN = core.ROOT / "reports/forecast_replication_20261202"
+CAMPAIGN = core.ROOT / "reports/forecast_replication_20261203"
 IDENTIFIER = r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}"
 
 
@@ -93,7 +93,51 @@ def campaign():
             raise core.StudyError("BLOCKED_INTEGRITY", "Campaign publication bytes changed.")
     summary = core.strict_json((CAMPAIGN / "result.json").read_bytes())
     first = core.strict_json((CAMPAIGN / "first-session.json").read_bytes())
-    attempt = core.strict_json((CAMPAIGN / "first-attempt.json").read_bytes())
+    attempt = core.strict_json((CAMPAIGN / "latest-attempt.json").read_bytes())
+    latest_slot = next((slot for slot in summary["slots"] if slot["day"] == attempt["day"]), None)
+    if (
+        latest_slot is None
+        or latest_slot["status"] != attempt["status"]
+        or attempt["plan_sha256"] != summary["plan_sha256"]
+        or any(latest_slot.get(k) != v for k, v in attempt.items())
+    ):
+        raise core.StudyError(
+            "BLOCKED_INTEGRITY", "Latest receipt does not match its declared slot."
+        )
+    if core.sha(CAMPAIGN / "first-session.json") != summary["slots"][0]["result_sha256"]:
+        raise core.StudyError(
+            "BLOCKED_INTEGRITY", "First-session alias differs from its original receipt."
+        )
+    sessions = []
+    completed = [slot for slot in summary["slots"] if slot["status"] == "COMPLETED"]
+    if (
+        len(completed) != summary["completed_sessions"]
+        or len(summary["slots"]) != summary["expected_sessions"]
+    ):
+        raise core.StudyError("BLOCKED_INTEGRITY", "Campaign counts differ from declared slots.")
+    for slot in completed:
+        filename = "session-" + slot["day"] + ".json"
+        if filename not in files:
+            raise core.StudyError(
+                "BLOCKED_INTEGRITY", "Completed session has no checked observation report."
+            )
+        session = core.strict_json((CAMPAIGN / filename).read_bytes())
+        if (
+            session["conclusion"] != slot["conclusion"]
+            or core.sha(CAMPAIGN / filename) != slot["result_sha256"]
+        ):
+            raise core.StudyError(
+                "BLOCKED_INTEGRITY", "Session finding differs from the campaign table."
+            )
+        sessions.append(
+            dict(
+                day=slot["day"],
+                conclusion=session["conclusion"],
+                metrics=session.get("metrics"),
+                eligible_opportunities=session.get("eligible_opportunities"),
+                total_opportunities=session.get("total_opportunities"),
+            )
+        )
     return dict(
         status="VERIFIED_PUBLISHED_SNAPSHOT",
         as_of=attempt["ended_at"],
@@ -101,6 +145,7 @@ def campaign():
         completed_sessions=summary["completed_sessions"],
         expected_sessions=summary["expected_sessions"],
         slots=summary["slots"],
+        completed_session_results=sessions,
         first_session=dict(
             conclusion=first["conclusion"],
             metrics=first["metrics"],
@@ -110,7 +155,7 @@ def campaign():
         collection_installed=False,
         live_status=False,
         scope="Dated publication, not a live scheduler or current capture check. Replaying or running a new study does not enroll it in the frozen daily campaign.",
-        report_url="https://github.com/evananann/crypto-exec-lab/blob/main/reports/forecast_replication_20261202/report.md",
+        report_url="https://github.com/evananann/crypto-exec-lab/blob/main/reports/forecast_replication_20261203/report.md",
     )
 
 

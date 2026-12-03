@@ -1,4 +1,4 @@
-"""Reproduce the published December 2 forecast from its exact public Release asset."""
+"""Reproduce a published frozen daily forecast from its exact public Release asset."""
 
 import argparse
 import hashlib
@@ -20,10 +20,20 @@ FIELDS = (
 )
 
 
-def reproduce(archive, out):
+def reproduce(archive, out, session_day="2026-12-02"):
+    if session_day not in ("2026-12-02", "2026-12-03"):
+        raise ValueError("Choose a supported published session, never an arbitrary directory.")
+    publication = (
+        PUBLICATION
+        if session_day == "2026-12-02"
+        else core.ROOT / "reports/forecast_replication_20261203"
+    )
+    expected_name = (
+        "first-session.json" if session_day == "2026-12-02" else "session-2026-12-03.json"
+    )
     archive, out = Path(archive), Path(out)
     plan = replication.load(PLAN)
-    binding = core.strict_json((PUBLICATION / "archive.json").read_bytes())
+    binding = core.strict_json((publication / "archive.json").read_bytes())
     if (
         archive.is_symlink()
         or not 0 < archive.stat().st_size <= 16_000_000
@@ -31,8 +41,8 @@ def reproduce(archive, out):
     ):
         raise ValueError("Only the exact published bounded public archive is supported.")
     checked_archive(archive)
-    index = core.strict_json((PUBLICATION / "archive-members.json").read_bytes())
-    expected = core.strict_json((PUBLICATION / "first-session.json").read_bytes())
+    index = core.strict_json((publication / "archive-members.json").read_bytes())
+    expected = core.strict_json((publication / expected_name).read_bytes())
     metadata_names = {
         f"{venue}-{role}.json" for venue in ("binance", "okx") for role in ("before", "after")
     }
@@ -89,7 +99,8 @@ def reproduce(archive, out):
         new_observations=0,
         independent_replication_count_increment=0,
         deployment_authorized=False,
-        scope="Retrospective relocated replay of the same December 2 observations; no new evidence, deployment or immutable storage claim.",
+        scope=f"Retrospective relocated replay of the same {session_day} observations; no new evidence, deployment or immutable storage claim.",
+        session_day=session_day,
     )
     core.save(out / "reproduction.json", receipt)
     return receipt
@@ -99,9 +110,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--session-day", choices=("2026-12-02", "2026-12-03"), default="2026-12-02")
     args = parser.parse_args()
     try:
-        print(json.dumps(reproduce(args.archive, args.out), indent=2))
+        print(json.dumps(reproduce(args.archive, args.out, args.session_day), indent=2))
         return 0
     except (OSError, ValueError, RuntimeError, KeyError, TypeError):
         print(
