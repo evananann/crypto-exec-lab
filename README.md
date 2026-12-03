@@ -61,6 +61,12 @@ control in both observed sessions; advancement is withheld. December 4 remains
 pending. These short windows do not establish multi-regime performance or trading P&L,
 and no autonomous collection service is claimed.
 
+A [source-bound forecast-error diagnosis](reports/forecast_diagnostics_20261203/README.md)
+now explains the observed losses: December 2 candidate forecasts were negatively
+aligned with realized returns; December 3 alignment was positive but insufficient
+to offset forecast size. The exact squared-error breakdown reproduces offline
+and changes neither the primary MAE test nor the frozen model.
+
 The [execution-validation diagnostic](reports/execution_readiness_20261202/README.md)
 now reproduces redacted actual demo fills and native accounting, and shows why
 the sparse quote tape cannot identify a 50 ms arrival delay. It does not validate

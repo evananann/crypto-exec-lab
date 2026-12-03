@@ -95,6 +95,20 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path == "/forecast-diagnostics":
+                from research.bot.forecast_diagnostics import published
+
+                try:
+                    self.response(200, published())
+                except (core.StudyError, OSError, ValueError, KeyError, TypeError, ArithmeticError):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_INTEGRITY",
+                            message="Published forecast attribution did not reproduce.",
+                        ),
+                    )
+                return
             if self.path == "/evidence":
                 from research.bot.evidence import catalog
 
