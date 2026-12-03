@@ -109,6 +109,20 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path == "/history-audit":
+                from research.bot.history import inspect
+
+                try:
+                    self.response(200, inspect(store))
+                except (core.StudyError, OSError, ValueError, KeyError, TypeError):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_INTEGRITY",
+                            message="Local research history could not be inspected.",
+                        ),
+                    )
+                return
             if self.path == "/evidence":
                 from research.bot.evidence import catalog
 
