@@ -1,0 +1,35 @@
+{
+  "api_origin": "https://eea.okx.com",
+  "capture_fault": false,
+  "config": {
+    "acctLv": "1",
+    "perm": "read_only,trade",
+    "posMode": "net_mode"
+  },
+  "evidence_kind": "allowlisted_recorded_preflight",
+  "implementation_sha256": "57246e10b818d8f90ba467189919b2e630d746a53fc9e98aed206668ac88f151",
+  "instrument": {
+    "ctMult": "1",
+    "ctType": "linear",
+    "ctVal": "0.01",
+    "ctValCcy": "BTC",
+    "instId": "BTC-USDT-SWAP",
+    "instType": "SWAP",
+    "lotSz": "0.01",
+    "minSz": "0.01",
+    "settleCcy": "USDT",
+    "state": "live",
+    "tickSz": "0.01"
+  },
+  "mutating_transport_calls": 0,
+  "native_capture_available": false,
+  "private_source_sha256": {
+    "events.jsonl": "04dfee63ba5bacd97108144bcb70fedc8f1d5974fc321804b5c1f2261395f78f",
+    "header.json": "9d6e0e71f8d0df4477efe2c58b9a2a061599ca6d03d1726c3d82cdb0f4db2c4d",
+    "manifest.json": "b28414689415a4eb6641889ea398299e4a09dc6a90abdbe66a405483e3fe3b4d"
+  },
+  "recorder_sha256": "2172e10a36c097fcb0916258cb6a1040a385d282d2c09cb3990d39619ab46d3e",
+  "requests_forwarded": 3,
+  "schema_version": 1,
+  "transport_faults": 0
+}

@@ -81,6 +81,10 @@ example is synthetic; mechanical reconciliation does not establish economic valu
 A [native OKX REST capture adapter](docs/OKX_NATIVE_MAKER_ADAPTER.md) supplies that
 normalized input from original bodies and local timestamps, with source-event
 links. Historical order timestamps never stand in for missing local lifecycle data.
+The [native recorder](docs/NATIVE_CAPTURE_RECORDER.md) now retains those bodies at
+source. A [fresh GET-only demo preflight](reports/target_preflight_20261205/README.md)
+authenticated successfully on EEA but found **spot-only account mode**, blocking
+the target swap rehearsal. No account settings or orders were changed.
 
 The workbench also includes a [local research-history audit](docs/RESEARCH_HISTORY.md):
 it flags exact declared-outcome reuse across completed studies while preserving

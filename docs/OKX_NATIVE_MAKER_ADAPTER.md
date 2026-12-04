@@ -138,3 +138,10 @@ clock calibration, counterfactual fill identification or a maker policy backtest
 The quote-defense design stays unregistered and its economic evidence gaps remain.
 
 Documentation review: 63a6c009c6c85fb44926a846dadbcad4e3c4457cd3e3168c763a3f67748d33c7 (full HTML bytes fetched from the official page; a byte hash does not guarantee future API behavior).
+
+## Recorder now available
+
+The [bounded transport recorder](NATIVE_CAPTURE_RECORDER.md) now produces the
+required native envelope at source. It is separate from this adapter and defaults
+to read-only operation. The observed capability check found a spot-only account,
+so it made no target orders and produced no maker lifecycle evidence.
