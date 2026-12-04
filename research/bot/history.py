@@ -1,4 +1,4 @@
-"""Read-only local study history and exact declared-outcome reuse detection."""
+"""Read-only local study history, exact reuse and declared-calendar overlap."""
 
 import argparse
 from collections import defaultdict
@@ -7,12 +7,12 @@ from html import escape
 from pathlib import Path
 import re
 
-from research.bot import challengers, core, decisions
+from research.bot import challengers, core, decisions, history_overlap
 
 MAX_STUDIES = 100
 LIMITATIONS = [
     "Only retained requests in this local store are visible; deleted, omitted and external studies remain unknown.",
-    "Exact normalized declared calendars, eligibility and targets are compared. Partial overlap, rounded or transformed outcomes and different clock origins are not resolved.",
+    "Overlap uses equal declared timestamps, instrument, clock type, horizon and evidence kind. Clock origins and physical source identity are not authenticated; differing grids without shared timestamps, overlapping label intervals, rounded or transformed targets remain unresolved.",
     "Matching targets are a reuse warning, not authenticated dataset identity. Distinct fingerprints do not prove independent evidence.",
     "Prepared, locked, incomplete, unsupported and unverifiable studies supply no outcome fingerprint and remain visible.",
     "Within-family shared outcomes are expected for paired comparisons. Separate studies' correction families are not combined or statistically corrected here.",
@@ -53,6 +53,7 @@ def fingerprint(p, result):
         k: meta[k] for k in ("instrument", "clock", "horizon_ms", "calendar", "evidence_kind")
     }
     outcomes, forecasts = hashlib.sha256(), hashlib.sha256()
+    points = {}
     outcomes.update(core.encoded(identity))
     forecasts.update(core.encoded(identity))
     for row in rows:
@@ -64,6 +65,10 @@ def fingerprint(p, result):
             canonical(row["target_bps"]) if eligible else None,
         ]
         outcomes.update(core.encoded(target))
+        points[int(row["decision_time_ms"])] = (
+            eligible,
+            hashlib.sha256(core.encoded(target[2])).hexdigest() if eligible else None,
+        )
         forecasts.update(
             core.encoded(
                 target + [canonical(row["candidate_prediction_bps"]) if eligible else None]
@@ -79,6 +84,9 @@ def fingerprint(p, result):
         total_opportunities=len(rows),
         metric=p["parameters"]["metric"],
         evidence_kind=meta["evidence_kind"],
+        _overlap=dict(
+            context={k: identity[k] for k in identity if k != "calendar"}, points=points
+        ),
     )
 
 
@@ -166,12 +174,25 @@ def inspect(store):
     )
     if len(folders) > MAX_STUDIES:
         raise ValueError("Store exceeds the audit bound; no truncated clean history is reported.")
-    studies, groups = [], defaultdict(list)
+    studies, groups, overlap_series = [], defaultdict(list), []
+    point_count = 0
     for folder in folders:
         try:
             if folder.is_symlink() or not folder.is_dir():
                 raise ValueError("Invalid retained request.")
             entry = study(folder)
+            # Collapse shared outcomes within a paired family before cross-study checks.
+            local = {}
+            for candidate in entry["candidates"]:
+                private = candidate.pop("_overlap", None)
+                if private is not None:
+                    local.setdefault(candidate["outcome_fingerprint"], private)
+            new_points = sum(len(v["points"]) for v in local.values())
+            point_count += new_points
+            overlap_series.extend(
+                dict(study_id=folder.name, outcome_fingerprint=digest, **private)
+                for digest, private in local.items()
+            )
             studies.append(entry)
             for candidate in entry["candidates"]:
                 if candidate.get("outcome_fingerprint"):
@@ -188,6 +209,8 @@ def inspect(store):
             core.StudyError,
         ):
             studies.append(dict(id=folder.name, state="UNVERIFIABLE", candidates=[]))
+        if point_count > history_overlap.MAX_POINTS:
+            raise ValueError("History overlap point budget exceeded; no truncated audit.")
     matches = []
     for digest, members in sorted(groups.items()):
         if len(members) > 1:
@@ -202,6 +225,7 @@ def inspect(store):
                 )
             )
     across = sum(g["scope"] == "ACROSS_STUDIES" for g in matches)
+    overlaps = history_overlap.compare(overlap_series)
     unresolved = sum(s["state"] != "VERIFIED_COMPLETED" for s in studies)
     unfingerprinted = sum(c["outcome_state"] != "CHECKED" for s in studies for c in s["candidates"])
     return dict(
@@ -213,8 +237,12 @@ def inspect(store):
         unresolved_requests=unresolved,
         unfingerprinted_candidates=unfingerprinted,
         across_study_reuse_groups=across,
+        overlapping_calendar_pairs=overlaps,
+        cross_study_overlap_pairs=len(overlaps),
         finding="REPEATED_DECLARED_OUTCOMES"
         if across
+        else "OVERLAPPING_DECLARED_CALENDARS"
+        if overlaps
         else "INCOMPLETE_LOCAL_HISTORY"
         if unresolved or unfingerprinted
         else "NO_COMPLETED_FORECASTS"
@@ -225,6 +253,7 @@ def inspect(store):
         cross_study_multiplicity_corrected=False,
         implementation_sha256=core.sha(Path(__file__)),
         evaluator_sha256=core.sha(Path(core.__file__)),
+        overlap_implementation_sha256=core.sha(Path(history_overlap.__file__)),
         deployment_authorized=False,
         formal_conclusion_authorized=False,
         models_fitted=False,
@@ -261,7 +290,7 @@ def main():
         core.save(args.out / "checksums.json", {p.name: core.sha(p) for p in args.out.iterdir()})
         print(result["finding"])
         return 0
-    except (OSError, ValueError, KeyError, TypeError, core.StudyError):
+    except (OSError, ValueError, KeyError, TypeError, OverflowError, core.StudyError):
         print(
             "BLOCKED_INTEGRITY: Local history could not be inspected; preserve original requests."
         )
