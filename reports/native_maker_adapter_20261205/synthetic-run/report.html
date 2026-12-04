@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Native maker adapter</title><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># Native OKX maker capture conversion
+
+NATIVE_FIELDS_NORMALIZED
+
+Offline translation of supplied native REST payloads with original local capture times. Not an API connection, native-source authentication, complete history export, latency calibration, wallet reconciliation or economic-value finding. Missing local lifecycle evidence is never reconstructed from order-history timestamps.
+
+Generated aliases omit native client/order/trade/request IDs; amounts and the source hash can still be private.
+
+```json
+{
+  &quot;counters&quot;: {
+    &quot;source_records&quot;: 11
+  },
+  &quot;declared_orders&quot;: 2,
+  &quot;deployment_authorized&quot;: false,
+  &quot;economic_value_established&quot;: false,
+  &quot;emitted_events&quot;: 11,
+  &quot;evidence_kind&quot;: &quot;synthetic&quot;,
+  &quot;lifecycle_status&quot;: &quot;LIFECYCLE_RECONCILED&quot;,
+  &quot;native_source_authenticated&quot;: false,
+  &quot;new_observations_acquired&quot;: 0,
+  &quot;orders_submitted&quot;: 0,
+  &quot;scope&quot;: &quot;Offline translation of supplied native REST payloads with original local capture times. Not an API connection, native-source authentication, complete history export, latency calibration, wallet reconciliation or economic-value finding. Missing local lifecycle evidence is never reconstructed from order-history timestamps.&quot;,
+  &quot;source_sha256&quot;: &quot;41ab84f4796d48703b1805e9a0c6629b2849bc015b640c11c5c5f4b5f74debb4&quot;,
+  &quot;status&quot;: &quot;NATIVE_FIELDS_NORMALIZED&quot;
+}
+```
+</pre>

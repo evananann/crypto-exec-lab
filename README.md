@@ -78,6 +78,9 @@ The [maker lifecycle intake](docs/MAKER_LIFECYCLE_INTAKE.md) now checks normaliz
 demo exports for contract units, duplicate executions, partial fills and terminal
 state consistency, and verifies saved reports against their inputs. Its retained
 example is synthetic; mechanical reconciliation does not establish economic value.
+A [native OKX REST capture adapter](docs/OKX_NATIVE_MAKER_ADAPTER.md) supplies that
+normalized input from original bodies and local timestamps, with source-event
+links. Historical order timestamps never stand in for missing local lifecycle data.
 
 The workbench also includes a [local research-history audit](docs/RESEARCH_HISTORY.md):
 it flags exact declared-outcome reuse across completed studies while preserving

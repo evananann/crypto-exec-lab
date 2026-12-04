@@ -1,0 +1,57 @@
+[
+  {
+    "normalized_event_1based": 1,
+    "response_item_1based": null,
+    "source_event_1based": 1
+  },
+  {
+    "normalized_event_1based": 2,
+    "response_item_1based": 1,
+    "source_event_1based": 2
+  },
+  {
+    "normalized_event_1based": 3,
+    "response_item_1based": null,
+    "source_event_1based": 3
+  },
+  {
+    "normalized_event_1based": 4,
+    "response_item_1based": 1,
+    "source_event_1based": 4
+  },
+  {
+    "normalized_event_1based": 5,
+    "response_item_1based": 1,
+    "source_event_1based": 5
+  },
+  {
+    "normalized_event_1based": 6,
+    "response_item_1based": 1,
+    "source_event_1based": 6
+  },
+  {
+    "normalized_event_1based": 7,
+    "response_item_1based": 1,
+    "source_event_1based": 7
+  },
+  {
+    "normalized_event_1based": 8,
+    "response_item_1based": null,
+    "source_event_1based": 8
+  },
+  {
+    "normalized_event_1based": 9,
+    "response_item_1based": 1,
+    "source_event_1based": 9
+  },
+  {
+    "normalized_event_1based": 10,
+    "response_item_1based": 1,
+    "source_event_1based": 10
+  },
+  {
+    "normalized_event_1based": 11,
+    "response_item_1based": 1,
+    "source_event_1based": 11
+  }
+]

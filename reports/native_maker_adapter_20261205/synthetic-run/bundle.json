@@ -1,0 +1,121 @@
+{
+  "clock": "local_monotonic_ns",
+  "declared_order_ids": [
+    "order-1",
+    "order-2"
+  ],
+  "environment": "demo",
+  "events": [
+    {
+      "kind": "intent",
+      "local_ns": 1000000000,
+      "ordType": "post_only",
+      "order_id": "order-1",
+      "px": "60000",
+      "side": "buy",
+      "sz": "2"
+    },
+    {
+      "accepted": true,
+      "kind": "ack",
+      "local_ns": 1010000000,
+      "order_id": "order-1"
+    },
+    {
+      "kind": "cancel_request",
+      "local_ns": 1020000000,
+      "order_id": "order-1",
+      "request_id": "cancel-2"
+    },
+    {
+      "accepted": true,
+      "kind": "cancel_response",
+      "local_ns": 1030000000,
+      "order_id": "order-1",
+      "request_id": "cancel-2"
+    },
+    {
+      "accFillSz": "1",
+      "kind": "terminal",
+      "local_ns": 1040000000,
+      "order_id": "order-1",
+      "state": "canceled"
+    },
+    {
+      "fee": "-0.01",
+      "feeCcy": "USDT",
+      "fillPx": "59999.9",
+      "fillSz": "1",
+      "instId": "BTC-USDT-SWAP",
+      "kind": "fill",
+      "liquidity": "M",
+      "local_ns": 1050000000,
+      "order_id": "order-1",
+      "side": "buy",
+      "trade_id": "fill-1",
+      "venue_time_ms": 1700000000000
+    },
+    {
+      "fee": "-0.01",
+      "feeCcy": "USDT",
+      "fillPx": "59999.9",
+      "fillSz": "1",
+      "instId": "BTC-USDT-SWAP",
+      "kind": "fill",
+      "liquidity": "M",
+      "local_ns": 1060000000,
+      "order_id": "order-1",
+      "side": "buy",
+      "trade_id": "fill-1",
+      "venue_time_ms": 1700000000000
+    },
+    {
+      "kind": "intent",
+      "local_ns": 1100000000,
+      "ordType": "post_only",
+      "order_id": "order-2",
+      "px": "60001",
+      "side": "sell",
+      "sz": "1"
+    },
+    {
+      "accepted": true,
+      "kind": "ack",
+      "local_ns": 1110000000,
+      "order_id": "order-2"
+    },
+    {
+      "fee": "0.005",
+      "feeCcy": "USDT",
+      "fillPx": "60001.2",
+      "fillSz": "1",
+      "instId": "BTC-USDT-SWAP",
+      "kind": "fill",
+      "liquidity": "M",
+      "local_ns": 1120000000,
+      "order_id": "order-2",
+      "side": "sell",
+      "trade_id": "fill-2",
+      "venue_time_ms": 1700000000001
+    },
+    {
+      "accFillSz": "1",
+      "kind": "terminal",
+      "local_ns": 1130000000,
+      "order_id": "order-2",
+      "state": "filled"
+    }
+  ],
+  "evidence_kind": "synthetic",
+  "instrument_metadata": {
+    "ctMult": "1",
+    "ctVal": "0.01",
+    "ctValCcy": "BTC",
+    "instId": "BTC-USDT-SWAP",
+    "lotSz": "0.1",
+    "settleCcy": "USDT",
+    "tickSz": "0.1"
+  },
+  "schema_version": 1,
+  "session_id": "capture-bef310ba5cd45573141108784042791c1ac034b5460e3ea3b041e2b599fd66ac"
+}
