@@ -128,3 +128,11 @@ cancel/keep counterfactual identification and untouched evaluation. Mechanical
 reconciliation alone leaves `economic_value_established` and
 `deployment_authorized` false. The historical forecast verdicts and the
 quote-defense draft's evidence gaps remain unchanged.
+
+## Native capture conversion
+
+The separate [native REST capture adapter](OKX_NATIVE_MAKER_ADAPTER.md) can now
+produce this normalized bundle when original local capture timestamps and native
+request/response bodies are retained. It checks field mappings and ID joins,
+without reconstructing missing local clocks from order history. Bulk CSVs and
+older journals without native response bodies remain unsupported.

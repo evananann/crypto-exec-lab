@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic",
+  "environment": "demo",
+  "api_origin": "https://www.okx.com",
+  "session_id": "syntheticNativeOnly",
+  "clock": "local_monotonic_ns",
+  "declared_client_ids": [
+    "makerClientA",
+    "makerClientB"
+  ],
+  "instrument_received_ns": 900000000,
+  "instrument_response": {
+    "code": "0",
+    "msg": "",
+    "data": [
+      {
+        "instId": "BTC-USDT-SWAP",
+        "ctVal": "0.01",
+        "ctMult": "1",
+        "ctValCcy": "BTC",
+        "settleCcy": "USDT",
+        "lotSz": "0.1",
+        "tickSz": "0.1",
+        "instType": "SWAP",
+        "ctType": "linear",
+        "state": "live"
+      }
+    ]
+  },
+  "events": [
+    {
+      "local_ns": 1000000000,
+      "kind": "order_send",
+      "request_id": "request1",
+      "path": "/api/v5/trade/order",
+      "data": {
+        "instId": "BTC-USDT-SWAP",
+        "tdMode": "cross",
+        "clOrdId": "makerClientA",
+        "side": "buy",
+        "ordType": "post_only",
+        "sz": "2",
+        "px": "60000"
+      }
+    },
+    {
+      "local_ns": 1010000000,
+      "kind": "order_receive",
+      "request_id": "request1",
+      "path": "/api/v5/trade/order",
+      "http_status": 200,
+      "response": {
+        "code": "0",
+        "msg": "",
+        "data": [
+          {
+            "clOrdId": "makerClientA",
+            "ordId": "1001",
+            "sCode": "0",
+            "sMsg": ""
+          }
+        ]
+      }
+    },
+    {
+      "local_ns": 1020000000,
+      "kind": "cancel_send",
+      "request_id": "request2",
+      "path": "/api/v5/trade/cancel-order",
+      "data": {
+        "instId": "BTC-USDT-SWAP",
+        "ordId": "1001",
+        "clOrdId": "makerClientA"
+      }
+    },
+    {
+      "local_ns": 1030000000,
+      "kind": "cancel_receive",
+      "request_id": "request2",
+      "path": "/api/v5/trade/cancel-order",
+      "http_status": 200,
+      "response": {
+        "code": "0",
+        "msg": "",
+        "data": [
+          {
+            "ordId": "1001",
+            "clOrdId": "makerClientA",
+            "sCode": "0",
+            "sMsg": ""
+          }
+        ]
+      }
+    },
+    {
+      "local_ns": 1040000000,
+      "kind": "order_snapshot",
+      "path": "/api/v5/trade/order",
+      "http_status": 200,
+      "response": {
+        "code": "0",
+        "msg": "",
+        "data": [
+          {
+            "ordId": "1001",
+            "clOrdId": "makerClientA",
+            "instId": "BTC-USDT-SWAP",
+            "side": "buy",
+            "ordType": "post_only",
+            "sz": "2",
+            "px": "60000",
+            "state": "canceled",
+            "accFillSz": "1"
+          }
+        ]
+      }
+    },
+    {
+      "local_ns": 1050000000,
+      "kind": "fills_snapshot",
+      "path": "/api/v5/trade/fills-history",
+      "http_status": 200,
+      "response": {
+        "code": "0",
+        "msg": "",
+        "data": [
+          {
+            "ordId": "1001",
+            "clOrdId": "makerClientA",
+            "tradeId": "5001",
+            "instId": "BTC-USDT-SWAP",
+            "side": "buy",
+            "fillSz": "1",
+            "fillPx": "59999.9",
+            "fee": "-0.01",
+            "feeCcy": "USDT",
+            "execType": "M",
+            "fillTime": "1700000000000",
+            "ts": "1700000000123",
+            "billId": "syntheticBillOnly"
+          }
+        ]
+      }
+    },
+    {
+      "local_ns": 1060000000,
+      "kind": "fills_snapshot",
+      "path": "/api/v5/trade/fills-history",
+      "http_status": 200,
+      "response": {
+        "code": "0",
+        "msg": "",
+        "data": [
+          {
+            "ordId": "1001",
+            "clOrdId": "makerClientA",
+            "tradeId": "5001",
+            "instId": "BTC-USDT-SWAP",
+            "side": "buy",
+            "fillSz": "1",
+            "fillPx": "59999.9",
+            "fee": "-0.01",
+            "feeCcy": "USDT",
+            "execType": "M",
+            "fillTime": "1700000000000",
+            "ts": "1700000000123",
+            "billId": "syntheticBillOnly"
+          }
+        ]
+      }
+    },
+    {
+      "local_ns": 1100000000,
+      "kind": "order_send",
+      "request_id": "request3",
+      "path": "/api/v5/trade/order",
+      "data": {
+        "instId": "BTC-USDT-SWAP",
+        "tdMode": "cross",
+        "clOrdId": "makerClientB",
+        "side": "sell",
+        "ordType": "post_only",
+        "sz": "1",
+        "px": "60001"
+      }
+    },
+    {
+      "local_ns": 1110000000,
+      "kind": "order_receive",
+      "request_id": "request3",
+      "path": "/api/v5/trade/order",
+      "http_status": 200,
+      "response": {
+        "code": "0",
+        "msg": "",
+        "data": [
+          {
+            "clOrdId": "makerClientB",
+            "ordId": "1002",
+            "sCode": "0",
+            "sMsg": ""
+          }
+        ]
+      }
+    },
+    {
+      "local_ns": 1120000000,
+      "kind": "fills_snapshot",
+      "path": "/api/v5/trade/fills-history",
+      "http_status": 200,
+      "response": {
+        "code": "0",
+        "msg": "",
+        "data": [
+          {
+            "ordId": "1002",
+            "clOrdId": "makerClientB",
+            "tradeId": "5002",
+            "instId": "BTC-USDT-SWAP",
+            "side": "sell",
+            "fillSz": "1",
+            "fillPx": "60001.2",
+            "fee": "0.005",
+            "feeCcy": "USDT",
+            "execType": "M",
+            "fillTime": "1700000000001",
+            "ts": "1700000000124",
+            "billId": "syntheticBillOnly"
+          }
+        ]
+      }
+    },
+    {
+      "local_ns": 1130000000,
+      "kind": "order_snapshot",
+      "path": "/api/v5/trade/order",
+      "http_status": 200,
+      "response": {
+        "code": "0",
+        "msg": "",
+        "data": [
+          {
+            "ordId": "1002",
+            "clOrdId": "makerClientB",
+            "instId": "BTC-USDT-SWAP",
+            "side": "sell",
+            "ordType": "post_only",
+            "sz": "1",
+            "px": "60001",
+            "state": "filled",
+            "accFillSz": "1"
+          }
+        ]
+      }
+    }
+  ]
+}

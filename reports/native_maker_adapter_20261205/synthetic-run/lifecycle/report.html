@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8"><title>Maker lifecycle intake</title><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># Maker lifecycle intake
+
+LIFECYCLE_RECONCILED
+
+Mechanical consistency of the supplied normalized single-session demo export only. Completeness and native-source authenticity are not independently verified. Late receipt is not late venue execution; terminal snapshots and unique fills are reconciled across the whole export. No balances, funding, realized PnL, queue counterfactual, signal edge or production calibration is established.
+
+This report omits session, order, trade and cancel-request IDs. Retain the original private export and its native sources separately.
+
+```json
+{
+  &quot;accepted_cancel_responses&quot;: 1,
+  &quot;actual_cancel_race_identified&quot;: false,
+  &quot;aggregates&quot;: {
+    &quot;filled_btc&quot;: &quot;0.02&quot;,
+    &quot;filled_contracts&quot;: &quot;2&quot;,
+    &quot;gross_fill_notional_usdt&quot;: &quot;1200.011&quot;,
+    &quot;signed_fee_change_usdt&quot;: &quot;-0.005&quot;,
+    &quot;signed_inventory_change_btc&quot;: &quot;0.00&quot;
+  },
+  &quot;cancel_requests&quot;: 1,
+  &quot;cancel_responses&quot;: 1,
+  &quot;cash_balance_reconciled&quot;: false,
+  &quot;declared_orders&quot;: 2,
+  &quot;deployment_authorized&quot;: false,
+  &quot;duplicate_fill_reports&quot;: 1,
+  &quot;economic_value_established&quot;: false,
+  &quot;environment&quot;: &quot;demo&quot;,
+  &quot;evidence_kind&quot;: &quot;synthetic&quot;,
+  &quot;fill_notifications_after_cancel_request&quot;: 1,
+  &quot;fill_notifications_after_cancel_response&quot;: 1,
+  &quot;fill_notifications_tied_to_cancel_request&quot;: 0,
+  &quot;input_sha256&quot;: &quot;21e14a18de21719e6cbecfebeb65143cab9b92bb0c86255a722d2185756e34da&quot;,
+  &quot;instrument&quot;: &quot;BTC-USDT-SWAP&quot;,
+  &quot;metadata_independently_verified&quot;: false,
+  &quot;missing_evidence&quot;: {
+    &quot;missing_ack_orders&quot;: 0,
+    &quot;missing_intent_orders&quot;: 0,
+    &quot;missing_terminal_orders&quot;: 0,
+    &quot;unresolved_cancel_requests&quot;: 0
+  },
+  &quot;new_observations_acquired&quot;: 0,
+  &quot;order_acknowledgments&quot;: {
+    &quot;accepted&quot;: 2
+  },
+  &quot;orders_submitted&quot;: 0,
+  &quot;orders_with_fills&quot;: 2,
+  &quot;orders_with_partial_quantity&quot;: 1,
+  &quot;raw_export_authentication_verified&quot;: false,
+  &quot;rejected_cancel_responses&quot;: 0,
+  &quot;scope&quot;: &quot;Mechanical consistency of the supplied normalized single-session demo export only. Completeness and native-source authenticity are not independently verified. Late receipt is not late venue execution; terminal snapshots and unique fills are reconciled across the whole export. No balances, funding, realized PnL, queue counterfactual, signal edge or production calibration is established.&quot;,
+  &quot;status&quot;: &quot;LIFECYCLE_RECONCILED&quot;,
+  &quot;terminal_states&quot;: {
+    &quot;canceled&quot;: 1,
+    &quot;filled&quot;: 1
+  },
+  &quot;unique_fills&quot;: 2,
+  &quot;unit_conversion&quot;: &quot;BTC = fill contracts * declared ctVal * declared ctMult; native fees already USDT&quot;
+}
+```
+</pre>
