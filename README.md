@@ -74,6 +74,10 @@ information improves keeping or canceling an OKX resting quote. A source-checked
 [evidence gate](reports/quote_defense_readiness_20261204/report.md) reports the
 missing target-maker, cancel-race and counterfactual evidence. This is an
 unregistered design, not a new trading arm or measured maker savings.
+The [maker lifecycle intake](docs/MAKER_LIFECYCLE_INTAKE.md) now checks normalized
+demo exports for contract units, duplicate executions, partial fills and terminal
+state consistency, and verifies saved reports against their inputs. Its retained
+example is synthetic; mechanical reconciliation does not establish economic value.
 
 The workbench also includes a [local research-history audit](docs/RESEARCH_HISTORY.md):
 it flags exact declared-outcome reuse across completed studies while preserving

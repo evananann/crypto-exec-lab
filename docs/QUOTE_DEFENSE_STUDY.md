@@ -137,3 +137,12 @@ identification bounds. Missing evidence yields no conclusion; an identified
 failure rejects the candidate; uncertainty crossing the hurdle is inconclusive.
 Even a passing result does not authorize trading. Host qualification, actual
 instrument execution validation and any order authorization remain separate gates.
+
+## First intake component
+
+The [offline maker lifecycle intake](MAKER_LIFECYCLE_INTAKE.md) now checks normalized
+single-session demo exports for target contract units, limits, unique fills,
+terminal quantities and cancel-response coverage. It is tested on an explicit
+synthetic example. This does not supply native observed maker data, authenticate
+metadata, reconcile a swap wallet or identify counterfactual savings. The current
+evidence-gap assessment and unregistered status remain unchanged.
