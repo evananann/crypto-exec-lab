@@ -378,24 +378,35 @@ this declared comparison family's correction.
 
 ## Explain an observed forecast failure
 
-The [forecast-error attribution](../reports/forecast_diagnostics_20261203/README.md)
-checks exact released prediction/metadata bytes, reuses the original calendar,
-exclusion and causal-feature gates, and reconciles every loss to the historical
-session result. In the workbench, **Explain forecast errors** shows each session
-and model separately. This is a descriptive MSE identity, not a new MAE test,
-calibration fit, signal filter or campaign advancement. The current capture,
-estimator and uncertainty files remain frozen.
+The [closed-campaign forecast diagnosis](../reports/forecast_diagnostics_20261204/README.md)
+checks exact original Release members and reproduces every loss and coverage value.
+In the workbench, **Explain forecast errors** now shows all three sessions, the
+squared-error identity and an exact partition of primary MAE excess versus zero
+into wrong-direction, overshoot, zero-target and other contributions. This is
+post-outcome description, not a new hypothesis test or fitted correction. No
+market cause or economic profitability is inferred.
 
 ```bash
-uv run --frozen python -m research.bot.forecast_diagnostics \
-  --published --out data/raw/forecast-attribution
+uv run --frozen python -m research.bot.campaign_diagnostics \
+  --published --out data/raw/closed-campaign-attribution
 ```
 
-For supplied ledgers, replace `--published` with `--data predictions.csv
---metadata metadata.json`. Outputs retain source/implementation hashes, exclusion
-counts, mean errors, explicit directional denominators, and unavailable metrics
-when no rows are eligible. Generic supplied data is not authenticated by a public
-Release. No threshold, correction factor, prediction or trading order is produced.
+The historical two-date `research.bot.forecast_diagnostics --published` command
+and publication remain unchanged. That module also supports `--data predictions.csv
+--metadata metadata.json` for generic ledgers. Supplied data do not inherit public
+archive provenance. Both commands retain all eligibility and causal-feature gates.
+
+The [quote-defense design](QUOTE_DEFENSE_STUDY.md) defines a separate economic
+question and required event evidence. Check the existing public sources with:
+
+```bash
+uv run --frozen python -m research.bot.next_study --out data/raw/quote-defense-readiness
+```
+
+This does not ingest future execution exports, register a trial, access exchange
+credentials or authorize orders. Its current result is that quote-defense value
+is not established. Counterfactual fills and missed profitable fills must be
+identified before a savings claim; forecasting loss is not a substitute.
 
 ## Review local evidence reuse
 
