@@ -117,7 +117,7 @@ def handler(store, recordings_dir=None):
                     )
                 return
             if self.path == "/forecast-diagnostics":
-                from research.bot.forecast_diagnostics import published
+                from research.bot.campaign_diagnostics import published
 
                 try:
                     self.response(200, published())

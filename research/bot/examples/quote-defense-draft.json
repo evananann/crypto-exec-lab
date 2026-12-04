@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_NOT_REGISTERED",
+  "question": "Does Binance information improve the decision to keep or cancel a resting OKX quote compared with OKX information alone, including cancellation races and missed profitable fills?",
+  "instrument": "BTC-USDT-SWAP",
+  "leader": "Binance BTCUSDT perpetual",
+  "follower": "OKX BTC-USDT-SWAP perpetual",
+  "actions": ["KEEP", "CANCEL"],
+  "controls": ["ALWAYS_KEEP", "OKX_ONLY"],
+  "candidate": "OKX_PLUS_BINANCE",
+  "valuation_horizon_ms": 1000,
+  "primary_estimand": "Mean candidate-minus-OKX-only marked inventory utility per requested notional, including actual fees and missed profitable fills; identified bounds when counterfactual fills are uncertain.",
+  "secondary_comparison": "Candidate versus always keep on the same declared opportunities, reported without selecting a favorable control.",
+  "required_evidence": [
+    "target_instrument_metadata_and_normalized_units",
+    "common_clock_public_books_and_executed_trades",
+    "causal_quote_intents_and_policy_decisions",
+    "order_acknowledgments_and_terminal_reconciliation",
+    "unique_fills_native_fees_and_inventory",
+    "cancel_requests_responses_and_fill_races",
+    "counterfactual_identification_and_missed_fill_valuation",
+    "development_validation_separation_and_complete_attempt_calendar"
+  ],
+  "unresolved_before_registration": [
+    "Collection host, future UTC interval, session calendar and full source identity",
+    "Authorized environment, quote quantities, order lifetime and independent risk limits",
+    "Feature recipe, causal timing cutoffs and the single frozen candidate",
+    "Counterfactual identification route, queue uncertainty bounds and tie conventions",
+    "Primary hurdle, acceptable coverage, dependence blocks, sample/power justification and full comparison family",
+    "Execution error tolerances, endpoint valuation and abort/recovery rules"
+  ],
+  "collection_authorized": false,
+  "orders_authorized": false,
+  "deployment_authorized": false,
+  "formal_conclusion_authorized": false
+}

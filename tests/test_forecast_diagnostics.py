@@ -148,7 +148,9 @@ class ForecastDiagnosticTests(unittest.TestCase):
             url = f"http://127.0.0.1:{server.server_port}/forecast-diagnostics"
             with urlopen(url, timeout=10) as response:
                 self.assertEqual(json.load(response)["status"], "VERIFIED_DESCRIPTIVE_ATTRIBUTION")
-            with patch.object(diagnostics, "published", side_effect=ValueError("changed")):
+            with patch(
+                "research.bot.campaign_diagnostics.published", side_effect=ValueError("changed")
+            ):
                 with self.assertRaises(HTTPError) as error:
                     urlopen(url, timeout=10)
                 self.assertEqual(error.exception.code, 400)

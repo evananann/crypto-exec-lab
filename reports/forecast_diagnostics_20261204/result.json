@@ -1,0 +1,516 @@
+{
+  "deployment_authorized": false,
+  "formal_conclusion_authorized": false,
+  "implementation_sha256": "4e0548b890ebbd6266217c4e535545c94efef1481fb50ac6564afa85a3bae606",
+  "models_fitted": false,
+  "new_observations": 0,
+  "scope": "Separate post-outcome loss descriptions on the closed campaign; no pooling, causal regime attribution, fitted correction or new hypothesis test.",
+  "sessions": [
+    {
+      "archive_sha256": "469f674c7bae53ac41c5a151ed38117d91018d02bcdfbecb55277b061d1bf8ba",
+      "day": "2026-12-02",
+      "deployment_authorized": false,
+      "eligible_opportunities": 130,
+      "evaluator_sha256": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+      "evidence_kind": "user_supplied",
+      "excluded_opportunities": 0,
+      "exclusions": {},
+      "formal_conclusion_authorized": false,
+      "implementation_sha256": "0b518770528a0fe1d23993bed43940b1e3d51f51ad08e27384bad3b064376568",
+      "limitations": [
+        "Post-outcome descriptive attribution on already inspected data; no new observations or independent replication.",
+        "The exact MSE identity does not decompose MAE, the frozen campaign's primary loss. No test or campaign verdict is changed.",
+        "Cross-moments and directional hit rates are sample summaries, not proof of predictive skill, miscalibration or a profitable trade.",
+        "No fitted calibration slope, optimal shrinkage, threshold search, model ranking, pooling or deployment is performed."
+      ],
+      "models": {
+        "baseline": {
+          "directional_comparable_points": 115,
+          "directional_hit_rate": 0.5826086956521739,
+          "directional_hits": 67,
+          "forecast_squared_size_bps_squared": 0.10381568842454002,
+          "identity_residual_bps_squared": 0.0,
+          "mae_better_than_zero_points": 64,
+          "mae_bps": 0.9990146137044635,
+          "mae_equal_to_zero_points": 0,
+          "mae_worse_than_zero_points": 66,
+          "mean_error_bps": 0.4241060609010885,
+          "mean_prediction_bps": 0.17771554482171023,
+          "mse_bps_squared": 1.774602650806099,
+          "mse_excess_vs_zero_bps_squared": 0.07502423703773875,
+          "primary_mae_attribution": {
+            "categories": {
+              "opposite_direction": {
+                "contribution_bps_per_opportunity": 0.08825427911061744,
+                "points": 48
+              },
+              "same_direction_other": {
+                "contribution_bps_per_opportunity": -0.1084731414372129,
+                "points": 64
+              },
+              "same_direction_overshoot": {
+                "contribution_bps_per_opportunity": 0.0045479230374626195,
+                "points": 3
+              },
+              "zero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "zero_target_nonzero_forecast": {
+                "contribution_bps_per_opportunity": 0.03172926332853533,
+                "points": 15
+              }
+            },
+            "mae_excess_vs_zero_bps": 0.016058324039402487,
+            "points": 130
+          },
+          "reconstructed_mse_bps_squared": 1.774602650806099,
+          "twice_forecast_target_cross_moment_bps_squared": 0.028791451386801295,
+          "zero_mse_bps_squared": 1.6995784137683603,
+          "zero_prediction_points": 0,
+          "zero_target_points": 15
+        },
+        "candidate": {
+          "directional_comparable_points": 115,
+          "directional_hit_rate": 0.5652173913043478,
+          "directional_hits": 65,
+          "forecast_squared_size_bps_squared": 0.13231995137119495,
+          "identity_residual_bps_squared": -2.220446049250313e-16,
+          "mae_better_than_zero_points": 63,
+          "mae_bps": 1.0090879287705306,
+          "mae_equal_to_zero_points": 0,
+          "mae_worse_than_zero_points": 67,
+          "mean_error_bps": 0.42012195977176514,
+          "mean_prediction_bps": 0.17373144369238686,
+          "mse_bps_squared": 1.8371373929393413,
+          "mse_excess_vs_zero_bps_squared": 0.13755897917098103,
+          "primary_mae_attribution": {
+            "categories": {
+              "opposite_direction": {
+                "contribution_bps_per_opportunity": 0.09470340018101413,
+                "points": 50
+              },
+              "same_direction_other": {
+                "contribution_bps_per_opportunity": -0.10515377496424211,
+                "points": 63
+              },
+              "same_direction_overshoot": {
+                "contribution_bps_per_opportunity": 0.003224239864316249,
+                "points": 2
+              },
+              "zero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "zero_target_nonzero_forecast": {
+                "contribution_bps_per_opportunity": 0.033357774024381164,
+                "points": 15
+              }
+            },
+            "mae_excess_vs_zero_bps": 0.02613163910546943,
+            "points": 130
+          },
+          "reconstructed_mse_bps_squared": 1.8371373929393415,
+          "twice_forecast_target_cross_moment_bps_squared": -0.005239027799786219,
+          "zero_mse_bps_squared": 1.6995784137683603,
+          "zero_prediction_points": 0,
+          "zero_target_points": 15
+        },
+        "zero": {
+          "directional_comparable_points": 0,
+          "directional_hit_rate": null,
+          "directional_hits": 0,
+          "forecast_squared_size_bps_squared": 0.0,
+          "identity_residual_bps_squared": 0.0,
+          "mae_better_than_zero_points": 0,
+          "mae_bps": 0.9829562896650611,
+          "mae_equal_to_zero_points": 130,
+          "mae_worse_than_zero_points": 0,
+          "mean_error_bps": 0.24639051607937826,
+          "mean_prediction_bps": 0.0,
+          "mse_bps_squared": 1.6995784137683603,
+          "mse_excess_vs_zero_bps_squared": 0.0,
+          "primary_mae_attribution": {
+            "categories": {
+              "opposite_direction": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "same_direction_other": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "same_direction_overshoot": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "zero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 130
+              },
+              "zero_target_nonzero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              }
+            },
+            "mae_excess_vs_zero_bps": 0.0,
+            "points": 130
+          },
+          "reconstructed_mse_bps_squared": 1.6995784137683603,
+          "twice_forecast_target_cross_moment_bps_squared": 0.0,
+          "zero_mse_bps_squared": 1.6995784137683603,
+          "zero_prediction_points": 130,
+          "zero_target_points": 15
+        }
+      },
+      "models_fitted": false,
+      "new_observations": 0,
+      "original_conclusion": "OBSERVED_BENCHMARK_FAILURE",
+      "source_sha256": {
+        "data": "22d62b0ac45010882f2a7609879ebf904116b999c1733bfd3140db9b1816fa64",
+        "metadata": "a835a514611e305efc45516ed68e5d3558dc637aa9a432c875ebbe763f4b25b7"
+      },
+      "statistical_inference_performed": false,
+      "status": "DESCRIPTIVE_ATTRIBUTION",
+      "total_opportunities": 130
+    },
+    {
+      "archive_sha256": "0e5e75c0a0be0b7411f0d11453f277a1a35802f133b6a28b7006a54034979e40",
+      "day": "2026-12-03",
+      "deployment_authorized": false,
+      "eligible_opportunities": 130,
+      "evaluator_sha256": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+      "evidence_kind": "user_supplied",
+      "excluded_opportunities": 0,
+      "exclusions": {},
+      "formal_conclusion_authorized": false,
+      "implementation_sha256": "0b518770528a0fe1d23993bed43940b1e3d51f51ad08e27384bad3b064376568",
+      "limitations": [
+        "Post-outcome descriptive attribution on already inspected data; no new observations or independent replication.",
+        "The exact MSE identity does not decompose MAE, the frozen campaign's primary loss. No test or campaign verdict is changed.",
+        "Cross-moments and directional hit rates are sample summaries, not proof of predictive skill, miscalibration or a profitable trade.",
+        "No fitted calibration slope, optimal shrinkage, threshold search, model ranking, pooling or deployment is performed."
+      ],
+      "models": {
+        "baseline": {
+          "directional_comparable_points": 111,
+          "directional_hit_rate": 0.46846846846846846,
+          "directional_hits": 52,
+          "forecast_squared_size_bps_squared": 0.157322859546622,
+          "identity_residual_bps_squared": -4.440892098500626e-16,
+          "mae_better_than_zero_points": 49,
+          "mae_bps": 1.1205304416787467,
+          "mae_equal_to_zero_points": 0,
+          "mae_worse_than_zero_points": 81,
+          "mean_error_bps": -0.4275967833080282,
+          "mean_prediction_bps": -0.2634135925943902,
+          "mse_bps_squared": 2.101889359018923,
+          "mse_excess_vs_zero_bps_squared": 0.08412646495693954,
+          "primary_mae_attribution": {
+            "categories": {
+              "opposite_direction": {
+                "contribution_bps_per_opportunity": 0.17147025426857554,
+                "points": 59
+              },
+              "same_direction_other": {
+                "contribution_bps_per_opportunity": -0.09484254116561269,
+                "points": 49
+              },
+              "same_direction_overshoot": {
+                "contribution_bps_per_opportunity": 0.0029189631541276266,
+                "points": 3
+              },
+              "zero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "zero_target_nonzero_forecast": {
+                "contribution_bps_per_opportunity": 0.016420418205314875,
+                "points": 19
+              }
+            },
+            "mae_excess_vs_zero_bps": 0.09596709446240535,
+            "points": 130
+          },
+          "reconstructed_mse_bps_squared": 2.1018893590189234,
+          "twice_forecast_target_cross_moment_bps_squared": 0.07319639458968225,
+          "zero_mse_bps_squared": 2.0177628940619834,
+          "zero_prediction_points": 0,
+          "zero_target_points": 19
+        },
+        "candidate": {
+          "directional_comparable_points": 111,
+          "directional_hit_rate": 0.4594594594594595,
+          "directional_hits": 51,
+          "forecast_squared_size_bps_squared": 0.16440637461564134,
+          "identity_residual_bps_squared": 0.0,
+          "mae_better_than_zero_points": 48,
+          "mae_bps": 1.1114961895649973,
+          "mae_equal_to_zero_points": 0,
+          "mae_worse_than_zero_points": 82,
+          "mean_error_bps": -0.4289769857897191,
+          "mean_prediction_bps": -0.26479379507608114,
+          "mse_bps_squared": 2.0829085828878617,
+          "mse_excess_vs_zero_bps_squared": 0.06514568882587835,
+          "primary_mae_attribution": {
+            "categories": {
+              "opposite_direction": {
+                "contribution_bps_per_opportunity": 0.16630380954628204,
+                "points": 60
+              },
+              "same_direction_other": {
+                "contribution_bps_per_opportunity": -0.09827345897397746,
+                "points": 48
+              },
+              "same_direction_overshoot": {
+                "contribution_bps_per_opportunity": 0.0006180546943371341,
+                "points": 3
+              },
+              "zero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "zero_target_nonzero_forecast": {
+                "contribution_bps_per_opportunity": 0.018284437082014233,
+                "points": 19
+              }
+            },
+            "mae_excess_vs_zero_bps": 0.08693284234865595,
+            "points": 130
+          },
+          "reconstructed_mse_bps_squared": 2.0829085828878617,
+          "twice_forecast_target_cross_moment_bps_squared": 0.09926068578976303,
+          "zero_mse_bps_squared": 2.0177628940619834,
+          "zero_prediction_points": 0,
+          "zero_target_points": 19
+        },
+        "zero": {
+          "directional_comparable_points": 0,
+          "directional_hit_rate": null,
+          "directional_hits": 0,
+          "forecast_squared_size_bps_squared": 0.0,
+          "identity_residual_bps_squared": 0.0,
+          "mae_better_than_zero_points": 0,
+          "mae_bps": 1.0245633472163413,
+          "mae_equal_to_zero_points": 130,
+          "mae_worse_than_zero_points": 0,
+          "mean_error_bps": -0.16418319071363802,
+          "mean_prediction_bps": 0.0,
+          "mse_bps_squared": 2.0177628940619834,
+          "mse_excess_vs_zero_bps_squared": 0.0,
+          "primary_mae_attribution": {
+            "categories": {
+              "opposite_direction": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "same_direction_other": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "same_direction_overshoot": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "zero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 130
+              },
+              "zero_target_nonzero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              }
+            },
+            "mae_excess_vs_zero_bps": 0.0,
+            "points": 130
+          },
+          "reconstructed_mse_bps_squared": 2.0177628940619834,
+          "twice_forecast_target_cross_moment_bps_squared": 0.0,
+          "zero_mse_bps_squared": 2.0177628940619834,
+          "zero_prediction_points": 130,
+          "zero_target_points": 19
+        }
+      },
+      "models_fitted": false,
+      "new_observations": 0,
+      "original_conclusion": "OBSERVED_BENCHMARK_FAILURE",
+      "source_sha256": {
+        "data": "7606865f98de7515126f420d402e6c4c66b1c47c419268927d691cb009051d3c",
+        "metadata": "9b0d60d7f924bb0b7b8a2170891060710cb4a85a7f173ca1e7643daee994621b"
+      },
+      "statistical_inference_performed": false,
+      "status": "DESCRIPTIVE_ATTRIBUTION",
+      "total_opportunities": 130
+    },
+    {
+      "archive_sha256": "f16485183ae27e91f3fd55e2717b947ab131e3cfc1b5be68d5b88e36fdb7e175",
+      "day": "2026-12-04",
+      "deployment_authorized": false,
+      "eligible_opportunities": 130,
+      "evaluator_sha256": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+      "evidence_kind": "user_supplied",
+      "excluded_opportunities": 0,
+      "exclusions": {},
+      "formal_conclusion_authorized": false,
+      "implementation_sha256": "0b518770528a0fe1d23993bed43940b1e3d51f51ad08e27384bad3b064376568",
+      "limitations": [
+        "Post-outcome descriptive attribution on already inspected data; no new observations or independent replication.",
+        "The exact MSE identity does not decompose MAE, the frozen campaign's primary loss. No test or campaign verdict is changed.",
+        "Cross-moments and directional hit rates are sample summaries, not proof of predictive skill, miscalibration or a profitable trade.",
+        "No fitted calibration slope, optimal shrinkage, threshold search, model ranking, pooling or deployment is performed."
+      ],
+      "models": {
+        "baseline": {
+          "directional_comparable_points": 129,
+          "directional_hit_rate": 0.4728682170542636,
+          "directional_hits": 61,
+          "forecast_squared_size_bps_squared": 34.72373179995677,
+          "identity_residual_bps_squared": 0.0,
+          "mae_better_than_zero_points": 24,
+          "mae_bps": 6.650801978779854,
+          "mae_equal_to_zero_points": 0,
+          "mae_worse_than_zero_points": 106,
+          "mean_error_bps": 6.500847389371965,
+          "mean_prediction_bps": 5.37866285801587,
+          "mse_bps_squared": 60.91174313108466,
+          "mse_excess_vs_zero_bps_squared": 43.60037556864427,
+          "primary_mae_attribution": {
+            "categories": {
+              "opposite_direction": {
+                "contribution_bps_per_opportunity": 2.822672332846537,
+                "points": 68
+              },
+              "same_direction_other": {
+                "contribution_bps_per_opportunity": -0.39509983324273584,
+                "points": 24
+              },
+              "same_direction_overshoot": {
+                "contribution_bps_per_opportunity": 0.9271177819402769,
+                "points": 37
+              },
+              "zero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "zero_target_nonzero_forecast": {
+                "contribution_bps_per_opportunity": 0.07291965104385119,
+                "points": 1
+              }
+            },
+            "mae_excess_vs_zero_bps": 3.427609932587929,
+            "points": 130
+          },
+          "reconstructed_mse_bps_squared": 60.91174313108466,
+          "twice_forecast_target_cross_moment_bps_squared": -8.876643768687499,
+          "zero_mse_bps_squared": 17.311367562440395,
+          "zero_prediction_points": 0,
+          "zero_target_points": 1
+        },
+        "candidate": {
+          "directional_comparable_points": 129,
+          "directional_hit_rate": 0.4728682170542636,
+          "directional_hits": 61,
+          "forecast_squared_size_bps_squared": 34.11650192652232,
+          "identity_residual_bps_squared": -7.105427357601002e-15,
+          "mae_better_than_zero_points": 23,
+          "mae_bps": 6.589970804505393,
+          "mae_equal_to_zero_points": 0,
+          "mae_worse_than_zero_points": 107,
+          "mean_error_bps": 6.485801825032452,
+          "mean_prediction_bps": 5.363617293676356,
+          "mse_bps_squared": 60.023280061157934,
+          "mse_excess_vs_zero_bps_squared": 42.71191249871754,
+          "primary_mae_attribution": {
+            "categories": {
+              "opposite_direction": {
+                "contribution_bps_per_opportunity": 2.8260675742649477,
+                "points": 68
+              },
+              "same_direction_other": {
+                "contribution_bps_per_opportunity": -0.41925569783648087,
+                "points": 23
+              },
+              "same_direction_overshoot": {
+                "contribution_bps_per_opportunity": 0.9095869701451675,
+                "points": 38
+              },
+              "zero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "zero_target_nonzero_forecast": {
+                "contribution_bps_per_opportunity": 0.05037991173983399,
+                "points": 1
+              }
+            },
+            "mae_excess_vs_zero_bps": 3.3667787583134685,
+            "points": 130
+          },
+          "reconstructed_mse_bps_squared": 60.02328006115794,
+          "twice_forecast_target_cross_moment_bps_squared": -8.595410572195227,
+          "zero_mse_bps_squared": 17.311367562440395,
+          "zero_prediction_points": 0,
+          "zero_target_points": 1
+        },
+        "zero": {
+          "directional_comparable_points": 0,
+          "directional_hit_rate": null,
+          "directional_hits": 0,
+          "forecast_squared_size_bps_squared": 0.0,
+          "identity_residual_bps_squared": 0.0,
+          "mae_better_than_zero_points": 0,
+          "mae_bps": 3.223192046191925,
+          "mae_equal_to_zero_points": 130,
+          "mae_worse_than_zero_points": 0,
+          "mean_error_bps": 1.1221845313560954,
+          "mean_prediction_bps": 0.0,
+          "mse_bps_squared": 17.311367562440395,
+          "mse_excess_vs_zero_bps_squared": 0.0,
+          "primary_mae_attribution": {
+            "categories": {
+              "opposite_direction": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "same_direction_other": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "same_direction_overshoot": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              },
+              "zero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 130
+              },
+              "zero_target_nonzero_forecast": {
+                "contribution_bps_per_opportunity": 0.0,
+                "points": 0
+              }
+            },
+            "mae_excess_vs_zero_bps": 0.0,
+            "points": 130
+          },
+          "reconstructed_mse_bps_squared": 17.311367562440395,
+          "twice_forecast_target_cross_moment_bps_squared": 0.0,
+          "zero_mse_bps_squared": 17.311367562440395,
+          "zero_prediction_points": 130,
+          "zero_target_points": 1
+        }
+      },
+      "models_fitted": false,
+      "new_observations": 0,
+      "original_conclusion": "OBSERVED_BENCHMARK_FAILURE",
+      "source_sha256": {
+        "data": "dd3b901cf9d9ecfb9c4560c7964760692bbc72adf87d45aaa89b3f9b56e31e75",
+        "metadata": "96de87c0d50cb9457dda2de0f28e0ffc4163410c8046115046f30ff8f6255a7f"
+      },
+      "statistical_inference_performed": false,
+      "status": "DESCRIPTIVE_ATTRIBUTION",
+      "total_opportunities": 130
+    }
+  ],
+  "statistical_inference_performed": false,
+  "status": "VERIFIED_DESCRIPTIVE_ATTRIBUTION"
+}

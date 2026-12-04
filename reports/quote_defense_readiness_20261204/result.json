@@ -1,0 +1,72 @@
+{
+  "collection_authorized": false,
+  "deployment_authorized": false,
+  "formal_conclusion_authorized": false,
+  "fresh_account_authentication_checked": false,
+  "models_fitted": false,
+  "new_observations": 0,
+  "orders_submitted": 0,
+  "protocol_status": "DRAFT_NOT_REGISTERED",
+  "question": "Does Binance information improve the decision to keep or cancel a resting OKX quote compared with OKX information alone, including cancellation races and missed profitable fills?",
+  "requirements": [
+    {
+      "id": "target_instrument_metadata_and_normalized_units",
+      "status": "NOT_ESTABLISHED_BY_REVIEWED_SOURCES"
+    },
+    {
+      "id": "common_clock_public_books_and_executed_trades",
+      "status": "NOT_ESTABLISHED_BY_REVIEWED_SOURCES"
+    },
+    {
+      "id": "causal_quote_intents_and_policy_decisions",
+      "status": "NOT_ESTABLISHED_BY_REVIEWED_SOURCES"
+    },
+    {
+      "id": "order_acknowledgments_and_terminal_reconciliation",
+      "status": "NOT_ESTABLISHED_BY_REVIEWED_SOURCES"
+    },
+    {
+      "id": "unique_fills_native_fees_and_inventory",
+      "status": "NOT_ESTABLISHED_BY_REVIEWED_SOURCES"
+    },
+    {
+      "id": "cancel_requests_responses_and_fill_races",
+      "status": "NOT_ESTABLISHED_BY_REVIEWED_SOURCES"
+    },
+    {
+      "id": "counterfactual_identification_and_missed_fill_valuation",
+      "status": "NOT_ESTABLISHED_BY_REVIEWED_SOURCES"
+    },
+    {
+      "id": "development_validation_separation_and_complete_attempt_calendar",
+      "status": "NOT_ESTABLISHED_BY_REVIEWED_SOURCES"
+    }
+  ],
+  "research_decision": "ECONOMIC_QUOTE_DEFENSE_VALUE_NOT_ESTABLISHED",
+  "reviewed_forecast_conclusions": [
+    "OBSERVED_BENCHMARK_FAILURE",
+    "OBSERVED_BENCHMARK_FAILURE",
+    "OBSERVED_BENCHMARK_FAILURE"
+  ],
+  "reviewed_forecast_sessions": 3,
+  "reviewed_spot_orders": 6,
+  "scope": "Assessment of the specified public forecast and cash-spot diagnostic sources only. Not a scan of private journals, a future-export admission validator, a maker-effect estimate or proof that evidence does not exist elsewhere.",
+  "source_sha256": {
+    "draft": "30609ef9a663b8c74020f9e62fee3c48a2e72ba7f38fe7e8b63d809f6c689e5c",
+    "execution_inventory": "fb5ae5faec1452bd2ac84568b75c9821be788a43a6cf7c1bab645e7be82ea500",
+    "forecast_inventory": "cc1214b3330d9664f6570bb5ef502fff6e9520b3f7f1f2be5e8a5fa8ca4d58ba",
+    "implementation": "09434a348904872cf1b640269ec04001d91297ec14203fd6b761fc71f80db5c1"
+  },
+  "statistical_inference_performed": false,
+  "status": "EVIDENCE_GAPS_REMAIN",
+  "target_instrument": "BTC-USDT-SWAP",
+  "target_post_only_orders_in_reviewed_bundle": 0,
+  "unresolved_before_registration": [
+    "Collection host, future UTC interval, session calendar and full source identity",
+    "Authorized environment, quote quantities, order lifetime and independent risk limits",
+    "Feature recipe, causal timing cutoffs and the single frozen candidate",
+    "Counterfactual identification route, queue uncertainty bounds and tie conventions",
+    "Primary hurdle, acceptable coverage, dependence blocks, sample/power justification and full comparison family",
+    "Execution error tolerances, endpoint valuation and abort/recovery rules"
+  ]
+}

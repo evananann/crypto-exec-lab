@@ -62,11 +62,18 @@ returns **OBSERVED_BENCHMARK_FAILURE**: withhold advancement and **DO NOT DEPLOY
 This is a completed, scoped negative finding—not a general proof that cross-venue
 information has no value or that an executable strategy's P&L was measured.
 
-A [source-bound forecast-error diagnosis](reports/forecast_diagnostics_20261203/README.md)
-now explains the observed losses: December 2 candidate forecasts were negatively
-aligned with realized returns; December 3 alignment was positive but insufficient
-to offset forecast size. The exact squared-error breakdown reproduces offline
-and changes neither the primary MAE test nor the frozen model.
+A [source-bound diagnosis of all three sessions](reports/forecast_diagnostics_20261204/README.md)
+now partitions the primary MAE loss as well as squared error. On December 4,
+68 wrong-direction forecasts and 38 correctly signed overshoots contributed to
+107/130 points losing to zero; the average forecast was +5.364 bps against a
+−1.122 bps average outcome. This describes the failure without changing its verdict
+or establishing the market cause.
+
+The [next economic decision](docs/QUOTE_DEFENSE_STUDY.md) asks whether Binance
+information improves keeping or canceling an OKX resting quote. A source-checked
+[evidence gate](reports/quote_defense_readiness_20261204/report.md) reports the
+missing target-maker, cancel-race and counterfactual evidence. This is an
+unregistered design, not a new trading arm or measured maker savings.
 
 The workbench also includes a [local research-history audit](docs/RESEARCH_HISTORY.md):
 it flags exact declared-outcome reuse across completed studies while preserving
