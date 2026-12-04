@@ -70,9 +70,44 @@ An exact declared-target match is a **reuse warning**, not proof that two files
 came from the same authenticated market recording. Different recordings can
 produce identical values, particularly on flat markets or relative clocks.
 Conversely, changing eligibility, rounding targets, shifting calendars or using
-only overlapping windows can evade this exact-match check. Distinct fingerprints
-therefore do not prove distinct or independent source data. Partial overlap and
-clock-origin reconciliation are not implemented.
+only overlapping windows can evade the exact fingerprint. The additional overlap
+check below exposes some of these cases; distinct fingerprints still do not prove
+distinct or independent source data.
+
+## Overlap across different calendars
+
+The audit also compares **declared timestamp coordinates** across verified studies
+with the same instrument, clock type, horizon and evidence kind. It does not
+require identical calendar bounds, grid spacing, eligibility masks or forecast
+values. Cropping a window or changing its mask therefore cannot hide all shared
+timestamps behind a different whole-series fingerprint.
+
+For each non-identical pair it reports shared calendar points, jointly eligible
+points, equal and differing eligible targets, and eligibility disagreements.
+Counts include no raw targets, per-row hashes, timestamps or source paths. Shared
+outcomes within one paired family are collapsed before cross-study comparison;
+exact whole-series matches remain in the original exact-reuse groups rather than
+being counted again as additional overlap pairs.
+
+`OVERLAPPING_DECLARED_CALENDARS` means at least one such additional pair overlaps.
+It is a warning to review evidence provenance, **not a count of reused independent
+observations**. Equal timestamps on two relative recording clocks can refer to
+different real periods. Even matching values can arise on unrelated flat tapes.
+Differing targets at a shared coordinate are exposed without declaring either
+source incorrect: rounding, source differences or unaligned clock origins may
+explain them. Neither equal clock names nor this audit authenticate UTC alignment.
+
+Only exact shared decision timestamps are compared. Offset grids without shared
+points, intersecting future label intervals, renamed instruments, transformed
+targets and missing external history remain unresolved. No numerical tolerance,
+statistical overlap probability or automatic source alignment is inferred.
+
+The complete scan is bounded to 250,000 calendar points after collapsing paired
+family duplicates and 5,000,000 candidate point comparisons across compatible
+non-identical pairs. Exceeding either budget blocks the whole audit instead of
+reporting a truncated clean finding. Preserve all original stores; splitting or
+deleting history does not establish its completeness. Prepared, locked and
+unverifiable requests still supply no parsed outcomes.
 
 ## Decision boundary
 
@@ -86,5 +121,5 @@ remain false. No formal-conclusion or deployment authorization is produced.
 
 For improvement work, preserve earlier failures, use inspected data only for
 development, declare the complete new candidate family and evaluation rule, and
-collect untouched validation evidence. The ongoing December 2–4 campaign stays
-frozen; this audit neither adds sessions nor changes its verdict.
+collect untouched validation evidence. The December 2–4 campaign is closed; this
+audit neither adds sessions nor changes its verdict.

@@ -12,7 +12,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from research.bot import challengers, core, decisions, history, workbench
+from research.bot import challengers, core, decisions, history, history_overlap, workbench
 from research.bot.server import handler
 from tests.test_capture_qualification import fixture
 from tests.test_challenger_studies import bundle, edit_csv
@@ -82,6 +82,76 @@ class ResearchHistoryTests(unittest.TestCase):
         g = history.inspect(self.store)["matching_outcome_groups"][0]
         self.assertEqual(g["scope"], "ACROSS_STUDIES")
         self.assertEqual(g["distinct_prediction_vectors"], 2)
+
+    def cropped(self, start=50, end=150, mask=False):
+        b = bundle()
+        for c in b["candidates"]:
+            rows = list(csv.DictReader(io.StringIO(c["csv"])))[start:end]
+            if mask:
+                rows[0].update(eligible="0", exclusion_reason="missing quote")
+                for field in core.FORECAST_FIELDS[4:]:
+                    rows[0][field] = ""
+            stream = io.StringIO()
+            w = csv.DictWriter(stream, fieldnames=core.FORECAST_FIELDS, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+            c["csv"] = stream.getvalue()
+            c["metadata"]["calendar"].update(
+                start_ms=1000000 + start * 1000, end_ms=1000000 + end * 1000
+            )
+        return b
+
+    def test_cropped_study_and_changed_mask_expose_overlap_without_row_exports(self):
+        self.make()
+        self.make("b", self.cropped(mask=True))
+        r = history.inspect(self.store)
+        self.assertEqual(r["finding"], "OVERLAPPING_DECLARED_CALENDARS")
+        self.assertEqual(r["across_study_reuse_groups"], 0)
+        self.assertEqual(r["cross_study_overlap_pairs"], 1)
+        pair = r["overlapping_calendar_pairs"][0]
+        self.assertEqual(pair["shared_calendar_points"], 100)
+        self.assertEqual(pair["jointly_eligible_points"], 99)
+        self.assertEqual(pair["matching_eligible_targets"], 99)
+        self.assertEqual(pair["eligibility_disagreements"], 1)
+        text = json.dumps(r)
+        for forbidden in ('"_overlap"', '"points"', '"target_bps"', '"context"'):
+            self.assertNotIn(forbidden, text)
+        self.assertIsNone(r["independent_replications"])
+        self.assertFalse(r["deployment_authorized"])
+
+    def test_disjoint_calendars_and_different_instruments_do_not_overlap(self):
+        self.make(b=self.cropped(0, 100))
+        self.make("b", self.cropped(100, 200))
+        b = bundle()
+        for c in b["candidates"]:
+            c["metadata"]["instrument"] = "OTHER-INSTRUMENT"
+        self.make("c", b)
+        r = history.inspect(self.store)
+        self.assertEqual(r["cross_study_overlap_pairs"], 0)
+
+    def test_changed_targets_warn_of_declared_coordinate_conflict(self):
+        self.make()
+        b = self.cropped()
+        for c in b["candidates"]:
+            rows = list(csv.DictReader(io.StringIO(c["csv"])))
+            rows[0]["target_bps"] = "99"
+            stream = io.StringIO()
+            w = csv.DictWriter(stream, fieldnames=core.FORECAST_FIELDS, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+            c["csv"] = stream.getvalue()
+        self.make("b", b)
+        pair = history.inspect(self.store)["overlapping_calendar_pairs"][0]
+        self.assertEqual(pair["matching_eligible_targets"], 99)
+        self.assertEqual(pair["differing_eligible_targets"], 1)
+        self.assertEqual(pair["scope"], "DECLARED_COORDINATE_OVERLAP")
+
+    def test_overlap_budgets_block_whole_audit_instead_of_skipping_a_request(self):
+        self.make()
+        self.make("b", self.cropped())
+        for name in ("MAX_POINTS", "MAX_COMPARISONS"):
+            with patch.object(history_overlap, name, 1), self.assertRaises(ValueError):
+                history.inspect(self.store)
 
     def test_prepared_locked_and_incomplete_runs_never_read_targets(self):
         a = self.make("a", run=False)
