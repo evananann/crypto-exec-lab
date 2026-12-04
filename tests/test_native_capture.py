@@ -208,6 +208,78 @@ class NativeCaptureTests(unittest.TestCase):
         data = preflight.packet(recorder.directory)
         self.assertEqual(preflight.derive(data)["status"], "DEMO_AUTHENTICATION_UNAVAILABLE")
 
+    def test_complete_synthetic_transport_hands_off_to_native_adapter(self):
+        recorder, backend = self.recorder(clients=["makerClientA"], allow_demo_mutations=True)
+        original = backend.open
+
+        def execute(req, timeout=20):
+            if req.get_method() == "GET" and "/api/v5/trade/order?" in req.full_url:
+                return Response(
+                    dict(
+                        code="0",
+                        data=[
+                            dict(
+                                ordId="11",
+                                clOrdId="makerClientA",
+                                instId="BTC-USDT-SWAP",
+                                side="buy",
+                                ordType="post_only",
+                                sz="0.02",
+                                px="60000",
+                                state="canceled",
+                                accFillSz="0.01",
+                            )
+                        ],
+                    ),
+                    req.full_url,
+                )
+            if "/api/v5/trade/fills?" in req.full_url:
+                return Response(
+                    dict(
+                        code="0",
+                        data=[
+                            dict(
+                                ordId="11",
+                                clOrdId="makerClientA",
+                                tradeId="22",
+                                instId="BTC-USDT-SWAP",
+                                side="buy",
+                                fillSz="0.01",
+                                fillPx="60000",
+                                fee="-0.0005",
+                                feeCcy="USDT",
+                                execType="M",
+                                fillTime="1700000000000",
+                                ts="1700000000001",
+                            )
+                        ],
+                    ),
+                    req.full_url,
+                )
+            return original(req, timeout)
+
+        backend.open = execute
+        self.metadata(recorder)
+        recorder.open(request("/api/v5/trade/order", quote())).close()
+        recorder.open(
+            request(
+                "/api/v5/trade/cancel-order", dict(instId="BTC-USDT-SWAP", clOrdId="makerClientA")
+            )
+        ).close()
+        recorder.open(request("/api/v5/trade/fills?instId=BTC-USDT-SWAP&ordId=11")).close()
+        recorder.open(
+            request("/api/v5/trade/order?instId=BTC-USDT-SWAP&clOrdId=makerClientA")
+        ).close()
+        recorder.close()
+        capture.verify(recorder.directory)
+        native = json.loads((recorder.directory / "capture.json").read_text())
+        normalized, _, report = adapter.convert(native)
+        self.assertEqual(report["status"], "NATIVE_FIELDS_NORMALIZED")
+        result = capture.lifecycle.evaluate(normalized)
+        self.assertEqual(result["unique_fills"], 1)
+        self.assertEqual(result["aggregates"]["filled_btc"], "0.0001")
+        self.assertFalse(result["economic_value_established"])
+
     def test_fsync_failure_prevents_post_dispatch_and_latches_capture(self):
         recorder, backend = self.recorder(clients=["makerClientA"], allow_demo_mutations=True)
         self.metadata(recorder)
