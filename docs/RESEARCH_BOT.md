@@ -309,9 +309,7 @@ it never counts as a new session. The default command continues to reproduce Dec
 The [December 3 publication](../reports/forecast_replication_20261203/report.md)
 adds the second fresh capture. Download its separately linked Release archive and
 select it explicitly with `--session-day 2026-12-03`. Archive hashes are bound to
-each date; the helper rejects a mismatched archive. The campaign is 2/3 complete,
-with December 4 pending. Both completed sessions are shown separately in the
-workbench; neither a pooled significance result nor a live collection status is inferred.
+each date; the helper rejects a mismatched archive. This historical snapshot was 2/3 complete. The [December 4 closeout](../reports/forecast_replication_20261204/report.md) now retains all three original dispositions and the final frozen verdict. Every completed session is shown separately; no pooled significance result or live collection status is inferred.
 
 ## Guided workbench
 
@@ -442,3 +440,21 @@ uv run --frozen python -m research.bot.brief verify --path data/raw/reviewer-bri
 
 The brief is a dated research handoff. Separate forecast, recorded-book and spot
 demo experiments never become a combined P&L backtest or deployment clearance.
+
+## Completed December 2–4 campaign
+
+The [closeout](../reports/forecast_replication_20261204/report.md) completed all
+three sole attempts, with 130/130 evaluation points per day. Each candidate loses
+to the zero-return control on observed primary MAE. The frozen campaign concludes
+OBSERVED_BENCHMARK_FAILURE: withhold advancement and deployment. This scoped
+negative finding does not establish a general population-level absence of edge.
+
+Download the December 4 Release asset and select `--session-day 2026-12-04` in
+`research.bot.replication_replay`. The maximum compressed archive size is 32 MB,
+with exact published size, SHA and every member verified before use. The original
+December 2 default and December 3 selector remain supported. A larger preserved
+market tape does not change the fitting recipe or original decompression bounds.
+
+The [public archive portability check](PUBLIC_FORECAST_REPLAY.md) refits the same
+frozen training recipe from clean source and archives, with Python socket
+networking denied during replay. It adds no observations or independent trials.

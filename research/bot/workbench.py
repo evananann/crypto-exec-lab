@@ -5,7 +5,7 @@ import re
 
 from research.bot import core, decisions, recordings
 
-CAMPAIGN = core.ROOT / "reports/forecast_replication_20261203"
+CAMPAIGN = core.ROOT / "reports/forecast_replication_20261204"
 IDENTIFIER = r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}"
 
 
@@ -155,7 +155,7 @@ def campaign():
         collection_installed=False,
         live_status=False,
         scope="Dated publication, not a live scheduler or current capture check. Replaying or running a new study does not enroll it in the frozen daily campaign.",
-        report_url="https://github.com/evananann/crypto-exec-lab/blob/main/reports/forecast_replication_20261203/report.md",
+        report_url="https://github.com/evananann/crypto-exec-lab/blob/main/reports/forecast_replication_20261204/report.md",
     )
 
 

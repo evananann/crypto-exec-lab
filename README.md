@@ -53,13 +53,14 @@ MAE over the local model, but both lose to the zero-return control. The decision
 **DO NOT DEPLOY**. The small exploratory result is separate from V1 and is archived
 with its source tape, fixed timing recipe and reproduction command.
 
-The [prospective daily replication](reports/forecast_replication_20261203/report.md)
-now contains two completed sessions, each with 130/130 evaluation points. On December
-3 the candidate MAE was 1.1115 bps versus 1.1205 for the local model and 1.0246 for
-zero. Both adjusted intervals include zero. The candidate loses to the zero-return
-control in both observed sessions; advancement is withheld. December 4 remains
-pending. These short windows do not establish multi-regime performance or trading P&L,
-and no autonomous collection service is claimed.
+The [completed fixed-recipe campaign](reports/forecast_replication_20261204/report.md)
+retains **3/3 dates**, each with 130/130 evaluation points. The candidate loses to
+predicting zero on observed MAE in every session. On December 4 its MAE is
+**6.589971 bps**, versus **6.650802** for local and **3.223192** for zero; the
+adjusted MAE-reduction interval versus zero is negative. The fixed screen
+returns **OBSERVED_BENCHMARK_FAILURE**: withhold advancement and **DO NOT DEPLOY**.
+This is a completed, scoped negative finding—not a general proof that cross-venue
+information has no value or that an executable strategy's P&L was measured.
 
 A [source-bound forecast-error diagnosis](reports/forecast_diagnostics_20261203/README.md)
 now explains the observed losses: December 2 candidate forecasts were negatively
@@ -78,7 +79,7 @@ about **0.13018 bps per fill**, before extra penalties. Both recorded spread
 crosses and the distinct entry/exit fee notionals are retained. This algebraic
 boundary is not a fee tier, a new holdout result or deployment clearance.
 
-For one coherent handoff, read the [dated decision brief](reports/reviewer_brief_20261203/brief.md)
+For one coherent handoff, read the [dated decision brief](reports/reviewer_brief_20261204/brief.md)
 or export it from the workbench. The [reviewer brief](docs/REVIEWER_BRIEF.md) includes
 exact evidence, source verification and remaining gates, while keeping forecasts,
 book counterfactuals and spot-demo accounting separate.

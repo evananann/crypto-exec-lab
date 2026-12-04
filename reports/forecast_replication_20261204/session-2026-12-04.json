@@ -1,0 +1,107 @@
+{
+  "answer": "The candidate failed the declared observed improvement requirement against: zero. A relative win alone is insufficient. Decision: withhold advancement and deployment; this does not establish a population loss.",
+  "benchmark_decision": {
+    "benchmarks": {
+      "baseline": {
+        "loss_reduction": 0.06083117427446074,
+        "observed_clear": true
+      },
+      "zero": {
+        "loss_reduction": -3.3667787583134685,
+        "observed_clear": false
+      }
+    },
+    "minimum_effect": 0,
+    "primary_metric": "mae_bps",
+    "research_candidate": false,
+    "simultaneous_uncertainty": {
+      "assumptions": [
+        "Stationary paired loss differences and clock blocks long enough to capture dependence are unverified assumptions.",
+        "Bonferroni coverage is conditional on the marginal bootstrap approximation; block/observation floors are not power guarantees.",
+        "Repeated model selection or unplanned questions are not corrected by this declared family."
+      ],
+      "block_points": 5,
+      "family_size": 6,
+      "familywise_confidence": 0.95,
+      "intervals": {
+        "baseline": {
+          "bootstrap_se": 0.06503297237677591,
+          "lower": -0.1077272234528869,
+          "upper": 0.24598985595042905
+        },
+        "zero": {
+          "bootstrap_se": 0.5318390045349412,
+          "lower": -4.724851353020838,
+          "upper": -1.978123717936195
+        }
+      },
+      "per_comparison_confidence": 0.9916666666666667,
+      "performed": true,
+      "planned_blocks": 26,
+      "replications": 2000,
+      "seed": 42,
+      "status": "EXPLORATORY_SIMULTANEOUS_INTERVALS"
+    },
+    "verdict": "OBSERVED_BENCHMARK_FAILURE"
+  },
+  "conclusion": "OBSERVED_BENCHMARK_FAILURE",
+  "deployment_authorized": false,
+  "eligible_opportunities": 130,
+  "evaluation_conclusion": "INCONCLUSIVE_INTERVAL_OVERLAPS_HURDLE",
+  "evaluation_opportunities": 130,
+  "formal_conclusion_authorized": false,
+  "independent_receive_time_verified": false,
+  "limitations": [
+    "Both baseline and zero-return controls must clear the same predeclared primary-loss hurdle.",
+    "Intervals are exploratory and conditional on stationarity and adequate block length; formal validation and execution value remain unestablished."
+  ],
+  "metrics": {
+    "baseline": {
+      "mae_bps": 6.650801978779854,
+      "mse_bps_squared": 60.91174313108466
+    },
+    "candidate": {
+      "mae_bps": 6.589970804505393,
+      "mse_bps_squared": 60.023280061157934
+    },
+    "zero": {
+      "mae_bps": 3.223192046191925,
+      "mse_bps_squared": 17.311367562440395
+    }
+  },
+  "model_sha256": "3c168f2550ea660fcb16af403dde3c46b6e0a6f89613fca2170c32865fafdc64",
+  "models_fitted": true,
+  "policy": {
+    "benchmarks": [
+      "baseline",
+      "zero"
+    ],
+    "deployment_authorized": false,
+    "family_size": 6,
+    "familywise_confidence": 0.95,
+    "formal_conclusion_authorized": false,
+    "interval_method": "Paired fixed-clock blocks, shared resampling indices, Bonferroni two-sided percentile intervals",
+    "minimum_effect": 0,
+    "policy_sha256": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",
+    "positive_verdict": "FURTHER_RESEARCH_ONLY",
+    "scope": "Exploratory benchmark screening; no deployment, independent preregistration, power or population guarantee.",
+    "version": 1
+  },
+  "primary_metric": "mae_bps",
+  "protocol_sha256": "e1795aafc973bf649c1c2b35d836670ba5d71d0d336a94ba393dc24efd1c59a3",
+  "recording_mechanics_checked": true,
+  "registered_study_eligible": false,
+  "report": "evaluation/report/report.html",
+  "schema_version": 1,
+  "scope": "Exploratory workflow; local freeze is not proof of untouched data or a formal holdout.",
+  "statistical_inference_performed": false,
+  "total_opportunities": 130,
+  "training_mean_control": {
+    "mae_bps": 3.2323887792556993,
+    "mean_error_bps": 1.2313531587781037,
+    "mse_bps_squared": 17.568300041658308,
+    "mse_skill_vs_zero": -0.014841836053170354
+  },
+  "training_points": 170,
+  "workflow": "market_evidence_bridge"
+}

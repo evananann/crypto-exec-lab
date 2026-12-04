@@ -159,19 +159,21 @@ class GuidedWorkbenchTests(unittest.TestCase):
             self.assertEqual(self.request("/campaign")[0], 400)
 
     def test_snapshot_rejects_missing_session_and_mismatched_receipt_even_with_new_index(self):
+        latest = core.strict_json((workbench.CAMPAIGN / "latest-attempt.json").read_bytes())["day"]
+        filename = "session-" + latest + ".json"
         for kind in ("missing", "receipt", "metric"):
             folder = self.root / ("publication-" + kind)
             shutil.copytree(workbench.CAMPAIGN, folder)
             if kind == "missing":
-                (folder / "session-2026-12-03.json").unlink()
+                (folder / filename).unlink()
             elif kind == "receipt":
                 receipt = core.strict_json((folder / "latest-attempt.json").read_bytes())
                 receipt["ended_at"] = "2000-01-01T00:00:00+00:00"
                 (folder / "latest-attempt.json").write_bytes(core.encoded(receipt))
             else:
-                session = core.strict_json((folder / "session-2026-12-03.json").read_bytes())
+                session = core.strict_json((folder / filename).read_bytes())
                 session["metrics"]["candidate"]["mae_bps"] = 0
-                (folder / "session-2026-12-03.json").write_bytes(core.encoded(session))
+                (folder / filename).write_bytes(core.encoded(session))
             (folder / "checksums.json").write_bytes(
                 core.encoded(
                     {
@@ -187,13 +189,15 @@ class GuidedWorkbenchTests(unittest.TestCase):
     def test_completed_analysis_with_unavailable_metrics_is_not_reported_as_zero(self):
         folder = self.root / "blocked-analysis"
         shutil.copytree(workbench.CAMPAIGN, folder)
-        session = core.strict_json((folder / "session-2026-12-03.json").read_bytes())
+        receipt = core.strict_json((folder / "latest-attempt.json").read_bytes())
+        filename = "session-" + receipt["day"] + ".json"
+        session = core.strict_json((folder / filename).read_bytes())
         session.pop("metrics")
         session["conclusion"] = "BLOCKED_INSUFFICIENT_TRAINING"
-        (folder / "session-2026-12-03.json").write_bytes(core.encoded(session))
-        digest = core.sha(folder / "session-2026-12-03.json")
+        (folder / filename).write_bytes(core.encoded(session))
+        digest = core.sha(folder / filename)
         summary = core.strict_json((folder / "result.json").read_bytes())
-        slot = next(s for s in summary["slots"] if s["day"] == "2026-12-03")
+        slot = next(s for s in summary["slots"] if s["day"] == receipt["day"])
         slot.update(conclusion=session["conclusion"], result_sha256=digest)
         receipt = core.strict_json((folder / "latest-attempt.json").read_bytes())
         receipt.update(conclusion=session["conclusion"], result_sha256=digest)
@@ -212,7 +216,7 @@ class GuidedWorkbenchTests(unittest.TestCase):
             status, body = self.request("/campaign")
         self.assertEqual(status, 200, body)
         self.assertIsNone(body["completed_session_results"][-1]["metrics"])
-        self.assertEqual(body["conclusion"], "INCONCLUSIVE_INCOMPLETE_REPLICATION")
+        self.assertEqual(body["conclusion"], summary["conclusion"])
 
     def test_saved_result_tamper_fails_checked_reopen_and_partial_run_is_retained(self):
         p = self.prepare()

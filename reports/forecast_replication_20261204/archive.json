@@ -1,0 +1,8 @@
+{
+  "bytes": 16673945,
+  "files": 72,
+  "name": "qualification.tar.gz",
+  "release_tag": "qualification-cloud-forecast-replication-20261204",
+  "scope": "Complete original public-feed December 4 attempt and research outputs only; no orders or private account data. Hash/readback is not WORM storage, host qualification or independent statistical validation.",
+  "sha256": "f16485183ae27e91f3fd55e2717b947ab131e3cfc1b5be68d5b88e36fdb7e175"
+}
