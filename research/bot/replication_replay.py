@@ -9,6 +9,8 @@ import tarfile
 from research.bot import core, decisions, recordings, replication
 from research.roadmap.archive_transfer import checked_archive
 
+SUPPORTED_DAYS = ("2026-12-02", "2026-12-03", "2026-12-04")
+MAX_ARCHIVE_BYTES = 32_000_000
 PUBLICATION = core.ROOT / "reports/forecast_replication_20261202"
 PLAN = Path(__file__).parent / "examples/replication-20261202.json"
 FIELDS = (
@@ -21,22 +23,23 @@ FIELDS = (
 
 
 def reproduce(archive, out, session_day="2026-12-02"):
-    if session_day not in ("2026-12-02", "2026-12-03"):
+    if session_day not in SUPPORTED_DAYS:
         raise ValueError("Choose a supported published session, never an arbitrary directory.")
     publication = (
         PUBLICATION
         if session_day == "2026-12-02"
-        else core.ROOT / "reports/forecast_replication_20261203"
+        else core.ROOT / ("reports/forecast_replication_" + session_day.replace("-", ""))
     )
     expected_name = (
-        "first-session.json" if session_day == "2026-12-02" else "session-2026-12-03.json"
+        "first-session.json" if session_day == "2026-12-02" else "session-" + session_day + ".json"
     )
     archive, out = Path(archive), Path(out)
     plan = replication.load(PLAN)
     binding = core.strict_json((publication / "archive.json").read_bytes())
     if (
         archive.is_symlink()
-        or not 0 < archive.stat().st_size <= 16_000_000
+        or not 0 < archive.stat().st_size <= MAX_ARCHIVE_BYTES
+        or archive.stat().st_size != binding["bytes"]
         or core.sha(archive) != binding["sha256"]
     ):
         raise ValueError("Only the exact published bounded public archive is supported.")
@@ -110,7 +113,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--session-day", choices=("2026-12-02", "2026-12-03"), default="2026-12-02")
+    parser.add_argument("--session-day", choices=SUPPORTED_DAYS, default="2026-12-02")
     args = parser.parse_args()
     try:
         print(json.dumps(reproduce(args.archive, args.out, args.session_day), indent=2))

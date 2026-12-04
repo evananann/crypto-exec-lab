@@ -8,27 +8,33 @@ uncertainty → conclusion and next action**. A research verdict never authorize
 
 | Stage | Completion criterion | Current state and next action |
 |---|---|---|
-| 1. Close one complete campaign | Every declared session has a final disposition; publish the combined decision without replacing failures or extending the campaign for a favorable outcome. | [December 2 and 3 completed](../reports/forecast_replication_20261203/report.md), both failing the observed benchmark rule. December 4 remains pending. Supervised captures do not qualify an unattended acquisition host. Missing sessions must remain missing if their dates pass. |
+| 1. Close one complete campaign | Every declared session has a final disposition; publish the combined decision without replacing failures or extending the campaign for a favorable outcome. | Delivered: [December 2–4 closed at 3/3](../reports/forecast_replication_20261204/report.md), all sessions failing the observed zero-return benchmark. The fixed campaign verdict is OBSERVED_BENCHMARK_FAILURE; withhold advancement and deployment. Supervised captures do not qualify an unattended host. |
 | 2. One interface | Select evidence, audit a recording, review its frozen recipe, execute, read the verdict and verify a saved result after restart without editing Python. | Implemented in the local workbench. Original recordings use an explicitly configured inbox. Collection and campaign enrollment remain separate operations. |
 | 3. Small hypothesis library | Each supported template defines inputs, controls, units, assumptions and decision rules. | Forecast information and quoted taker-cost templates are available. An interactive [conditional fee frontier](FEE_FRONTIER.md) exposes the existing book-replay cost budget, distinct fee notionals and additional-cost sensitivity without interpreting forecast loss as profit. Maker defense is a future template; it needs cancel latency, adverse-fill and missed-opportunity evidence before an economic savings claim. |
 | 4. Validate execution | Reconcile matching orders, acknowledgments, fills, fees and inventory; quantify unexplained differences and held-out simulation error. | Source-checked, publicly reproducible redacted demo diagnostics and a delay-identifiability check are available in the workbench. All original journal comparisons and accounting were rechecked privately. Target-instrument, out-of-time execution calibration and validation bounds remain unestablished. See [the evidence gate](../reports/execution_readiness_20261202/README.md). |
 | 5. Unattended lifecycle | One approved finite campaign runs on a verified host, preserves source data, handles restart recovery and stops at its endpoint. | Blocked on a suitable host. The observed GitHub runner could not retrieve required official Binance metadata. The local workbench is not an installed scheduler. |
 | 6. Controlled improvement | Record all challengers, use development data for diagnosis, freeze bounded tests and evaluate untouched data before advancement. | A [bounded challenger runner](CHALLENGER_STUDIES.md) now freezes a finite set, enforces shared opportunities and controls, retains every result and adjusts requested intervals across the full family. A [released-ledger error diagnosis](../reports/forecast_diagnostics_20261203/README.md) explains observed forecast failures without fitting corrections or changing campaign verdicts. A [local history audit](RESEARCH_HISTORY.md) now exposes exact declared-outcome reuse across retained requests, with failed and unfinished attempts visible. Automated proposals, complete cross-campaign history, cross-study multiplicity correction and independent promotion remain unimplemented. No automatic tuning or deployment is enabled. |
-| 7. Portfolio demonstration | A reviewer can reproduce a source-backed result, inspect a readable decision and explain its limits. | Delivered: [one source-verified reviewer brief](REVIEWER_BRIEF.md), downloadable from the workbench and reproducible offline, with exact evidence and remaining gates. Source archives and numeric replay remain separate checks. The [dated example](../reports/reviewer_brief_20261203/brief.md) preserves the pending slot; a profitable strategy is not claimed. |
+| 7. Portfolio demonstration | A reviewer can reproduce a source-backed result, inspect a readable decision and explain its limits. | Delivered: [one source-verified reviewer brief](REVIEWER_BRIEF.md), downloadable from the workbench and reproducible offline, with exact evidence and remaining gates. Source archives and numeric replay remain separate checks. The [closed-campaign example](../reports/reviewer_brief_20261204/brief.md) retains all three dispositions; a profitable strategy is not claimed. |
 
 The next software extension should be driven by an actual research or execution
-validation gap. Completing the interface does not complete the pending campaign,
-qualify a host or create new independent observations.
+validation gap. Software changes alone cannot qualify a host, validate execution
+or create new independent observations.
 
-## Immediate finish line
+## Current finish line and next evidence gates
 
-The reviewer handoff is implemented. The next campaign milestone is **evidence**,
-not another interface or model: retain the original December 4 slot and publish
-the frozen three-date decision, including any failure or missed collection.
-Do not extend it, replace an unfavorable attempt or tune on its outcomes.
-Target-matched execution validation and unattended collection remain separate
-blocked evidence gates. A new challenger protocol requires fresh evaluation
-data after this campaign; local diagnostics and repeated exports do not supply it.
+The reviewer handoff and the original three-date forecast campaign are delivered.
+The [closeout](../reports/forecast_replication_20261204/report.md) rejects this
+candidate's advancement under the frozen screen. All original attempts and
+outcomes are retained; do not extend the dates or replace a benchmark failure.
+A [clean-checkout reproduction check](PUBLIC_FORECAST_REPLAY.md) verifies public
+archives separately from the new-evidence count.
+
+Further progress now needs **target-matched, out-of-time execution evidence** and
+a qualified unattended acquisition host. Both remain unestablished. Any new
+challenger family needs an explicitly declared development procedure and untouched
+evaluation after this campaign. Replaying, exporting or tuning on these now
+inspected observations does not supply independent validation. Automated model
+search and production promotion remain outside the delivered system.
 
 ## Walkthrough: a real dataset and an explicit decision
 
@@ -65,7 +71,7 @@ data after this campaign; local diagnostics and repeated exports do not supply i
 The published first-session MAE is 1.009088 bps for the candidate, 0.999015 for
 local and 0.982956 for predicting zero. Both adjusted campaign intervals include
 zero. The observed benchmark hurdle fails; a population-level detriment is not
-established. The complete three-session conclusion is still unavailable.
+established. The [three-session closeout](../reports/forecast_replication_20261204/report.md) retains the same failure on every declared date.
 
 Running the workbench on these same observations is retrospective and adds no
 independent sessions. It cannot fill a missing frozen campaign slot. Replaying

@@ -4,7 +4,8 @@ The reviewer brief is the roadmap's portfolio handoff: one readable decision,
 its measured evidence, and the conditions that still prevent advancement.
 It consolidates **separate experiments** without presenting them as one backtest.
 
-Read the [dated published example](../reports/reviewer_brief_20261203/brief.md)
+Read the [completed-campaign example](../reports/reviewer_brief_20261204/brief.md)
+([earlier 2/3 snapshot](../reports/reviewer_brief_20261203/brief.md))
 or use **Build decision brief** near the top of the local workbench. After source
 verification, download the ZIP or open the printable HTML. Both links reverify
 the sources at request time; a failed source check returns an error instead of
@@ -54,12 +55,13 @@ silently become current. Publication changes during assembly block the export.
 - **Research action:** withhold advancement on current evidence; any later
   complete positive forecast screen permits further independent research only.
   It never authorizes deployment or overrides execution/economic evidence.
-- **Remaining work:** retain the final frozen campaign disposition, validate
+- **Remaining work:** retain the completed frozen campaign and validate
   execution on the target instrument and unseen period, qualify an unattended
   host, and obtain untouched data for any new candidate family.
 
-The current example contains two completed December forecast sessions and one
-pending slot. Its older cost supplement and demo batch have different periods,
+The current example retains all three completed December forecast sessions and
+the final OBSERVED_BENCHMARK_FAILURE verdict. The earlier dated example preserves
+its original pending slot as historical context. Its older cost supplement and demo batch have different periods,
 units and mechanisms. They do not combine into a Sharpe ratio, realized strategy
 P&L, independently replicated sample or general proof that the signal is useless.
 The original scientific disposition remains inconclusive; the trading decision
@@ -80,5 +82,5 @@ verification preserve bytes; they do not independently authenticate exchange
 responses, attest unseen data or establish immutable storage.
 
 This completes a reviewer-facing software deliverable. It does not complete the
-pending campaign, qualify a host, create new evidence or finish the broader
+execution-validation and host gates, create new evidence or finish the broader
 unattended-research roadmap.

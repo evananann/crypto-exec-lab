@@ -23,7 +23,7 @@ class ReplicationTests(unittest.TestCase):
 
         archive = self.root / "wrong-session.tar.gz"
         archive.write_bytes(b"not an original archive")
-        for day in ("2026-12-02", "2026-12-03", "../../outside"):
+        for day in (*replication_replay.SUPPORTED_DAYS, "../../outside"):
             with (
                 self.subTest(day=day),
                 patch.object(
@@ -49,6 +49,31 @@ class ReplicationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 replication_replay.reproduce(archive, self.root / "replay")
         self.assertFalse((self.root / "replay").exists())
+
+    def test_published_archive_size_and_upper_bound_precede_decompression(self):
+        from research.bot import replication_replay
+
+        publication = self.root / "publication"
+        publication.mkdir()
+        archive = self.root / "archive.tar.gz"
+        for size, declared in ((10, 11), (replication_replay.MAX_ARCHIVE_BYTES + 1,) * 2):
+            with self.subTest(size=size):
+                with archive.open("wb") as stream:
+                    stream.truncate(size)
+                (publication / "archive.json").write_bytes(
+                    core.encoded(dict(bytes=declared, sha256="not-used-before-size-check"))
+                )
+                with (
+                    patch.object(replication_replay, "PUBLICATION", publication),
+                    patch.object(
+                        replication_replay,
+                        "checked_archive",
+                        side_effect=AssertionError("decompressed rejected size"),
+                    ),
+                    self.assertRaises(ValueError),
+                ):
+                    replication_replay.reproduce(archive, self.root / "replay")
+                self.assertFalse((self.root / "replay").exists())
 
     def test_plan_binds_unchanged_recipe_and_six_comparisons(self):
         self.assertEqual(replication.load(self.plan_path), self.plan)

@@ -1,0 +1,84 @@
+name: released forecast portability
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_revision:
+        description: 'Full published source commit containing all three session reports'
+        required: true
+  pull_request:
+    paths: ['.github/workflows/public-forecast-replay.yml', 'research/verification/public_forecast_replay.py', 'tests/test_public_forecast_portability.py']
+  push:
+    branches: [main]
+    paths: ['.github/workflows/public-forecast-replay.yml', 'research/verification/public_forecast_replay.py', 'tests/test_public_forecast_portability.py']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: released-forecast-portability-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  SOURCE_REVISION: ${{ inputs.source_revision || github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  public-archives:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Require an exact source revision
+        run: python -c 'import os,re; assert re.fullmatch("[0-9a-f]{40}",os.environ["SOURCE_REVISION"])'
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ env.SOURCE_REVISION }}
+          path: published-source
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the source revision's frozen runtime
+        working-directory: published-source
+        env:
+          REPLAY_PYTHON: ${{ matrix.python }}
+        run: |
+          python -m pip install uv==0.12.23
+          uv sync --frozen --python "$REPLAY_PYTHON"
+      - name: Download only the public archived inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for day in 2026-12-02 2026-12-03 2026-12-04; do
+            target="public-archives/$day"
+            mkdir -p "$target"
+            test ! -e "$target/qualification.tar.gz"
+            for attempt in 1 2 3; do
+              temporary="$target/attempt-$attempt"
+              mkdir "$temporary"
+              if gh release download "qualification-cloud-forecast-replication-${day//-/}" --repo evananann/crypto-exec-lab --pattern qualification.tar.gz --dir "$temporary" > /tmp/public-archive-download.log 2>&1; then
+                mv "$temporary/qualification.tar.gz" "$target/qualification.tar.gz"
+                break
+              fi
+              sleep 5
+            done
+            test -f "$target/qualification.tar.gz" || { echo 'Public archive download unavailable; no replay accepted.'; exit 1; }
+          done
+      - name: Refit the frozen recipe with Python socket networking denied
+        run: |
+          published-source/.venv/bin/python research/verification/public_forecast_replay.py \
+            --checkout published-source --revision "$SOURCE_REVISION" \
+            --archives public-archives --out published-source/data/raw/portable-replay
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: public-forecast-portability-${{ matrix.python }}
+          path: published-source/data/raw/portable-replay/portability.json
+          if-no-files-found: ignore
+          retention-days: 30
