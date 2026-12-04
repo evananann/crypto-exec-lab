@@ -84,3 +84,11 @@ conditions. It does not authenticate an exchange feed, make the original local
 freeze independent preregistration, fix missing scientific coverage, validate
 execution, qualify an always-on host or authorize trading. See the separate
 [completed campaign finding](../reports/forecast_replication_20261204/report.md).
+
+## Completed verification
+
+The [December 4 verification receipts](../reports/forecast_portability_20261204/README.md)
+record successful replay of all three archives locally and on fresh Actions
+runners using Python 3.11, 3.12 and 3.13. All selected fields matched exactly on
+every date: maximum absolute float difference **0.0**. The pinned source revision,
+workflow link and individual machine-readable receipts are retained in that report.
