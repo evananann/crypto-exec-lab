@@ -1,0 +1,170 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Maker policy economics</title><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># Paired maker policy scenario economics
+
+**ASSUMPTION_SENSITIVE**
+
+Conditional marked inventory utility on the same supplied exogenous tape and joint scenarios. Not realized trading PnL, exhaustive identified bounds, a confidence interval, empirical maker savings or an approved study. Independent hypothetical opportunities, not a self-financing portfolio. Initial quote placement, source/feature authenticity, market impact, funding, margin, liquidation and production fill calibration remain unestablished.
+
+Evidence: synthetic; instrument: BTC-USDT-SWAP; declared opportunities: 3; unavailable valuations: 0.
+
+| Joint scenario | Candidate − local (bps) | Candidate − always keep (bps) |
+|---|---:|---:|
+| fast | +3.833333 | +3.666667 |
+| queue-uncertain | +1.833333 | +1.666667 |
+| ineffective | -0.166667 | -0.333333 |
+
+| Joint scenario / control | Avoided adverse fills | Missed profitable fills | Cancel request costs |
+|---|---:|---:|---:|
+| fast / local | +7.000000 | -3.000000 | -0.166667 |
+| fast / always_keep | +7.000000 | -3.000000 | -0.333333 |
+| queue-uncertain / local | +3.500000 | -1.500000 | -0.166667 |
+| queue-uncertain / always_keep | +3.500000 | -1.500000 | -0.333333 |
+| ineffective / local | +0.000000 | +0.000000 | -0.166667 |
+| ineffective / always_keep | +0.000000 | +0.000000 | -0.333333 |
+
+Attribution is signed candidate minus control in bps per requested notional; fill value includes the declared maker fee or rebate. Positive incremental utility alone does not establish positive absolute utility.
+
+All scenarios and both controls are retained. Finite scenario envelopes are not identified bounds or statistical intervals. Missing valuation blocks all aggregate comparisons, not just the missing row. Fees apply to modeled filled notional; explicit cancel costs apply to requests even when ineffective.
+
+```json
+{
+  &quot;denominator&quot;: &quot;Equal-opportunity mean; each utility divided by that opportunity&#x27;s requested quote notional&quot;,
+  &quot;deployment_authorized&quot;: false,
+  &quot;economic_value_established&quot;: false,
+  &quot;evidence_kind&quot;: &quot;synthetic&quot;,
+  &quot;formal_conclusion_authorized&quot;: false,
+  &quot;identified_bounds_established&quot;: false,
+  &quot;incremental_scenario_envelope_bps&quot;: {
+    &quot;always_keep&quot;: {
+      &quot;lower&quot;: -0.33333333333333454,
+      &quot;upper&quot;: 3.6666666666669507
+    },
+    &quot;local&quot;: {
+      &quot;lower&quot;: -0.16666666666666755,
+      &quot;upper&quot;: 3.8333333333336177
+    }
+  },
+  &quot;instrument&quot;: &quot;BTC-USDT-SWAP&quot;,
+  &quot;minimum_incremental_bps&quot;: 0.0,
+  &quot;missing_valuation_opportunities&quot;: 0,
+  &quot;models_fitted&quot;: false,
+  &quot;new_observations_acquired&quot;: 0,
+  &quot;orders_submitted&quot;: 0,
+  &quot;scenario_finding&quot;: &quot;ASSUMPTION_SENSITIVE&quot;,
+  &quot;scenarios&quot;: [
+    {
+      &quot;assumptions&quot;: {
+        &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+        &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+        &quot;effective_cancel_delay_ms&quot;: 10,
+        &quot;id&quot;: &quot;fast&quot;,
+        &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+        &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+        &quot;trade_before_cancel&quot;: true
+      },
+      &quot;comparisons&quot;: {
+        &quot;always_keep&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 7.000000000000095,
+            &quot;cancel_request_cost_bps&quot;: -0.3333333333333333,
+            &quot;missed_profitable_bps&quot;: -2.9999999999998104
+          },
+          &quot;mean_incremental_bps&quot;: 3.6666666666669507
+        },
+        &quot;local&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 7.000000000000095,
+            &quot;cancel_request_cost_bps&quot;: -0.16666666666666666,
+            &quot;missed_profitable_bps&quot;: -2.9999999999998104
+          },
+          &quot;mean_incremental_bps&quot;: 3.8333333333336177
+        }
+      },
+      &quot;covered_opportunities&quot;: 3,
+      &quot;id&quot;: &quot;fast&quot;,
+      &quot;policy_mean_marked_utility_bps&quot;: {
+        &quot;always_keep&quot;: -5.833333333333523,
+        &quot;candidate&quot;: -2.1666666666665715,
+        &quot;local&quot;: -6.000000000000189
+      }
+    },
+    {
+      &quot;assumptions&quot;: {
+        &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+        &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+        &quot;effective_cancel_delay_ms&quot;: 10,
+        &quot;id&quot;: &quot;queue-uncertain&quot;,
+        &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+        &quot;queue_ahead_fraction&quot;: &quot;1&quot;,
+        &quot;trade_before_cancel&quot;: true
+      },
+      &quot;comparisons&quot;: {
+        &quot;always_keep&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 3.5000000000000475,
+            &quot;cancel_request_cost_bps&quot;: -0.3333333333333333,
+            &quot;missed_profitable_bps&quot;: -1.4999999999999052
+          },
+          &quot;mean_incremental_bps&quot;: 1.6666666666668088
+        },
+        &quot;local&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 3.5000000000000475,
+            &quot;cancel_request_cost_bps&quot;: -0.16666666666666666,
+            &quot;missed_profitable_bps&quot;: -1.4999999999999052
+          },
+          &quot;mean_incremental_bps&quot;: 1.8333333333334754
+        }
+      },
+      &quot;covered_opportunities&quot;: 3,
+      &quot;id&quot;: &quot;queue-uncertain&quot;,
+      &quot;policy_mean_marked_utility_bps&quot;: {
+        &quot;always_keep&quot;: -2.000000000000142,
+        &quot;candidate&quot;: -0.3333333333333333,
+        &quot;local&quot;: -2.1666666666668086
+      }
+    },
+    {
+      &quot;assumptions&quot;: {
+        &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+        &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+        &quot;effective_cancel_delay_ms&quot;: null,
+        &quot;id&quot;: &quot;ineffective&quot;,
+        &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+        &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+        &quot;trade_before_cancel&quot;: true
+      },
+      &quot;comparisons&quot;: {
+        &quot;always_keep&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 0.0,
+            &quot;cancel_request_cost_bps&quot;: -0.3333333333333333,
+            &quot;missed_profitable_bps&quot;: 0.0
+          },
+          &quot;mean_incremental_bps&quot;: -0.33333333333333454
+        },
+        &quot;local&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 0.0,
+            &quot;cancel_request_cost_bps&quot;: -0.16666666666666666,
+            &quot;missed_profitable_bps&quot;: 0.0
+          },
+          &quot;mean_incremental_bps&quot;: -0.16666666666666755
+        }
+      },
+      &quot;covered_opportunities&quot;: 3,
+      &quot;id&quot;: &quot;ineffective&quot;,
+      &quot;policy_mean_marked_utility_bps&quot;: {
+        &quot;always_keep&quot;: -5.833333333333523,
+        &quot;candidate&quot;: -6.166666666666857,
+        &quot;local&quot;: -6.000000000000189
+      }
+    }
+  ],
+  &quot;scenarios_clearing_both_controls&quot;: 2,
+  &quot;scope&quot;: &quot;Conditional marked inventory utility on the same supplied exogenous tape and joint scenarios. Not realized trading PnL, exhaustive identified bounds, a confidence interval, empirical maker savings or an approved study. Independent hypothetical opportunities, not a self-financing portfolio. Initial quote placement, source/feature authenticity, market impact, funding, margin, liquidation and production fill calibration remain unestablished.&quot;,
+  &quot;statistical_inference_performed&quot;: false,
+  &quot;status&quot;: &quot;SYNTHETIC_MECHANICS_ONLY&quot;,
+  &quot;total_opportunities&quot;: 3
+}
+```
+</pre>
