@@ -1,0 +1,16 @@
+{
+  "absolute_hurdle_bps": "0",
+  "controls": [
+    "local",
+    "always_keep"
+  ],
+  "empirical_admission_enabled": false,
+  "incremental_hurdle": "verified_input_minimum_incremental_bps",
+  "numeric_boundary_bps": "0.000000001",
+  "policy_id": "maker-economic-research-screen-v1",
+  "primary_question": "Incremental marked utility versus both declared controls",
+  "require_all_supplied_scenarios": true,
+  "schema_version": 1,
+  "secondary_question": "Positive standalone marked utility, not realized portfolio profit",
+  "status": "RESEARCH_SCREEN_NOT_REGISTRATION"
+}
