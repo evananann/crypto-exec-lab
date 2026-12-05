@@ -99,6 +99,11 @@ that unchanged recipe to all three released sessions: only **150/780** planned
 side-decisions meet its 20 ms freshness gate. The workbench exposes this coverage
 failure, with full original-archive reproduction in CI. Quote age is not proof of
 feed loss; these quote-only recordings do not establish maker fills or savings.
+The [training-only timing frontier](reports/maker_development_20261206/README.md)
+now quantifies that trade-off without selecting a replacement: 95% mechanical
+coverage requires roughly 101–235 ms across the three training sessions, longer
+than the 100 ms feature lookback. It retains same-quote reuse and missing cases,
+uses no price/outcome inputs, and leaves the original rule unchanged.
 
 The workbench also includes a [local research-history audit](docs/RESEARCH_HISTORY.md):
 it flags exact declared-outcome reuse across completed studies while preserving

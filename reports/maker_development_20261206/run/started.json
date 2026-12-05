@@ -1,0 +1,52 @@
+{
+  "bindings": {
+    "reports/forecast_replication_20261202/archive-members.json": "ef090a438085361d76b1d70249e5a2e9563645f769cafccd131d0e8575fa6d32",
+    "reports/forecast_replication_20261202/archive.json": "2cf4b1814705a4de7ea61ffeaab79b6c4fb1eb2d636fc7c8f87d34ff0ef2a337",
+    "reports/forecast_replication_20261203/archive-members.json": "8bc515def76892a62eb364076c85b1b7f197de13bf82b02d6f20ba7582a7ab9a",
+    "reports/forecast_replication_20261203/archive.json": "cb8f584b531681d7039ba5e242055918273bf13da2cecf8d6d5e94d23c20e8ed",
+    "reports/forecast_replication_20261204/archive-members.json": "96cfedd43a868354a9fb6c8dd809c6e75af481f1ba883c8d801c3cc7256da2b7",
+    "reports/forecast_replication_20261204/archive.json": "2741a232cc3c63766ec04ac4f275c3b15ba2fb5f935dd70ef531c796c5a607e0",
+    "reports/maker_shadow_20261205/run/result.json": "307e6f61110312c5187bd22176ea0fa29b751f25ce6dd88f78f7fd49cce767fc",
+    "research/autolab/native_forecast.py": "ca371090d45ec045d8b4b307c41c7b536fa6a82494e897819fc5970d4a3db685",
+    "research/autolab/native_grid.py": "acdb1aac4834d748716e1f3e67010284026dd4540e94ddb12acb6e97cfe2d265",
+    "research/autolab/qualification.py": "8548a6b030278623faf880a35f8c58b6d3b294279a60c929eacd0e8349217a47",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/examples/maker-decisions-synthetic.json": "72f3b235e1dfceda7c0e0527e5d206738f1c2fc66c817aba7a27d731236d4731",
+    "research/bot/examples/maker-development-plan.json": "e5177ffcbcb25512f065fb71b20965c39a5ee2479f10e58e5d4cdc928d94b36b",
+    "research/bot/examples/maker-shadow-plan.json": "87d7a6d6a4070863306bd896c3738e4336196822bda1847b7276ec652b388c81",
+    "research/bot/maker_decisions.py": "7f075f4984ba70b61ff1e97a3d00a00f7292038c89843d5d688d71a85c075069",
+    "research/bot/maker_development.py": "d75fd705b9cfba5df8499d11836da31677254b9ac7722c698e1387df9bfeb76b",
+    "research/bot/maker_lifecycle.py": "efd61e5bd25f0731ad31c31cc3ab90b1f94f4863043ee8430669643980f3659e",
+    "research/bot/maker_policy.py": "8fc9bee8063a45f5299d144cbad2cfa1f4a19b1c8449e56460b16f995bb9c8df",
+    "research/bot/maker_shadow.py": "fa6fa47327684d1c02bba84f9d36a82fdb424ac8340856b2a4318e3c21812ad1",
+    "research/bot/market.py": "4a2f9ad3fec69158ac1c1480e05c09e587f969752ccb5e9d63601e7a6fce8242",
+    "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e",
+    "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
+    "research/roadmap/archive_transfer.py": "5ff9c9a444b965afc9e5a4485ad0307c0ab08da1e4453a9df15340ec8aef8528",
+    "research/roadmap/empirical_pipeline.py": "00de5fa27129bbe65d23d63a8df2dd67f7621cf61b3f048426d29ea9d5586f87",
+    "research/roadmap/feed_activity.py": "c0b323369ded11496c33a2503babd2dd83f16a59eb9a02ef3343f944d562c33c",
+    "research/roadmap/public_instruments.py": "0edbb84279d511ac41c761b9e87fa5eee89aca7c131d169b9d1906d344e5a9cd"
+  },
+  "plan": {
+    "calendar": "Exact original training calendars, including required pre-roll; exclude admissions at or after training end",
+    "coverage_targets_are_acceptance_criteria": false,
+    "coverage_targets_pct": [
+      50,
+      75,
+      90,
+      95,
+      99,
+      100
+    ],
+    "days": [
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "economic_estimation": false,
+    "heldout_evaluation": false,
+    "schema_version": 1,
+    "selection": "No recipe selected; report per-session minimum receipt-age budgets only",
+    "status": "RETROSPECTIVE_MECHANICAL_DEVELOPMENT_ONLY"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "RETROSPECTIVE_MECHANICAL_DEVELOPMENT_ONLY",
+  "days": [
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "calendar": "Exact original training calendars, including required pre-roll; exclude admissions at or after training end",
+  "coverage_targets_pct": [
+    50,
+    75,
+    90,
+    95,
+    99,
+    100
+  ],
+  "coverage_targets_are_acceptance_criteria": false,
+  "selection": "No recipe selected; report per-session minimum receipt-age budgets only",
+  "economic_estimation": false,
+  "heldout_evaluation": false
+}
