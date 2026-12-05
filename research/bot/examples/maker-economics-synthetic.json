@@ -1,0 +1,304 @@
+{
+  "clock_id": "synthetic-bridge-clock",
+  "economics": {
+    "calendar": {
+      "end_ms": 1005000,
+      "grid_ms": 1000,
+      "start_ms": 1000000
+    },
+    "evidence_kind": "synthetic",
+    "family": "maker_policy_scenarios_v1",
+    "horizon_ms": 1000,
+    "instrument": "BTC-USDT-SWAP",
+    "max_endpoint_quote_age_ms": 500,
+    "minimum_incremental_bps": "0.01",
+    "opportunities": [
+      {
+        "coverage_end_offset_ms": 1000,
+        "decision_time_ms": 1000000,
+        "displayed_depth_btc": "1",
+        "endpoint_mid_usdt": "100.1",
+        "endpoint_quote_age_ms": 0,
+        "events": [
+          {
+            "aggressor": "sell",
+            "kind": "trade",
+            "local_ts": 20,
+            "price": "100",
+            "quantity_btc": "1.5",
+            "quantity_unit": "BTC"
+          }
+        ],
+        "opportunity_id": "case-0",
+        "quoted_price_usdt": "100",
+        "requested_qty_btc": "1",
+        "side": "bid"
+      },
+      {
+        "coverage_end_offset_ms": 1000,
+        "decision_time_ms": 1001000,
+        "displayed_depth_btc": "1",
+        "endpoint_mid_usdt": "99.8",
+        "endpoint_quote_age_ms": 0,
+        "events": [
+          {
+            "aggressor": "sell",
+            "kind": "trade",
+            "local_ts": 20,
+            "price": "100",
+            "quantity_btc": "1.5",
+            "quantity_unit": "BTC"
+          }
+        ],
+        "opportunity_id": "case-1",
+        "quoted_price_usdt": "100",
+        "requested_qty_btc": "1",
+        "side": "bid"
+      },
+      {
+        "coverage_end_offset_ms": 1000,
+        "decision_time_ms": 1002000,
+        "displayed_depth_btc": "1",
+        "endpoint_mid_usdt": "99.8",
+        "endpoint_quote_age_ms": 0,
+        "events": [
+          {
+            "aggressor": "sell",
+            "kind": "trade",
+            "local_ts": 20,
+            "price": "100",
+            "quantity_btc": "1.5",
+            "quantity_unit": "BTC"
+          }
+        ],
+        "opportunity_id": "case-2",
+        "quoted_price_usdt": "100",
+        "requested_qty_btc": "1",
+        "side": "bid"
+      },
+      {
+        "coverage_end_offset_ms": 1000,
+        "decision_time_ms": 1003000,
+        "displayed_depth_btc": "1",
+        "endpoint_mid_usdt": "100.1",
+        "endpoint_quote_age_ms": 0,
+        "events": [
+          {
+            "aggressor": "sell",
+            "kind": "trade",
+            "local_ts": 20,
+            "price": "100",
+            "quantity_btc": "1.5",
+            "quantity_unit": "BTC"
+          }
+        ],
+        "opportunity_id": "case-3",
+        "quoted_price_usdt": "100",
+        "requested_qty_btc": "1",
+        "side": "bid"
+      },
+      {
+        "coverage_end_offset_ms": 1000,
+        "decision_time_ms": 1004000,
+        "displayed_depth_btc": "1",
+        "endpoint_mid_usdt": "100.1",
+        "endpoint_quote_age_ms": 0,
+        "events": [
+          {
+            "aggressor": "buy",
+            "kind": "trade",
+            "local_ts": 20,
+            "price": "100",
+            "quantity_btc": "1.5",
+            "quantity_unit": "BTC"
+          }
+        ],
+        "opportunity_id": "case-4",
+        "quoted_price_usdt": "100",
+        "requested_qty_btc": "1",
+        "side": "ask"
+      }
+    ],
+    "quantity_unit": "BTC",
+    "quote_currency": "USDT",
+    "scenarios": [
+      {
+        "cancel_request_cost_bps": "0.5",
+        "cancellation_ahead_fraction": "0",
+        "effective_cancel_delay_ms": 10,
+        "id": "fast",
+        "maker_fee_bps_charge": "1",
+        "queue_ahead_fraction": "0",
+        "trade_before_cancel": true
+      },
+      {
+        "cancel_request_cost_bps": "0.5",
+        "cancellation_ahead_fraction": "0",
+        "effective_cancel_delay_ms": 120,
+        "id": "late",
+        "maker_fee_bps_charge": "1",
+        "queue_ahead_fraction": "0",
+        "trade_before_cancel": true
+      },
+      {
+        "cancel_request_cost_bps": "0.5",
+        "cancellation_ahead_fraction": "0",
+        "effective_cancel_delay_ms": 10,
+        "id": "queue-uncertain",
+        "maker_fee_bps_charge": "1",
+        "queue_ahead_fraction": "1",
+        "trade_before_cancel": true
+      }
+    ],
+    "schema_version": 1
+  },
+  "family": "maker_fallback_economics_v1",
+  "proposal_sha256": "a310af91f66f85798d88603ce81093ba4ae34fdfc7979b2ea9295b89bbbf6439",
+  "quote_streams": {
+    "leader": {
+      "clock_id": "synthetic-bridge-clock",
+      "instrument": "BTCUSDT",
+      "market": "perpetual",
+      "quotes": [
+        {
+          "ask_usdt": "100.001",
+          "bid_usdt": "99.999",
+          "quote_id": "leader-0-start",
+          "receive_time_ms": 999850,
+          "segment_id": "synthetic-session",
+          "sequence": 1
+        },
+        {
+          "ask_usdt": "100.001",
+          "bid_usdt": "99.999",
+          "quote_id": "leader-0-end",
+          "receive_time_ms": 999950,
+          "segment_id": "synthetic-session",
+          "sequence": 2
+        },
+        {
+          "ask_usdt": "100.001",
+          "bid_usdt": "99.999",
+          "quote_id": "leader-2-start",
+          "receive_time_ms": 1001850,
+          "segment_id": "synthetic-session",
+          "sequence": 3
+        },
+        {
+          "ask_usdt": "99.961",
+          "bid_usdt": "99.959",
+          "quote_id": "leader-2-end",
+          "receive_time_ms": 1001950,
+          "segment_id": "synthetic-session",
+          "sequence": 4
+        },
+        {
+          "ask_usdt": "100.001",
+          "bid_usdt": "99.999",
+          "quote_id": "leader-3-start",
+          "receive_time_ms": 1002850,
+          "segment_id": "synthetic-session",
+          "sequence": 5
+        },
+        {
+          "ask_usdt": "99.961",
+          "bid_usdt": "99.959",
+          "quote_id": "leader-3-end",
+          "receive_time_ms": 1002950,
+          "segment_id": "synthetic-session",
+          "sequence": 6
+        },
+        {
+          "ask_usdt": "100.001",
+          "bid_usdt": "99.999",
+          "quote_id": "leader-4-start",
+          "receive_time_ms": 1003850,
+          "segment_id": "synthetic-session",
+          "sequence": 7
+        },
+        {
+          "ask_usdt": "99.981",
+          "bid_usdt": "99.979",
+          "quote_id": "leader-4-end",
+          "receive_time_ms": 1003950,
+          "segment_id": "synthetic-session",
+          "sequence": 8
+        }
+      ],
+      "venue": "BINANCE"
+    },
+    "local": {
+      "clock_id": "synthetic-bridge-clock",
+      "instrument": "BTC-USDT-SWAP",
+      "market": "perpetual",
+      "quotes": [
+        {
+          "ask_usdt": "100.001",
+          "bid_usdt": "99.999",
+          "quote_id": "local-1-start",
+          "receive_time_ms": 1000850,
+          "segment_id": "synthetic-session",
+          "sequence": 1
+        },
+        {
+          "ask_usdt": "99.981",
+          "bid_usdt": "99.979",
+          "quote_id": "local-1-end",
+          "receive_time_ms": 1000950,
+          "segment_id": "synthetic-session",
+          "sequence": 2
+        },
+        {
+          "ask_usdt": "100.001",
+          "bid_usdt": "99.999",
+          "quote_id": "local-2-start",
+          "receive_time_ms": 1001850,
+          "segment_id": "synthetic-session",
+          "sequence": 3
+        },
+        {
+          "ask_usdt": "100.001",
+          "bid_usdt": "99.999",
+          "quote_id": "local-2-end",
+          "receive_time_ms": 1001950,
+          "segment_id": "synthetic-session",
+          "sequence": 4
+        },
+        {
+          "ask_usdt": "100.001",
+          "bid_usdt": "99.999",
+          "quote_id": "local-3-start",
+          "receive_time_ms": 1002850,
+          "segment_id": "synthetic-session",
+          "sequence": 5
+        },
+        {
+          "ask_usdt": "100.001",
+          "bid_usdt": "99.999",
+          "quote_id": "local-3-end",
+          "receive_time_ms": 1002950,
+          "segment_id": "synthetic-session",
+          "sequence": 6
+        },
+        {
+          "ask_usdt": "100.001",
+          "bid_usdt": "99.999",
+          "quote_id": "local-4-start",
+          "receive_time_ms": 1003850,
+          "segment_id": "synthetic-session",
+          "sequence": 7
+        },
+        {
+          "ask_usdt": "100.021",
+          "bid_usdt": "100.019",
+          "quote_id": "local-4-end",
+          "receive_time_ms": 1003950,
+          "segment_id": "synthetic-session",
+          "sequence": 8
+        }
+      ],
+      "venue": "OKX"
+    }
+  },
+  "schema_version": 1
+}
