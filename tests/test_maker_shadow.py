@@ -120,11 +120,21 @@ class NativePolicyTraceTests(unittest.TestCase):
         self.assertEqual(summary["total_opportunities"], 2)
         self.assertEqual(summary["unavailable_decisions"], 2)
         self.assertEqual(
-            summary["boundary_age_nearest_rank"]["local:start"]["p50_ns"], 21 * shadow.NS
+            summary["boundary_age_nearest_rank"]["local:start"]["p50_ns"], 21 * shadow.NS + 1
         )
         self.assertEqual(
             summary["boundary_age_nearest_rank"]["local:start"]["observed_timestamps"], 1
         )
+
+    def test_writer_backlog_does_not_refresh_an_old_receipt(self):
+        source = books()
+        source["okx"][0].receive_ns -= 30 * shadow.NS
+        rows = shadow.traces(source, CALENDAR, RULE)
+        point = rows[0]["source_quotes"]["local"]["start"]
+        self.assertEqual(point["admission_age_ns"], 0)
+        self.assertGreater(point["age_ns"], 20 * shadow.NS)
+        self.assertIsNone(rows[0]["candidate_action"])
+        self.assertIn("local:start:STALE_QUOTE", rows[0]["reasons"])
 
     def test_connection_boundary_is_not_stitched(self):
         source = books()

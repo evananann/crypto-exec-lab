@@ -32,7 +32,10 @@ while failing this particular policy's freshness requirement.
 The pipeline uses the recorded single-writer admission time, conservatively after
 callback receipt and enqueue, as its information boundary. It retains integer
 nanoseconds throughout: no floor/ceil conversion that could merge updates.
-A quote at or before the boundary can enter the feature; later quotes cannot.
+A quote admitted at or before the boundary can enter the feature; later admissions
+cannot. Freshness is measured separately from the original callback receipt, so
+a writer backlog cannot make old information look fresh. Both receipt age and
+admission age are retained.
 Feature selection does not extrapolate beyond a venue's observed quote extent.
 The source reader audits the sealed capture, original order and contemporaneous
 instrument metadata. Same-source price identity and recorded clock consistency

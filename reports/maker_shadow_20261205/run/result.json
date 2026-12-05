@@ -35,32 +35,32 @@
         "available_decisions": 20,
         "boundary_age_nearest_rank": {
           "leader:end": {
-            "maximum_ns": 218180218,
+            "maximum_ns": 218223132,
             "observed_timestamps": 130,
-            "p50_ns": 10282994,
-            "p90_ns": 50594297,
-            "p99_ns": 151872576
+            "p50_ns": 10340124,
+            "p90_ns": 50650881,
+            "p99_ns": 151912199
           },
           "leader:start": {
-            "maximum_ns": 416433137,
+            "maximum_ns": 416534137,
             "observed_timestamps": 130,
-            "p50_ns": 10080200,
-            "p90_ns": 44840354,
-            "p99_ns": 291064753
+            "p50_ns": 10119554,
+            "p90_ns": 44912131,
+            "p99_ns": 291144001
           },
           "local:end": {
-            "maximum_ns": 364746331,
+            "maximum_ns": 364856505,
             "observed_timestamps": 130,
-            "p50_ns": 25104944,
-            "p90_ns": 125335769,
-            "p99_ns": 334904550
+            "p50_ns": 25155364,
+            "p90_ns": 125369499,
+            "p99_ns": 334942507
           },
           "local:start": {
-            "maximum_ns": 395242230,
+            "maximum_ns": 395321819,
             "observed_timestamps": 130,
-            "p50_ns": 34016970,
-            "p90_ns": 125184274,
-            "p99_ns": 293671963
+            "p50_ns": 34129051,
+            "p90_ns": 125225371,
+            "p99_ns": 293835131
           }
         },
         "by_side": {
@@ -82,7 +82,7 @@
           }
         },
         "reason_counts": {
-          "leader:end:STALE_QUOTE": 80,
+          "leader:end:STALE_QUOTE": 84,
           "leader:start:STALE_QUOTE": 90,
           "local:end:STALE_QUOTE": 150,
           "local:start:STALE_QUOTE": 164
@@ -155,32 +155,32 @@
         "available_decisions": 26,
         "boundary_age_nearest_rank": {
           "leader:end": {
-            "maximum_ns": 407880001,
+            "maximum_ns": 407914778,
             "observed_timestamps": 130,
-            "p50_ns": 17005950,
-            "p90_ns": 89875381,
-            "p99_ns": 336761346
+            "p50_ns": 17072553,
+            "p90_ns": 90029014,
+            "p99_ns": 336852681
           },
           "leader:start": {
-            "maximum_ns": 307880001,
+            "maximum_ns": 307914778,
             "observed_timestamps": 130,
-            "p50_ns": 23282655,
-            "p90_ns": 88942841,
-            "p99_ns": 236761346
+            "p50_ns": 23342747,
+            "p90_ns": 89022494,
+            "p99_ns": 236852681
           },
           "local:end": {
-            "maximum_ns": 250817271,
+            "maximum_ns": 250893970,
             "observed_timestamps": 130,
-            "p50_ns": 20628650,
-            "p90_ns": 90944762,
-            "p99_ns": 229904916
+            "p50_ns": 20742970,
+            "p90_ns": 90992697,
+            "p99_ns": 229961164
           },
           "local:start": {
-            "maximum_ns": 150817271,
+            "maximum_ns": 150893970,
             "observed_timestamps": 130,
-            "p50_ns": 21341226,
-            "p90_ns": 91270431,
-            "p99_ns": 141516621
+            "p50_ns": 21418416,
+            "p90_ns": 91328592,
+            "p99_ns": 141576104
           }
         },
         "by_side": {
@@ -275,32 +275,32 @@
         "available_decisions": 104,
         "boundary_age_nearest_rank": {
           "leader:end": {
-            "maximum_ns": 149855306,
+            "maximum_ns": 149960692,
             "observed_timestamps": 130,
-            "p50_ns": 8309132,
-            "p90_ns": 34165542,
-            "p99_ns": 122370625
+            "p50_ns": 8446082,
+            "p90_ns": 34258295,
+            "p99_ns": 122509756
           },
           "leader:start": {
-            "maximum_ns": 105082890,
+            "maximum_ns": 105132004,
             "observed_timestamps": 130,
-            "p50_ns": 6593882,
-            "p90_ns": 28982114,
-            "p99_ns": 87477531
+            "p50_ns": 6895240,
+            "p90_ns": 29377222,
+            "p99_ns": 87505710
           },
           "local:end": {
-            "maximum_ns": 238456803,
+            "maximum_ns": 238485721,
             "observed_timestamps": 130,
-            "p50_ns": 9761527,
-            "p90_ns": 41485940,
-            "p99_ns": 200651841
+            "p50_ns": 9833366,
+            "p90_ns": 41518241,
+            "p99_ns": 200684613
           },
           "local:start": {
-            "maximum_ns": 138456803,
+            "maximum_ns": 138485721,
             "observed_timestamps": 130,
-            "p50_ns": 10378527,
-            "p90_ns": 50137195,
-            "p99_ns": 119936805
+            "p50_ns": 10492084,
+            "p90_ns": 50226750,
+            "p99_ns": 120007367
           }
         },
         "by_side": {
@@ -323,9 +323,9 @@
         },
         "reason_counts": {
           "leader:end:STALE_QUOTE": 66,
-          "leader:start:STALE_QUOTE": 58,
+          "leader:start:STALE_QUOTE": 62,
           "local:end:STALE_QUOTE": 74,
-          "local:start:STALE_QUOTE": 68
+          "local:start:STALE_QUOTE": 70
         },
         "total_opportunities": 260,
         "unavailable_decisions": 156

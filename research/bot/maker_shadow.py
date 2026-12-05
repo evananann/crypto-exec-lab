@@ -102,7 +102,7 @@ def select(books, keys, cutoff, max_age):
     if i < 0:
         return None, "BEFORE_FIRST_QUOTE"
     b = books[i]
-    trace = b.trace() | dict(age_ns=cutoff - b.available_ns)
+    trace = b.trace() | dict(age_ns=cutoff - b.receive_ns, admission_age_ns=cutoff - b.available_ns)
     reason = (
         "AFTER_QUOTE_EXTENT"
         if cutoff > keys[-1]
@@ -377,6 +377,7 @@ def check_trace(row, rule, extents, segment_hashes):
                     "raw_line_1based",
                     "uncompressed_byte_offset",
                     "age_ns",
+                    "admission_age_ns",
                 }
             )
             for name in (
@@ -385,12 +386,18 @@ def check_trace(row, rule, extents, segment_hashes):
                 "raw_line_1based",
                 "uncompressed_byte_offset",
                 "age_ns",
+                "admission_age_ns",
             ):
                 require(type(q[name]) is int and q[name] >= 0)
             require(q["raw_line_1based"] > 0 and q["receive_ns"] <= q["available_ns"])
             require(extent["first"] <= q["available_ns"] <= extent["last"])
             require(q["session"] == extent["session"] and q["segment_sha256"] in segment_hashes)
-            require(q["age_ns"] == target - q["available_ns"] and q["age_ns"] >= 0)
+            require(
+                q["age_ns"] == target - q["receive_ns"]
+                and q["age_ns"] >= 0
+                and q["admission_age_ns"] == target - q["available_ns"]
+                and q["admission_age_ns"] >= 0
+            )
             require(0 < Decimal(q["bid"]) < Decimal(q["ask"]))
             require(Decimal(q["bid_qty"]) >= 0 and Decimal(q["ask_qty"]) >= 0)
             if target > extent["last"]:
