@@ -1,0 +1,991 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Maker mode attribution</title><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># Maker decision-mode contribution report
+
+Descriptive accounting within supplied joint scenarios, not a causal estimate of Binance information value. Mode membership is observational. Contributions use the full opportunity denominator and sum to each source comparison; within-mode means use their own count and must not be added. Maker charges are already embedded in avoided/missed marked value. Missing valuations are unknown, never zero. Shared fallback protection versus always-keep is not cross-venue alpha. No independent evidence, confidence intervals, candidate selection or trading permission is created.
+
+Evidence: **synthetic**. Opportunities: **5**.
+
+| Scenario | Mode | N | Missing valuations | Action differences | vs local (bps/all opportunities) | vs always-keep (bps/all opportunities) |
+|---|---|---:|---:|---:|---:|---:|
+| fast | LOCAL_RISK_CANCEL | 1 | 0 | 0 | +0.000000 | -1.900000 |
+| fast | LEADER_FALLBACK_TO_LOCAL | 1 | 0 | 0 | +0.000000 | +4.100000 |
+| fast | CROSS_VENUE_AVAILABLE | 3 | 0 | 3 | +0.100000 | +2.200000 |
+| late | LOCAL_RISK_CANCEL | 1 | 0 | 0 | +0.000000 | -0.100000 |
+| late | LEADER_FALLBACK_TO_LOCAL | 1 | 0 | 0 | +0.000000 | -0.100000 |
+| late | CROSS_VENUE_AVAILABLE | 3 | 0 | 3 | -0.100000 | -0.200000 |
+| queue-uncertain | LOCAL_RISK_CANCEL | 1 | 0 | 0 | +0.000000 | -1.000000 |
+| queue-uncertain | LEADER_FALLBACK_TO_LOCAL | 1 | 0 | 0 | +0.000000 | +2.000000 |
+| queue-uncertain | CROSS_VENUE_AVAILABLE | 3 | 0 | 3 | +0.000000 | +1.000000 |
+
+Full per-opportunity replay, component decomposition and research screen:
+
+```json
+{
+  &quot;evidence_kind&quot;: &quot;synthetic&quot;,
+  &quot;inference_performed&quot;: false,
+  &quot;modes&quot;: [
+    &quot;LOCAL_RISK_CANCEL&quot;,
+    &quot;LEADER_FALLBACK_TO_LOCAL&quot;,
+    &quot;CROSS_VENUE_AVAILABLE&quot;
+  ],
+  &quot;new_observations_acquired&quot;: 0,
+  &quot;opportunity_trace&quot;: [
+    {
+      &quot;candidate_action&quot;: &quot;CANCEL&quot;,
+      &quot;decision_time_ms&quot;: 1000000,
+      &quot;local_action&quot;: &quot;CANCEL&quot;,
+      &quot;mode&quot;: &quot;LOCAL_RISK_CANCEL&quot;,
+      &quot;opportunity_id&quot;: &quot;case-0&quot;,
+      &quot;scenarios&quot;: [
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 10,
+            &quot;id&quot;: &quot;fast&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: -8.999999999999432
+              },
+              &quot;mean_incremental_bps&quot;: -9.499999999999432
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 0.0
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;fast&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: 8.999999999999432,
+            &quot;candidate&quot;: -0.5,
+            &quot;local&quot;: -0.5
+          }
+        },
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 120,
+            &quot;id&quot;: &quot;late&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: -0.5
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 0.0
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;late&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: 8.999999999999432,
+            &quot;candidate&quot;: 8.499999999999432,
+            &quot;local&quot;: 8.499999999999432
+          }
+        },
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 10,
+            &quot;id&quot;: &quot;queue-uncertain&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;1&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: -4.499999999999716
+              },
+              &quot;mean_incremental_bps&quot;: -4.999999999999716
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 0.0
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;queue-uncertain&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: 4.499999999999716,
+            &quot;candidate&quot;: -0.5,
+            &quot;local&quot;: -0.5
+          }
+        }
+      ],
+      &quot;side&quot;: &quot;bid&quot;,
+      &quot;valuation_available&quot;: true
+    },
+    {
+      &quot;candidate_action&quot;: &quot;CANCEL&quot;,
+      &quot;decision_time_ms&quot;: 1001000,
+      &quot;local_action&quot;: &quot;CANCEL&quot;,
+      &quot;mode&quot;: &quot;LEADER_FALLBACK_TO_LOCAL&quot;,
+      &quot;opportunity_id&quot;: &quot;case-1&quot;,
+      &quot;scenarios&quot;: [
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 10,
+            &quot;id&quot;: &quot;fast&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 21.000000000000284,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 20.500000000000284
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 0.0
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;fast&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: -21.000000000000284,
+            &quot;candidate&quot;: -0.5,
+            &quot;local&quot;: -0.5
+          }
+        },
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 120,
+            &quot;id&quot;: &quot;late&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: -0.5000000000000036
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 0.0
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;late&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: -21.000000000000284,
+            &quot;candidate&quot;: -21.500000000000288,
+            &quot;local&quot;: -21.500000000000288
+          }
+        },
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 10,
+            &quot;id&quot;: &quot;queue-uncertain&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;1&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 10.500000000000142,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 10.000000000000142
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 0.0
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;queue-uncertain&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: -10.500000000000142,
+            &quot;candidate&quot;: -0.5,
+            &quot;local&quot;: -0.5
+          }
+        }
+      ],
+      &quot;side&quot;: &quot;bid&quot;,
+      &quot;valuation_available&quot;: true
+    },
+    {
+      &quot;candidate_action&quot;: &quot;CANCEL&quot;,
+      &quot;decision_time_ms&quot;: 1002000,
+      &quot;local_action&quot;: &quot;KEEP&quot;,
+      &quot;mode&quot;: &quot;CROSS_VENUE_AVAILABLE&quot;,
+      &quot;opportunity_id&quot;: &quot;case-2&quot;,
+      &quot;scenarios&quot;: [
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 10,
+            &quot;id&quot;: &quot;fast&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 21.000000000000284,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 20.500000000000284
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 21.000000000000284,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 20.500000000000284
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;fast&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: -21.000000000000284,
+            &quot;candidate&quot;: -0.5,
+            &quot;local&quot;: -21.000000000000284
+          }
+        },
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 120,
+            &quot;id&quot;: &quot;late&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: -0.5000000000000036
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: -0.5000000000000036
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;late&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: -21.000000000000284,
+            &quot;candidate&quot;: -21.500000000000288,
+            &quot;local&quot;: -21.000000000000284
+          }
+        },
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 10,
+            &quot;id&quot;: &quot;queue-uncertain&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;1&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 10.500000000000142,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 10.000000000000142
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 10.500000000000142,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 10.000000000000142
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;queue-uncertain&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: -10.500000000000142,
+            &quot;candidate&quot;: -0.5,
+            &quot;local&quot;: -10.500000000000142
+          }
+        }
+      ],
+      &quot;side&quot;: &quot;bid&quot;,
+      &quot;valuation_available&quot;: true
+    },
+    {
+      &quot;candidate_action&quot;: &quot;CANCEL&quot;,
+      &quot;decision_time_ms&quot;: 1003000,
+      &quot;local_action&quot;: &quot;KEEP&quot;,
+      &quot;mode&quot;: &quot;CROSS_VENUE_AVAILABLE&quot;,
+      &quot;opportunity_id&quot;: &quot;case-3&quot;,
+      &quot;scenarios&quot;: [
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 10,
+            &quot;id&quot;: &quot;fast&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: -8.999999999999432
+              },
+              &quot;mean_incremental_bps&quot;: -9.499999999999432
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: -8.999999999999432
+              },
+              &quot;mean_incremental_bps&quot;: -9.499999999999432
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;fast&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: 8.999999999999432,
+            &quot;candidate&quot;: -0.5,
+            &quot;local&quot;: 8.999999999999432
+          }
+        },
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 120,
+            &quot;id&quot;: &quot;late&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: -0.5
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: -0.5
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;late&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: 8.999999999999432,
+            &quot;candidate&quot;: 8.499999999999432,
+            &quot;local&quot;: 8.999999999999432
+          }
+        },
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 10,
+            &quot;id&quot;: &quot;queue-uncertain&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;1&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: -4.499999999999716
+              },
+              &quot;mean_incremental_bps&quot;: -4.999999999999716
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.5,
+                &quot;missed_profitable_bps&quot;: -4.499999999999716
+              },
+              &quot;mean_incremental_bps&quot;: -4.999999999999716
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;queue-uncertain&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: 4.499999999999716,
+            &quot;candidate&quot;: -0.5,
+            &quot;local&quot;: 4.499999999999716
+          }
+        }
+      ],
+      &quot;side&quot;: &quot;bid&quot;,
+      &quot;valuation_available&quot;: true
+    },
+    {
+      &quot;candidate_action&quot;: &quot;KEEP&quot;,
+      &quot;decision_time_ms&quot;: 1004000,
+      &quot;local_action&quot;: &quot;CANCEL&quot;,
+      &quot;mode&quot;: &quot;CROSS_VENUE_AVAILABLE&quot;,
+      &quot;opportunity_id&quot;: &quot;case-4&quot;,
+      &quot;scenarios&quot;: [
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 10,
+            &quot;id&quot;: &quot;fast&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 0.0
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: -10.99999999999943,
+                &quot;cancel_request_cost_bps&quot;: 0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: -10.49999999999943
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;fast&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: -10.99999999999943,
+            &quot;candidate&quot;: -10.99999999999943,
+            &quot;local&quot;: -0.5
+          }
+        },
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 120,
+            &quot;id&quot;: &quot;late&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 0.0
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 0.5000000000000018
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;late&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: -10.99999999999943,
+            &quot;candidate&quot;: -10.99999999999943,
+            &quot;local&quot;: -11.499999999999432
+          }
+        },
+        {
+          &quot;assumptions&quot;: {
+            &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+            &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+            &quot;effective_cancel_delay_ms&quot;: 10,
+            &quot;id&quot;: &quot;queue-uncertain&quot;,
+            &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+            &quot;queue_ahead_fraction&quot;: &quot;1&quot;,
+            &quot;trade_before_cancel&quot;: true
+          },
+          &quot;comparisons&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: 0.0
+            },
+            &quot;local&quot;: {
+              &quot;attribution&quot;: {
+                &quot;avoided_adverse_bps&quot;: -5.499999999999715,
+                &quot;cancel_request_cost_bps&quot;: 0.5,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;mean_incremental_bps&quot;: -4.999999999999715
+            }
+          },
+          &quot;covered_opportunities&quot;: 1,
+          &quot;id&quot;: &quot;queue-uncertain&quot;,
+          &quot;policy_mean_marked_utility_bps&quot;: {
+            &quot;always_keep&quot;: -5.499999999999715,
+            &quot;candidate&quot;: -5.499999999999715,
+            &quot;local&quot;: -0.5
+          }
+        }
+      ],
+      &quot;side&quot;: &quot;ask&quot;,
+      &quot;valuation_available&quot;: true
+    }
+  ],
+  &quot;orders_submitted&quot;: 0,
+  &quot;research_screen&quot;: {
+    &quot;absolute_marked_utility_screen&quot;: &quot;ALL_SUPPLIED_SCENARIOS_FAIL&quot;,
+    &quot;actions_defined&quot;: 5,
+    &quot;candidate_selected_for_forward_evaluation&quot;: false,
+    &quot;deployment_authorized&quot;: false,
+    &quot;economic_value_established&quot;: false,
+    &quot;evidence_class&quot;: &quot;SYNTHETIC_DEMONSTRATION&quot;,
+    &quot;evidence_kind&quot;: &quot;synthetic&quot;,
+    &quot;formal_conclusion_authorized&quot;: false,
+    &quot;incremental_hurdle_bps&quot;: 0.01,
+    &quot;incremental_screen&quot;: &quot;ASSUMPTION_SENSITIVE&quot;,
+    &quot;joint_feature_opportunities&quot;: 3,
+    &quot;new_observations_acquired&quot;: 0,
+    &quot;next_evidence&quot;: [
+      &quot;A separately registered prospective economic protocol and complete opportunity calendar&quot;,
+      &quot;Target-matched maker orders, effective cancel/fill outcomes, fees and inventory&quot;,
+      &quot;Justified counterfactual identification and appropriate dependent-data inference&quot;
+    ],
+    &quot;numerical_boundary_bps&quot;: 1e-09,
+    &quot;orders_submitted&quot;: 0,
+    &quot;policy&quot;: {
+      &quot;absolute_hurdle_bps&quot;: &quot;0&quot;,
+      &quot;controls&quot;: [
+        &quot;local&quot;,
+        &quot;always_keep&quot;
+      ],
+      &quot;empirical_admission_enabled&quot;: false,
+      &quot;incremental_hurdle&quot;: &quot;verified_input_minimum_incremental_bps&quot;,
+      &quot;numeric_boundary_bps&quot;: &quot;0.000000001&quot;,
+      &quot;policy_id&quot;: &quot;maker-economic-research-screen-v1&quot;,
+      &quot;primary_question&quot;: &quot;Incremental marked utility versus both declared controls&quot;,
+      &quot;require_all_supplied_scenarios&quot;: true,
+      &quot;schema_version&quot;: 1,
+      &quot;secondary_question&quot;: &quot;Positive standalone marked utility, not realized portfolio profit&quot;,
+      &quot;status&quot;: &quot;RESEARCH_SCREEN_NOT_REGISTRATION&quot;
+    },
+    &quot;proposal_id&quot;: &quot;maker-local-fallback-v2&quot;,
+    &quot;reason_codes&quot;: [
+      &quot;NONEMPIRICAL_EVIDENCE_CLASS&quot;,
+      &quot;PROPOSAL_NOT_REGISTERED&quot;,
+      &quot;NO_OUT_OF_TIME_ECONOMIC_INFERENCE&quot;,
+      &quot;INCREMENTAL_CLEARANCE_DEPENDS_ON_SUPPLIED_ASSUMPTIONS&quot;,
+      &quot;NEGATIVE_ABSOLUTE_MARKED_UTILITY_IN_ALL_SUPPLIED_SCENARIOS&quot;
+    ],
+    &quot;research_disposition&quot;: &quot;DO_NOT_ADVANCE_FROM_CURRENT_EVIDENCE&quot;,
+    &quot;scenarios&quot;: [
+      {
+        &quot;absolute_screen&quot;: &quot;FAIL&quot;,
+        &quot;candidate_utility_bps&quot;: -2.599999999999886,
+        &quot;id&quot;: &quot;fast&quot;,
+        &quot;incremental_bps&quot;: {
+          &quot;always_keep&quot;: 4.400000000000341,
+          &quot;local&quot;: 0.10000000000028457
+        },
+        &quot;incremental_screen&quot;: &quot;PASS&quot;,
+        &quot;relative_control_screens&quot;: {
+          &quot;always_keep&quot;: &quot;PASS&quot;,
+          &quot;local&quot;: &quot;PASS&quot;
+        }
+      },
+      {
+        &quot;absolute_screen&quot;: &quot;FAIL&quot;,
+        &quot;candidate_utility_bps&quot;: -7.400000000000229,
+        &quot;id&quot;: &quot;late&quot;,
+        &quot;incremental_bps&quot;: {
+          &quot;always_keep&quot;: -0.4000000000000014,
+          &quot;local&quot;: -0.10000000000000035
+        },
+        &quot;incremental_screen&quot;: &quot;FAIL&quot;,
+        &quot;relative_control_screens&quot;: {
+          &quot;always_keep&quot;: &quot;FAIL&quot;,
+          &quot;local&quot;: &quot;FAIL&quot;
+        }
+      },
+      {
+        &quot;absolute_screen&quot;: &quot;FAIL&quot;,
+        &quot;candidate_utility_bps&quot;: -1.499999999999943,
+        &quot;id&quot;: &quot;queue-uncertain&quot;,
+        &quot;incremental_bps&quot;: {
+          &quot;always_keep&quot;: 2.0000000000001705,
+          &quot;local&quot;: 1.4228618283596005e-13
+        },
+        &quot;incremental_screen&quot;: &quot;FAIL&quot;,
+        &quot;relative_control_screens&quot;: {
+          &quot;always_keep&quot;: &quot;PASS&quot;,
+          &quot;local&quot;: &quot;FAIL&quot;
+        }
+      }
+    ],
+    &quot;scope&quot;: &quot;Two separate conditional questions: incremental marked utility versus both controls, and positive absolute marked utility. Negative absolute utility does not disprove incremental information value. Finite supplied worlds are not confidence intervals, identified bounds or an unseen holdout. Neither supported evidence class has an empirical admission path; even all-positive screens cannot select a candidate or authorize trading.&quot;,
+    &quot;source_scenario_finding&quot;: &quot;ASSUMPTION_SENSITIVE&quot;,
+    &quot;statistical_inference_performed&quot;: false,
+    &quot;status&quot;: &quot;RESEARCH_SCREEN_ONLY&quot;
+  },
+  &quot;scenarios&quot;: [
+    {
+      &quot;groups&quot;: [
+        {
+          &quot;action_disagreements&quot;: 0,
+          &quot;controls&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.1,
+                &quot;missed_profitable_bps&quot;: -1.7999999999998864
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: -1.8999999999998862,
+              &quot;within_mode_mean_bps&quot;: -9.499999999999432
+            },
+            &quot;local&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 0.0,
+              &quot;within_mode_mean_bps&quot;: 0.0
+            }
+          },
+          &quot;missing_valuations&quot;: 0,
+          &quot;mode&quot;: &quot;LOCAL_RISK_CANCEL&quot;,
+          &quot;opportunities&quot;: 1
+        },
+        {
+          &quot;action_disagreements&quot;: 0,
+          &quot;controls&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 4.200000000000057,
+                &quot;cancel_request_cost_bps&quot;: -0.1,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 4.1000000000000565,
+              &quot;within_mode_mean_bps&quot;: 20.500000000000284
+            },
+            &quot;local&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 0.0,
+              &quot;within_mode_mean_bps&quot;: 0.0
+            }
+          },
+          &quot;missing_valuations&quot;: 0,
+          &quot;mode&quot;: &quot;LEADER_FALLBACK_TO_LOCAL&quot;,
+          &quot;opportunities&quot;: 1
+        },
+        {
+          &quot;action_disagreements&quot;: 3,
+          &quot;controls&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 4.200000000000057,
+                &quot;cancel_request_cost_bps&quot;: -0.2,
+                &quot;missed_profitable_bps&quot;: -1.7999999999998864
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 2.2000000000001707,
+              &quot;within_mode_mean_bps&quot;: 3.6666666666669507
+            },
+            &quot;local&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 2.000000000000171,
+                &quot;cancel_request_cost_bps&quot;: -0.1,
+                &quot;missed_profitable_bps&quot;: -1.7999999999998864
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 0.10000000000028457,
+              &quot;within_mode_mean_bps&quot;: 0.16666666666714094
+            }
+          },
+          &quot;missing_valuations&quot;: 0,
+          &quot;mode&quot;: &quot;CROSS_VENUE_AVAILABLE&quot;,
+          &quot;opportunities&quot;: 3
+        }
+      ],
+      &quot;id&quot;: &quot;fast&quot;,
+      &quot;reconciled_incremental_bps&quot;: {
+        &quot;always_keep&quot;: 4.400000000000341,
+        &quot;local&quot;: 0.10000000000028457
+      }
+    },
+    {
+      &quot;groups&quot;: [
+        {
+          &quot;action_disagreements&quot;: 0,
+          &quot;controls&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.1,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: -0.1,
+              &quot;within_mode_mean_bps&quot;: -0.5
+            },
+            &quot;local&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 0.0,
+              &quot;within_mode_mean_bps&quot;: 0.0
+            }
+          },
+          &quot;missing_valuations&quot;: 0,
+          &quot;mode&quot;: &quot;LOCAL_RISK_CANCEL&quot;,
+          &quot;opportunities&quot;: 1
+        },
+        {
+          &quot;action_disagreements&quot;: 0,
+          &quot;controls&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.1,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: -0.10000000000000071,
+              &quot;within_mode_mean_bps&quot;: -0.5000000000000036
+            },
+            &quot;local&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 0.0,
+              &quot;within_mode_mean_bps&quot;: 0.0
+            }
+          },
+          &quot;missing_valuations&quot;: 0,
+          &quot;mode&quot;: &quot;LEADER_FALLBACK_TO_LOCAL&quot;,
+          &quot;opportunities&quot;: 1
+        },
+        {
+          &quot;action_disagreements&quot;: 3,
+          &quot;controls&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.2,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: -0.2000000000000007,
+              &quot;within_mode_mean_bps&quot;: -0.33333333333333454
+            },
+            &quot;local&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.1,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: -0.10000000000000035,
+              &quot;within_mode_mean_bps&quot;: -0.16666666666666727
+            }
+          },
+          &quot;missing_valuations&quot;: 0,
+          &quot;mode&quot;: &quot;CROSS_VENUE_AVAILABLE&quot;,
+          &quot;opportunities&quot;: 3
+        }
+      ],
+      &quot;id&quot;: &quot;late&quot;,
+      &quot;reconciled_incremental_bps&quot;: {
+        &quot;always_keep&quot;: -0.4000000000000014,
+        &quot;local&quot;: -0.10000000000000035
+      }
+    },
+    {
+      &quot;groups&quot;: [
+        {
+          &quot;action_disagreements&quot;: 0,
+          &quot;controls&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: -0.1,
+                &quot;missed_profitable_bps&quot;: -0.8999999999999432
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: -0.9999999999999432,
+              &quot;within_mode_mean_bps&quot;: -4.999999999999716
+            },
+            &quot;local&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 0.0,
+              &quot;within_mode_mean_bps&quot;: 0.0
+            }
+          },
+          &quot;missing_valuations&quot;: 0,
+          &quot;mode&quot;: &quot;LOCAL_RISK_CANCEL&quot;,
+          &quot;opportunities&quot;: 1
+        },
+        {
+          &quot;action_disagreements&quot;: 0,
+          &quot;controls&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 2.1000000000000285,
+                &quot;cancel_request_cost_bps&quot;: -0.1,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 2.0000000000000284,
+              &quot;within_mode_mean_bps&quot;: 10.000000000000142
+            },
+            &quot;local&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 0.0,
+                &quot;cancel_request_cost_bps&quot;: 0.0,
+                &quot;missed_profitable_bps&quot;: 0.0
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 0.0,
+              &quot;within_mode_mean_bps&quot;: 0.0
+            }
+          },
+          &quot;missing_valuations&quot;: 0,
+          &quot;mode&quot;: &quot;LEADER_FALLBACK_TO_LOCAL&quot;,
+          &quot;opportunities&quot;: 1
+        },
+        {
+          &quot;action_disagreements&quot;: 3,
+          &quot;controls&quot;: {
+            &quot;always_keep&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 2.1000000000000285,
+                &quot;cancel_request_cost_bps&quot;: -0.2,
+                &quot;missed_profitable_bps&quot;: -0.8999999999999432
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 1.0000000000000853,
+              &quot;within_mode_mean_bps&quot;: 1.6666666666668088
+            },
+            &quot;local&quot;: {
+              &quot;component_contributions_bps&quot;: {
+                &quot;avoided_adverse_bps&quot;: 1.0000000000000855,
+                &quot;cancel_request_cost_bps&quot;: -0.1,
+                &quot;missed_profitable_bps&quot;: -0.8999999999999432
+              },
+              &quot;contribution_bps_per_all_opportunities&quot;: 1.4228618283596005e-13,
+              &quot;within_mode_mean_bps&quot;: 2.3714363805993344e-13
+            }
+          },
+          &quot;missing_valuations&quot;: 0,
+          &quot;mode&quot;: &quot;CROSS_VENUE_AVAILABLE&quot;,
+          &quot;opportunities&quot;: 3
+        }
+      ],
+      &quot;id&quot;: &quot;queue-uncertain&quot;,
+      &quot;reconciled_incremental_bps&quot;: {
+        &quot;always_keep&quot;: 2.0000000000001705,
+        &quot;local&quot;: 1.4228618283596005e-13
+      }
+    }
+  ],
+  &quot;scope&quot;: &quot;Descriptive accounting within supplied joint scenarios, not a causal estimate of Binance information value. Mode membership is observational. Contributions use the full opportunity denominator and sum to each source comparison; within-mode means use their own count and must not be added. Maker charges are already embedded in avoided/missed marked value. Missing valuations are unknown, never zero. Shared fallback protection versus always-keep is not cross-venue alpha. No independent evidence, confidence intervals, candidate selection or trading permission is created.&quot;,
+  &quot;status&quot;: &quot;CONDITIONAL_MODE_ATTRIBUTION&quot;,
+  &quot;total_opportunities&quot;: 5
+}
+```
+</pre>

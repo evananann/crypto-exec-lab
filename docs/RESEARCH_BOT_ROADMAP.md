@@ -138,3 +138,12 @@ run. It retains both controls and every scenario, handles missing estimates and
 numerical boundaries explicitly, and accepts no pasted metric summaries. Both
 current evidence classes remain ineligible for empirical advancement, even if all
 conditional screens pass. This does not replace prospective economic inference.
+
+## Explain economic results before changing a policy
+
+The [mode contribution report](MAKER_MODE_ATTRIBUTION.md) now separates
+cross-venue decisions from local risk cancellations and leader-data fallback.
+Every opportunity is replayed; full-denominator contributions and signed economic
+components reconcile to both controls. This prevents shared fallback behavior
+from being presented as a Binance increment. It diagnoses conditional mechanisms
+without new observations, tuning, causal identification or empirical advancement.
