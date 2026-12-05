@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "RETROSPECTIVE_NOT_PREREGISTERED",
+  "family": "released_bbo_policy_diagnostics_v1",
+  "days": [
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "calendar": "Each exact archived forecast test calendar, expanded to both bid and ask",
+  "policy": "Exact policy_recipe from maker-decisions-synthetic.json; no fitting or search",
+  "clock": "Original writer admission nanoseconds; no rounding, sorting or timestamp repair",
+  "economic_estimation": false,
+  "independent_replication_increment": 0
+}

@@ -1,0 +1,409 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Source-backed policy diagnostics</title><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># Source-backed maker policy diagnostics
+
+**BLOCKED_FEATURE_COVERAGE**
+
+Same inspected public BBO recordings, all three dates, both sides and complete original evaluation calendars. Descriptive action/coverage counts only; bid/ask pairs are not independent replications. No future marks, executions, fill estimates, fees or PnL are computed. Source admission clocks and raw-line provenance are retained; independent physical timing and venue authenticity are not established.
+
+| Session / side | Planned | Available | Missing | Local cancels | Candidate cancels | Different actions |
+|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-02 / bid | 130 | 10 | 120 | 0 | 0 | 0 |
+| 2026-12-02 / ask | 130 | 10 | 120 | 0 | 0 | 0 |
+| 2026-12-03 / bid | 130 | 13 | 117 | 0 | 0 | 0 |
+| 2026-12-03 / ask | 130 | 13 | 117 | 1 | 0 | 1 |
+| 2026-12-04 / bid | 130 | 52 | 78 | 5 | 3 | 2 |
+| 2026-12-04 / ask | 130 | 52 | 78 | 1 | 1 | 0 |
+
+Cancellation counts describe available decisions only; the missing denominator stays visible. No quote change is treated as a fill. The original forecast rejection is unchanged.
+
+```json
+{
+  &quot;clock_alignment_verified&quot;: false,
+  &quot;decision&quot;: &quot;BLOCKED_FEATURE_COVERAGE&quot;,
+  &quot;deployment_authorized&quot;: false,
+  &quot;economic_result&quot;: null,
+  &quot;economic_value_established&quot;: false,
+  &quot;formal_conclusion_authorized&quot;: false,
+  &quot;independent_replication_increment&quot;: 0,
+  &quot;models_fitted&quot;: false,
+  &quot;new_observations_acquired&quot;: 0,
+  &quot;orders_submitted&quot;: 0,
+  &quot;original_campaign_conclusion&quot;: &quot;OBSERVED_BENCHMARK_FAILURE&quot;,
+  &quot;policy_recipe&quot;: {
+    &quot;cancel_threshold_bps&quot;: &quot;1&quot;,
+    &quot;leader_gap_weight&quot;: &quot;0.5&quot;,
+    &quot;max_quote_age_ms&quot;: 20,
+    &quot;receipt_guard_ms&quot;: 50,
+    &quot;status&quot;: &quot;REFERENCE_RULE_NOT_REGISTERED&quot;,
+    &quot;window_ms&quot;: 100
+  },
+  &quot;scope&quot;: &quot;Same inspected public BBO recordings, all three dates, both sides and complete original evaluation calendars. Descriptive action/coverage counts only; bid/ask pairs are not independent replications. No future marks, executions, fill estimates, fees or PnL are computed. Source admission clocks and raw-line provenance are retained; independent physical timing and venue authenticity are not established.&quot;,
+  &quot;sessions&quot;: {
+    &quot;2026-12-02&quot;: {
+      &quot;archive&quot;: {
+        &quot;archive_sha256&quot;: &quot;469f674c7bae53ac41c5a151ed38117d91018d02bcdfbecb55277b061d1bf8ba&quot;,
+        &quot;release_tag&quot;: &quot;qualification-cloud-forecast-replication-20261202&quot;,
+        &quot;verified_members&quot;: 72
+      },
+      &quot;calendar&quot;: {
+        &quot;end_ms&quot;: 16933000,
+        &quot;grid_ms&quot;: 1000,
+        &quot;start_ms&quot;: 16803000
+      },
+      &quot;diagnostics&quot;: {
+        &quot;available_decisions&quot;: 20,
+        &quot;boundary_age_nearest_rank&quot;: {
+          &quot;leader:end&quot;: {
+            &quot;maximum_ns&quot;: 218180218,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 10282994,
+            &quot;p90_ns&quot;: 50594297,
+            &quot;p99_ns&quot;: 151872576
+          },
+          &quot;leader:start&quot;: {
+            &quot;maximum_ns&quot;: 416433137,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 10080200,
+            &quot;p90_ns&quot;: 44840354,
+            &quot;p99_ns&quot;: 291064753
+          },
+          &quot;local:end&quot;: {
+            &quot;maximum_ns&quot;: 364746331,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 25104944,
+            &quot;p90_ns&quot;: 125335769,
+            &quot;p99_ns&quot;: 334904550
+          },
+          &quot;local:start&quot;: {
+            &quot;maximum_ns&quot;: 395242230,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 34016970,
+            &quot;p90_ns&quot;: 125184274,
+            &quot;p99_ns&quot;: 293671963
+          }
+        },
+        &quot;by_side&quot;: {
+          &quot;ask&quot;: {
+            &quot;available&quot;: 10,
+            &quot;candidate_cancels&quot;: 0,
+            &quot;disagreements&quot;: 0,
+            &quot;local_cancels&quot;: 0,
+            &quot;total&quot;: 130,
+            &quot;unavailable&quot;: 120
+          },
+          &quot;bid&quot;: {
+            &quot;available&quot;: 10,
+            &quot;candidate_cancels&quot;: 0,
+            &quot;disagreements&quot;: 0,
+            &quot;local_cancels&quot;: 0,
+            &quot;total&quot;: 130,
+            &quot;unavailable&quot;: 120
+          }
+        },
+        &quot;reason_counts&quot;: {
+          &quot;leader:end:STALE_QUOTE&quot;: 80,
+          &quot;leader:start:STALE_QUOTE&quot;: 90,
+          &quot;local:end:STALE_QUOTE&quot;: 150,
+          &quot;local:start:STALE_QUOTE&quot;: 164
+        },
+        &quot;total_opportunities&quot;: 260,
+        &quot;unavailable_decisions&quot;: 240
+      },
+      &quot;quote_extents_ns&quot;: {
+        &quot;leader&quot;: {
+          &quot;first&quot;: 16602162675431,
+          &quot;last&quot;: 16961611185418,
+          &quot;session&quot;: &quot;52e63d35160b411bac543bddeb3fb7de/166b69ae5c5a413d904a6c663e9ecdf6&quot;
+        },
+        &quot;local&quot;: {
+          &quot;first&quot;: 16602706031169,
+          &quot;last&quot;: 16961566782341,
+          &quot;session&quot;: &quot;52e63d35160b411bac543bddeb3fb7de/086628732c47403e92d6577ab4147591&quot;
+        }
+      },
+      &quot;recording&quot;: {
+        &quot;activity_only&quot;: false,
+        &quot;availability_clock&quot;: &quot;Recorded single-writer start, conservatively after callback receipt and enqueue; never sorted or substituted into the original tape.&quot;,
+        &quot;capture_faults&quot;: [],
+        &quot;counts&quot;: {
+          &quot;binance_bbo&quot;: 139818,
+          &quot;control_notices&quot;: 1,
+          &quot;okx_bbo&quot;: 9311,
+          &quot;raw_records&quot;: 149132
+        },
+        &quot;end_ns&quot;: 16961611185418,
+        &quot;independent_utc_accuracy_verified&quot;: false,
+        &quot;metadata_file_sha256&quot;: {
+          &quot;binance-after.json&quot;: &quot;633230ac27c3a52c3ff91e218eb2a8596286af7f12667bf97feb86c357153272&quot;,
+          &quot;binance-before.json&quot;: &quot;96e80f9d864cd84928b376d08e2cb97c02b52cab2736db36d8ba9204f8c387c2&quot;,
+          &quot;okx-after.json&quot;: &quot;a7ce0fa2a7bace6b21afa14ad73e3a9e159592985c11e42afb9476166294e271&quot;,
+          &quot;okx-before.json&quot;: &quot;d5f64c5703344601efb07e02063165e5493cb2226e3f6a99856602b0533a1041&quot;
+        },
+        &quot;segment_sha256&quot;: {
+          &quot;20261202T101333-d0260fddaaa64c7eb08b4674134a19b3.jsonl.gz&quot;: &quot;fd2349057eca95d2a8f59f6ddd7c4bf8bc7b6d45a74e05ac5dffcd80bb63eeef&quot;,
+          &quot;20261202T101403-6d378224a50a47c5b5f95c0d487ad1c1.jsonl.gz&quot;: &quot;c43f58ab8ace8d9d7695ae41ce57e7361ac083257e9e84d881b080dfe5d33c88&quot;,
+          &quot;20261202T101433-b1963b713f5240c993cd6b2bcf2d7fa9.jsonl.gz&quot;: &quot;49d8abe7eed89cb0186aaddeb06cca3f311f0b38f84dec2f01ac57f6f6316918&quot;,
+          &quot;20261202T101503-d0866de9b0754b1aa65f4841c62f84c2.jsonl.gz&quot;: &quot;6158c9d5e1c1efd783a514297329041264580f246320f11b810b007925ace096&quot;,
+          &quot;20261202T101533-585d487ca9d14302989daa00c8bee68c.jsonl.gz&quot;: &quot;8790616beca2a8b6e0d31f60e2a3abde95996652c6c4830c56b8a3314f626619&quot;,
+          &quot;20261202T101603-13021e62e44b4a2597a50d0f207296d9.jsonl.gz&quot;: &quot;e42ee4ea6486df9e667295c21f0ed62dd04ea0c52185d609c5efb8f3e3b395a1&quot;,
+          &quot;20261202T101633-8a8da57bd152408aa12601ec7ec582ac.jsonl.gz&quot;: &quot;ff53c963c26df46e130c196909985023f468bf757a369ceae8bde90550d96ed7&quot;,
+          &quot;20261202T101703-7b553c80fb804ed0962f2ffb6827cc51.jsonl.gz&quot;: &quot;e0f9fe5779054a06630ea908e4ad5d5c3a8488ebd7a3015dd3ea10deb9e47300&quot;,
+          &quot;20261202T101733-b1c3708d46b944a58de17016cbe56b23.jsonl.gz&quot;: &quot;a327d668a0a20b91c97b74736e193529a0c316062e8a74b38255f045068f30af&quot;,
+          &quot;20261202T101803-e16230d227654d30acb14914896f7737.jsonl.gz&quot;: &quot;b7e95a7e85d1d3732effb1b644b8fb5c8609fb516f747055a3e3ebeb6a416dda&quot;,
+          &quot;20261202T101833-61d8a0dec17046bcb4e1e19aabf51f2d.jsonl.gz&quot;: &quot;693a00d6071adffadcefa389b201527f3885395ec21a39ff375895a04aec63d1&quot;,
+          &quot;20261202T101903-8d31b680a55c424d91a2f0843c7e80bb.jsonl.gz&quot;: &quot;8a0a292acbed0906aa35ffed915ea0213d6c45159c9be4e8c12a61a3e9aa628f&quot;
+        },
+        &quot;selected_capture_session&quot;: &quot;52e63d35160b411bac543bddeb3fb7de&quot;,
+        &quot;selection&quot;: &quot;First capture session, irrespective of outcomes&quot;,
+        &quot;start_ns&quot;: 16602156916823,
+        &quot;utc_minus_monotonic_ns&quot;: 1796189811277079601
+      }
+    },
+    &quot;2026-12-03&quot;: {
+      &quot;archive&quot;: {
+        &quot;archive_sha256&quot;: &quot;0e5e75c0a0be0b7411f0d11453f277a1a35802f133b6a28b7006a54034979e40&quot;,
+        &quot;release_tag&quot;: &quot;qualification-cloud-forecast-replication-20261203&quot;,
+        &quot;verified_members&quot;: 72
+      },
+      &quot;calendar&quot;: {
+        &quot;end_ms&quot;: 365000,
+        &quot;grid_ms&quot;: 1000,
+        &quot;start_ms&quot;: 235000
+      },
+      &quot;diagnostics&quot;: {
+        &quot;available_decisions&quot;: 26,
+        &quot;boundary_age_nearest_rank&quot;: {
+          &quot;leader:end&quot;: {
+            &quot;maximum_ns&quot;: 407880001,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 17005950,
+            &quot;p90_ns&quot;: 89875381,
+            &quot;p99_ns&quot;: 336761346
+          },
+          &quot;leader:start&quot;: {
+            &quot;maximum_ns&quot;: 307880001,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 23282655,
+            &quot;p90_ns&quot;: 88942841,
+            &quot;p99_ns&quot;: 236761346
+          },
+          &quot;local:end&quot;: {
+            &quot;maximum_ns&quot;: 250817271,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 20628650,
+            &quot;p90_ns&quot;: 90944762,
+            &quot;p99_ns&quot;: 229904916
+          },
+          &quot;local:start&quot;: {
+            &quot;maximum_ns&quot;: 150817271,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 21341226,
+            &quot;p90_ns&quot;: 91270431,
+            &quot;p99_ns&quot;: 141516621
+          }
+        },
+        &quot;by_side&quot;: {
+          &quot;ask&quot;: {
+            &quot;available&quot;: 13,
+            &quot;candidate_cancels&quot;: 0,
+            &quot;disagreements&quot;: 1,
+            &quot;local_cancels&quot;: 1,
+            &quot;total&quot;: 130,
+            &quot;unavailable&quot;: 117
+          },
+          &quot;bid&quot;: {
+            &quot;available&quot;: 13,
+            &quot;candidate_cancels&quot;: 0,
+            &quot;disagreements&quot;: 0,
+            &quot;local_cancels&quot;: 0,
+            &quot;total&quot;: 130,
+            &quot;unavailable&quot;: 117
+          }
+        },
+        &quot;reason_counts&quot;: {
+          &quot;leader:end:STALE_QUOTE&quot;: 120,
+          &quot;leader:start:STALE_QUOTE&quot;: 138,
+          &quot;local:end:STALE_QUOTE&quot;: 140,
+          &quot;local:start:STALE_QUOTE&quot;: 156
+        },
+        &quot;total_opportunities&quot;: 260,
+        &quot;unavailable_decisions&quot;: 234
+      },
+      &quot;quote_extents_ns&quot;: {
+        &quot;leader&quot;: {
+          &quot;first&quot;: 34696055945,
+          &quot;last&quot;: 394173934666,
+          &quot;session&quot;: &quot;9e41d853058044508a072e13db6c4c3d/77dfe143042341f7be7cb2987e90dc93&quot;
+        },
+        &quot;local&quot;: {
+          &quot;first&quot;: 35221593117,
+          &quot;last&quot;: 394168696005,
+          &quot;session&quot;: &quot;9e41d853058044508a072e13db6c4c3d/603290399c8f4dceb8c8475d6cb592a2&quot;
+        }
+      },
+      &quot;recording&quot;: {
+        &quot;activity_only&quot;: false,
+        &quot;availability_clock&quot;: &quot;Recorded single-writer start, conservatively after callback receipt and enqueue; never sorted or substituted into the original tape.&quot;,
+        &quot;capture_faults&quot;: [],
+        &quot;counts&quot;: {
+          &quot;binance_bbo&quot;: 138129,
+          &quot;control_notices&quot;: 1,
+          &quot;okx_bbo&quot;: 11272,
+          &quot;raw_records&quot;: 149404
+        },
+        &quot;end_ns&quot;: 394173934666,
+        &quot;independent_utc_accuracy_verified&quot;: false,
+        &quot;metadata_file_sha256&quot;: {
+          &quot;binance-after.json&quot;: &quot;511b69ae1c7f5a57fa68421190c72c4583a60b53be39b80ff6e57ab309d56476&quot;,
+          &quot;binance-before.json&quot;: &quot;3a2437087da169e3938f7f4829bd5e9f49dfcf0b996af45bfa78388c25f75ebd&quot;,
+          &quot;okx-after.json&quot;: &quot;732d973ee7b0a34ecf802d354e9e50e2785443c39ed5f50f51ba5a72b30e19bc&quot;,
+          &quot;okx-before.json&quot;: &quot;3ebb892b530fc244457d363613535af364bfd00c4c5496d1c56aadd52b220386&quot;
+        },
+        &quot;segment_sha256&quot;: {
+          &quot;20261203T012249-7494e583e37145c2bbb9d91168cc1a13.jsonl.gz&quot;: &quot;e78222c00638716a1c94dd0ff0a4b907589c9197bca69266ad2681a8b54e4bbf&quot;,
+          &quot;20261203T012319-e8acf5099ae2472983466d98e6c7223f.jsonl.gz&quot;: &quot;f97c9fdfb60be9d684266748a5bf5f13876716b74a6aa2bda775d3de7ac12a99&quot;,
+          &quot;20261203T012349-0b6613b0ea9e46cbabd7a1feda8f3941.jsonl.gz&quot;: &quot;beabb8b126134b9f24094be60a74c7d78a1aa7a4ab73488d87ff1a37cdb91565&quot;,
+          &quot;20261203T012419-b4026f7eeb7449b2ae6acf814c669ad7.jsonl.gz&quot;: &quot;e33b5bddf9c3ce77acaf0a28639d9f9e74aa3332c20c59cc0fb0c7f57c326eca&quot;,
+          &quot;20261203T012449-809ce5f869204e399b017aca9cef490d.jsonl.gz&quot;: &quot;c30f3498aab960fce78c4257d21734ffd468ef5a0eea5cdde2f056ed91a59d53&quot;,
+          &quot;20261203T012519-30c7e1b32f0c4f00adc500d12ff18e35.jsonl.gz&quot;: &quot;fb814e2ec226968f16184e750a978428fb86097ce887fe0aed30944ba4404c96&quot;,
+          &quot;20261203T012549-3de41392625d421d884f3b5d5296f043.jsonl.gz&quot;: &quot;598de00244eb646b16935480019ed162536b6a4d8f025d2bf227c9c69c389e40&quot;,
+          &quot;20261203T012619-7482a60bd23046f3a955d609320eb856.jsonl.gz&quot;: &quot;582867fcb7c30c5c8baf18f21b8145cbecc749329027582a8a1edfd15a082e43&quot;,
+          &quot;20261203T012649-7c3f13df5df94385a09e09e66bdf55de.jsonl.gz&quot;: &quot;ebb2749c09afb6daab201b07750b611b885ce458e705f3ba611ee3cac261eca8&quot;,
+          &quot;20261203T012719-9a0ef83ed675468194a02cbeb943618b.jsonl.gz&quot;: &quot;2f835f1d54b740a675c7ef7ca64467eb91a2ec9871bc74038077fc8edaf56521&quot;,
+          &quot;20261203T012749-a81c4b3c2d3c4cae90bf5cc7b7802744.jsonl.gz&quot;: &quot;456dcfc096e7400ffdc6b8fc2f126d4b6cd3213130b2bb073fda10d15753edba&quot;,
+          &quot;20261203T012819-1d0c312addd34be7b49bedae7f13b952.jsonl.gz&quot;: &quot;77163c6a8513a5860da661a72b2b1621f07a3f965bf115bea20366c5dfe25493&quot;
+        },
+        &quot;selected_capture_session&quot;: &quot;9e41d853058044508a072e13db6c4c3d&quot;,
+        &quot;selection&quot;: &quot;First capture session, irrespective of outcomes&quot;,
+        &quot;start_ns&quot;: 34666532913,
+        &quot;utc_minus_monotonic_ns&quot;: 1796260934959801145
+      }
+    },
+    &quot;2026-12-04&quot;: {
+      &quot;archive&quot;: {
+        &quot;archive_sha256&quot;: &quot;f16485183ae27e91f3fd55e2717b947ab131e3cfc1b5be68d5b88e36fdb7e175&quot;,
+        &quot;release_tag&quot;: &quot;qualification-cloud-forecast-replication-20261204&quot;,
+        &quot;verified_members&quot;: 72
+      },
+      &quot;calendar&quot;: {
+        &quot;end_ms&quot;: 447000,
+        &quot;grid_ms&quot;: 1000,
+        &quot;start_ms&quot;: 317000
+      },
+      &quot;diagnostics&quot;: {
+        &quot;available_decisions&quot;: 104,
+        &quot;boundary_age_nearest_rank&quot;: {
+          &quot;leader:end&quot;: {
+            &quot;maximum_ns&quot;: 149855306,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 8309132,
+            &quot;p90_ns&quot;: 34165542,
+            &quot;p99_ns&quot;: 122370625
+          },
+          &quot;leader:start&quot;: {
+            &quot;maximum_ns&quot;: 105082890,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 6593882,
+            &quot;p90_ns&quot;: 28982114,
+            &quot;p99_ns&quot;: 87477531
+          },
+          &quot;local:end&quot;: {
+            &quot;maximum_ns&quot;: 238456803,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 9761527,
+            &quot;p90_ns&quot;: 41485940,
+            &quot;p99_ns&quot;: 200651841
+          },
+          &quot;local:start&quot;: {
+            &quot;maximum_ns&quot;: 138456803,
+            &quot;observed_timestamps&quot;: 130,
+            &quot;p50_ns&quot;: 10378527,
+            &quot;p90_ns&quot;: 50137195,
+            &quot;p99_ns&quot;: 119936805
+          }
+        },
+        &quot;by_side&quot;: {
+          &quot;ask&quot;: {
+            &quot;available&quot;: 52,
+            &quot;candidate_cancels&quot;: 1,
+            &quot;disagreements&quot;: 0,
+            &quot;local_cancels&quot;: 1,
+            &quot;total&quot;: 130,
+            &quot;unavailable&quot;: 78
+          },
+          &quot;bid&quot;: {
+            &quot;available&quot;: 52,
+            &quot;candidate_cancels&quot;: 3,
+            &quot;disagreements&quot;: 2,
+            &quot;local_cancels&quot;: 5,
+            &quot;total&quot;: 130,
+            &quot;unavailable&quot;: 78
+          }
+        },
+        &quot;reason_counts&quot;: {
+          &quot;leader:end:STALE_QUOTE&quot;: 66,
+          &quot;leader:start:STALE_QUOTE&quot;: 58,
+          &quot;local:end:STALE_QUOTE&quot;: 74,
+          &quot;local:start:STALE_QUOTE&quot;: 68
+        },
+        &quot;total_opportunities&quot;: 260,
+        &quot;unavailable_decisions&quot;: 156
+      },
+      &quot;quote_extents_ns&quot;: {
+        &quot;leader&quot;: {
+          &quot;first&quot;: 116284267539,
+          &quot;last&quot;: 475538856225,
+          &quot;session&quot;: &quot;36a500b49e744d078ea6c27975bce354/558ff594e0374b5ba5ebe5fd244e6f04&quot;
+        },
+        &quot;local&quot;: {
+          &quot;first&quot;: 116631796652,
+          &quot;last&quot;: 475538719535,
+          &quot;session&quot;: &quot;36a500b49e744d078ea6c27975bce354/3543698ce56e4707b28e13f2f939736f&quot;
+        }
+      },
+      &quot;recording&quot;: {
+        &quot;activity_only&quot;: false,
+        &quot;availability_clock&quot;: &quot;Recorded single-writer start, conservatively after callback receipt and enqueue; never sorted or substituted into the original tape.&quot;,
+        &quot;capture_faults&quot;: [],
+        &quot;counts&quot;: {
+          &quot;binance_bbo&quot;: 322055,
+          &quot;control_notices&quot;: 1,
+          &quot;okx_bbo&quot;: 17688,
+          &quot;raw_records&quot;: 339746
+        },
+        &quot;end_ns&quot;: 475538856225,
+        &quot;independent_utc_accuracy_verified&quot;: false,
+        &quot;metadata_file_sha256&quot;: {
+          &quot;binance-after.json&quot;: &quot;5b9d97a4939053cfaa849780e2a046962ae95281fb4f07b07b46719725524f23&quot;,
+          &quot;binance-before.json&quot;: &quot;3363a257c5e4458c3748486719bac94c6c8dba3cf1f8e8cef0fe670c814465a3&quot;,
+          &quot;okx-after.json&quot;: &quot;01031326cbaae98e368baff926f5a9e85e1a22b83a601c6a37594852a4dfce5b&quot;,
+          &quot;okx-before.json&quot;: &quot;39139d46910f1c423f333babc69d92bef34aeef4adbfa92db7882ae47eccf159&quot;
+        },
+        &quot;segment_sha256&quot;: {
+          &quot;20261204T020740-164702360d7142e4a449fd344fe9e6e6.jsonl.gz&quot;: &quot;23d7e9aea6928cf80edbac532b215d88df98c941bc45b517851568b9bde802e4&quot;,
+          &quot;20261204T020810-c2efb5d4ddf84e41a1d2df2f269d8835.jsonl.gz&quot;: &quot;806560fb06130025f6442c633fcf9eb249c430b1460c3560a2a0c6f6c9d8eed4&quot;,
+          &quot;20261204T020840-d5598b65a2ad47b4b50089928e1bfa30.jsonl.gz&quot;: &quot;5d6d1332d8f77316ee5aeefc34afe2b57bed7d69f55244c0a2e8b250b2fd819b&quot;,
+          &quot;20261204T020910-8c38f99e25554f7ba922f1b1edc60ba6.jsonl.gz&quot;: &quot;635f1619c2204a26ec85335442196c5b1e65248c66d18f4742a00b369dfbbdd6&quot;,
+          &quot;20261204T020940-a119736770d144b9a112d6bf6fe20514.jsonl.gz&quot;: &quot;74b53733d709655aa45d165b6bdc83898cf651b130b8a7fe571f22a2fdbd9cd6&quot;,
+          &quot;20261204T021010-87e4f16417d64b50b03ff3180a90406f.jsonl.gz&quot;: &quot;e47b03038ae9b34b2e53e9ea308fbcccfbf4bb9e4f99f8cba35800ed8bc2488b&quot;,
+          &quot;20261204T021040-50cb1dfea7074b218f0315f7ad49b7f3.jsonl.gz&quot;: &quot;cc5fbe59bcf97ff5efcb9dff5cc06026f0bf2b502909bbb490fa0df9bf1240c4&quot;,
+          &quot;20261204T021110-1b9d74637724487c934fb95eb0522f41.jsonl.gz&quot;: &quot;f8c0ef23bd704a05f1cff54ac113913a394eecaacdac62f09f3931d549b53eaa&quot;,
+          &quot;20261204T021140-b7ceb7322b7242ebbf82476647d3911f.jsonl.gz&quot;: &quot;20fe8a756fa99fd6cd296aa887eac14f5f60b9ca425c6d2f67f4584bf6f06c07&quot;,
+          &quot;20261204T021210-6ffd6c4fafe244a5b08dfa606930eac5.jsonl.gz&quot;: &quot;6776f3fa2267683fc878c71a132bfe2565e7e49d0ac9e8808f549100c4ff655a&quot;,
+          &quot;20261204T021240-25e043ff6e664594ad456a3ed38e135d.jsonl.gz&quot;: &quot;1a7b7da8b1c4237399969145bb310fff5d45687e02a3f255602e2947d7af7bab&quot;,
+          &quot;20261204T021310-04c41d872c4845a486d915b4a903cf27.jsonl.gz&quot;: &quot;add5eb0df3fb5aa87dc5efa6c600ea204395cb7822cfb01385ed34e1985d356b&quot;
+        },
+        &quot;selected_capture_session&quot;: &quot;36a500b49e744d078ea6c27975bce354&quot;,
+        &quot;selection&quot;: &quot;First capture session, irrespective of outcomes&quot;,
+        &quot;start_ns&quot;: 116283589334,
+        &quot;utc_minus_monotonic_ns&quot;: 1796349944260492938
+      }
+    }
+  },
+  &quot;statistical_inference_performed&quot;: false,
+  &quot;status&quot;: &quot;RETROSPECTIVE_BBO_POLICY_DIAGNOSTIC_ONLY&quot;,
+  &quot;total_opportunities&quot;: 780,
+  &quot;unavailable_decisions&quot;: 630,
+  &quot;venue_authenticity_established&quot;: false
+}
+```
+</pre>
