@@ -129,3 +129,12 @@ includes fallback cancellations, foregone profitable fills and late cancellation
 It establishes software mechanics only; quote-only real recordings cannot supply
 the missing maker outcomes. No protocol, economic conclusion or deployment is
 approved by completing this bridge.
+
+## Verified economic research disposition
+
+The [research screen](MAKER_RESEARCH_DECISION.md) now derives separate relative,
+absolute-utility and evidence-eligibility assessments from a verified economic
+run. It retains both controls and every scenario, handles missing estimates and
+numerical boundaries explicitly, and accepts no pasted metric summaries. Both
+current evidence classes remain ineligible for empirical advancement, even if all
+conditional screens pass. This does not replace prospective economic inference.

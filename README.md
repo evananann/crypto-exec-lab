@@ -114,6 +114,11 @@ draft actions from prior quotes and evaluates every fallback on shared fill/canc
 scenarios. Its retained example is **synthetic**: positive incremental utility
 can coexist with negative absolute utility, and missing outcomes stay unavailable.
 No economic estimate is inferred from the real quote-only recordings.
+A [research decision screen](reports/maker_research_decision_20261206/README.md)
+now verifies that experiment before separating incremental value, absolute marked
+utility and evidence eligibility. The current synthetic result does not advance:
+relative value is assumption-sensitive and absolute utility is negative in every
+supplied world. Even all-positive synthetic screens cannot authorize advancement.
 
 The workbench also includes a [local research-history audit](docs/RESEARCH_HISTORY.md):
 it flags exact declared-outcome reuse across completed studies while preserving

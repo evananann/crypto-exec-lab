@@ -1,0 +1,120 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Economic research decision</title><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># Economic research decision screen
+
+**DO_NOT_ADVANCE_FROM_CURRENT_EVIDENCE**
+
+Two separate conditional questions: incremental marked utility versus both controls, and positive absolute marked utility. Negative absolute utility does not disprove incremental information value. Finite supplied worlds are not confidence intervals, identified bounds or an unseen holdout. Neither supported evidence class has an empirical admission path; even all-positive screens cannot select a candidate or authorize trading.
+
+Evidence: SYNTHETIC_DEMONSTRATION. Incremental screen: **ASSUMPTION_SENSITIVE**. Absolute marked utility: **ALL_SUPPLIED_SCENARIOS_FAIL**.
+
+| Supplied scenario | Candidate marked utility (bps) | Both relative hurdles | Absolute utility hurdle |
+|---|---:|---|---|
+| fast | -2.600000 | PASS | FAIL |
+| late | -7.400000 | FAIL | FAIL |
+| queue-uncertain | -1.500000 | FAIL | FAIL |
+
+The absolute screen answers a different question from incremental decision value. No statistical or deployment approval follows from either.
+
+Reasons:
+- NONEMPIRICAL_EVIDENCE_CLASS
+- PROPOSAL_NOT_REGISTERED
+- NO_OUT_OF_TIME_ECONOMIC_INFERENCE
+- INCREMENTAL_CLEARANCE_DEPENDS_ON_SUPPLIED_ASSUMPTIONS
+- NEGATIVE_ABSOLUTE_MARKED_UTILITY_IN_ALL_SUPPLIED_SCENARIOS
+
+```json
+{
+  &quot;absolute_marked_utility_screen&quot;: &quot;ALL_SUPPLIED_SCENARIOS_FAIL&quot;,
+  &quot;actions_defined&quot;: 5,
+  &quot;candidate_selected_for_forward_evaluation&quot;: false,
+  &quot;deployment_authorized&quot;: false,
+  &quot;economic_value_established&quot;: false,
+  &quot;evidence_class&quot;: &quot;SYNTHETIC_DEMONSTRATION&quot;,
+  &quot;evidence_kind&quot;: &quot;synthetic&quot;,
+  &quot;formal_conclusion_authorized&quot;: false,
+  &quot;incremental_hurdle_bps&quot;: 0.01,
+  &quot;incremental_screen&quot;: &quot;ASSUMPTION_SENSITIVE&quot;,
+  &quot;joint_feature_opportunities&quot;: 3,
+  &quot;new_observations_acquired&quot;: 0,
+  &quot;next_evidence&quot;: [
+    &quot;A separately registered prospective economic protocol and complete opportunity calendar&quot;,
+    &quot;Target-matched maker orders, effective cancel/fill outcomes, fees and inventory&quot;,
+    &quot;Justified counterfactual identification and appropriate dependent-data inference&quot;
+  ],
+  &quot;numerical_boundary_bps&quot;: 1e-09,
+  &quot;orders_submitted&quot;: 0,
+  &quot;policy&quot;: {
+    &quot;absolute_hurdle_bps&quot;: &quot;0&quot;,
+    &quot;controls&quot;: [
+      &quot;local&quot;,
+      &quot;always_keep&quot;
+    ],
+    &quot;empirical_admission_enabled&quot;: false,
+    &quot;incremental_hurdle&quot;: &quot;verified_input_minimum_incremental_bps&quot;,
+    &quot;numeric_boundary_bps&quot;: &quot;0.000000001&quot;,
+    &quot;policy_id&quot;: &quot;maker-economic-research-screen-v1&quot;,
+    &quot;primary_question&quot;: &quot;Incremental marked utility versus both declared controls&quot;,
+    &quot;require_all_supplied_scenarios&quot;: true,
+    &quot;schema_version&quot;: 1,
+    &quot;secondary_question&quot;: &quot;Positive standalone marked utility, not realized portfolio profit&quot;,
+    &quot;status&quot;: &quot;RESEARCH_SCREEN_NOT_REGISTRATION&quot;
+  },
+  &quot;proposal_id&quot;: &quot;maker-local-fallback-v2&quot;,
+  &quot;reason_codes&quot;: [
+    &quot;NONEMPIRICAL_EVIDENCE_CLASS&quot;,
+    &quot;PROPOSAL_NOT_REGISTERED&quot;,
+    &quot;NO_OUT_OF_TIME_ECONOMIC_INFERENCE&quot;,
+    &quot;INCREMENTAL_CLEARANCE_DEPENDS_ON_SUPPLIED_ASSUMPTIONS&quot;,
+    &quot;NEGATIVE_ABSOLUTE_MARKED_UTILITY_IN_ALL_SUPPLIED_SCENARIOS&quot;
+  ],
+  &quot;research_disposition&quot;: &quot;DO_NOT_ADVANCE_FROM_CURRENT_EVIDENCE&quot;,
+  &quot;scenarios&quot;: [
+    {
+      &quot;absolute_screen&quot;: &quot;FAIL&quot;,
+      &quot;candidate_utility_bps&quot;: -2.599999999999886,
+      &quot;id&quot;: &quot;fast&quot;,
+      &quot;incremental_bps&quot;: {
+        &quot;always_keep&quot;: 4.400000000000341,
+        &quot;local&quot;: 0.10000000000028457
+      },
+      &quot;incremental_screen&quot;: &quot;PASS&quot;,
+      &quot;relative_control_screens&quot;: {
+        &quot;always_keep&quot;: &quot;PASS&quot;,
+        &quot;local&quot;: &quot;PASS&quot;
+      }
+    },
+    {
+      &quot;absolute_screen&quot;: &quot;FAIL&quot;,
+      &quot;candidate_utility_bps&quot;: -7.400000000000229,
+      &quot;id&quot;: &quot;late&quot;,
+      &quot;incremental_bps&quot;: {
+        &quot;always_keep&quot;: -0.4000000000000014,
+        &quot;local&quot;: -0.10000000000000035
+      },
+      &quot;incremental_screen&quot;: &quot;FAIL&quot;,
+      &quot;relative_control_screens&quot;: {
+        &quot;always_keep&quot;: &quot;FAIL&quot;,
+        &quot;local&quot;: &quot;FAIL&quot;
+      }
+    },
+    {
+      &quot;absolute_screen&quot;: &quot;FAIL&quot;,
+      &quot;candidate_utility_bps&quot;: -1.499999999999943,
+      &quot;id&quot;: &quot;queue-uncertain&quot;,
+      &quot;incremental_bps&quot;: {
+        &quot;always_keep&quot;: 2.0000000000001705,
+        &quot;local&quot;: 1.4228618283596005e-13
+      },
+      &quot;incremental_screen&quot;: &quot;FAIL&quot;,
+      &quot;relative_control_screens&quot;: {
+        &quot;always_keep&quot;: &quot;PASS&quot;,
+        &quot;local&quot;: &quot;FAIL&quot;
+      }
+    }
+  ],
+  &quot;scope&quot;: &quot;Two separate conditional questions: incremental marked utility versus both controls, and positive absolute marked utility. Negative absolute utility does not disprove incremental information value. Finite supplied worlds are not confidence intervals, identified bounds or an unseen holdout. Neither supported evidence class has an empirical admission path; even all-positive screens cannot select a candidate or authorize trading.&quot;,
+  &quot;source_scenario_finding&quot;: &quot;ASSUMPTION_SENSITIVE&quot;,
+  &quot;statistical_inference_performed&quot;: false,
+  &quot;status&quot;: &quot;RESEARCH_SCREEN_ONLY&quot;
+}
+```
+</pre>
