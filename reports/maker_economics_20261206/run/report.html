@@ -1,0 +1,629 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Conditional draft economics</title><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># Draft policy → conditional economics
+
+**SYNTHETIC_DRAFT_ECONOMIC_MECHANICS_ONLY**
+
+Conditional marked utility from supplied quote histories and the same supplied trade tape/scenarios for every policy. Missing-state cancellation intents remain subject to cancel latency, queue uncertainty, maker charges and missed profitable fills. Not authenticated fills, identified savings, realized portfolio PnL, an unseen holdout or an approved trading study. Complete actions do not repair missing outcome coverage; positive incremental utility does not imply profitable absolute utility.
+
+Defined actions: 5; jointly available feature opportunities: 3.
+
+# Paired maker policy scenario economics
+
+**ASSUMPTION_SENSITIVE**
+
+Conditional marked inventory utility on the same supplied exogenous tape and joint scenarios. Not realized trading PnL, exhaustive identified bounds, a confidence interval, empirical maker savings or an approved study. Independent hypothetical opportunities, not a self-financing portfolio. Initial quote placement, source/feature authenticity, market impact, funding, margin, liquidation and production fill calibration remain unestablished.
+
+Evidence: synthetic; instrument: BTC-USDT-SWAP; declared opportunities: 5; unavailable valuations: 0.
+
+| Joint scenario | Candidate − local (bps) | Candidate − always keep (bps) |
+|---|---:|---:|
+| fast | +0.100000 | +4.400000 |
+| late | -0.100000 | -0.400000 |
+| queue-uncertain | +0.000000 | +2.000000 |
+
+| Joint scenario / control | Avoided adverse fills | Missed profitable fills | Cancel request costs |
+|---|---:|---:|---:|
+| fast / local | +2.000000 | -1.800000 | -0.100000 |
+| fast / always_keep | +8.400000 | -3.600000 | -0.400000 |
+| late / local | +0.000000 | +0.000000 | -0.100000 |
+| late / always_keep | +0.000000 | +0.000000 | -0.400000 |
+| queue-uncertain / local | +1.000000 | -0.900000 | -0.100000 |
+| queue-uncertain / always_keep | +4.200000 | -1.800000 | -0.400000 |
+
+Attribution is signed candidate minus control in bps per requested notional; fill value includes the declared maker fee or rebate. Positive incremental utility alone does not establish positive absolute utility.
+
+All scenarios and both controls are retained. Finite scenario envelopes are not identified bounds or statistical intervals. Missing valuation blocks all aggregate comparisons, not just the missing row. Fees apply to modeled filled notional; explicit cancel costs apply to requests even when ineffective.
+
+```json
+{
+  &quot;denominator&quot;: &quot;Equal-opportunity mean; each utility divided by that opportunity&#x27;s requested quote notional&quot;,
+  &quot;deployment_authorized&quot;: false,
+  &quot;economic_value_established&quot;: false,
+  &quot;evidence_kind&quot;: &quot;synthetic&quot;,
+  &quot;formal_conclusion_authorized&quot;: false,
+  &quot;identified_bounds_established&quot;: false,
+  &quot;incremental_scenario_envelope_bps&quot;: {
+    &quot;always_keep&quot;: {
+      &quot;lower&quot;: -0.4000000000000014,
+      &quot;upper&quot;: 4.400000000000341
+    },
+    &quot;local&quot;: {
+      &quot;lower&quot;: -0.10000000000000035,
+      &quot;upper&quot;: 0.10000000000028457
+    }
+  },
+  &quot;instrument&quot;: &quot;BTC-USDT-SWAP&quot;,
+  &quot;minimum_incremental_bps&quot;: 0.01,
+  &quot;missing_valuation_opportunities&quot;: 0,
+  &quot;models_fitted&quot;: false,
+  &quot;new_observations_acquired&quot;: 0,
+  &quot;orders_submitted&quot;: 0,
+  &quot;scenario_finding&quot;: &quot;ASSUMPTION_SENSITIVE&quot;,
+  &quot;scenarios&quot;: [
+    {
+      &quot;assumptions&quot;: {
+        &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+        &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+        &quot;effective_cancel_delay_ms&quot;: 10,
+        &quot;id&quot;: &quot;fast&quot;,
+        &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+        &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+        &quot;trade_before_cancel&quot;: true
+      },
+      &quot;comparisons&quot;: {
+        &quot;always_keep&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 8.400000000000114,
+            &quot;cancel_request_cost_bps&quot;: -0.4,
+            &quot;missed_profitable_bps&quot;: -3.5999999999997727
+          },
+          &quot;mean_incremental_bps&quot;: 4.400000000000341
+        },
+        &quot;local&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 2.000000000000171,
+            &quot;cancel_request_cost_bps&quot;: -0.1,
+            &quot;missed_profitable_bps&quot;: -1.7999999999998864
+          },
+          &quot;mean_incremental_bps&quot;: 0.10000000000028457
+        }
+      },
+      &quot;covered_opportunities&quot;: 5,
+      &quot;id&quot;: &quot;fast&quot;,
+      &quot;policy_mean_marked_utility_bps&quot;: {
+        &quot;always_keep&quot;: -7.000000000000227,
+        &quot;candidate&quot;: -2.599999999999886,
+        &quot;local&quot;: -2.7000000000001707
+      }
+    },
+    {
+      &quot;assumptions&quot;: {
+        &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+        &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+        &quot;effective_cancel_delay_ms&quot;: 120,
+        &quot;id&quot;: &quot;late&quot;,
+        &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+        &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+        &quot;trade_before_cancel&quot;: true
+      },
+      &quot;comparisons&quot;: {
+        &quot;always_keep&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 0.0,
+            &quot;cancel_request_cost_bps&quot;: -0.4,
+            &quot;missed_profitable_bps&quot;: 0.0
+          },
+          &quot;mean_incremental_bps&quot;: -0.4000000000000014
+        },
+        &quot;local&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 0.0,
+            &quot;cancel_request_cost_bps&quot;: -0.1,
+            &quot;missed_profitable_bps&quot;: 0.0
+          },
+          &quot;mean_incremental_bps&quot;: -0.10000000000000035
+        }
+      },
+      &quot;covered_opportunities&quot;: 5,
+      &quot;id&quot;: &quot;late&quot;,
+      &quot;policy_mean_marked_utility_bps&quot;: {
+        &quot;always_keep&quot;: -7.000000000000227,
+        &quot;candidate&quot;: -7.400000000000229,
+        &quot;local&quot;: -7.300000000000227
+      }
+    },
+    {
+      &quot;assumptions&quot;: {
+        &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+        &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+        &quot;effective_cancel_delay_ms&quot;: 10,
+        &quot;id&quot;: &quot;queue-uncertain&quot;,
+        &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+        &quot;queue_ahead_fraction&quot;: &quot;1&quot;,
+        &quot;trade_before_cancel&quot;: true
+      },
+      &quot;comparisons&quot;: {
+        &quot;always_keep&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 4.200000000000057,
+            &quot;cancel_request_cost_bps&quot;: -0.4,
+            &quot;missed_profitable_bps&quot;: -1.7999999999998864
+          },
+          &quot;mean_incremental_bps&quot;: 2.0000000000001705
+        },
+        &quot;local&quot;: {
+          &quot;attribution&quot;: {
+            &quot;avoided_adverse_bps&quot;: 1.0000000000000855,
+            &quot;cancel_request_cost_bps&quot;: -0.1,
+            &quot;missed_profitable_bps&quot;: -0.8999999999999432
+          },
+          &quot;mean_incremental_bps&quot;: 1.4228618283596005e-13
+        }
+      },
+      &quot;covered_opportunities&quot;: 5,
+      &quot;id&quot;: &quot;queue-uncertain&quot;,
+      &quot;policy_mean_marked_utility_bps&quot;: {
+        &quot;always_keep&quot;: -3.5000000000001137,
+        &quot;candidate&quot;: -1.499999999999943,
+        &quot;local&quot;: -1.5000000000000853
+      }
+    }
+  ],
+  &quot;scenarios_clearing_both_controls&quot;: 1,
+  &quot;scope&quot;: &quot;Conditional marked inventory utility on the same supplied exogenous tape and joint scenarios. Not realized trading PnL, exhaustive identified bounds, a confidence interval, empirical maker savings or an approved study. Independent hypothetical opportunities, not a self-financing portfolio. Initial quote placement, source/feature authenticity, market impact, funding, margin, liquidation and production fill calibration remain unestablished.&quot;,
+  &quot;statistical_inference_performed&quot;: false,
+  &quot;status&quot;: &quot;SYNTHETIC_MECHANICS_ONLY&quot;,
+  &quot;total_opportunities&quot;: 5
+}
+```
+
+
+Decision/source trace and evidence limits:
+
+```json
+{
+  &quot;actions_defined&quot;: 5,
+  &quot;candidate_selected_for_forward_evaluation&quot;: false,
+  &quot;clock_alignment_verified&quot;: false,
+  &quot;clock_id&quot;: &quot;synthetic-bridge-clock&quot;,
+  &quot;decisions&quot;: [
+    {
+      &quot;always_keep_action&quot;: &quot;KEEP&quot;,
+      &quot;candidate_action&quot;: &quot;CANCEL&quot;,
+      &quot;candidate_score_bps&quot;: null,
+      &quot;decision_time_ms&quot;: 1000000,
+      &quot;feature_cutoff_ms&quot;: 999950,
+      &quot;leader_feature&quot;: {
+        &quot;available&quot;: true,
+        &quot;reasons&quot;: [],
+        &quot;return_bps&quot;: &quot;0&quot;
+      },
+      &quot;local_action&quot;: &quot;CANCEL&quot;,
+      &quot;local_feature&quot;: {
+        &quot;available&quot;: false,
+        &quot;reasons&quot;: [
+          &quot;local:MISSING_OR_STALE_BOUNDARY&quot;
+        ],
+        &quot;return_bps&quot;: null
+      },
+      &quot;local_score_bps&quot;: null,
+      &quot;mode&quot;: &quot;LOCAL_RISK_CANCEL&quot;,
+      &quot;opportunity_id&quot;: &quot;case-0&quot;,
+      &quot;side&quot;: &quot;bid&quot;,
+      &quot;source_quotes&quot;: {
+        &quot;leader&quot;: {
+          &quot;end&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.000&quot;,
+            &quot;quote_id&quot;: &quot;leader-0-end&quot;,
+            &quot;receive_time_ms&quot;: 999950,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 2
+          },
+          &quot;start&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.000&quot;,
+            &quot;quote_id&quot;: &quot;leader-0-start&quot;,
+            &quot;receive_time_ms&quot;: 999850,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 1
+          }
+        },
+        &quot;local&quot;: {
+          &quot;end&quot;: null,
+          &quot;start&quot;: null
+        }
+      }
+    },
+    {
+      &quot;always_keep_action&quot;: &quot;KEEP&quot;,
+      &quot;candidate_action&quot;: &quot;CANCEL&quot;,
+      &quot;candidate_score_bps&quot;: &quot;2.0000&quot;,
+      &quot;decision_time_ms&quot;: 1001000,
+      &quot;feature_cutoff_ms&quot;: 1000950,
+      &quot;leader_feature&quot;: {
+        &quot;available&quot;: false,
+        &quot;reasons&quot;: [
+          &quot;leader:MISSING_OR_STALE_BOUNDARY&quot;
+        ],
+        &quot;return_bps&quot;: null
+      },
+      &quot;local_action&quot;: &quot;CANCEL&quot;,
+      &quot;local_feature&quot;: {
+        &quot;available&quot;: true,
+        &quot;reasons&quot;: [],
+        &quot;return_bps&quot;: &quot;-2.0000&quot;
+      },
+      &quot;local_score_bps&quot;: &quot;2.0000&quot;,
+      &quot;mode&quot;: &quot;LEADER_FALLBACK_TO_LOCAL&quot;,
+      &quot;opportunity_id&quot;: &quot;case-1&quot;,
+      &quot;side&quot;: &quot;bid&quot;,
+      &quot;source_quotes&quot;: {
+        &quot;leader&quot;: {
+          &quot;end&quot;: null,
+          &quot;start&quot;: null
+        },
+        &quot;local&quot;: {
+          &quot;end&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;99.980&quot;,
+            &quot;quote_id&quot;: &quot;local-1-end&quot;,
+            &quot;receive_time_ms&quot;: 1000950,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 2
+          },
+          &quot;start&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.000&quot;,
+            &quot;quote_id&quot;: &quot;local-1-start&quot;,
+            &quot;receive_time_ms&quot;: 1000850,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 1
+          }
+        }
+      }
+    },
+    {
+      &quot;always_keep_action&quot;: &quot;KEEP&quot;,
+      &quot;candidate_action&quot;: &quot;CANCEL&quot;,
+      &quot;candidate_score_bps&quot;: &quot;2.00000&quot;,
+      &quot;decision_time_ms&quot;: 1002000,
+      &quot;feature_cutoff_ms&quot;: 1001950,
+      &quot;leader_feature&quot;: {
+        &quot;available&quot;: true,
+        &quot;reasons&quot;: [],
+        &quot;return_bps&quot;: &quot;-4.0000&quot;
+      },
+      &quot;local_action&quot;: &quot;KEEP&quot;,
+      &quot;local_feature&quot;: {
+        &quot;available&quot;: true,
+        &quot;reasons&quot;: [],
+        &quot;return_bps&quot;: &quot;0&quot;
+      },
+      &quot;local_score_bps&quot;: &quot;-0&quot;,
+      &quot;mode&quot;: &quot;CROSS_VENUE_AVAILABLE&quot;,
+      &quot;opportunity_id&quot;: &quot;case-2&quot;,
+      &quot;side&quot;: &quot;bid&quot;,
+      &quot;source_quotes&quot;: {
+        &quot;leader&quot;: {
+          &quot;end&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;99.960&quot;,
+            &quot;quote_id&quot;: &quot;leader-2-end&quot;,
+            &quot;receive_time_ms&quot;: 1001950,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 4
+          },
+          &quot;start&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.000&quot;,
+            &quot;quote_id&quot;: &quot;leader-2-start&quot;,
+            &quot;receive_time_ms&quot;: 1001850,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 3
+          }
+        },
+        &quot;local&quot;: {
+          &quot;end&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.000&quot;,
+            &quot;quote_id&quot;: &quot;local-2-end&quot;,
+            &quot;receive_time_ms&quot;: 1001950,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 4
+          },
+          &quot;start&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.000&quot;,
+            &quot;quote_id&quot;: &quot;local-2-start&quot;,
+            &quot;receive_time_ms&quot;: 1001850,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 3
+          }
+        }
+      }
+    },
+    {
+      &quot;always_keep_action&quot;: &quot;KEEP&quot;,
+      &quot;candidate_action&quot;: &quot;CANCEL&quot;,
+      &quot;candidate_score_bps&quot;: &quot;2.00000&quot;,
+      &quot;decision_time_ms&quot;: 1003000,
+      &quot;feature_cutoff_ms&quot;: 1002950,
+      &quot;leader_feature&quot;: {
+        &quot;available&quot;: true,
+        &quot;reasons&quot;: [],
+        &quot;return_bps&quot;: &quot;-4.0000&quot;
+      },
+      &quot;local_action&quot;: &quot;KEEP&quot;,
+      &quot;local_feature&quot;: {
+        &quot;available&quot;: true,
+        &quot;reasons&quot;: [],
+        &quot;return_bps&quot;: &quot;0&quot;
+      },
+      &quot;local_score_bps&quot;: &quot;-0&quot;,
+      &quot;mode&quot;: &quot;CROSS_VENUE_AVAILABLE&quot;,
+      &quot;opportunity_id&quot;: &quot;case-3&quot;,
+      &quot;side&quot;: &quot;bid&quot;,
+      &quot;source_quotes&quot;: {
+        &quot;leader&quot;: {
+          &quot;end&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;99.960&quot;,
+            &quot;quote_id&quot;: &quot;leader-3-end&quot;,
+            &quot;receive_time_ms&quot;: 1002950,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 6
+          },
+          &quot;start&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.000&quot;,
+            &quot;quote_id&quot;: &quot;leader-3-start&quot;,
+            &quot;receive_time_ms&quot;: 1002850,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 5
+          }
+        },
+        &quot;local&quot;: {
+          &quot;end&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.000&quot;,
+            &quot;quote_id&quot;: &quot;local-3-end&quot;,
+            &quot;receive_time_ms&quot;: 1002950,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 6
+          },
+          &quot;start&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.000&quot;,
+            &quot;quote_id&quot;: &quot;local-3-start&quot;,
+            &quot;receive_time_ms&quot;: 1002850,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 5
+          }
+        }
+      }
+    },
+    {
+      &quot;always_keep_action&quot;: &quot;KEEP&quot;,
+      &quot;candidate_action&quot;: &quot;KEEP&quot;,
+      &quot;candidate_score_bps&quot;: &quot;0.00000&quot;,
+      &quot;decision_time_ms&quot;: 1004000,
+      &quot;feature_cutoff_ms&quot;: 1003950,
+      &quot;leader_feature&quot;: {
+        &quot;available&quot;: true,
+        &quot;reasons&quot;: [],
+        &quot;return_bps&quot;: &quot;-2.0000&quot;
+      },
+      &quot;local_action&quot;: &quot;CANCEL&quot;,
+      &quot;local_feature&quot;: {
+        &quot;available&quot;: true,
+        &quot;reasons&quot;: [],
+        &quot;return_bps&quot;: &quot;2.0000&quot;
+      },
+      &quot;local_score_bps&quot;: &quot;2.0000&quot;,
+      &quot;mode&quot;: &quot;CROSS_VENUE_AVAILABLE&quot;,
+      &quot;opportunity_id&quot;: &quot;case-4&quot;,
+      &quot;side&quot;: &quot;ask&quot;,
+      &quot;source_quotes&quot;: {
+        &quot;leader&quot;: {
+          &quot;end&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;99.980&quot;,
+            &quot;quote_id&quot;: &quot;leader-4-end&quot;,
+            &quot;receive_time_ms&quot;: 1003950,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 8
+          },
+          &quot;start&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.000&quot;,
+            &quot;quote_id&quot;: &quot;leader-4-start&quot;,
+            &quot;receive_time_ms&quot;: 1003850,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 7
+          }
+        },
+        &quot;local&quot;: {
+          &quot;end&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.020&quot;,
+            &quot;quote_id&quot;: &quot;local-4-end&quot;,
+            &quot;receive_time_ms&quot;: 1003950,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 8
+          },
+          &quot;start&quot;: {
+            &quot;age_ms&quot;: 0,
+            &quot;mid_usdt&quot;: &quot;100.000&quot;,
+            &quot;quote_id&quot;: &quot;local-4-start&quot;,
+            &quot;receive_time_ms&quot;: 1003850,
+            &quot;segment_id&quot;: &quot;synthetic-session&quot;,
+            &quot;sequence&quot;: 7
+          }
+        }
+      }
+    }
+  ],
+  &quot;deployment_authorized&quot;: false,
+  &quot;economic_value_established&quot;: false,
+  &quot;economics&quot;: {
+    &quot;denominator&quot;: &quot;Equal-opportunity mean; each utility divided by that opportunity&#x27;s requested quote notional&quot;,
+    &quot;deployment_authorized&quot;: false,
+    &quot;economic_value_established&quot;: false,
+    &quot;evidence_kind&quot;: &quot;synthetic&quot;,
+    &quot;formal_conclusion_authorized&quot;: false,
+    &quot;identified_bounds_established&quot;: false,
+    &quot;incremental_scenario_envelope_bps&quot;: {
+      &quot;always_keep&quot;: {
+        &quot;lower&quot;: -0.4000000000000014,
+        &quot;upper&quot;: 4.400000000000341
+      },
+      &quot;local&quot;: {
+        &quot;lower&quot;: -0.10000000000000035,
+        &quot;upper&quot;: 0.10000000000028457
+      }
+    },
+    &quot;instrument&quot;: &quot;BTC-USDT-SWAP&quot;,
+    &quot;minimum_incremental_bps&quot;: 0.01,
+    &quot;missing_valuation_opportunities&quot;: 0,
+    &quot;models_fitted&quot;: false,
+    &quot;new_observations_acquired&quot;: 0,
+    &quot;orders_submitted&quot;: 0,
+    &quot;scenario_finding&quot;: &quot;ASSUMPTION_SENSITIVE&quot;,
+    &quot;scenarios&quot;: [
+      {
+        &quot;assumptions&quot;: {
+          &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+          &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+          &quot;effective_cancel_delay_ms&quot;: 10,
+          &quot;id&quot;: &quot;fast&quot;,
+          &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+          &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+          &quot;trade_before_cancel&quot;: true
+        },
+        &quot;comparisons&quot;: {
+          &quot;always_keep&quot;: {
+            &quot;attribution&quot;: {
+              &quot;avoided_adverse_bps&quot;: 8.400000000000114,
+              &quot;cancel_request_cost_bps&quot;: -0.4,
+              &quot;missed_profitable_bps&quot;: -3.5999999999997727
+            },
+            &quot;mean_incremental_bps&quot;: 4.400000000000341
+          },
+          &quot;local&quot;: {
+            &quot;attribution&quot;: {
+              &quot;avoided_adverse_bps&quot;: 2.000000000000171,
+              &quot;cancel_request_cost_bps&quot;: -0.1,
+              &quot;missed_profitable_bps&quot;: -1.7999999999998864
+            },
+            &quot;mean_incremental_bps&quot;: 0.10000000000028457
+          }
+        },
+        &quot;covered_opportunities&quot;: 5,
+        &quot;id&quot;: &quot;fast&quot;,
+        &quot;policy_mean_marked_utility_bps&quot;: {
+          &quot;always_keep&quot;: -7.000000000000227,
+          &quot;candidate&quot;: -2.599999999999886,
+          &quot;local&quot;: -2.7000000000001707
+        }
+      },
+      {
+        &quot;assumptions&quot;: {
+          &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+          &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+          &quot;effective_cancel_delay_ms&quot;: 120,
+          &quot;id&quot;: &quot;late&quot;,
+          &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+          &quot;queue_ahead_fraction&quot;: &quot;0&quot;,
+          &quot;trade_before_cancel&quot;: true
+        },
+        &quot;comparisons&quot;: {
+          &quot;always_keep&quot;: {
+            &quot;attribution&quot;: {
+              &quot;avoided_adverse_bps&quot;: 0.0,
+              &quot;cancel_request_cost_bps&quot;: -0.4,
+              &quot;missed_profitable_bps&quot;: 0.0
+            },
+            &quot;mean_incremental_bps&quot;: -0.4000000000000014
+          },
+          &quot;local&quot;: {
+            &quot;attribution&quot;: {
+              &quot;avoided_adverse_bps&quot;: 0.0,
+              &quot;cancel_request_cost_bps&quot;: -0.1,
+              &quot;missed_profitable_bps&quot;: 0.0
+            },
+            &quot;mean_incremental_bps&quot;: -0.10000000000000035
+          }
+        },
+        &quot;covered_opportunities&quot;: 5,
+        &quot;id&quot;: &quot;late&quot;,
+        &quot;policy_mean_marked_utility_bps&quot;: {
+          &quot;always_keep&quot;: -7.000000000000227,
+          &quot;candidate&quot;: -7.400000000000229,
+          &quot;local&quot;: -7.300000000000227
+        }
+      },
+      {
+        &quot;assumptions&quot;: {
+          &quot;cancel_request_cost_bps&quot;: &quot;0.5&quot;,
+          &quot;cancellation_ahead_fraction&quot;: &quot;0&quot;,
+          &quot;effective_cancel_delay_ms&quot;: 10,
+          &quot;id&quot;: &quot;queue-uncertain&quot;,
+          &quot;maker_fee_bps_charge&quot;: &quot;1&quot;,
+          &quot;queue_ahead_fraction&quot;: &quot;1&quot;,
+          &quot;trade_before_cancel&quot;: true
+        },
+        &quot;comparisons&quot;: {
+          &quot;always_keep&quot;: {
+            &quot;attribution&quot;: {
+              &quot;avoided_adverse_bps&quot;: 4.200000000000057,
+              &quot;cancel_request_cost_bps&quot;: -0.4,
+              &quot;missed_profitable_bps&quot;: -1.7999999999998864
+            },
+            &quot;mean_incremental_bps&quot;: 2.0000000000001705
+          },
+          &quot;local&quot;: {
+            &quot;attribution&quot;: {
+              &quot;avoided_adverse_bps&quot;: 1.0000000000000855,
+              &quot;cancel_request_cost_bps&quot;: -0.1,
+              &quot;missed_profitable_bps&quot;: -0.8999999999999432
+            },
+            &quot;mean_incremental_bps&quot;: 1.4228618283596005e-13
+          }
+        },
+        &quot;covered_opportunities&quot;: 5,
+        &quot;id&quot;: &quot;queue-uncertain&quot;,
+        &quot;policy_mean_marked_utility_bps&quot;: {
+          &quot;always_keep&quot;: -3.5000000000001137,
+          &quot;candidate&quot;: -1.499999999999943,
+          &quot;local&quot;: -1.5000000000000853
+        }
+      }
+    ],
+    &quot;scenarios_clearing_both_controls&quot;: 1,
+    &quot;scope&quot;: &quot;Conditional marked inventory utility on the same supplied exogenous tape and joint scenarios. Not realized trading PnL, exhaustive identified bounds, a confidence interval, empirical maker savings or an approved study. Independent hypothetical opportunities, not a self-financing portfolio. Initial quote placement, source/feature authenticity, market impact, funding, margin, liquidation and production fill calibration remain unestablished.&quot;,
+    &quot;statistical_inference_performed&quot;: false,
+    &quot;status&quot;: &quot;SYNTHETIC_MECHANICS_ONLY&quot;,
+    &quot;total_opportunities&quot;: 5
+  },
+  &quot;evidence_kind&quot;: &quot;synthetic&quot;,
+  &quot;formal_conclusion_authorized&quot;: false,
+  &quot;independent_replication_increment&quot;: 0,
+  &quot;joint_feature_opportunities&quot;: 3,
+  &quot;mode_counts&quot;: {
+    &quot;CROSS_VENUE_AVAILABLE&quot;: 3,
+    &quot;LEADER_FALLBACK_TO_LOCAL&quot;: 1,
+    &quot;LOCAL_RISK_CANCEL&quot;: 1
+  },
+  &quot;models_fitted&quot;: false,
+  &quot;new_observations_acquired&quot;: 0,
+  &quot;orders_submitted&quot;: 0,
+  &quot;proposal_id&quot;: &quot;maker-local-fallback-v2&quot;,
+  &quot;proposal_sha256&quot;: &quot;a310af91f66f85798d88603ce81093ba4ae34fdfc7979b2ea9295b89bbbf6439&quot;,
+  &quot;proposal_status&quot;: &quot;DRAFT_NOT_REGISTERED&quot;,
+  &quot;scope&quot;: &quot;Conditional marked utility from supplied quote histories and the same supplied trade tape/scenarios for every policy. Missing-state cancellation intents remain subject to cancel latency, queue uncertainty, maker charges and missed profitable fills. Not authenticated fills, identified savings, realized portfolio PnL, an unseen holdout or an approved trading study. Complete actions do not repair missing outcome coverage; positive incremental utility does not imply profitable absolute utility.&quot;,
+  &quot;source_authenticity_established&quot;: false,
+  &quot;statistical_inference_performed&quot;: false,
+  &quot;status&quot;: &quot;SYNTHETIC_DRAFT_ECONOMIC_MECHANICS_ONLY&quot;
+}
+```
+</pre>

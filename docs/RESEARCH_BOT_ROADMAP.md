@@ -119,3 +119,13 @@ unchanged feature parameters. All 780 source action pairs are defined; joint
 feature availability remains 150/780. Parent hashes, unchanged formulas and all
 source opportunities are checked. This is a retrospective action audit, not a
 registered policy, economic conclusion, fresh validation or execution permission.
+
+## Draft policy to conditional economics
+
+The [economic bridge](MAKER_ECONOMIC_BRIDGE.md) now derives draft actions from
+causal quote histories before evaluating shared execution scenarios, full
+opportunity denominators and both controls. The complete synthetic example
+includes fallback cancellations, foregone profitable fills and late cancellation.
+It establishes software mechanics only; quote-only real recordings cannot supply
+the missing maker outcomes. No protocol, economic conclusion or deployment is
+approved by completing this bridge.
