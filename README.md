@@ -104,6 +104,11 @@ now quantifies that trade-off without selecting a replacement: 95% mechanical
 coverage requires roughly 101–235 ms across the three training sessions, longer
 than the 100 ms feature lookback. It retains same-quote reuse and missing cases,
 uses no price/outcome inputs, and leaves the original rule unchanged.
+A [versioned fallback proposal](reports/maker_proposal_20261206/README.md) now
+defines shared cancellation when local information is unavailable and copies
+the local decision when leader information is unavailable. Its action audit
+defines 780/780 pairs while retaining **150/780** joint feature availability.
+It changes no freshness limit and establishes no maker savings or readiness.
 
 The workbench also includes a [local research-history audit](docs/RESEARCH_HISTORY.md):
 it flags exact declared-outcome reuse across completed studies while preserving

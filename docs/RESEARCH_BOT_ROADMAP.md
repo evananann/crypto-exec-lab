@@ -110,3 +110,12 @@ admissions before calculation; no price label or outcome enters the frontier.
 Same-quote reuse and irreducible missing cases stay visible. The result selects
 no recipe, restores no unseen holdout, and leaves the failed parent unchanged.
 Original-source CI reproduces both reports separately.
+
+## Explicit missing-state proposal
+
+The [versioned fallback draft](MAKER_FALLBACK_PROPOSAL.md) defines a shared local
+risk-cancel action and local-policy fallback when leader data is unavailable, with
+unchanged feature parameters. All 780 source action pairs are defined; joint
+feature availability remains 150/780. Parent hashes, unchanged formulas and all
+source opportunities are checked. This is a retrospective action audit, not a
+registered policy, economic conclusion, fresh validation or execution permission.
