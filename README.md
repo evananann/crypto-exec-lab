@@ -90,6 +90,10 @@ keep/cancel decisions with local-only and always-keep controls under shared queu
 and cancellation scenarios. It counts missed profitable fills as losses. Its
 [synthetic result](reports/maker_policy_20261205/README.md) is assumption-sensitive;
 actual maker savings remain unestablished.
+A [causal reference policy bridge](docs/CAUSAL_MAKER_DECISIONS.md) now derives
+those actions from receipt-time quote histories, retains feature/source traces
+and blocks comparisons when history is missing, stale or discontinuous. Its
+weights are unfitted toy choices; the maker study remains unregistered.
 
 The workbench also includes a [local research-history audit](docs/RESEARCH_HISTORY.md):
 it flags exact declared-outcome reuse across completed studies while preserving
