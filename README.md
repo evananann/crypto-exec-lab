@@ -85,6 +85,11 @@ The [native recorder](docs/NATIVE_CAPTURE_RECORDER.md) now retains those bodies 
 source. A [fresh GET-only demo preflight](reports/target_preflight_20261205/README.md)
 authenticated successfully on EEA but found **spot-only account mode**, blocking
 the target swap rehearsal. No account settings or orders were changed.
+A [paired maker policy evaluator](docs/MAKER_POLICY_ECONOMICS.md) now compares
+keep/cancel decisions with local-only and always-keep controls under shared queue
+and cancellation scenarios. It counts missed profitable fills as losses. Its
+[synthetic result](reports/maker_policy_20261205/README.md) is assumption-sensitive;
+actual maker savings remain unestablished.
 
 The workbench also includes a [local research-history audit](docs/RESEARCH_HISTORY.md):
 it flags exact declared-outcome reuse across completed studies while preserving

@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "family": "maker_policy_scenarios_v1",
+  "evidence_kind": "synthetic",
+  "instrument": "BTC-USDT-SWAP",
+  "quantity_unit": "BTC",
+  "quote_currency": "USDT",
+  "calendar": {
+    "start_ms": 1000000,
+    "end_ms": 1003000,
+    "grid_ms": 1000
+  },
+  "horizon_ms": 1000,
+  "max_endpoint_quote_age_ms": 500,
+  "minimum_incremental_bps": "0",
+  "scenarios": [
+    {
+      "id": "fast",
+      "queue_ahead_fraction": "0",
+      "cancellation_ahead_fraction": "0",
+      "effective_cancel_delay_ms": 10,
+      "trade_before_cancel": true,
+      "maker_fee_bps_charge": "1",
+      "cancel_request_cost_bps": "0.5"
+    },
+    {
+      "id": "queue-uncertain",
+      "queue_ahead_fraction": "1",
+      "cancellation_ahead_fraction": "0",
+      "effective_cancel_delay_ms": 10,
+      "trade_before_cancel": true,
+      "maker_fee_bps_charge": "1",
+      "cancel_request_cost_bps": "0.5"
+    },
+    {
+      "id": "ineffective",
+      "queue_ahead_fraction": "0",
+      "cancellation_ahead_fraction": "0",
+      "effective_cancel_delay_ms": null,
+      "trade_before_cancel": true,
+      "maker_fee_bps_charge": "1",
+      "cancel_request_cost_bps": "0.5"
+    }
+  ],
+  "opportunities": [
+    {
+      "opportunity_id": "op-0",
+      "decision_time_ms": 1000000,
+      "feature_cutoff_ms": 999999,
+      "side": "bid",
+      "quoted_price_usdt": "100",
+      "requested_qty_btc": "1",
+      "displayed_depth_btc": "1",
+      "coverage_end_offset_ms": 1000,
+      "endpoint_mid_usdt": "99.8",
+      "endpoint_quote_age_ms": 0,
+      "local_action": "KEEP",
+      "candidate_action": "CANCEL",
+      "events": [
+        {
+          "kind": "trade",
+          "local_ts": 20,
+          "price": "100",
+          "quantity_btc": "1.5",
+          "quantity_unit": "BTC",
+          "aggressor": "sell"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-1",
+      "decision_time_ms": 1001000,
+      "feature_cutoff_ms": 1000999,
+      "side": "bid",
+      "quoted_price_usdt": "100",
+      "requested_qty_btc": "1",
+      "displayed_depth_btc": "1",
+      "coverage_end_offset_ms": 1000,
+      "endpoint_mid_usdt": "100.1",
+      "endpoint_quote_age_ms": 0,
+      "local_action": "KEEP",
+      "candidate_action": "CANCEL",
+      "events": [
+        {
+          "kind": "trade",
+          "local_ts": 20,
+          "price": "100",
+          "quantity_btc": "1.5",
+          "quantity_unit": "BTC",
+          "aggressor": "sell"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-2",
+      "decision_time_ms": 1002000,
+      "feature_cutoff_ms": 1001999,
+      "side": "ask",
+      "quoted_price_usdt": "100",
+      "requested_qty_btc": "1",
+      "displayed_depth_btc": "1",
+      "coverage_end_offset_ms": 1000,
+      "endpoint_mid_usdt": "100.1",
+      "endpoint_quote_age_ms": 0,
+      "local_action": "CANCEL",
+      "candidate_action": "KEEP",
+      "events": [
+        {
+          "kind": "trade",
+          "local_ts": 5,
+          "price": "100",
+          "quantity_btc": "0.5",
+          "quantity_unit": "BTC",
+          "aggressor": "buy"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "methods": {
+    "evaluator": "8fc9bee8063a45f5299d144cbad2cfa1f4a19b1c8449e56460b16f995bb9c8df",
+    "mechanism": "bd272dd8445f5be3bbeebe4075912cb787e5564b09c08743634761762c48258c",
+    "schema": "efd61e5bd25f0731ad31c31cc3ab90b1f94f4863043ee8430669643980f3659e"
+  },
+  "source_sha256": "b62b851e30b3ba3afa28d46c0e93183ed6fadc8cf5657599967c22cf9f9735d9"
+}
