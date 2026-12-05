@@ -1,0 +1,206 @@
+{
+  "data_state": "ATTACHED",
+  "evaluation": {
+    "config": {
+      "embargo_ms": 5000,
+      "evidence_kind": "user_supplied",
+      "horizon_ms": 5000,
+      "inference": {
+        "block_ms": 5000,
+        "minimum_effect": 0,
+        "replications": 2000,
+        "seed": 42
+      },
+      "leader_lag_ms": 100,
+      "lookback_ms": 1000,
+      "max_quote_age_ms": 2000,
+      "metadata": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/metadata",
+      "metric": "mae",
+      "mode": "sealed_spool",
+      "question": "Does adding Binance information improve the local OKX forecast?",
+      "schema_version": 1,
+      "spool": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool",
+      "test": {
+        "end_ms": 447000,
+        "grid_ms": 1000,
+        "start_ms": 317000
+      },
+      "train": {
+        "end_ms": 307000,
+        "grid_ms": 1000,
+        "start_ms": 127000
+      }
+    },
+    "deployment_authorized": false,
+    "fitting_rule": "Spool: fixed ridge lambda=1 with intercept and training-only normalization. No validation selection. Retained native: all four original frozen models; never refit.",
+    "maximum_records": 2000000,
+    "methods": {
+      "research/autolab/native_forecast.py": "ca371090d45ec045d8b4b307c41c7b536fa6a82494e897819fc5970d4a3db685",
+      "research/autolab/native_grid.py": "acdb1aac4834d748716e1f3e67010284026dd4540e94ddb12acb6e97cfe2d265",
+      "research/autolab/qualification.py": "8548a6b030278623faf880a35f8c58b6d3b294279a60c929eacd0e8349217a47",
+      "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+      "research/bot/market.py": "4a2f9ad3fec69158ac1c1480e05c09e587f969752ccb5e9d63601e7a6fce8242",
+      "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e",
+      "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
+      "research/roadmap/empirical_pipeline.py": "00de5fa27129bbe65d23d63a8df2dd67f7621cf61b3f048426d29ea9d5586f87",
+      "research/roadmap/feed_activity.py": "c0b323369ded11496c33a2503babd2dd83f16a59eb9a02ef3343f944d562c33c",
+      "research/roadmap/public_instruments.py": "0edbb84279d511ac41c761b9e87fa5eee89aca7c131d169b9d1906d344e5a9cd"
+    },
+    "minimum_training_points": 100,
+    "registered_study_eligible": false,
+    "schema_version": 1,
+    "scope": "Exploratory only; a local freeze does not prove an unseen holdout.",
+    "sources": {
+      "metadata/binance-after.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/metadata/binance-after.json",
+        "sha256": "5b9d97a4939053cfaa849780e2a046962ae95281fb4f07b07b46719725524f23"
+      },
+      "metadata/binance-before.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/metadata/binance-before.json",
+        "sha256": "3363a257c5e4458c3748486719bac94c6c8dba3cf1f8e8cef0fe670c814465a3"
+      },
+      "metadata/okx-after.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/metadata/okx-after.json",
+        "sha256": "01031326cbaae98e368baff926f5a9e85e1a22b83a601c6a37594852a4dfce5b"
+      },
+      "metadata/okx-before.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/metadata/okx-before.json",
+        "sha256": "39139d46910f1c423f333babc69d92bef34aeef4adbfa92db7882ae47eccf159"
+      },
+      "spool/.capture.lock": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/.capture.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "spool/20261204T020740-164702360d7142e4a449fd344fe9e6e6.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T020740-164702360d7142e4a449fd344fe9e6e6.jsonl.gz",
+        "sha256": "23d7e9aea6928cf80edbac532b215d88df98c941bc45b517851568b9bde802e4"
+      },
+      "spool/20261204T020740-164702360d7142e4a449fd344fe9e6e6.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T020740-164702360d7142e4a449fd344fe9e6e6.manifest.json",
+        "sha256": "6a31f742c57934de5deb6ee7fe37ce67f4a9c5c78e4f68851c785fb9f9d82f54"
+      },
+      "spool/20261204T020810-c2efb5d4ddf84e41a1d2df2f269d8835.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T020810-c2efb5d4ddf84e41a1d2df2f269d8835.jsonl.gz",
+        "sha256": "806560fb06130025f6442c633fcf9eb249c430b1460c3560a2a0c6f6c9d8eed4"
+      },
+      "spool/20261204T020810-c2efb5d4ddf84e41a1d2df2f269d8835.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T020810-c2efb5d4ddf84e41a1d2df2f269d8835.manifest.json",
+        "sha256": "8988d329ed2488f632f40703f9b5905db1ec8c7487f30d1f5181bf1b5dd6258c"
+      },
+      "spool/20261204T020840-d5598b65a2ad47b4b50089928e1bfa30.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T020840-d5598b65a2ad47b4b50089928e1bfa30.jsonl.gz",
+        "sha256": "5d6d1332d8f77316ee5aeefc34afe2b57bed7d69f55244c0a2e8b250b2fd819b"
+      },
+      "spool/20261204T020840-d5598b65a2ad47b4b50089928e1bfa30.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T020840-d5598b65a2ad47b4b50089928e1bfa30.manifest.json",
+        "sha256": "a88996005f37f751d60cf17585a5633a339441985f25b022c1a4cb926c992944"
+      },
+      "spool/20261204T020910-8c38f99e25554f7ba922f1b1edc60ba6.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T020910-8c38f99e25554f7ba922f1b1edc60ba6.jsonl.gz",
+        "sha256": "635f1619c2204a26ec85335442196c5b1e65248c66d18f4742a00b369dfbbdd6"
+      },
+      "spool/20261204T020910-8c38f99e25554f7ba922f1b1edc60ba6.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T020910-8c38f99e25554f7ba922f1b1edc60ba6.manifest.json",
+        "sha256": "8abe0d9ede57908f35df047b5f8686997bb7ae3bcb9824d5143459080591108c"
+      },
+      "spool/20261204T020940-a119736770d144b9a112d6bf6fe20514.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T020940-a119736770d144b9a112d6bf6fe20514.jsonl.gz",
+        "sha256": "74b53733d709655aa45d165b6bdc83898cf651b130b8a7fe571f22a2fdbd9cd6"
+      },
+      "spool/20261204T020940-a119736770d144b9a112d6bf6fe20514.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T020940-a119736770d144b9a112d6bf6fe20514.manifest.json",
+        "sha256": "7987cd8b2ef82d7e01ea3a8289842cd4dff7a0f54b6074f4e13a788e1e1bff02"
+      },
+      "spool/20261204T021010-87e4f16417d64b50b03ff3180a90406f.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021010-87e4f16417d64b50b03ff3180a90406f.jsonl.gz",
+        "sha256": "e47b03038ae9b34b2e53e9ea308fbcccfbf4bb9e4f99f8cba35800ed8bc2488b"
+      },
+      "spool/20261204T021010-87e4f16417d64b50b03ff3180a90406f.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021010-87e4f16417d64b50b03ff3180a90406f.manifest.json",
+        "sha256": "bd7ca4d9db45a5b83c6fe03a6d364cbb4f3cf36c2cd0127dee05bc6d8fb3dde5"
+      },
+      "spool/20261204T021040-50cb1dfea7074b218f0315f7ad49b7f3.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021040-50cb1dfea7074b218f0315f7ad49b7f3.jsonl.gz",
+        "sha256": "cc5fbe59bcf97ff5efcb9dff5cc06026f0bf2b502909bbb490fa0df9bf1240c4"
+      },
+      "spool/20261204T021040-50cb1dfea7074b218f0315f7ad49b7f3.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021040-50cb1dfea7074b218f0315f7ad49b7f3.manifest.json",
+        "sha256": "6911e93f70dde5b1ed99f18ec5f915fb7aad89eeca6b67574404e3da190b842c"
+      },
+      "spool/20261204T021110-1b9d74637724487c934fb95eb0522f41.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021110-1b9d74637724487c934fb95eb0522f41.jsonl.gz",
+        "sha256": "f8c0ef23bd704a05f1cff54ac113913a394eecaacdac62f09f3931d549b53eaa"
+      },
+      "spool/20261204T021110-1b9d74637724487c934fb95eb0522f41.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021110-1b9d74637724487c934fb95eb0522f41.manifest.json",
+        "sha256": "12c4669de41b82358f6df78c67525a5266965ac7ac47e1831c5593390793eaf3"
+      },
+      "spool/20261204T021140-b7ceb7322b7242ebbf82476647d3911f.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021140-b7ceb7322b7242ebbf82476647d3911f.jsonl.gz",
+        "sha256": "20fe8a756fa99fd6cd296aa887eac14f5f60b9ca425c6d2f67f4584bf6f06c07"
+      },
+      "spool/20261204T021140-b7ceb7322b7242ebbf82476647d3911f.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021140-b7ceb7322b7242ebbf82476647d3911f.manifest.json",
+        "sha256": "512f1d9035f04d1ed37e1e5db74cf802945d21b2f807b7c10a6ad43c9e8e1796"
+      },
+      "spool/20261204T021210-6ffd6c4fafe244a5b08dfa606930eac5.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021210-6ffd6c4fafe244a5b08dfa606930eac5.jsonl.gz",
+        "sha256": "6776f3fa2267683fc878c71a132bfe2565e7e49d0ac9e8808f549100c4ff655a"
+      },
+      "spool/20261204T021210-6ffd6c4fafe244a5b08dfa606930eac5.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021210-6ffd6c4fafe244a5b08dfa606930eac5.manifest.json",
+        "sha256": "70f16f58dfc8d441d0e00ff216a871f2736283c3110c4920bf4ab66cad6abd00"
+      },
+      "spool/20261204T021240-25e043ff6e664594ad456a3ed38e135d.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021240-25e043ff6e664594ad456a3ed38e135d.jsonl.gz",
+        "sha256": "1a7b7da8b1c4237399969145bb310fff5d45687e02a3f255602e2947d7af7bab"
+      },
+      "spool/20261204T021240-25e043ff6e664594ad456a3ed38e135d.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021240-25e043ff6e664594ad456a3ed38e135d.manifest.json",
+        "sha256": "2ef7949157635feeb20a35e0cfc0624920974ed1ed656a954a1c80e1d2720bc4"
+      },
+      "spool/20261204T021310-04c41d872c4845a486d915b4a903cf27.jsonl.gz": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021310-04c41d872c4845a486d915b4a903cf27.jsonl.gz",
+        "sha256": "add5eb0df3fb5aa87dc5efa6c600ea204395cb7822cfb01385ed34e1985d356b"
+      },
+      "spool/20261204T021310-04c41d872c4845a486d915b4a903cf27.manifest.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/20261204T021310-04c41d872c4845a486d915b4a903cf27.manifest.json",
+        "sha256": "892cd6d2868fa428df4e89f58cc8a93c83c33bfaa49a53aa7ea1d1a746a0c01a"
+      },
+      "spool/session-36a500b49e744d078ea6c27975bce354.clock.jsonl": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/session-36a500b49e744d078ea6c27975bce354.clock.jsonl",
+        "sha256": "fb99dec151e1a0d7bb5ea7540ea6ffbbeac518f760627f5da0441c4970d19166"
+      },
+      "spool/session-36a500b49e744d078ea6c27975bce354.status.json": {
+        "path": "/workspace/crypto-exec-lab/data/raw/daily-replication-20261202/sessions/2026-12-04/spool/session-36a500b49e744d078ea6c27975bce354.status.json",
+        "sha256": "ebdfba9ff1a708861b033307b7b770e724495594532c1fd6466a94f70db6c828"
+      }
+    },
+    "workflow": "market_evidence_bridge"
+  },
+  "family": "forecast_information_value",
+  "inference": {
+    "block_ms": 5000,
+    "minimum_effect": 0,
+    "replications": 2000,
+    "seed": 42
+  },
+  "policy": {
+    "benchmarks": [
+      "baseline",
+      "zero"
+    ],
+    "deployment_authorized": false,
+    "family_size": 6,
+    "familywise_confidence": 0.95,
+    "formal_conclusion_authorized": false,
+    "interval_method": "Paired fixed-clock blocks, shared resampling indices, Bonferroni two-sided percentile intervals",
+    "minimum_effect": 0,
+    "policy_sha256": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",
+    "positive_verdict": "FURTHER_RESEARCH_ONLY",
+    "scope": "Exploratory benchmark screening; no deployment, independent preregistration, power or population guarantee.",
+    "version": 1
+  },
+  "product": "benchmark_market_v1",
+  "schema_version": 1
+}

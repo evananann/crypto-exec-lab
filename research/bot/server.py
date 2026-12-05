@@ -144,6 +144,28 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/maker-shadow", "/maker-shadow.html"):
+                from research.bot.maker_shadow import published, PUBLICATION
+
+                try:
+                    value = published()
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200,
+                            (PUBLICATION / "run/report.html").read_bytes(),
+                            "text/html; charset=utf-8",
+                        )
+                    else:
+                        self.response(200, value)
+                except (core.StudyError, OSError, ValueError, KeyError, TypeError, ArithmeticError):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_INTEGRITY",
+                            message="Retained maker policy diagnostics did not verify.",
+                        ),
+                    )
+                return
             if self.path == "/fee-frontier":
                 from research.bot.fee_frontier import published
 

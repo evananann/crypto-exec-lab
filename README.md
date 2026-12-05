@@ -94,6 +94,11 @@ A [causal reference policy bridge](docs/CAUSAL_MAKER_DECISIONS.md) now derives
 those actions from receipt-time quote histories, retains feature/source traces
 and blocks comparisons when history is missing, stale or discontinuous. Its
 weights are unfitted toy choices; the maker study remains unregistered.
+A [real-source policy replay](reports/maker_shadow_20261205/README.md) now applies
+that unchanged recipe to all three released sessions: only **150/780** planned
+side-decisions meet its 20 ms freshness gate. The workbench exposes this coverage
+failure, with full original-archive reproduction in CI. Quote age is not proof of
+feed loss; these quote-only recordings do not establish maker fills or savings.
 
 The workbench also includes a [local research-history audit](docs/RESEARCH_HISTORY.md):
 it flags exact declared-outcome reuse across completed studies while preserving
