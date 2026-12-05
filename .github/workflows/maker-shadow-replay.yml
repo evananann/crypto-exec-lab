@@ -2,10 +2,10 @@ name: released maker policy replay
 on:
   workflow_dispatch:
   pull_request:
-    paths: ['research/bot/**', 'research/roadmap/empirical_pipeline.py', 'research/roadmap/feed_activity.py', 'research/roadmap/public_instruments.py', 'research/roadmap/archive_transfer.py', 'research/continuous_capture.py', 'research/autolab/qualification.py', 'reports/maker_shadow_20261205/**', 'tests/test_maker_shadow.py', '.github/workflows/maker-shadow-replay.yml']
+    paths: ['research/bot/**', 'research/roadmap/empirical_pipeline.py', 'research/roadmap/feed_activity.py', 'research/roadmap/public_instruments.py', 'research/roadmap/archive_transfer.py', 'research/continuous_capture.py', 'research/autolab/qualification.py', 'reports/maker_shadow_20261205/**', 'tests/test_maker_shadow.py', 'tests/test_maker_development.py', 'reports/maker_development_20261206/**', '.github/workflows/maker-shadow-replay.yml']
   push:
     branches: [main]
-    paths: ['research/bot/**', 'research/roadmap/empirical_pipeline.py', 'research/roadmap/feed_activity.py', 'research/roadmap/public_instruments.py', 'research/roadmap/archive_transfer.py', 'research/continuous_capture.py', 'research/autolab/qualification.py', 'reports/maker_shadow_20261205/**', 'tests/test_maker_shadow.py', '.github/workflows/maker-shadow-replay.yml']
+    paths: ['research/bot/**', 'research/roadmap/empirical_pipeline.py', 'research/roadmap/feed_activity.py', 'research/roadmap/public_instruments.py', 'research/roadmap/archive_transfer.py', 'research/continuous_capture.py', 'research/autolab/qualification.py', 'reports/maker_shadow_20261205/**', 'tests/test_maker_shadow.py', 'tests/test_maker_development.py', 'reports/maker_development_20261206/**', '.github/workflows/maker-shadow-replay.yml']
 permissions:
   contents: read
 concurrency:
@@ -55,10 +55,24 @@ jobs:
           sys.argv = ['maker_shadow', '--archives', 'data/raw/maker-shadow-archives', '--out', 'data/raw/maker-shadow-reproduced', '--compare-published']
           runpy.run_module('research.bot.maker_shadow', run_name='__main__')
           PY
+      - name: Reproduce training-only timing development without evaluation scoring
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import runpy
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network unavailable during source replay')
+          sys.addaudithook(offline)
+          sys.argv = ['maker_development', '--archives', 'data/raw/maker-shadow-archives', '--out', 'data/raw/maker-development-reproduced', '--compare-published']
+          runpy.run_module('research.bot.maker_development', run_name='__main__')
+          PYCODE
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: original-source-maker-policy-replay
-          path: data/raw/maker-shadow-reproduced/
+          path: |
+            data/raw/maker-shadow-reproduced/
+            data/raw/maker-development-reproduced/
           if-no-files-found: warn
           retention-days: 14

@@ -100,3 +100,13 @@ checks exact source bytes and all retained outputs. Its feature-coverage failure
 (150/780 available side-opportunities) is a development finding, not an economic
 conclusion. The reference recipe is unchanged; no host or perpetual account mode
 was supplied by this software milestone.
+
+## Mechanical development without selecting a replacement
+
+A [training-only coverage frontier](MAKER_POLICY_DEVELOPMENT.md) now reports the
+receipt-age budgets needed for all six illustrative coverage targets on each
+original training calendar. It accepts timing-only inputs and excludes evaluation
+admissions before calculation; no price label or outcome enters the frontier.
+Same-quote reuse and irreducible missing cases stay visible. The result selects
+no recipe, restores no unseen holdout, and leaves the failed parent unchanged.
+Original-source CI reproduces both reports separately.
