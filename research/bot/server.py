@@ -188,6 +188,28 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/maker-proposal", "/maker-proposal.html"):
+                from research.bot.maker_proposal import published, PUBLICATION
+
+                try:
+                    value = published()
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200,
+                            (PUBLICATION / "run/report.html").read_bytes(),
+                            "text/html; charset=utf-8",
+                        )
+                    else:
+                        self.response(200, value)
+                except (core.StudyError, OSError, ValueError, KeyError, TypeError, ArithmeticError):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_INTEGRITY",
+                            message="Draft fallback policy did not verify.",
+                        ),
+                    )
+                return
             if self.path == "/fee-frontier":
                 from research.bot.fee_frontier import published
 

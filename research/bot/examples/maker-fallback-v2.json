@@ -1,0 +1,29 @@
+{
+  "behavior": {
+    "both_available": "PARENT_CROSS_VENUE_FORMULA",
+    "leader_unavailable": "COPY_LOCAL_ACTION",
+    "local_unavailable": "CANCEL_BOTH"
+  },
+  "collection_authorized": false,
+  "controls": [
+    "LOCAL_ONLY_WITH_SAME_LOCAL_RISK_CANCEL",
+    "ALWAYS_KEEP"
+  ],
+  "instrument": "BTC-USDT-SWAP",
+  "orders_authorized": false,
+  "parameter_changes": {},
+  "parent_failure_sha256": "307e6f61110312c5187bd22176ea0fa29b751f25ce6dd88f78f7fd49cce767fc",
+  "parent_recipe_sha256": "6dd0f24f132a1a2310406446357954f7cde7691981093bdf249b3ca6d85aa535",
+  "proposal_id": "maker-local-fallback-v2",
+  "question": "Does adding available Binance information improve a fully defined keep/cancel policy relative to a local-only policy, including missing-state cancellations and missed fills?",
+  "registration_requirements": [
+    "Future untouched UTC interval and complete opportunity calendar",
+    "Target-matched quote intents, maker fills, cancel races, fees and inventory",
+    "Execution environment, quantities and independent risk limits",
+    "Counterfactual identification assumptions and uncertainty method",
+    "Economic hurdle, dependence blocks, comparison family and power justification"
+  ],
+  "schema_version": 1,
+  "status": "DRAFT_NOT_REGISTERED",
+  "version": 2
+}
