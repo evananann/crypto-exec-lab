@@ -172,6 +172,13 @@ class MakerPolicyTests(unittest.TestCase):
         row["events"][0]["quantity_btc"] = "1"
         self.assertAlmostEqual(self.comparison(b)["mean_incremental_bps"], 10)
 
+    def test_decimal_price_levels_cannot_collapse_into_same_float(self):
+        b = self.single()
+        b["opportunities"][0]["quoted_price_usdt"] = "999999999999.999999999999"
+        b["opportunities"][0]["events"][0]["price"] = "1000000000000"
+        with self.assertRaises(ValueError):
+            policy.evaluate(b)
+
     def test_price_through_does_not_invent_sweep_allocation(self):
         b = self.single()
         b["opportunities"][0]["events"][0]["price"] = "99"

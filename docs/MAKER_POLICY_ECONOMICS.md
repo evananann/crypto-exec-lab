@@ -82,7 +82,9 @@ insufficient declared tape coverage or stale endpoint quotes block **all aggrega
 comparisons**. No favorable covered subset is silently substituted. A fully
 covered empty execution tape can represent zero fills; coverage and authenticity
 are declarations, not independently proven by this calculator. Inputs use bounded
-decimal strings and BTC quantities, not native perpetual contract counts.
+decimal strings and BTC quantities, not native perpetual contract counts. Values
+that cannot round-trip through the FIFO mechanism's float representation are
+rejected, preventing distinct decimal price levels from collapsing into one.
 
 `user_supplied_counterfactual` bundles must write outside the repository to avoid
 accidental publication of private observations. This label does not authenticate

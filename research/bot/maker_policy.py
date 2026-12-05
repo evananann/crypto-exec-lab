@@ -1,6 +1,7 @@
 """Paired keep/cancel economics over a finite, shared set of supplied scenarios."""
 
 import argparse
+from decimal import Decimal
 from html import escape
 import math
 from pathlib import Path
@@ -16,7 +17,10 @@ LIMIT = 4_000_000
 
 
 def numeric(value, low=None, high=None):
-    result = float(maker_lifecycle.number(value))
+    decimal = maker_lifecycle.number(value)
+    result = float(decimal)
+    # Distinct accepted price levels must not collapse in the float FIFO mechanism.
+    require(Decimal(str(result)) == decimal)
     require((low is None or result >= low) and (high is None or result <= high))
     return result
 
