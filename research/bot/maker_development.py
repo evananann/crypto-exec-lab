@@ -35,6 +35,15 @@ def bindings():
     return dict(shadow.bindings(), **{name: core.sha(core.ROOT / name) for name in names})
 
 
+def reference_rule():
+    # Read only the retained recipe/status as lineage metadata; do not replay
+    # or use the parent's evaluation statistics in the numerical calculation.
+    rule = core.strict_json(maker_decisions.EXAMPLE.read_bytes())["policy_recipe"]
+    parent = core.strict_json((shadow.PUBLICATION / "run/result.json").read_bytes())
+    require(parent["policy_recipe"] == rule and parent["decision"] == "BLOCKED_FEATURE_COVERAGE")
+    return rule
+
+
 def project(books):
     """Remove prices, sizes, fees, actions and every other non-timing field."""
     return {
@@ -263,7 +272,7 @@ def run(archives, out):
         and plan["economic_estimation"] is False
         and plan["heldout_evaluation"] is False
     )
-    rule = core.strict_json(maker_decisions.EXAMPLE.read_bytes())["policy_recipe"]
+    rule = reference_rule()
     original = bindings()
     out.mkdir(parents=True, exist_ok=False)
     core.save(out / "started.json", dict(plan=plan, bindings=original))
@@ -328,7 +337,7 @@ def published(folder=None):
     )
     result = core.strict_json((folder / "result.json").read_bytes())
     require(set(result["sessions"]) == set(DAYS))
-    rule = core.strict_json(maker_decisions.EXAMPLE.read_bytes())["policy_recipe"]
+    rule = reference_rule()
     sessions = {}
     for day in DAYS:
         s = result["sessions"][day]

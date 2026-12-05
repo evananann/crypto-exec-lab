@@ -30,6 +30,16 @@ def rows_for(ages):
 
 
 class TrainingTimingTests(unittest.TestCase):
+    def test_changed_reference_cannot_be_claimed_as_unchanged_parent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "recipe.json"
+            bundle = core.strict_json(dev.maker_decisions.EXAMPLE.read_bytes())
+            bundle["policy_recipe"]["max_quote_age_ms"] += 1
+            source.write_bytes(core.encoded(bundle))
+            with patch.object(dev.maker_decisions, "EXAMPLE", source):
+                with self.assertRaises(ValueError):
+                    dev.reference_rule()
+
     def test_projection_does_not_need_prices(self):
         source = {
             v: [SimpleNamespace(**{k: getattr(q, k) for k in dev.TIMING_FIELDS}) for q in qs]
