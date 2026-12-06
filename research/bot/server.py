@@ -81,6 +81,70 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path == "/maker-cases" or self.path.startswith("/maker-cases/"):
+                from research.bot import maker_case
+
+                try:
+                    cases = store / "maker-cases"
+                    if cases.is_symlink() or (cases.exists() and not cases.is_dir()):
+                        raise ValueError("Invalid case store")
+                    if self.path == "/maker-cases":
+                        entries = []
+                        for root in sorted(cases.iterdir()) if cases.exists() else []:
+                            if (
+                                re.fullmatch(r"[0-9a-f]{32}", root.name)
+                                and root.is_dir()
+                                and not root.is_symlink()
+                            ):
+                                entries.append(
+                                    dict(
+                                        id=root.name,
+                                        status="SAVED_REQUIRES_VERIFICATION"
+                                        if (root / "checksums.json").is_file()
+                                        else "INCOMPLETE_RETAINED",
+                                    )
+                                )
+                            if len(entries) >= MAX_JOBS:
+                                break
+                        self.response(200, dict(cases=entries))
+                        return
+                    match = re.fullmatch(
+                        r"/maker-cases/([0-9a-f]{32})(?:/((?:economics/|decision/|attribution/)?report\.html))?",
+                        self.path,
+                    )
+                    if not match:
+                        self.response(404, dict(error="Unknown case resource."))
+                        return
+                    root = cases / match[1]
+                    result = maker_case.verify(root)
+                    if match[2]:
+                        self.send(200, (root / match[2]).read_bytes(), "text/html; charset=utf-8")
+                    else:
+                        self.response(
+                            200,
+                            dict(
+                                case_id=match[1],
+                                result=result,
+                                report_url=f"/maker-cases/{match[1]}/report.html",
+                            ),
+                        )
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_CASE",
+                            message="Case did not verify. Preserve the original inputs and outputs.",
+                        ),
+                    )
+                return
             if self.path == "/execution":
                 from research.bot.execution import published
 
@@ -383,7 +447,13 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
-            if self.path not in ("/prepare", "/market/prepare", "/challengers/prepare", "/run"):
+            if self.path not in (
+                "/prepare",
+                "/market/prepare",
+                "/challengers/prepare",
+                "/run",
+                "/maker-cases",
+            ):
                 self.response(404, {"error": "Unsupported endpoint."})
                 return
             if (
@@ -408,7 +478,30 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
-                    if self.path == "/challengers/prepare":
+                    if self.path == "/maker-cases":
+                        from research.bot import maker_case
+
+                        if set(value) != {"hypothesis"}:
+                            raise ValueError("One hypothesis context required")
+                        cases = store / "maker-cases"
+                        if cases.is_symlink():
+                            raise ValueError("Invalid case store")
+                        cases.mkdir(exist_ok=True, mode=0o700)
+                        if sum(p.is_dir() for p in cases.iterdir()) >= MAX_JOBS:
+                            raise core.StudyError(
+                                "STORAGE_LIMIT", "Preserve existing cases and use a new store."
+                            )
+                        case_id = uuid4().hex
+                        result = maker_case.demo(value["hypothesis"], cases / case_id)
+                        self.response(
+                            200,
+                            dict(
+                                case_id=case_id,
+                                result=result,
+                                report_url=f"/maker-cases/{case_id}/report.html",
+                            ),
+                        )
+                    elif self.path == "/challengers/prepare":
                         if set(value) != {"bundle"}:
                             raise core.StudyError(
                                 "INVALID_REQUEST", "Supply one complete challenger bundle."

@@ -114,6 +114,9 @@ draft actions from prior quotes and evaluates every fallback on shared fill/canc
 scenarios. Its retained example is **synthetic**: positive incremental utility
 can coexist with negative absolute utility, and missing outcomes stay unavailable.
 No economic estimate is inferred from the real quote-only recordings.
+Run a [complete maker hypothesis case](docs/MAKER_HYPOTHESIS_WORKFLOW.md) from one
+structured request and evidence bundle, or try and reopen the synthetic case in
+the local workbench. The report states the supported question, decision and audit trail.
 The [decision-mode contribution report](docs/MAKER_MODE_ATTRIBUTION.md) explains
 which conditional gains and costs come from cross-venue actions versus shared
 local fallback behavior, with per-opportunity replay and both-control reconciliation.

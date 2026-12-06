@@ -147,3 +147,12 @@ Every opportunity is replayed; full-denominator contributions and signed economi
 components reconcile to both controls. This prevents shared fallback behavior
 from being presented as a Binance increment. It diagnoses conditional mechanisms
 without new observations, tuning, causal identification or empirical advancement.
+
+## One supported maker hypothesis workflow
+
+The [maker case runner](MAKER_HYPOTHESIS_WORKFLOW.md) now connects a structured
+hypothesis request and byte-bound evidence to policy replay, the research screen,
+mode contributions and a portable report. The local interface runs the synthetic
+case and reopens saved cases after full verification. User text is context only;
+the fixed supported question is shown explicitly. This closes a workflow gap,
+without adding empirical admission, arbitrary model generation or new evidence.
