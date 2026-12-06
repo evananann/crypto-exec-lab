@@ -1,0 +1,7 @@
+{
+  "evidence_sha256": "dee23d0743871435821251c1912e3a988ea19caebab302cec1c53b342daec818",
+  "hypothesis": "Available Binance information may improve maker cancellation decisions beyond local-only information, including fallback costs and missed profitable fills.",
+  "minimum_incremental_bps": "0.01",
+  "schema_version": 1,
+  "template_id": "maker_fallback_increment_v1"
+}
