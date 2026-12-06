@@ -50,6 +50,8 @@ hypothesis context, and select **Run complete synthetic case**. The displayed
 question, fixed 0.01 bps hurdle and synthetic evidence notice define the run.
 The browser does not upload a private bundle, accept a path, contact OKX, generate
 strategy code or submit an order.
+After running or reopening a case, inspect its [cancellation-cost frontier](MAKER_CANCEL_COST_FRONTIER.md)
+to distinguish a charge budget from an execution-world failure. The saved case is unchanged.
 
 Use **Refresh saved cases → Verify and reopen case** after a page reload or server
 restart. Keep the same store. Listing a case is not verification; reopening and

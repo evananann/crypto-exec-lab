@@ -109,13 +109,18 @@ def handler(store, recordings_dir=None):
                         self.response(200, dict(cases=entries))
                         return
                     match = re.fullmatch(
-                        r"/maker-cases/([0-9a-f]{32})(?:/((?:economics/|decision/|attribution/)?report\.html))?",
+                        r"/maker-cases/([0-9a-f]{32})(?:/((?:economics/|decision/|attribution/)?report\.html|cancel-frontier))?",
                         self.path,
                     )
                     if not match:
                         self.response(404, dict(error="Unknown case resource."))
                         return
                     root = cases / match[1]
+                    if match[2] == "cancel-frontier":
+                        from research.bot.maker_cancel_frontier import from_case
+
+                        self.response(200, from_case(root))
+                        return
                     result = maker_case.verify(root)
                     if match[2]:
                         self.send(200, (root / match[2]).read_bytes(), "text/html; charset=utf-8")

@@ -156,3 +156,12 @@ mode contributions and a portable report. The local interface runs the synthetic
 case and reopens saved cases after full verification. User text is context only;
 the fixed supported question is shown explicitly. This closes a workflow gap,
 without adding empirical admission, arbitrary model generation or new evidence.
+
+## Explain the economic cost budget
+
+The [cancellation-cost frontier](MAKER_CANCEL_COST_FRONTIER.md) now answers whether
+lower request charges could clear both controls across all supplied worlds, with
+absolute utility reported separately. Exact action-count slopes reconcile to
+source replay. The synthetic case still fails the all-world incremental hurdle
+at zero cancellation request cost because its late-cancel world adds no value.
+This is conditional diagnosis, not a tuned candidate or new empirical evidence.

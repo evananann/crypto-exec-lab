@@ -114,6 +114,9 @@ draft actions from prior quotes and evaluates every fallback on shared fill/canc
 scenarios. Its retained example is **synthetic**: positive incremental utility
 can coexist with negative absolute utility, and missing outcomes stay unavailable.
 No economic estimate is inferred from the real quote-only recordings.
+The [cancellation-cost frontier](docs/MAKER_CANCEL_COST_FRONTIER.md) asks whether
+lower request charges could change a saved maker case while holding policies and
+execution worlds fixed.
 Run a [complete maker hypothesis case](docs/MAKER_HYPOTHESIS_WORKFLOW.md) from one
 structured request and evidence bundle, or try and reopen the synthetic case in
 the local workbench. The report states the supported question, decision and audit trail.
