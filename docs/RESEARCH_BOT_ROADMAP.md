@@ -174,3 +174,12 @@ workbench restores reviews after restart and verifies matching completed runs
 instead of overwriting them. Full content validation remains a run-time check;
 private counterfactuals stay outside the repository and cannot become empirical
 evidence through upload, repetition or favorable conditional results.
+
+## Maker attempt history and reused observations
+
+The [maker history audit](MAKER_RESEARCH_HISTORY.md) now verifies retained maker
+cases, joins their intake reviews, keeps failures and flags exact input reuse,
+shared declared execution observations and coordinate overlap. Changed costs,
+sizing, features, IDs or evidence labels cannot automatically become fresh
+outcomes. Prepared-only reviews are not evaluated. Independent replication remains
+unestablished; no pooled inference, research selection or promotion is performed.

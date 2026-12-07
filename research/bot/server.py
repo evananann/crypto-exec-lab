@@ -81,6 +81,34 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/maker-history", "/maker-history.html"):
+                from research.bot import maker_history
+
+                try:
+                    value = maker_history.assess(store)
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200, maker_history.render(value)[1].encode(), "text/html; charset=utf-8"
+                        )
+                    else:
+                        self.response(200, value)
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_HISTORY",
+                            message="Maker history could not be checked within its integrity and size limits.",
+                        ),
+                    )
+                return
             if self.path == "/examples/maker-economics-synthetic.json":
                 from research.bot.maker_economics import EXAMPLE
 
