@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "family": "maker_terminal_fill_calibration_v1",
+  "evidence_kind": "synthetic",
+  "environment": "demo",
+  "clock": "local_monotonic_ns",
+  "session_id": "synthetic-demo-only",
+  "instrument": "BTC-USDT-SWAP",
+  "primary_metric": "brier_any_fill",
+  "target": "eventual_terminal_fill_under_recorded_actions",
+  "predictions": [
+    {"order_id": "maker-partial", "local_prediction_ns": 990000000, "probability_any_fill": "0.7", "expected_fill_fraction": "0.6"},
+    {"order_id": "maker-filled", "local_prediction_ns": 1090000000, "probability_any_fill": "0.6", "expected_fill_fraction": "0.4"},
+    {"order_id": "maker-rejected", "local_prediction_ns": 1190000000, "probability_any_fill": "0.4", "expected_fill_fraction": "0.2"}
+  ]
+}
