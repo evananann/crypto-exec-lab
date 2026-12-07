@@ -81,6 +81,36 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/maker-fill-uncertainty", "/maker-fill-uncertainty.html"):
+                from research.bot import maker_fill_uncertainty
+
+                try:
+                    value = maker_fill_uncertainty.example()
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200,
+                            maker_fill_uncertainty.render(value)[1].encode(),
+                            "text/html; charset=utf-8",
+                        )
+                    else:
+                        self.response(200, value)
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_UNCERTAINTY",
+                            message="Clock plan and benchmark inputs did not reconcile.",
+                        ),
+                    )
+                return
             if self.path in ("/maker-development-baseline", "/maker-development-baseline.html"):
                 from research.bot import maker_development_baseline
 

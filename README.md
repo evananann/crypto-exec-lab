@@ -117,6 +117,9 @@ No economic estimate is inferred from the real quote-only recordings.
 A [development-only fill prior](docs/MAKER_DEVELOPMENT_BASELINE.md) compares later
 forecasts against earlier reconciled orders, enforcing the declared split without
 using evaluation labels to fit the benchmark.
+A [conditional clock-block uncertainty check](docs/MAKER_FILL_UNCERTAINTY.md) preserves
+paired order weights and refuses an interval for the three-order example; its
+resampling cannot authorize model promotion or establish trading value.
 [Fill prediction diagnostics](docs/MAKER_FILL_CALIBRATION.md) score terminal-fill
 probabilities and quantity fractions against reconciled maker orders, including
 rejections, with fixed controls and descriptive reliability bins.
