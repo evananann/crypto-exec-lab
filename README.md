@@ -114,6 +114,9 @@ draft actions from prior quotes and evaluates every fallback on shared fill/canc
 scenarios. Its retained example is **synthetic**: positive incremental utility
 can coexist with negative absolute utility, and missing outcomes stay unavailable.
 No economic estimate is inferred from the real quote-only recordings.
+[Input diagnostics](docs/MAKER_INPUT_DIAGNOSTICS.md) explain common maker bundle
+faults with safe field paths and corrective actions, without modifying evidence
+or computing policy performance.
 The [maker history audit](docs/MAKER_RESEARCH_HISTORY.md) exposes retained attempts
 and reused execution observations across changed costs, sizing and quote features,
 without counting case IDs as independent replications.
