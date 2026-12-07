@@ -81,6 +81,95 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path == "/fill-validation-example":
+                from research.bot import maker_fill_case
+
+                self.response(
+                    200, dict(inputs=maker_fill_case.encoded_example(), evidence_kind="synthetic")
+                )
+                return
+            if self.path == "/fill-validations" or self.path.startswith("/fill-validations/"):
+                from research.bot import maker_fill_case
+
+                try:
+                    intakes, results = (
+                        store / name
+                        for name in ("fill-validation-inputs", "fill-validation-results")
+                    )
+                    if any(
+                        p.is_symlink() or (p.exists() and not p.is_dir())
+                        for p in (intakes, results)
+                    ):
+                        raise ValueError("Invalid validation store")
+                    if self.path == "/fill-validations":
+                        ids = sorted(
+                            {
+                                p.name
+                                for parent in (intakes, results)
+                                if parent.exists()
+                                for p in parent.iterdir()
+                                if re.fullmatch(r"[0-9a-f]{32}", p.name)
+                            }
+                        )
+                        self.response(
+                            200,
+                            dict(
+                                cases=[
+                                    dict(
+                                        id=id,
+                                        status="RESULT_REQUIRES_VERIFICATION"
+                                        if (results / id / "checksums.json").is_file()
+                                        else "INCOMPLETE_RETAINED"
+                                        if (results / id).exists()
+                                        else "REVIEW_REQUIRES_VERIFICATION"
+                                        if (intakes / id / "checksums.json").is_file()
+                                        else "INCOMPLETE_RETAINED",
+                                    )
+                                    for id in ids[:MAX_JOBS]
+                                ],
+                                truncated=len(ids) > MAX_JOBS,
+                                independent_replication_count=None,
+                            ),
+                        )
+                        return
+                    match = re.fullmatch(
+                        r"/fill-validations/([0-9a-f]{32})(/report\.html)?", self.path
+                    )
+                    if not match:
+                        self.response(404, dict(error="Unknown fill validation resource."))
+                        return
+                    if match[2]:
+                        value = maker_fill_case.verify(intakes / match[1], results / match[1])
+                        self.send(
+                            200,
+                            maker_fill_case.render(value)[1].encode(),
+                            "text/html; charset=utf-8",
+                        )
+                    else:
+                        self.response(
+                            200,
+                            dict(
+                                intake_id=match[1],
+                                review=maker_fill_case.verify_review(intakes / match[1]),
+                            ),
+                        )
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_FILL_VALIDATION",
+                            message="Retained evidence did not verify. Preserve inputs and incomplete attempts.",
+                        ),
+                    )
+                return
             if self.path in ("/maker-fill-uncertainty", "/maker-fill-uncertainty.html"):
                 from research.bot import maker_fill_uncertainty
 
@@ -636,6 +725,8 @@ def handler(store, recordings_dir=None):
                 "/maker-intakes/prepare",
                 "/maker-intakes/diagnose",
                 "/maker-intakes/run",
+                "/fill-validations/prepare",
+                "/fill-validations/run",
             ):
                 self.response(404, {"error": "Unsupported endpoint."})
                 return
@@ -661,7 +752,72 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
-                    if self.path == "/maker-intakes/diagnose":
+                    if self.path in ("/fill-validations/prepare", "/fill-validations/run"):
+                        from research.bot import maker_fill_case
+
+                        intakes, results = (
+                            store / name
+                            for name in ("fill-validation-inputs", "fill-validation-results")
+                        )
+                        if any(
+                            p.is_symlink() or (p.exists() and not p.is_dir())
+                            for p in (intakes, results)
+                        ):
+                            raise ValueError("Invalid fill validation store")
+                        if self.path.endswith("/prepare"):
+                            from base64 import b64decode
+
+                            if (
+                                set(value) != {"hypothesis", "inputs"}
+                                or not isinstance(value["inputs"], dict)
+                                or set(value["inputs"]) != set(maker_fill_case.KEYS)
+                            ):
+                                raise ValueError("Four bounded input files required")
+                            bodies = {}
+                            for key, encoded in value["inputs"].items():
+                                if not isinstance(encoded, str) or len(encoded) > 4 * (
+                                    (maker_fill_case.LIMITS[key] + 2) // 3
+                                ):
+                                    raise ValueError("Input exceeds byte budget")
+                                bodies[key] = b64decode(encoded, validate=True)
+                            intakes.mkdir(exist_ok=True, mode=0o700)
+                            if sum(1 for _ in intakes.iterdir()) >= MAX_JOBS:
+                                raise core.StudyError(
+                                    "STORAGE_LIMIT",
+                                    "Preserve existing reviews and use a new store.",
+                                )
+                            intake_id = uuid4().hex
+                            review = maker_fill_case.prepare(
+                                value["hypothesis"], bodies, intakes / intake_id
+                            )
+                            self.response(200, dict(intake_id=intake_id, review=review))
+                        else:
+                            if (
+                                set(value) != {"intake_id"}
+                                or not isinstance(value["intake_id"], str)
+                                or not re.fullmatch(r"[0-9a-f]{32}", value["intake_id"])
+                            ):
+                                raise ValueError("Use a prepared fill validation ID")
+                            results.mkdir(exist_ok=True, mode=0o700)
+                            id = value["intake_id"]
+                            if (
+                                not (results / id).exists()
+                                and sum(1 for _ in results.iterdir()) >= MAX_JOBS
+                            ):
+                                raise core.StudyError(
+                                    "STORAGE_LIMIT",
+                                    "Preserve existing results and use a new store.",
+                                )
+                            completed = maker_fill_case.execute(intakes / id, results / id)
+                            self.response(
+                                200,
+                                dict(
+                                    intake_id=id,
+                                    report_url=f"/fill-validations/{id}/report.html",
+                                    **completed,
+                                ),
+                            )
+                    elif self.path == "/maker-intakes/diagnose":
                         from base64 import b64decode
                         from research.bot import maker_diagnostics
 

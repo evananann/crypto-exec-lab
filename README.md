@@ -120,6 +120,10 @@ using evaluation labels to fit the benchmark.
 A [conditional clock-block uncertainty check](docs/MAKER_FILL_UNCERTAINTY.md) preserves
 paired order weights and refuses an interval for the three-order example; its
 resampling cannot authorize model promotion or establish trading value.
+The [private fill-validation workflow](docs/PRIVATE_FILL_VALIDATION.md) now accepts
+these four inputs through the workbench, freezes a review and verifies/reopens
+saved findings after restart. User-supplied records require a store outside the
+checkout; preparation is not preregistration or empirical validation.
 [Fill prediction diagnostics](docs/MAKER_FILL_CALIBRATION.md) score terminal-fill
 probabilities and quantity fractions against reconciled maker orders, including
 rejections, with fixed controls and descriptive reliability bins.

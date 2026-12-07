@@ -221,3 +221,14 @@ no interval or standard error. Larger supplied cohorts remain conditional and
 exploratory: split provenance, training uncertainty, arrival intensity, dependence
 and independent evaluation are not established. No empirical gate, model promotion
 or deployment is completed by this software component.
+
+## Private fill-validation workflow
+
+Stages 2/4/6 now connect [private fill evidence](PRIVATE_FILL_VALIDATION.md) to a
+reviewed, source-bound case without manual CLI assembly. The interface freezes the
+clock-block plan, split, forecasts and lifecycle, runs the unchanged benchmark and
+uncertainty methods, and verifies a matching saved result after restart. Failed
+attempts remain visible and cannot be silently overwritten. The generated finding
+is descriptive, conditionally exploratory or not scorable; it never establishes
+fresh observations, independent replication, model promotion or deployment. The
+prospective target-evidence and host/account gates remain outstanding.
