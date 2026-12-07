@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "family": "maker_fill_conditional_clock_bootstrap_v1",
+  "session_id": "synthetic-development-evaluation",
+  "clock": "local_monotonic_ns",
+  "calendar_start_ns": 1950000000,
+  "calendar_end_ns": 2250000000,
+  "block_ns": 100000000,
+  "replications": 2000,
+  "seed": 42
+}
