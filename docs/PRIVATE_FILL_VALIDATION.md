@@ -72,6 +72,9 @@ not automatically retried or overwritten: preserve it and prepare a new request
 for another attempt. A new ID does not make reused observations independent.
 The list reports independent replication as unknown; it does not pool cases,
 compare candidates or correct selection across separate cases or stores.
+The [fill-history audit](FILL_VALIDATION_HISTORY.md) additionally checks verified
+retained cases for repeated content and declared development/evaluation overlap;
+these warnings do not prove chronology, physical identity or independent evidence.
 
 The synthetic demonstration has six orders, three in evaluation, four forecast
 controls/comparators and only three occupied blocks. It returns `DESCRIPTIVE_ONLY`,

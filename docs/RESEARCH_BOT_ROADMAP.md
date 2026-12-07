@@ -232,3 +232,14 @@ attempts remain visible and cannot be silently overwritten. The generated findin
 is descriptive, conditionally exploratory or not scorable; it never establishes
 fresh observations, independent replication, model promotion or deployment. The
 prospective target-evidence and host/account gates remain outstanding.
+
+## Detect reused fill observations before model claims
+
+Stage 6 now includes a [read-only fill-history audit](FILL_VALIDATION_HISTORY.md).
+It retains prepared and failed attempts, re-verifies completed source chains, and
+flags exact/normalized lifecycle reuse and shared declared coordinates across
+cropped cohorts. Matched development/evaluation roles expose changed assignments
+without claiming chronology or that a model actually trained on those labels.
+Renamed identifiers and formatting do not automatically become fresh outcomes.
+Independent replication, full search history and cross-study selection correction
+remain unestablished; no result is pooled or authorized for advancement.

@@ -81,6 +81,36 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/fill-validation-history", "/fill-validation-history.html"):
+                from research.bot import maker_fill_history
+
+                try:
+                    value = maker_fill_history.assess(store)
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200,
+                            maker_fill_history.render(value)[1].encode(),
+                            "text/html; charset=utf-8",
+                        )
+                    else:
+                        self.response(200, value)
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    TypeError,
+                    KeyError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_FILL_HISTORY",
+                            message="Retained files, code or audit budgets did not verify. Preserve the store.",
+                        ),
+                    )
+                return
             if self.path == "/fill-validation-example":
                 from research.bot import maker_fill_case
 
