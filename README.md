@@ -114,6 +114,9 @@ draft actions from prior quotes and evaluates every fallback on shared fill/canc
 scenarios. Its retained example is **synthetic**: positive incremental utility
 can coexist with negative absolute utility, and missing outcomes stay unavailable.
 No economic estimate is inferred from the real quote-only recordings.
+[Fill prediction diagnostics](docs/MAKER_FILL_CALIBRATION.md) score terminal-fill
+probabilities and quantity fractions against reconciled maker orders, including
+rejections, with fixed controls and descriptive reliability bins.
 [Input diagnostics](docs/MAKER_INPUT_DIAGNOSTICS.md) explain common maker bundle
 faults with safe field paths and corrective actions, without modifying evidence
 or computing policy performance.
