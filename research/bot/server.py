@@ -81,6 +81,36 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/maker-development-baseline", "/maker-development-baseline.html"):
+                from research.bot import maker_development_baseline
+
+                try:
+                    value = maker_development_baseline.example()
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200,
+                            maker_development_baseline.render(value)[1].encode(),
+                            "text/html; charset=utf-8",
+                        )
+                    else:
+                        self.response(200, value)
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_DEVELOPMENT_BENCHMARK",
+                            message="Declared split and lifecycle inputs did not reconcile.",
+                        ),
+                    )
+                return
             if self.path in ("/maker-fill-calibration", "/maker-fill-calibration.html"):
                 from research.bot import maker_fill_calibration
 
