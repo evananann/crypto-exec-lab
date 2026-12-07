@@ -653,6 +653,64 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/operational-readiness", "/operational-readiness.html"):
+                from research.bot import operational_readiness
+
+                try:
+                    value = operational_readiness.verify(operational_readiness.PUBLICATION)
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200,
+                            operational_readiness.render(value)[1].encode(),
+                            "text/html; charset=utf-8",
+                        )
+                    else:
+                        self.response(200, value)
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    TypeError,
+                    KeyError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_READINESS_RECEIPT",
+                            message="Dated operational receipt, redaction or method bindings did not verify.",
+                        ),
+                    )
+                return
+            if self.path in ("/latency-value", "/latency-value.html"):
+                from research.bot import latency_value
+
+                try:
+                    value = latency_value.build()
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200, latency_value.render(value)[1].encode(), "text/html; charset=utf-8"
+                        )
+                    else:
+                        self.response(200, value)
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    TypeError,
+                    KeyError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_LATENCY_VALUE",
+                            message="Original replay, denominators or component bridge did not verify.",
+                        ),
+                    )
+                return
             if self.path == "/fee-frontier":
                 from research.bot.fee_frontier import published
 

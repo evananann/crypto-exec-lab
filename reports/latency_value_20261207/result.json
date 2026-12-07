@@ -1,0 +1,2489 @@
+{
+  "alternative_delay_ms": 0,
+  "candidate_selected": false,
+  "conditional_finding": "ZERO_DELAY_STILL_BELOW_QUOTED_HURDLE",
+  "denominator": "Signal-mid notional bps; equal observed-day means of equal available-session means",
+  "deployment_authorized": false,
+  "execution_validated": false,
+  "formal_conclusion_authorized": false,
+  "historical_holdout_already_inspected": true,
+  "limitations": [
+    "Descriptive fixed contrast on already-inspected, ex-post common opportunities, not a new registered experiment, untouched holdout or identified causal latency effect.",
+    "All additive contributions use signal-mid notional. The separate entry-notional returns are retained but never inserted into this waterfall or subtracted from signal-notional components.",
+    "Each observed day receives equal weight; within each day the original available-session means are equally weighted. Signals overlap; missing slots are not zero outcomes and counts are not independent trades.",
+    "Zero-delay replay uses only quotes available by the original signal record. It is a hypothetical recorded-book benchmark, not achievable transport, race performance, actual fill probability or a best possible execution bound.",
+    "Gross endpoint movement and exit quotes are held fixed. Changing arrival also changes entry spread and entry fee, so the net gain is not simply the latency-drag component.",
+    "All six original delays, four fee assumptions and three phases remain visible. Historical holdout data are already inspected; no delay, phase or fee tier is selected as a winner.",
+    "Algebraic break-even fees hold prices, fills, depth eligibility and weights fixed. They are not an available account fee tier, maker rebate, price-impact model or funding/margin reconciliation.",
+    "Saved original replay outputs are verified and reaggregated. This report does not replay raw market tapes, submit orders, acquire new observations or establish population significance."
+  ],
+  "methods": {
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/fee_frontier.py": "400713ea1b17cf8f88c2636c68e4ce7a81506fba4376014fb92526f45620d2bd",
+    "research/bot/latency_value.py": "191cd70fa1917fe05f37ba60b0e66e1fc20ebe36062b65a529c62e368cc28e7e"
+  },
+  "models_fitted": false,
+  "new_observations": 0,
+  "numerical_guard_bps": 1e-09,
+  "orders_submitted": 0,
+  "original_scientific_conclusion": "inconclusive_missing_coverage_or_precision",
+  "phases": {
+    "development": {
+      "all_original_cells": [
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.008755397871914416,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.5690553450921486,
+          "net_signal_mid_bps": 0.5690560485909955
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999999658852052,
+            "entry_spread": 0.008755397871914416,
+            "exit_fee": 1.0000031248986474,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.4309478139495582,
+          "net_signal_mid_bps": -1.4309470421928572
+        },
+        {
+          "components": {
+            "entry_fee": 2.9999998976556155,
+            "entry_spread": 0.008755397871914416,
+            "exit_fee": 3.0000093746959426,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.430954132032971,
+          "net_signal_mid_bps": -5.430953223760561
+        },
+        {
+          "components": {
+            "entry_fee": 4.999999829426026,
+            "entry_spread": 0.008755397871914416,
+            "exit_fee": 5.000015624493237,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.430960450116382,
+          "net_signal_mid_bps": -9.430959405328272
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.0084752843318641,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.19547994595620782
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.37385239833521083,
+          "net_signal_mid_bps": 0.3738562161748378
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999969613468959,
+            "entry_spread": 0.0084752843318641,
+            "exit_fee": 1.0000031248986474,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.19547994595620782
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.6261537653883722,
+          "net_signal_mid_bps": -1.626143870070705
+        },
+        {
+          "components": {
+            "entry_fee": 2.9999908840406886,
+            "entry_spread": 0.0084752843318641,
+            "exit_fee": 3.0000093746959426,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.19547994595620782
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.626166092835537,
+          "net_signal_mid_bps": -5.626144042561791
+        },
+        {
+          "components": {
+            "entry_fee": 4.99998480673448,
+            "entry_spread": 0.0084752843318641,
+            "exit_fee": 5.000015624493237,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.19547994595620782
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.626178420282706,
+          "net_signal_mid_bps": -9.62614421505288
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.007761376195302162,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.32350630469069647
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.2465464969450587,
+          "net_signal_mid_bps": 0.24654376557691116
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999958829424371,
+            "entry_spread": 0.007761376195302162,
+            "exit_fee": 1.0000031248986474,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.32350630469069647
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.7534607451373303,
+          "net_signal_mid_bps": -1.7534552422641738
+        },
+        {
+          "components": {
+            "entry_fee": 2.9999876488273123,
+            "entry_spread": 0.007761376195302162,
+            "exit_fee": 3.0000093746959426,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.32350630469069647
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.753475229302108,
+          "net_signal_mid_bps": -5.753453257946344
+        },
+        {
+          "components": {
+            "entry_fee": 4.999979414712188,
+            "entry_spread": 0.007761376195302162,
+            "exit_fee": 5.000015624493237,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.32350630469069647
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.753489713466887,
+          "net_signal_mid_bps": -9.753451273628514
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.007098319577925067,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.36359670146900513
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.20711594886603976,
+          "net_signal_mid_bps": 0.20711642541597944
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999959010923176,
+            "entry_spread": 0.007098319577925067,
+            "exit_fee": 1.0000031248986474,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.36359670146900513
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.7928912753054638,
+          "net_signal_mid_bps": -1.7928826005749852
+        },
+        {
+          "components": {
+            "entry_fee": 2.9999877032769535,
+            "entry_spread": 0.007098319577925067,
+            "exit_fee": 3.0000093746959426,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.36359670146900513
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.792905723648471,
+          "net_signal_mid_bps": -5.792880652556915
+        },
+        {
+          "components": {
+            "entry_fee": 4.99997950546159,
+            "entry_spread": 0.007098319577925067,
+            "exit_fee": 5.000015624493237,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.36359670146900513
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.79292017199148,
+          "net_signal_mid_bps": -9.792878704538845
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.006801774090017814,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.45502514140906364
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.11599098732535225,
+          "net_signal_mid_bps": 0.11598453096382826
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999981854161635,
+            "entry_spread": 0.006801774090017814,
+            "exit_fee": 1.0000031248986474,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.45502514140906364
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.8840139509481872,
+          "net_signal_mid_bps": -1.8840167793509817
+        },
+        {
+          "components": {
+            "entry_fee": 2.999994556248491,
+            "entry_spread": 0.006801774090017814,
+            "exit_fee": 3.0000093746959426,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.45502514140906364
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.884023827495267,
+          "net_signal_mid_bps": -5.884019399980605
+        },
+        {
+          "components": {
+            "entry_fee": 4.999990927080819,
+            "entry_spread": 0.006801774090017814,
+            "exit_fee": 5.000015624493237,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.45502514140906364
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.88403370404235,
+          "net_signal_mid_bps": -9.884022020610226
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.0066632842024977245,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.532034294998526
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.03911306267019755,
+          "net_signal_mid_bps": 0.039113867261885954
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999971062831752,
+            "entry_spread": 0.0066632842024977245,
+            "exit_fee": 1.0000031248986474,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.532034294998526
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.9608929555775763,
+          "net_signal_mid_bps": -1.9608863639199363
+        },
+        {
+          "components": {
+            "entry_fee": 2.999991318849526,
+            "entry_spread": 0.0066632842024977245,
+            "exit_fee": 3.0000093746959426,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.532034294998526
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.960904992073125,
+          "net_signal_mid_bps": -5.960886826283586
+        },
+        {
+          "components": {
+            "entry_fee": 4.999985531415877,
+            "entry_spread": 0.0066632842024977245,
+            "exit_fee": 5.000015624493237,
+            "exit_spread": 0.007420603959515975,
+            "gross_mid_move": 0.5852320504224254,
+            "latency_drag": 0.532034294998526
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.960917028568677,
+          "net_signal_mid_bps": -9.96088728864723
+        }
+      ],
+      "available_slots": 19,
+      "fixed_contrasts": [
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": 0.0,
+            "entry_spread_saving": -0.0009940216766122535,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.32350630469069647
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-10-25",
+              "difference_signal_mid_bps": 0.19722395662935538,
+              "reference_net_signal_mid_bps": 0.15627169267017565,
+              "zero_delay_net_signal_mid_bps": 0.35349564929953103
+            },
+            {
+              "day": "2026-10-26",
+              "difference_signal_mid_bps": 0.30218624714077996,
+              "reference_net_signal_mid_bps": 0.41165011284771563,
+              "zero_delay_net_signal_mid_bps": 0.7138363599884956
+            },
+            {
+              "day": "2026-10-27",
+              "difference_signal_mid_bps": 0.30999190657701964,
+              "reference_net_signal_mid_bps": 0.2849039574111935,
+              "zero_delay_net_signal_mid_bps": 0.5948958639882131
+            },
+            {
+              "day": "2026-10-28",
+              "difference_signal_mid_bps": 0.05776208400048691,
+              "reference_net_signal_mid_bps": 0.1066890640884707,
+              "zero_delay_net_signal_mid_bps": 0.1644511480889576
+            },
+            {
+              "day": "2026-10-29",
+              "difference_signal_mid_bps": 0.27289638237796976,
+              "reference_net_signal_mid_bps": 0.31352618873832727,
+              "zero_delay_net_signal_mid_bps": 0.586422571116297
+            },
+            {
+              "day": "2026-10-30",
+              "difference_signal_mid_bps": 0.40891649035802224,
+              "reference_net_signal_mid_bps": 0.3331273649470501,
+              "zero_delay_net_signal_mid_bps": 0.7420438553050723
+            },
+            {
+              "day": "2026-10-31",
+              "difference_signal_mid_bps": 0.2206107708290202,
+              "reference_net_signal_mid_bps": 0.2968132767459715,
+              "zero_delay_net_signal_mid_bps": 0.5174240475749917
+            },
+            {
+              "day": "2026-11-01",
+              "difference_signal_mid_bps": 0.26175992031518963,
+              "reference_net_signal_mid_bps": 0.04924909191740629,
+              "zero_delay_net_signal_mid_bps": 0.3110090122325959
+            },
+            {
+              "day": "2026-11-02",
+              "difference_signal_mid_bps": 0.3125378000639944,
+              "reference_net_signal_mid_bps": 0.44921647449949004,
+              "zero_delay_net_signal_mid_bps": 0.7617542745634844
+            },
+            {
+              "day": "2026-11-03",
+              "difference_signal_mid_bps": 0.36554660450625526,
+              "reference_net_signal_mid_bps": 0.40204517659554667,
+              "zero_delay_net_signal_mid_bps": 0.7675917811018019
+            },
+            {
+              "day": "2026-11-04",
+              "difference_signal_mid_bps": 0.35803273699031446,
+              "reference_net_signal_mid_bps": 0.344929601500516,
+              "zero_delay_net_signal_mid_bps": 0.7029623384908305
+            },
+            {
+              "day": "2026-11-05",
+              "difference_signal_mid_bps": 0.18421193426535898,
+              "reference_net_signal_mid_bps": 0.2545860060302293,
+              "zero_delay_net_signal_mid_bps": 0.4387979402955883
+            },
+            {
+              "day": "2026-11-07",
+              "difference_signal_mid_bps": 0.3884241388820086,
+              "reference_net_signal_mid_bps": 0.2652422460769244,
+              "zero_delay_net_signal_mid_bps": 0.653666384958933
+            },
+            {
+              "day": "2026-11-08",
+              "difference_signal_mid_bps": 0.3480183241858884,
+              "reference_net_signal_mid_bps": 0.059994468159189095,
+              "zero_delay_net_signal_mid_bps": 0.4080127923450775
+            },
+            {
+              "day": "2026-11-09",
+              "difference_signal_mid_bps": 0.22394042681285975,
+              "reference_net_signal_mid_bps": 0.418335871547597,
+              "zero_delay_net_signal_mid_bps": 0.6422762983604567
+            },
+            {
+              "day": "2026-11-11",
+              "difference_signal_mid_bps": 0.32870526676926026,
+              "reference_net_signal_mid_bps": 0.3221375434981071,
+              "zero_delay_net_signal_mid_bps": 0.6508428102673673
+            },
+            {
+              "day": "2026-11-12",
+              "difference_signal_mid_bps": 0.5201768464135871,
+              "reference_net_signal_mid_bps": 0.21501005084481786,
+              "zero_delay_net_signal_mid_bps": 0.7351868972584049
+            },
+            {
+              "day": "2026-11-14",
+              "difference_signal_mid_bps": 0.7442792571361482,
+              "reference_net_signal_mid_bps": -0.24594040773432727,
+              "zero_delay_net_signal_mid_bps": 0.49833884940182094
+            }
+          ],
+          "difference_signal_mid_bps": 0.3225122830140843,
+          "fee_bps_per_fill": 0,
+          "fraction_reference_shortfall_recovered": null,
+          "reference_net_signal_mid_bps": 0.24654376557691116,
+          "remaining_zero_delay_shortfall_bps": 0,
+          "zero_delay_break_even_fee_bps_per_fill": 0.2845275845888657,
+          "zero_delay_net_signal_mid_bps": 0.5690560485909955
+        },
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": -4.082942768102171e-06,
+            "entry_spread_saving": -0.0009940216766122535,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.32350630469069647
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-10-25",
+              "difference_signal_mid_bps": 0.19721515811306856,
+              "reference_net_signal_mid_bps": -1.8437065038476854,
+              "zero_delay_net_signal_mid_bps": -1.6464913457346169
+            },
+            {
+              "day": "2026-10-26",
+              "difference_signal_mid_bps": 0.3021809906794035,
+              "reference_net_signal_mid_bps": -1.5883322681656011,
+              "zero_delay_net_signal_mid_bps": -1.2861512774861976
+            },
+            {
+              "day": "2026-10-27",
+              "difference_signal_mid_bps": 0.3100023114334094,
+              "reference_net_signal_mid_bps": -1.7151223502650166,
+              "zero_delay_net_signal_mid_bps": -1.4051200388316072
+            },
+            {
+              "day": "2026-10-28",
+              "difference_signal_mid_bps": 0.057758022817614885,
+              "reference_net_signal_mid_bps": -1.893301957763351,
+              "zero_delay_net_signal_mid_bps": -1.835543934945736
+            },
+            {
+              "day": "2026-10-29",
+              "difference_signal_mid_bps": 0.27289269523755255,
+              "reference_net_signal_mid_bps": -1.6864668537089145,
+              "zero_delay_net_signal_mid_bps": -1.413574158471362
+            },
+            {
+              "day": "2026-10-30",
+              "difference_signal_mid_bps": 0.40892435166418206,
+              "reference_net_signal_mid_bps": -1.666893726334408,
+              "zero_delay_net_signal_mid_bps": -1.2579693746702258
+            },
+            {
+              "day": "2026-10-31",
+              "difference_signal_mid_bps": 0.22060082412297088,
+              "reference_net_signal_mid_bps": -1.7031599132395194,
+              "zero_delay_net_signal_mid_bps": -1.4825590891165485
+            },
+            {
+              "day": "2026-11-01",
+              "difference_signal_mid_bps": 0.26177500532463926,
+              "reference_net_signal_mid_bps": -1.950779569465333,
+              "zero_delay_net_signal_mid_bps": -1.6890045641406937
+            },
+            {
+              "day": "2026-11-02",
+              "difference_signal_mid_bps": 0.312547747020683,
+              "reference_net_signal_mid_bps": -1.5508279983491362,
+              "zero_delay_net_signal_mid_bps": -1.2382802513284532
+            },
+            {
+              "day": "2026-11-03",
+              "difference_signal_mid_bps": 0.36552996060219,
+              "reference_net_signal_mid_bps": -1.5979196808946496,
+              "zero_delay_net_signal_mid_bps": -1.2323897202924596
+            },
+            {
+              "day": "2026-11-04",
+              "difference_signal_mid_bps": 0.3580305220305864,
+              "reference_net_signal_mid_bps": -1.6550742380566101,
+              "zero_delay_net_signal_mid_bps": -1.2970437160260238
+            },
+            {
+              "day": "2026-11-05",
+              "difference_signal_mid_bps": 0.18420904431286877,
+              "reference_net_signal_mid_bps": -1.745405693769372,
+              "zero_delay_net_signal_mid_bps": -1.5611966494565033
+            },
+            {
+              "day": "2026-11-07",
+              "difference_signal_mid_bps": 0.3884192741895891,
+              "reference_net_signal_mid_bps": -1.7347350630699818,
+              "zero_delay_net_signal_mid_bps": -1.3463157888803927
+            },
+            {
+              "day": "2026-11-08",
+              "difference_signal_mid_bps": 0.34799921438419856,
+              "reference_net_signal_mid_bps": -1.9399599944428936,
+              "zero_delay_net_signal_mid_bps": -1.591960780058695
+            },
+            {
+              "day": "2026-11-09",
+              "difference_signal_mid_bps": 0.22393924265098142,
+              "reference_net_signal_mid_bps": -1.5816643544391589,
+              "zero_delay_net_signal_mid_bps": -1.3577251117881775
+            },
+            {
+              "day": "2026-11-11",
+              "difference_signal_mid_bps": 0.32869771057749064,
+              "reference_net_signal_mid_bps": -1.6778405506703105,
+              "zero_delay_net_signal_mid_bps": -1.3491428400928198
+            },
+            {
+              "day": "2026-11-12",
+              "difference_signal_mid_bps": 0.5202084586120583,
+              "reference_net_signal_mid_bps": -1.7850571753007827,
+              "zero_delay_net_signal_mid_bps": -1.2648487166887243
+            },
+            {
+              "day": "2026-11-14",
+              "difference_signal_mid_bps": 0.7442170675102109,
+              "reference_net_signal_mid_bps": -2.245946468972404,
+              "zero_delay_net_signal_mid_bps": -1.5017294014621931
+            }
+          ],
+          "difference_signal_mid_bps": 0.32250820007131664,
+          "fee_bps_per_fill": 1,
+          "fraction_reference_shortfall_recovered": 0.18392724963704998,
+          "reference_net_signal_mid_bps": -1.7534552422641738,
+          "remaining_zero_delay_shortfall_bps": 1.4309470421928572,
+          "zero_delay_break_even_fee_bps_per_fill": 0.2845275845888657,
+          "zero_delay_net_signal_mid_bps": -1.4309470421928572
+        },
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": -1.224882830319629e-05,
+            "entry_spread_saving": -0.0009940216766122535,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.32350630469069647
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-10-25",
+              "difference_signal_mid_bps": 0.1971975610804959,
+              "reference_net_signal_mid_bps": -5.8436628968834095,
+              "zero_delay_net_signal_mid_bps": -5.6464653358029135
+            },
+            {
+              "day": "2026-10-26",
+              "difference_signal_mid_bps": 0.3021704777566523,
+              "reference_net_signal_mid_bps": -5.5882970301922406,
+              "zero_delay_net_signal_mid_bps": -5.286126552435588
+            },
+            {
+              "day": "2026-10-27",
+              "difference_signal_mid_bps": 0.31002312114618924,
+              "reference_net_signal_mid_bps": -5.715174965617439,
+              "zero_delay_net_signal_mid_bps": -5.405151844471249
+            },
+            {
+              "day": "2026-10-28",
+              "difference_signal_mid_bps": 0.05774990045187334,
+              "reference_net_signal_mid_bps": -5.893284001466996,
+              "zero_delay_net_signal_mid_bps": -5.8355341010151225
+            },
+            {
+              "day": "2026-10-29",
+              "difference_signal_mid_bps": 0.27288532095672036,
+              "reference_net_signal_mid_bps": -5.686452938603398,
+              "zero_delay_net_signal_mid_bps": -5.413567617646677
+            },
+            {
+              "day": "2026-10-30",
+              "difference_signal_mid_bps": 0.4089400742765035,
+              "reference_net_signal_mid_bps": -5.666935908897321,
+              "zero_delay_net_signal_mid_bps": -5.257995834620817
+            },
+            {
+              "day": "2026-10-31",
+              "difference_signal_mid_bps": 0.22058093071086482,
+              "reference_net_signal_mid_bps": -5.703106293210497,
+              "zero_delay_net_signal_mid_bps": -5.482525362499632
+            },
+            {
+              "day": "2026-11-01",
+              "difference_signal_mid_bps": 0.2618051753435404,
+              "reference_net_signal_mid_bps": -5.950836892230813,
+              "zero_delay_net_signal_mid_bps": -5.689031716887272
+            },
+            {
+              "day": "2026-11-02",
+              "difference_signal_mid_bps": 0.3125676409340583,
+              "reference_net_signal_mid_bps": -5.550916944046386,
+              "zero_delay_net_signal_mid_bps": -5.238349303112328
+            },
+            {
+              "day": "2026-11-03",
+              "difference_signal_mid_bps": 0.3654966727940625,
+              "reference_net_signal_mid_bps": -5.597849395875034,
+              "zero_delay_net_signal_mid_bps": -5.232352723080972
+            },
+            {
+              "day": "2026-11-04",
+              "difference_signal_mid_bps": 0.35802609211113445,
+              "reference_net_signal_mid_bps": -5.655081917170854,
+              "zero_delay_net_signal_mid_bps": -5.2970558250597195
+            },
+            {
+              "day": "2026-11-05",
+              "difference_signal_mid_bps": 0.1842032644078886,
+              "reference_net_signal_mid_bps": -5.745389093368571,
+              "zero_delay_net_signal_mid_bps": -5.561185828960682
+            },
+            {
+              "day": "2026-11-07",
+              "difference_signal_mid_bps": 0.3884095448047491,
+              "reference_net_signal_mid_bps": -5.734689681363797,
+              "zero_delay_net_signal_mid_bps": -5.346280136559048
+            },
+            {
+              "day": "2026-11-08",
+              "difference_signal_mid_bps": 0.3479609947808191,
+              "reference_net_signal_mid_bps": -5.939868919647059,
+              "zero_delay_net_signal_mid_bps": -5.5919079248662396
+            },
+            {
+              "day": "2026-11-09",
+              "difference_signal_mid_bps": 0.2239368743272303,
+              "reference_net_signal_mid_bps": -5.581664806412688,
+              "zero_delay_net_signal_mid_bps": -5.357727932085457
+            },
+            {
+              "day": "2026-11-11",
+              "difference_signal_mid_bps": 0.32868259819395895,
+              "reference_net_signal_mid_bps": -5.67779673900715,
+              "zero_delay_net_signal_mid_bps": -5.3491141408131915
+            },
+            {
+              "day": "2026-11-12",
+              "difference_signal_mid_bps": 0.5202716830090006,
+              "reference_net_signal_mid_bps": -5.78519162759198,
+              "zero_delay_net_signal_mid_bps": -5.26491994458298
+            },
+            {
+              "day": "2026-11-14",
+              "difference_signal_mid_bps": 0.7440926882583403,
+              "reference_net_signal_mid_bps": -6.245958591448553,
+              "zero_delay_net_signal_mid_bps": -5.501865903190213
+            }
+          ],
+          "difference_signal_mid_bps": 0.3225000341857829,
+          "fee_bps_per_fill": 3,
+          "fraction_reference_shortfall_recovered": 0.0560532987280924,
+          "reference_net_signal_mid_bps": -5.753453257946344,
+          "remaining_zero_delay_shortfall_bps": 5.430953223760561,
+          "zero_delay_break_even_fee_bps_per_fill": 0.2845275845888657,
+          "zero_delay_net_signal_mid_bps": -5.430953223760561
+        },
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": -2.0414713838512455e-05,
+            "entry_spread_saving": -0.0009940216766122535,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.32350630469069647
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-10-25",
+              "difference_signal_mid_bps": 0.19717996404792437,
+              "reference_net_signal_mid_bps": -9.84361928991913,
+              "zero_delay_net_signal_mid_bps": -9.646439325871206
+            },
+            {
+              "day": "2026-10-26",
+              "difference_signal_mid_bps": 0.3021599648339137,
+              "reference_net_signal_mid_bps": -9.588261792218903,
+              "zero_delay_net_signal_mid_bps": -9.28610182738499
+            },
+            {
+              "day": "2026-10-27",
+              "difference_signal_mid_bps": 0.3100439308589742,
+              "reference_net_signal_mid_bps": -9.715227580969863,
+              "zero_delay_net_signal_mid_bps": -9.405183650110889
+            },
+            {
+              "day": "2026-10-28",
+              "difference_signal_mid_bps": 0.057741778086118245,
+              "reference_net_signal_mid_bps": -9.89326604517064,
+              "zero_delay_net_signal_mid_bps": -9.835524267084521
+            },
+            {
+              "day": "2026-10-29",
+              "difference_signal_mid_bps": 0.2728779466758837,
+              "reference_net_signal_mid_bps": -9.686439023497881,
+              "zero_delay_net_signal_mid_bps": -9.413561076821997
+            },
+            {
+              "day": "2026-10-30",
+              "difference_signal_mid_bps": 0.408955796888808,
+              "reference_net_signal_mid_bps": -9.666978091460235,
+              "zero_delay_net_signal_mid_bps": -9.258022294571427
+            },
+            {
+              "day": "2026-10-31",
+              "difference_signal_mid_bps": 0.22056103729877208,
+              "reference_net_signal_mid_bps": -9.703052673181475,
+              "zero_delay_net_signal_mid_bps": -9.482491635882702
+            },
+            {
+              "day": "2026-11-01",
+              "difference_signal_mid_bps": 0.26183534536244046,
+              "reference_net_signal_mid_bps": -9.950894214996291,
+              "zero_delay_net_signal_mid_bps": -9.68905886963385
+            },
+            {
+              "day": "2026-11-02",
+              "difference_signal_mid_bps": 0.3125875348474274,
+              "reference_net_signal_mid_bps": -9.551005889743626,
+              "zero_delay_net_signal_mid_bps": -9.238418354896199
+            },
+            {
+              "day": "2026-11-03",
+              "difference_signal_mid_bps": 0.3654633849859277,
+              "reference_net_signal_mid_bps": -9.59777911085542,
+              "zero_delay_net_signal_mid_bps": -9.232315725869492
+            },
+            {
+              "day": "2026-11-04",
+              "difference_signal_mid_bps": 0.3580216621916694,
+              "reference_net_signal_mid_bps": -9.655089596285123,
+              "zero_delay_net_signal_mid_bps": -9.297067934093453
+            },
+            {
+              "day": "2026-11-05",
+              "difference_signal_mid_bps": 0.18419748450290285,
+              "reference_net_signal_mid_bps": -9.745372492967768,
+              "zero_delay_net_signal_mid_bps": -9.561175008464865
+            },
+            {
+              "day": "2026-11-07",
+              "difference_signal_mid_bps": 0.38839981541990554,
+              "reference_net_signal_mid_bps": -9.734644299657612,
+              "zero_delay_net_signal_mid_bps": -9.346244484237706
+            },
+            {
+              "day": "2026-11-08",
+              "difference_signal_mid_bps": 0.34792277517744274,
+              "reference_net_signal_mid_bps": -9.939777844851225,
+              "zero_delay_net_signal_mid_bps": -9.591855069673782
+            },
+            {
+              "day": "2026-11-09",
+              "difference_signal_mid_bps": 0.22393450600347187,
+              "reference_net_signal_mid_bps": -9.581665258386199,
+              "zero_delay_net_signal_mid_bps": -9.357730752382727
+            },
+            {
+              "day": "2026-11-11",
+              "difference_signal_mid_bps": 0.3286674858104188,
+              "reference_net_signal_mid_bps": -9.677752927343995,
+              "zero_delay_net_signal_mid_bps": -9.349085441533576
+            },
+            {
+              "day": "2026-11-12",
+              "difference_signal_mid_bps": 0.5203349074059354,
+              "reference_net_signal_mid_bps": -9.785326079883172,
+              "zero_delay_net_signal_mid_bps": -9.264991172477236
+            },
+            {
+              "day": "2026-11-14",
+              "difference_signal_mid_bps": 0.7439683090064246,
+              "reference_net_signal_mid_bps": -10.245970713924685,
+              "zero_delay_net_signal_mid_bps": -9.50200240491826
+            }
+          ],
+          "difference_signal_mid_bps": 0.3224918683002418,
+          "fee_bps_per_fill": 5,
+          "fraction_reference_shortfall_recovered": 0.03306438503180908,
+          "reference_net_signal_mid_bps": -9.753451273628514,
+          "remaining_zero_delay_shortfall_bps": 9.430959405328272,
+          "zero_delay_break_even_fee_bps_per_fill": 0.2845275845888657,
+          "zero_delay_net_signal_mid_bps": -9.430959405328272
+        }
+      ],
+      "observed_dates": 18,
+      "overlapping_signals": 8345,
+      "planned_slots": 42,
+      "status_counts": {
+        "AVAILABLE": 19,
+        "ORIGINAL_UNAVAILABLE": 22,
+        "UNAVAILABLE_RECORDED_STREAM_INTEGRITY": 1
+      }
+    },
+    "full": {
+      "all_original_cells": [
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.008703980782197713,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.5879313462125454,
+          "net_signal_mid_bps": 0.5879319573723555
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999999706651627,
+            "entry_spread": 0.008703980782197713,
+            "exit_fee": 1.0000031554831228,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.412071838621399,
+          "net_signal_mid_bps": -1.4120711687759295
+        },
+        {
+          "components": {
+            "entry_fee": 2.999999911995487,
+            "entry_spread": 0.008703980782197713,
+            "exit_fee": 3.000009466449368,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.412078208289287,
+          "net_signal_mid_bps": -5.412077421072498
+        },
+        {
+          "components": {
+            "entry_fee": 4.999999853325813,
+            "entry_spread": 0.008703980782197713,
+            "exit_fee": 5.000015777415613,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.412084577957174,
+          "net_signal_mid_bps": -9.412083673369072
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.00842209848422785,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.20220658641363304
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.3860040619131445,
+          "net_signal_mid_bps": 0.3860072532566922
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999977100654307,
+            "entry_spread": 0.00842209848422785,
+            "exit_fee": 1.0000031554831228,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.20220658641363304
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.6140013835302693,
+          "net_signal_mid_bps": -1.6139936122918603
+        },
+        {
+          "components": {
+            "entry_fee": 2.9999931301962923,
+            "entry_spread": 0.00842209848422785,
+            "exit_fee": 3.000009466449368,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.20220658641363304
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.614012274417097,
+          "net_signal_mid_bps": -5.613995343388966
+        },
+        {
+          "components": {
+            "entry_fee": 4.999988550327153,
+            "entry_spread": 0.00842209848422785,
+            "exit_fee": 5.000015777415613,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.20220658641363304
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.614023165303928,
+          "net_signal_mid_bps": -9.613997074486074
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.007807632216580619,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.3284665786735778
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.2603643045870017,
+          "net_signal_mid_bps": 0.2603617272643946
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999968512679135,
+            "entry_spread": 0.007807632216580619,
+            "exit_fee": 1.0000031554831228,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.3284665786735778
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.7396419996237524,
+          "net_signal_mid_bps": -1.7396382794866418
+        },
+        {
+          "components": {
+            "entry_fee": 2.99999055380374,
+            "entry_spread": 0.007807632216580619,
+            "exit_fee": 3.000009466449368,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.3284665786735778
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.73965460804526,
+          "net_signal_mid_bps": -5.7396382929887135
+        },
+        {
+          "components": {
+            "entry_fee": 4.999984256339568,
+            "entry_spread": 0.007807632216580619,
+            "exit_fee": 5.000015777415613,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.3284665786735778
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.73966721646677,
+          "net_signal_mid_bps": -9.739638306490786
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.007203152214106864,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.37272424654121794
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.21670835435347713,
+          "net_signal_mid_bps": 0.2167085393992283
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999970435204988,
+            "entry_spread": 0.007203152214106864,
+            "exit_fee": 1.0000031554831228,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.37272424654121794
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.7832977578185767,
+          "net_signal_mid_bps": -1.7832916596043926
+        },
+        {
+          "components": {
+            "entry_fee": 2.999991130561496,
+            "entry_spread": 0.007203152214106864,
+            "exit_fee": 3.000009466449368,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.37272424654121794
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.7833099821626845,
+          "net_signal_mid_bps": -5.783292057611636
+        },
+        {
+          "components": {
+            "entry_fee": 4.999985217602494,
+            "entry_spread": 0.007203152214106864,
+            "exit_fee": 5.000015777415613,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.37272424654121794
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.783322206506796,
+          "net_signal_mid_bps": -9.783292455618877
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.006959586680165036,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.4682020945567694
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.12147979747785613,
+          "net_signal_mid_bps": 0.12147425691761861
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999991332131776,
+            "entry_spread": 0.006959586680165036,
+            "exit_fee": 1.0000031554831228,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.4682020945567694
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.8785242236483572,
+          "net_signal_mid_bps": -1.8785280317786803
+        },
+        {
+          "components": {
+            "entry_fee": 2.999997399639532,
+            "entry_spread": 0.006959586680165036,
+            "exit_fee": 3.000009466449368,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.4682020945567694
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.878532265900786,
+          "net_signal_mid_bps": -5.878532609171282
+        },
+        {
+          "components": {
+            "entry_fee": 4.999995666065887,
+            "entry_spread": 0.006959586680165036,
+            "exit_fee": 5.000015777415613,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.4682020945567694
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.878540308153216,
+          "net_signal_mid_bps": -9.87853718656388
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.00683182845878462,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.5444065773652295
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.045396859136008404,
+          "net_signal_mid_bps": 0.04539753233053891
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999983551430544,
+            "entry_spread": 0.00683182845878462,
+            "exit_fee": 1.0000031554831228,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.5444065773652295
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.9546079408082062,
+          "net_signal_mid_bps": -1.9546039782956375
+        },
+        {
+          "components": {
+            "entry_fee": 2.9999950654291627,
+            "entry_spread": 0.00683182845878462,
+            "exit_fee": 3.000009466449368,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.5444065773652295
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.9546175406966375,
+          "net_signal_mid_bps": -5.954606999547995
+        },
+        {
+          "components": {
+            "entry_fee": 4.999991775715271,
+            "entry_spread": 0.00683182845878462,
+            "exit_fee": 5.000015777415613,
+            "exit_spread": 0.007484980973359247,
+            "gross_mid_move": 0.6041209191279121,
+            "latency_drag": 0.5444065773652295
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.954627140585071,
+          "net_signal_mid_bps": -9.954610020800347
+        }
+      ],
+      "available_slots": 22,
+      "fixed_contrasts": [
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": 0.0,
+            "entry_spread_saving": -0.0008963485656170939,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.3284665786735778
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-10-25",
+              "difference_signal_mid_bps": 0.19722395662935538,
+              "reference_net_signal_mid_bps": 0.15627169267017565,
+              "zero_delay_net_signal_mid_bps": 0.35349564929953103
+            },
+            {
+              "day": "2026-10-26",
+              "difference_signal_mid_bps": 0.30218624714077996,
+              "reference_net_signal_mid_bps": 0.41165011284771563,
+              "zero_delay_net_signal_mid_bps": 0.7138363599884956
+            },
+            {
+              "day": "2026-10-27",
+              "difference_signal_mid_bps": 0.30999190657701964,
+              "reference_net_signal_mid_bps": 0.2849039574111935,
+              "zero_delay_net_signal_mid_bps": 0.5948958639882131
+            },
+            {
+              "day": "2026-10-28",
+              "difference_signal_mid_bps": 0.05776208400048691,
+              "reference_net_signal_mid_bps": 0.1066890640884707,
+              "zero_delay_net_signal_mid_bps": 0.1644511480889576
+            },
+            {
+              "day": "2026-10-29",
+              "difference_signal_mid_bps": 0.27289638237796976,
+              "reference_net_signal_mid_bps": 0.31352618873832727,
+              "zero_delay_net_signal_mid_bps": 0.586422571116297
+            },
+            {
+              "day": "2026-10-30",
+              "difference_signal_mid_bps": 0.40891649035802224,
+              "reference_net_signal_mid_bps": 0.3331273649470501,
+              "zero_delay_net_signal_mid_bps": 0.7420438553050723
+            },
+            {
+              "day": "2026-10-31",
+              "difference_signal_mid_bps": 0.2206107708290202,
+              "reference_net_signal_mid_bps": 0.2968132767459715,
+              "zero_delay_net_signal_mid_bps": 0.5174240475749917
+            },
+            {
+              "day": "2026-11-01",
+              "difference_signal_mid_bps": 0.26175992031518963,
+              "reference_net_signal_mid_bps": 0.04924909191740629,
+              "zero_delay_net_signal_mid_bps": 0.3110090122325959
+            },
+            {
+              "day": "2026-11-02",
+              "difference_signal_mid_bps": 0.3125378000639944,
+              "reference_net_signal_mid_bps": 0.44921647449949004,
+              "zero_delay_net_signal_mid_bps": 0.7617542745634844
+            },
+            {
+              "day": "2026-11-03",
+              "difference_signal_mid_bps": 0.36554660450625526,
+              "reference_net_signal_mid_bps": 0.40204517659554667,
+              "zero_delay_net_signal_mid_bps": 0.7675917811018019
+            },
+            {
+              "day": "2026-11-04",
+              "difference_signal_mid_bps": 0.35803273699031446,
+              "reference_net_signal_mid_bps": 0.344929601500516,
+              "zero_delay_net_signal_mid_bps": 0.7029623384908305
+            },
+            {
+              "day": "2026-11-05",
+              "difference_signal_mid_bps": 0.18421193426535898,
+              "reference_net_signal_mid_bps": 0.2545860060302293,
+              "zero_delay_net_signal_mid_bps": 0.4387979402955883
+            },
+            {
+              "day": "2026-11-07",
+              "difference_signal_mid_bps": 0.3884241388820086,
+              "reference_net_signal_mid_bps": 0.2652422460769244,
+              "zero_delay_net_signal_mid_bps": 0.653666384958933
+            },
+            {
+              "day": "2026-11-08",
+              "difference_signal_mid_bps": 0.3480183241858884,
+              "reference_net_signal_mid_bps": 0.059994468159189095,
+              "zero_delay_net_signal_mid_bps": 0.4080127923450775
+            },
+            {
+              "day": "2026-11-09",
+              "difference_signal_mid_bps": 0.22394042681285975,
+              "reference_net_signal_mid_bps": 0.418335871547597,
+              "zero_delay_net_signal_mid_bps": 0.6422762983604567
+            },
+            {
+              "day": "2026-11-11",
+              "difference_signal_mid_bps": 0.32870526676926026,
+              "reference_net_signal_mid_bps": 0.3221375434981071,
+              "zero_delay_net_signal_mid_bps": 0.6508428102673673
+            },
+            {
+              "day": "2026-11-12",
+              "difference_signal_mid_bps": 0.5201768464135871,
+              "reference_net_signal_mid_bps": 0.21501005084481786,
+              "zero_delay_net_signal_mid_bps": 0.7351868972584049
+            },
+            {
+              "day": "2026-11-14",
+              "difference_signal_mid_bps": 0.7442792571361482,
+              "reference_net_signal_mid_bps": -0.24594040773432727,
+              "zero_delay_net_signal_mid_bps": 0.49833884940182094
+            },
+            {
+              "day": "2026-11-15",
+              "difference_signal_mid_bps": 0.553611983778928,
+              "reference_net_signal_mid_bps": 0.3608441406901821,
+              "zero_delay_net_signal_mid_bps": 0.9144561244691101
+            },
+            {
+              "day": "2026-11-18",
+              "difference_signal_mid_bps": 0.32020015475103564,
+              "reference_net_signal_mid_bps": 0.26130252467956755,
+              "zero_delay_net_signal_mid_bps": 0.5815026794306032
+            },
+            {
+              "day": "2026-11-20",
+              "difference_signal_mid_bps": 0.19994159948369683,
+              "reference_net_signal_mid_bps": 0.40766182679813634,
+              "zero_delay_net_signal_mid_bps": 0.6076034262818332
+            }
+          ],
+          "difference_signal_mid_bps": 0.3275702301079609,
+          "fee_bps_per_fill": 0,
+          "fraction_reference_shortfall_recovered": null,
+          "reference_net_signal_mid_bps": 0.2603617272643946,
+          "remaining_zero_delay_shortfall_bps": 0,
+          "zero_delay_break_even_fee_bps_per_fill": 0.29396551919627584,
+          "zero_delay_net_signal_mid_bps": 0.5879319573723555
+        },
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": -3.119397249173872e-06,
+            "entry_spread_saving": -0.0008963485656170939,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.3284665786735778
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-10-25",
+              "difference_signal_mid_bps": 0.19721515811306856,
+              "reference_net_signal_mid_bps": -1.8437065038476854,
+              "zero_delay_net_signal_mid_bps": -1.6464913457346169
+            },
+            {
+              "day": "2026-10-26",
+              "difference_signal_mid_bps": 0.3021809906794035,
+              "reference_net_signal_mid_bps": -1.5883322681656011,
+              "zero_delay_net_signal_mid_bps": -1.2861512774861976
+            },
+            {
+              "day": "2026-10-27",
+              "difference_signal_mid_bps": 0.3100023114334094,
+              "reference_net_signal_mid_bps": -1.7151223502650166,
+              "zero_delay_net_signal_mid_bps": -1.4051200388316072
+            },
+            {
+              "day": "2026-10-28",
+              "difference_signal_mid_bps": 0.057758022817614885,
+              "reference_net_signal_mid_bps": -1.893301957763351,
+              "zero_delay_net_signal_mid_bps": -1.835543934945736
+            },
+            {
+              "day": "2026-10-29",
+              "difference_signal_mid_bps": 0.27289269523755255,
+              "reference_net_signal_mid_bps": -1.6864668537089145,
+              "zero_delay_net_signal_mid_bps": -1.413574158471362
+            },
+            {
+              "day": "2026-10-30",
+              "difference_signal_mid_bps": 0.40892435166418206,
+              "reference_net_signal_mid_bps": -1.666893726334408,
+              "zero_delay_net_signal_mid_bps": -1.2579693746702258
+            },
+            {
+              "day": "2026-10-31",
+              "difference_signal_mid_bps": 0.22060082412297088,
+              "reference_net_signal_mid_bps": -1.7031599132395194,
+              "zero_delay_net_signal_mid_bps": -1.4825590891165485
+            },
+            {
+              "day": "2026-11-01",
+              "difference_signal_mid_bps": 0.26177500532463926,
+              "reference_net_signal_mid_bps": -1.950779569465333,
+              "zero_delay_net_signal_mid_bps": -1.6890045641406937
+            },
+            {
+              "day": "2026-11-02",
+              "difference_signal_mid_bps": 0.312547747020683,
+              "reference_net_signal_mid_bps": -1.5508279983491362,
+              "zero_delay_net_signal_mid_bps": -1.2382802513284532
+            },
+            {
+              "day": "2026-11-03",
+              "difference_signal_mid_bps": 0.36552996060219,
+              "reference_net_signal_mid_bps": -1.5979196808946496,
+              "zero_delay_net_signal_mid_bps": -1.2323897202924596
+            },
+            {
+              "day": "2026-11-04",
+              "difference_signal_mid_bps": 0.3580305220305864,
+              "reference_net_signal_mid_bps": -1.6550742380566101,
+              "zero_delay_net_signal_mid_bps": -1.2970437160260238
+            },
+            {
+              "day": "2026-11-05",
+              "difference_signal_mid_bps": 0.18420904431286877,
+              "reference_net_signal_mid_bps": -1.745405693769372,
+              "zero_delay_net_signal_mid_bps": -1.5611966494565033
+            },
+            {
+              "day": "2026-11-07",
+              "difference_signal_mid_bps": 0.3884192741895891,
+              "reference_net_signal_mid_bps": -1.7347350630699818,
+              "zero_delay_net_signal_mid_bps": -1.3463157888803927
+            },
+            {
+              "day": "2026-11-08",
+              "difference_signal_mid_bps": 0.34799921438419856,
+              "reference_net_signal_mid_bps": -1.9399599944428936,
+              "zero_delay_net_signal_mid_bps": -1.591960780058695
+            },
+            {
+              "day": "2026-11-09",
+              "difference_signal_mid_bps": 0.22393924265098142,
+              "reference_net_signal_mid_bps": -1.5816643544391589,
+              "zero_delay_net_signal_mid_bps": -1.3577251117881775
+            },
+            {
+              "day": "2026-11-11",
+              "difference_signal_mid_bps": 0.32869771057749064,
+              "reference_net_signal_mid_bps": -1.6778405506703105,
+              "zero_delay_net_signal_mid_bps": -1.3491428400928198
+            },
+            {
+              "day": "2026-11-12",
+              "difference_signal_mid_bps": 0.5202084586120583,
+              "reference_net_signal_mid_bps": -1.7850571753007827,
+              "zero_delay_net_signal_mid_bps": -1.2648487166887243
+            },
+            {
+              "day": "2026-11-14",
+              "difference_signal_mid_bps": 0.7442170675102109,
+              "reference_net_signal_mid_bps": -2.245946468972404,
+              "zero_delay_net_signal_mid_bps": -1.5017294014621931
+            },
+            {
+              "day": "2026-11-15",
+              "difference_signal_mid_bps": 0.5536112228368235,
+              "reference_net_signal_mid_bps": -1.6391449033044243,
+              "zero_delay_net_signal_mid_bps": -1.0855336804676008
+            },
+            {
+              "day": "2026-11-18",
+              "difference_signal_mid_bps": 0.32020681769491777,
+              "reference_net_signal_mid_bps": -1.7387115342348725,
+              "zero_delay_net_signal_mid_bps": -1.4185047165399547
+            },
+            {
+              "day": "2026-11-20",
+              "difference_signal_mid_bps": 0.1999436831095167,
+              "reference_net_signal_mid_bps": -1.5923530709250504,
+              "zero_delay_net_signal_mid_bps": -1.3924093878155337
+            }
+          ],
+          "difference_signal_mid_bps": 0.3275671107107123,
+          "fee_bps_per_fill": 1,
+          "fraction_reference_shortfall_recovered": 0.18829610418056314,
+          "reference_net_signal_mid_bps": -1.7396382794866418,
+          "remaining_zero_delay_shortfall_bps": 1.4120711687759295,
+          "zero_delay_break_even_fee_bps_per_fill": 0.29396551919627584,
+          "zero_delay_net_signal_mid_bps": -1.4120711687759295
+        },
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": -9.358191746855482e-06,
+            "entry_spread_saving": -0.0008963485656170939,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.3284665786735778
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-10-25",
+              "difference_signal_mid_bps": 0.1971975610804959,
+              "reference_net_signal_mid_bps": -5.8436628968834095,
+              "zero_delay_net_signal_mid_bps": -5.6464653358029135
+            },
+            {
+              "day": "2026-10-26",
+              "difference_signal_mid_bps": 0.3021704777566523,
+              "reference_net_signal_mid_bps": -5.5882970301922406,
+              "zero_delay_net_signal_mid_bps": -5.286126552435588
+            },
+            {
+              "day": "2026-10-27",
+              "difference_signal_mid_bps": 0.31002312114618924,
+              "reference_net_signal_mid_bps": -5.715174965617439,
+              "zero_delay_net_signal_mid_bps": -5.405151844471249
+            },
+            {
+              "day": "2026-10-28",
+              "difference_signal_mid_bps": 0.05774990045187334,
+              "reference_net_signal_mid_bps": -5.893284001466996,
+              "zero_delay_net_signal_mid_bps": -5.8355341010151225
+            },
+            {
+              "day": "2026-10-29",
+              "difference_signal_mid_bps": 0.27288532095672036,
+              "reference_net_signal_mid_bps": -5.686452938603398,
+              "zero_delay_net_signal_mid_bps": -5.413567617646677
+            },
+            {
+              "day": "2026-10-30",
+              "difference_signal_mid_bps": 0.4089400742765035,
+              "reference_net_signal_mid_bps": -5.666935908897321,
+              "zero_delay_net_signal_mid_bps": -5.257995834620817
+            },
+            {
+              "day": "2026-10-31",
+              "difference_signal_mid_bps": 0.22058093071086482,
+              "reference_net_signal_mid_bps": -5.703106293210497,
+              "zero_delay_net_signal_mid_bps": -5.482525362499632
+            },
+            {
+              "day": "2026-11-01",
+              "difference_signal_mid_bps": 0.2618051753435404,
+              "reference_net_signal_mid_bps": -5.950836892230813,
+              "zero_delay_net_signal_mid_bps": -5.689031716887272
+            },
+            {
+              "day": "2026-11-02",
+              "difference_signal_mid_bps": 0.3125676409340583,
+              "reference_net_signal_mid_bps": -5.550916944046386,
+              "zero_delay_net_signal_mid_bps": -5.238349303112328
+            },
+            {
+              "day": "2026-11-03",
+              "difference_signal_mid_bps": 0.3654966727940625,
+              "reference_net_signal_mid_bps": -5.597849395875034,
+              "zero_delay_net_signal_mid_bps": -5.232352723080972
+            },
+            {
+              "day": "2026-11-04",
+              "difference_signal_mid_bps": 0.35802609211113445,
+              "reference_net_signal_mid_bps": -5.655081917170854,
+              "zero_delay_net_signal_mid_bps": -5.2970558250597195
+            },
+            {
+              "day": "2026-11-05",
+              "difference_signal_mid_bps": 0.1842032644078886,
+              "reference_net_signal_mid_bps": -5.745389093368571,
+              "zero_delay_net_signal_mid_bps": -5.561185828960682
+            },
+            {
+              "day": "2026-11-07",
+              "difference_signal_mid_bps": 0.3884095448047491,
+              "reference_net_signal_mid_bps": -5.734689681363797,
+              "zero_delay_net_signal_mid_bps": -5.346280136559048
+            },
+            {
+              "day": "2026-11-08",
+              "difference_signal_mid_bps": 0.3479609947808191,
+              "reference_net_signal_mid_bps": -5.939868919647059,
+              "zero_delay_net_signal_mid_bps": -5.5919079248662396
+            },
+            {
+              "day": "2026-11-09",
+              "difference_signal_mid_bps": 0.2239368743272303,
+              "reference_net_signal_mid_bps": -5.581664806412688,
+              "zero_delay_net_signal_mid_bps": -5.357727932085457
+            },
+            {
+              "day": "2026-11-11",
+              "difference_signal_mid_bps": 0.32868259819395895,
+              "reference_net_signal_mid_bps": -5.67779673900715,
+              "zero_delay_net_signal_mid_bps": -5.3491141408131915
+            },
+            {
+              "day": "2026-11-12",
+              "difference_signal_mid_bps": 0.5202716830090006,
+              "reference_net_signal_mid_bps": -5.78519162759198,
+              "zero_delay_net_signal_mid_bps": -5.26491994458298
+            },
+            {
+              "day": "2026-11-14",
+              "difference_signal_mid_bps": 0.7440926882583403,
+              "reference_net_signal_mid_bps": -6.245958591448553,
+              "zero_delay_net_signal_mid_bps": -5.501865903190213
+            },
+            {
+              "day": "2026-11-15",
+              "difference_signal_mid_bps": 0.5536097009526175,
+              "reference_net_signal_mid_bps": -5.639122991293644,
+              "zero_delay_net_signal_mid_bps": -5.0855132903410265
+            },
+            {
+              "day": "2026-11-18",
+              "difference_signal_mid_bps": 0.3202201435826817,
+              "reference_net_signal_mid_bps": -5.7387396520637495,
+              "zero_delay_net_signal_mid_bps": -5.418519508481068
+            },
+            {
+              "day": "2026-11-20",
+              "difference_signal_mid_bps": 0.19994785036114138,
+              "reference_net_signal_mid_bps": -5.592382866371409,
+              "zero_delay_net_signal_mid_bps": -5.392435016010268
+            }
+          ],
+          "difference_signal_mid_bps": 0.32756087191621575,
+          "fee_bps_per_fill": 3,
+          "fraction_reference_shortfall_recovered": 0.057069950264348454,
+          "reference_net_signal_mid_bps": -5.7396382929887135,
+          "remaining_zero_delay_shortfall_bps": 5.412077421072498,
+          "zero_delay_break_even_fee_bps_per_fill": 0.29396551919627584,
+          "zero_delay_net_signal_mid_bps": -5.412077421072498
+        },
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": -1.5596986245647315e-05,
+            "entry_spread_saving": -0.0008963485656170939,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.3284665786735778
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-10-25",
+              "difference_signal_mid_bps": 0.19717996404792437,
+              "reference_net_signal_mid_bps": -9.84361928991913,
+              "zero_delay_net_signal_mid_bps": -9.646439325871206
+            },
+            {
+              "day": "2026-10-26",
+              "difference_signal_mid_bps": 0.3021599648339137,
+              "reference_net_signal_mid_bps": -9.588261792218903,
+              "zero_delay_net_signal_mid_bps": -9.28610182738499
+            },
+            {
+              "day": "2026-10-27",
+              "difference_signal_mid_bps": 0.3100439308589742,
+              "reference_net_signal_mid_bps": -9.715227580969863,
+              "zero_delay_net_signal_mid_bps": -9.405183650110889
+            },
+            {
+              "day": "2026-10-28",
+              "difference_signal_mid_bps": 0.057741778086118245,
+              "reference_net_signal_mid_bps": -9.89326604517064,
+              "zero_delay_net_signal_mid_bps": -9.835524267084521
+            },
+            {
+              "day": "2026-10-29",
+              "difference_signal_mid_bps": 0.2728779466758837,
+              "reference_net_signal_mid_bps": -9.686439023497881,
+              "zero_delay_net_signal_mid_bps": -9.413561076821997
+            },
+            {
+              "day": "2026-10-30",
+              "difference_signal_mid_bps": 0.408955796888808,
+              "reference_net_signal_mid_bps": -9.666978091460235,
+              "zero_delay_net_signal_mid_bps": -9.258022294571427
+            },
+            {
+              "day": "2026-10-31",
+              "difference_signal_mid_bps": 0.22056103729877208,
+              "reference_net_signal_mid_bps": -9.703052673181475,
+              "zero_delay_net_signal_mid_bps": -9.482491635882702
+            },
+            {
+              "day": "2026-11-01",
+              "difference_signal_mid_bps": 0.26183534536244046,
+              "reference_net_signal_mid_bps": -9.950894214996291,
+              "zero_delay_net_signal_mid_bps": -9.68905886963385
+            },
+            {
+              "day": "2026-11-02",
+              "difference_signal_mid_bps": 0.3125875348474274,
+              "reference_net_signal_mid_bps": -9.551005889743626,
+              "zero_delay_net_signal_mid_bps": -9.238418354896199
+            },
+            {
+              "day": "2026-11-03",
+              "difference_signal_mid_bps": 0.3654633849859277,
+              "reference_net_signal_mid_bps": -9.59777911085542,
+              "zero_delay_net_signal_mid_bps": -9.232315725869492
+            },
+            {
+              "day": "2026-11-04",
+              "difference_signal_mid_bps": 0.3580216621916694,
+              "reference_net_signal_mid_bps": -9.655089596285123,
+              "zero_delay_net_signal_mid_bps": -9.297067934093453
+            },
+            {
+              "day": "2026-11-05",
+              "difference_signal_mid_bps": 0.18419748450290285,
+              "reference_net_signal_mid_bps": -9.745372492967768,
+              "zero_delay_net_signal_mid_bps": -9.561175008464865
+            },
+            {
+              "day": "2026-11-07",
+              "difference_signal_mid_bps": 0.38839981541990554,
+              "reference_net_signal_mid_bps": -9.734644299657612,
+              "zero_delay_net_signal_mid_bps": -9.346244484237706
+            },
+            {
+              "day": "2026-11-08",
+              "difference_signal_mid_bps": 0.34792277517744274,
+              "reference_net_signal_mid_bps": -9.939777844851225,
+              "zero_delay_net_signal_mid_bps": -9.591855069673782
+            },
+            {
+              "day": "2026-11-09",
+              "difference_signal_mid_bps": 0.22393450600347187,
+              "reference_net_signal_mid_bps": -9.581665258386199,
+              "zero_delay_net_signal_mid_bps": -9.357730752382727
+            },
+            {
+              "day": "2026-11-11",
+              "difference_signal_mid_bps": 0.3286674858104188,
+              "reference_net_signal_mid_bps": -9.677752927343995,
+              "zero_delay_net_signal_mid_bps": -9.349085441533576
+            },
+            {
+              "day": "2026-11-12",
+              "difference_signal_mid_bps": 0.5203349074059354,
+              "reference_net_signal_mid_bps": -9.785326079883172,
+              "zero_delay_net_signal_mid_bps": -9.264991172477236
+            },
+            {
+              "day": "2026-11-14",
+              "difference_signal_mid_bps": 0.7439683090064246,
+              "reference_net_signal_mid_bps": -10.245970713924685,
+              "zero_delay_net_signal_mid_bps": -9.50200240491826
+            },
+            {
+              "day": "2026-11-15",
+              "difference_signal_mid_bps": 0.5536081790684015,
+              "reference_net_signal_mid_bps": -9.639101079282858,
+              "zero_delay_net_signal_mid_bps": -9.085492900214456
+            },
+            {
+              "day": "2026-11-18",
+              "difference_signal_mid_bps": 0.3202334694704323,
+              "reference_net_signal_mid_bps": -9.73876776989262,
+              "zero_delay_net_signal_mid_bps": -9.418534300422188
+            },
+            {
+              "day": "2026-11-20",
+              "difference_signal_mid_bps": 0.19995201761279802,
+              "reference_net_signal_mid_bps": -9.592412661817784,
+              "zero_delay_net_signal_mid_bps": -9.392460644204986
+            }
+          ],
+          "difference_signal_mid_bps": 0.3275546331217143,
+          "fee_bps_per_fill": 5,
+          "fraction_reference_shortfall_recovered": 0.03363108801519068,
+          "reference_net_signal_mid_bps": -9.739638306490786,
+          "remaining_zero_delay_shortfall_bps": 9.412083673369072,
+          "zero_delay_break_even_fee_bps_per_fill": 0.29396551919627584,
+          "zero_delay_net_signal_mid_bps": -9.412083673369072
+        }
+      ],
+      "observed_dates": 21,
+      "overlapping_signals": 11441,
+      "planned_slots": 56,
+      "status_counts": {
+        "AVAILABLE": 22,
+        "ORIGINAL_UNAVAILABLE": 33,
+        "UNAVAILABLE_RECORDED_STREAM_INTEGRITY": 1
+      }
+    },
+    "holdout": {
+      "all_original_cells": [
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.008395478243897499,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.7011873529349271,
+          "net_signal_mid_bps": 0.7011874100605154
+        },
+        {
+          "components": {
+            "entry_fee": 0.9999999993449072,
+            "entry_spread": 0.008395478243897499,
+            "exit_fee": 1.0000033389899743,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.2988159866524436,
+          "net_signal_mid_bps": -1.2988159282743632
+        },
+        {
+          "components": {
+            "entry_fee": 2.9999999980347174,
+            "entry_spread": 0.008395478243897499,
+            "exit_fee": 3.0000100169699224,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.298822665827184,
+          "net_signal_mid_bps": -5.298822604944121
+        },
+        {
+          "components": {
+            "entry_fee": 4.999999996724534,
+            "entry_spread": 0.008395478243897499,
+            "exit_fee": 5.000016694949866,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.0
+          },
+          "delay_ms": 0,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.298829345001927,
+          "net_signal_mid_bps": -9.298829281613877
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.008102983398410346,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.24256642915818416
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.45891404338074687,
+          "net_signal_mid_bps": 0.4589134757478188
+        },
+        {
+          "components": {
+            "entry_fee": 1.0000022023766395,
+            "entry_spread": 0.008102983398410346,
+            "exit_fee": 1.0000033389899743,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.24256642915818416
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.5410870923816544,
+          "net_signal_mid_bps": -1.5410920656187928
+        },
+        {
+          "components": {
+            "entry_fee": 3.000006607129913,
+            "entry_spread": 0.008102983398410346,
+            "exit_fee": 3.0000100169699224,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.24256642915818416
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.541089363906451,
+          "net_signal_mid_bps": -5.541103148352015
+        },
+        {
+          "components": {
+            "entry_fee": 5.000011011883191,
+            "entry_spread": 0.008102983398410346,
+            "exit_fee": 5.000016694949866,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.24256642915818416
+          },
+          "delay_ms": 25,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.541091635431265,
+          "net_signal_mid_bps": -9.541114231085233
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.008085168344251365,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.35822822257086623
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.3432711504386596,
+          "net_signal_mid_bps": 0.34326949738929535
+        },
+        {
+          "components": {
+            "entry_fee": 1.000002661220771,
+            "entry_spread": 0.008085168344251365,
+            "exit_fee": 1.0000033389899743,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.35822822257086623
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.6567295265422866,
+          "net_signal_mid_bps": -1.656736502821449
+        },
+        {
+          "components": {
+            "entry_fee": 3.0000079836623073,
+            "entry_spread": 0.008085168344251365,
+            "exit_fee": 3.0000100169699224,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.35822822257086623
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.656730880504174,
+          "net_signal_mid_bps": -5.656748503242934
+        },
+        {
+          "components": {
+            "entry_fee": 5.00001330610385,
+            "entry_spread": 0.008085168344251365,
+            "exit_fee": 5.000016694949866,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.35822822257086623
+          },
+          "delay_ms": 50,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.656732234466068,
+          "net_signal_mid_bps": -9.65676050366442
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.007832148031197644,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.42748951697449455
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.27426278727810144,
+          "net_signal_mid_bps": 0.2742612232987213
+        },
+        {
+          "components": {
+            "entry_fee": 1.0000038980895853,
+            "entry_spread": 0.007832148031197644,
+            "exit_fee": 1.0000033389899743,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.42748951697449455
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.7257366528972546,
+          "net_signal_mid_bps": -1.7257460137808376
+        },
+        {
+          "components": {
+            "entry_fee": 3.000011694268752,
+            "entry_spread": 0.007832148031197644,
+            "exit_fee": 3.0000100169699224,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.42748951697449455
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.725735533247963,
+          "net_signal_mid_bps": -5.725760487939952
+        },
+        {
+          "components": {
+            "entry_fee": 5.000019490447921,
+            "entry_spread": 0.007832148031197644,
+            "exit_fee": 5.000016694949866,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.42748951697449455
+          },
+          "delay_ms": 100,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.725734413598682,
+          "net_signal_mid_bps": -9.725774962099061
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.007906462221048363,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.547263813443004
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.15441265839287943,
+          "net_signal_mid_bps": 0.15441261264036074
+        },
+        {
+          "components": {
+            "entry_fee": 1.0000048199952611,
+            "entry_spread": 0.007906462221048363,
+            "exit_fee": 1.0000033389899743,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.547263813443004
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.8455858598493764,
+          "net_signal_mid_bps": -1.845595546344873
+        },
+        {
+          "components": {
+            "entry_fee": 3.000014459985779,
+            "entry_spread": 0.007906462221048363,
+            "exit_fee": 3.0000100169699224,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.547263813443004
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.845582896333895,
+          "net_signal_mid_bps": -5.845611864315341
+        },
+        {
+          "components": {
+            "entry_fee": 5.000024099976302,
+            "entry_spread": 0.007906462221048363,
+            "exit_fee": 5.000016694949866,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.547263813443004
+          },
+          "delay_ms": 250,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.845579932818419,
+          "net_signal_mid_bps": -9.845628182285802
+        },
+        {
+          "components": {
+            "entry_fee": 0.0,
+            "entry_spread": 0.007843093996505993,
+            "exit_fee": 0.0,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.6186402715654505
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 0,
+          "net_entry_notional_bps": 0.08309963793087351,
+          "net_signal_mid_bps": 0.08309952274245666
+        },
+        {
+          "components": {
+            "entry_fee": 1.0000058483023297,
+            "entry_spread": 0.007843093996505993,
+            "exit_fee": 1.0000033389899743,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.6186402715654505
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 1,
+          "net_entry_notional_bps": -1.916897852191985,
+          "net_signal_mid_bps": -1.916909664549845
+        },
+        {
+          "components": {
+            "entry_fee": 3.000017544906983,
+            "entry_spread": 0.007843093996505993,
+            "exit_fee": 3.0000100169699224,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.6186402715654505
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 3,
+          "net_entry_notional_bps": -5.91689283243771,
+          "net_signal_mid_bps": -5.916928039134447
+        },
+        {
+          "components": {
+            "entry_fee": 5.00002924151164,
+            "entry_spread": 0.007843093996505993,
+            "exit_fee": 5.000016694949866,
+            "exit_spread": 0.007871243056418877,
+            "gross_mid_move": 0.7174541313608326,
+            "latency_drag": 0.6186402715654505
+          },
+          "delay_ms": 500,
+          "fee_bps_per_fill": 5,
+          "net_entry_notional_bps": -9.91688781268343,
+          "net_signal_mid_bps": -9.916946413719053
+        }
+      ],
+      "available_slots": 3,
+      "fixed_contrasts": [
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": 0.0,
+            "entry_spread_saving": -0.00031030989964613356,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.35822822257086623
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-11-15",
+              "difference_signal_mid_bps": 0.553611983778928,
+              "reference_net_signal_mid_bps": 0.3608441406901821,
+              "zero_delay_net_signal_mid_bps": 0.9144561244691101
+            },
+            {
+              "day": "2026-11-18",
+              "difference_signal_mid_bps": 0.32020015475103564,
+              "reference_net_signal_mid_bps": 0.26130252467956755,
+              "zero_delay_net_signal_mid_bps": 0.5815026794306032
+            },
+            {
+              "day": "2026-11-20",
+              "difference_signal_mid_bps": 0.19994159948369683,
+              "reference_net_signal_mid_bps": 0.40766182679813634,
+              "zero_delay_net_signal_mid_bps": 0.6076034262818332
+            }
+          ],
+          "difference_signal_mid_bps": 0.3579179126712201,
+          "fee_bps_per_fill": 0,
+          "fraction_reference_shortfall_recovered": null,
+          "reference_net_signal_mid_bps": 0.34326949738929535,
+          "remaining_zero_delay_shortfall_bps": 0,
+          "zero_delay_break_even_fee_bps_per_fill": 0.35059311983163716,
+          "zero_delay_net_signal_mid_bps": 0.7011874100605154
+        },
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": 2.6618758638408124e-06,
+            "entry_spread_saving": -0.00031030989964613356,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.35822822257086623
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-11-15",
+              "difference_signal_mid_bps": 0.5536112228368235,
+              "reference_net_signal_mid_bps": -1.6391449033044243,
+              "zero_delay_net_signal_mid_bps": -1.0855336804676008
+            },
+            {
+              "day": "2026-11-18",
+              "difference_signal_mid_bps": 0.32020681769491777,
+              "reference_net_signal_mid_bps": -1.7387115342348725,
+              "zero_delay_net_signal_mid_bps": -1.4185047165399547
+            },
+            {
+              "day": "2026-11-20",
+              "difference_signal_mid_bps": 0.1999436831095167,
+              "reference_net_signal_mid_bps": -1.5923530709250504,
+              "zero_delay_net_signal_mid_bps": -1.3924093878155337
+            }
+          ],
+          "difference_signal_mid_bps": 0.3579205745470857,
+          "fee_bps_per_fill": 1,
+          "fraction_reference_shortfall_recovered": 0.2160395294831382,
+          "reference_net_signal_mid_bps": -1.656736502821449,
+          "remaining_zero_delay_shortfall_bps": 1.2988159282743632,
+          "zero_delay_break_even_fee_bps_per_fill": 0.35059311983163716,
+          "zero_delay_net_signal_mid_bps": -1.2988159282743632
+        },
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": 7.985627589857103e-06,
+            "entry_spread_saving": -0.00031030989964613356,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.35822822257086623
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-11-15",
+              "difference_signal_mid_bps": 0.5536097009526175,
+              "reference_net_signal_mid_bps": -5.639122991293644,
+              "zero_delay_net_signal_mid_bps": -5.0855132903410265
+            },
+            {
+              "day": "2026-11-18",
+              "difference_signal_mid_bps": 0.3202201435826817,
+              "reference_net_signal_mid_bps": -5.7387396520637495,
+              "zero_delay_net_signal_mid_bps": -5.418519508481068
+            },
+            {
+              "day": "2026-11-20",
+              "difference_signal_mid_bps": 0.19994785036114138,
+              "reference_net_signal_mid_bps": -5.592382866371409,
+              "zero_delay_net_signal_mid_bps": -5.392435016010268
+            }
+          ],
+          "difference_signal_mid_bps": 0.35792589829881294,
+          "fee_bps_per_fill": 3,
+          "fraction_reference_shortfall_recovered": 0.06327414027574658,
+          "reference_net_signal_mid_bps": -5.656748503242934,
+          "remaining_zero_delay_shortfall_bps": 5.298822604944121,
+          "zero_delay_break_even_fee_bps_per_fill": 0.35059311983163716,
+          "zero_delay_net_signal_mid_bps": -5.298822604944121
+        },
+        {
+          "contributions_signal_mid_bps": {
+            "entry_fee_saving": 1.3309379315984415e-05,
+            "entry_spread_saving": -0.00031030989964613356,
+            "exit_fee_saving": 0.0,
+            "exit_spread_saving": 0.0,
+            "gross_move_change": 0.0,
+            "latency_drag_saving": 0.35822822257086623
+          },
+          "daily_paired_differences": [
+            {
+              "day": "2026-11-15",
+              "difference_signal_mid_bps": 0.5536081790684015,
+              "reference_net_signal_mid_bps": -9.639101079282858,
+              "zero_delay_net_signal_mid_bps": -9.085492900214456
+            },
+            {
+              "day": "2026-11-18",
+              "difference_signal_mid_bps": 0.3202334694704323,
+              "reference_net_signal_mid_bps": -9.73876776989262,
+              "zero_delay_net_signal_mid_bps": -9.418534300422188
+            },
+            {
+              "day": "2026-11-20",
+              "difference_signal_mid_bps": 0.19995201761279802,
+              "reference_net_signal_mid_bps": -9.592412661817784,
+              "zero_delay_net_signal_mid_bps": -9.392460644204986
+            }
+          ],
+          "difference_signal_mid_bps": 0.35793122205054395,
+          "fee_bps_per_fill": 5,
+          "fraction_reference_shortfall_recovered": 0.037065351461778605,
+          "reference_net_signal_mid_bps": -9.65676050366442,
+          "remaining_zero_delay_shortfall_bps": 9.298829281613877,
+          "zero_delay_break_even_fee_bps_per_fill": 0.35059311983163716,
+          "zero_delay_net_signal_mid_bps": -9.298829281613877
+        }
+      ],
+      "observed_dates": 3,
+      "overlapping_signals": 3096,
+      "planned_slots": 14,
+      "status_counts": {
+        "AVAILABLE": 3,
+        "ORIGINAL_UNAVAILABLE": 11
+      }
+    }
+  },
+  "population_latency_effect_established": false,
+  "primary": {
+    "contributions_signal_mid_bps": {
+      "entry_fee_saving": -1.5596986245647315e-05,
+      "entry_spread_saving": -0.0008963485656170939,
+      "exit_fee_saving": 0.0,
+      "exit_spread_saving": 0.0,
+      "gross_move_change": 0.0,
+      "latency_drag_saving": 0.3284665786735778
+    },
+    "daily_paired_differences": [
+      {
+        "day": "2026-10-25",
+        "difference_signal_mid_bps": 0.19717996404792437,
+        "reference_net_signal_mid_bps": -9.84361928991913,
+        "zero_delay_net_signal_mid_bps": -9.646439325871206
+      },
+      {
+        "day": "2026-10-26",
+        "difference_signal_mid_bps": 0.3021599648339137,
+        "reference_net_signal_mid_bps": -9.588261792218903,
+        "zero_delay_net_signal_mid_bps": -9.28610182738499
+      },
+      {
+        "day": "2026-10-27",
+        "difference_signal_mid_bps": 0.3100439308589742,
+        "reference_net_signal_mid_bps": -9.715227580969863,
+        "zero_delay_net_signal_mid_bps": -9.405183650110889
+      },
+      {
+        "day": "2026-10-28",
+        "difference_signal_mid_bps": 0.057741778086118245,
+        "reference_net_signal_mid_bps": -9.89326604517064,
+        "zero_delay_net_signal_mid_bps": -9.835524267084521
+      },
+      {
+        "day": "2026-10-29",
+        "difference_signal_mid_bps": 0.2728779466758837,
+        "reference_net_signal_mid_bps": -9.686439023497881,
+        "zero_delay_net_signal_mid_bps": -9.413561076821997
+      },
+      {
+        "day": "2026-10-30",
+        "difference_signal_mid_bps": 0.408955796888808,
+        "reference_net_signal_mid_bps": -9.666978091460235,
+        "zero_delay_net_signal_mid_bps": -9.258022294571427
+      },
+      {
+        "day": "2026-10-31",
+        "difference_signal_mid_bps": 0.22056103729877208,
+        "reference_net_signal_mid_bps": -9.703052673181475,
+        "zero_delay_net_signal_mid_bps": -9.482491635882702
+      },
+      {
+        "day": "2026-11-01",
+        "difference_signal_mid_bps": 0.26183534536244046,
+        "reference_net_signal_mid_bps": -9.950894214996291,
+        "zero_delay_net_signal_mid_bps": -9.68905886963385
+      },
+      {
+        "day": "2026-11-02",
+        "difference_signal_mid_bps": 0.3125875348474274,
+        "reference_net_signal_mid_bps": -9.551005889743626,
+        "zero_delay_net_signal_mid_bps": -9.238418354896199
+      },
+      {
+        "day": "2026-11-03",
+        "difference_signal_mid_bps": 0.3654633849859277,
+        "reference_net_signal_mid_bps": -9.59777911085542,
+        "zero_delay_net_signal_mid_bps": -9.232315725869492
+      },
+      {
+        "day": "2026-11-04",
+        "difference_signal_mid_bps": 0.3580216621916694,
+        "reference_net_signal_mid_bps": -9.655089596285123,
+        "zero_delay_net_signal_mid_bps": -9.297067934093453
+      },
+      {
+        "day": "2026-11-05",
+        "difference_signal_mid_bps": 0.18419748450290285,
+        "reference_net_signal_mid_bps": -9.745372492967768,
+        "zero_delay_net_signal_mid_bps": -9.561175008464865
+      },
+      {
+        "day": "2026-11-07",
+        "difference_signal_mid_bps": 0.38839981541990554,
+        "reference_net_signal_mid_bps": -9.734644299657612,
+        "zero_delay_net_signal_mid_bps": -9.346244484237706
+      },
+      {
+        "day": "2026-11-08",
+        "difference_signal_mid_bps": 0.34792277517744274,
+        "reference_net_signal_mid_bps": -9.939777844851225,
+        "zero_delay_net_signal_mid_bps": -9.591855069673782
+      },
+      {
+        "day": "2026-11-09",
+        "difference_signal_mid_bps": 0.22393450600347187,
+        "reference_net_signal_mid_bps": -9.581665258386199,
+        "zero_delay_net_signal_mid_bps": -9.357730752382727
+      },
+      {
+        "day": "2026-11-11",
+        "difference_signal_mid_bps": 0.3286674858104188,
+        "reference_net_signal_mid_bps": -9.677752927343995,
+        "zero_delay_net_signal_mid_bps": -9.349085441533576
+      },
+      {
+        "day": "2026-11-12",
+        "difference_signal_mid_bps": 0.5203349074059354,
+        "reference_net_signal_mid_bps": -9.785326079883172,
+        "zero_delay_net_signal_mid_bps": -9.264991172477236
+      },
+      {
+        "day": "2026-11-14",
+        "difference_signal_mid_bps": 0.7439683090064246,
+        "reference_net_signal_mid_bps": -10.245970713924685,
+        "zero_delay_net_signal_mid_bps": -9.50200240491826
+      },
+      {
+        "day": "2026-11-15",
+        "difference_signal_mid_bps": 0.5536081790684015,
+        "reference_net_signal_mid_bps": -9.639101079282858,
+        "zero_delay_net_signal_mid_bps": -9.085492900214456
+      },
+      {
+        "day": "2026-11-18",
+        "difference_signal_mid_bps": 0.3202334694704323,
+        "reference_net_signal_mid_bps": -9.73876776989262,
+        "zero_delay_net_signal_mid_bps": -9.418534300422188
+      },
+      {
+        "day": "2026-11-20",
+        "difference_signal_mid_bps": 0.19995201761279802,
+        "reference_net_signal_mid_bps": -9.592412661817784,
+        "zero_delay_net_signal_mid_bps": -9.392460644204986
+      }
+    ],
+    "difference_signal_mid_bps": 0.3275546331217143,
+    "fee_bps_per_fill": 5,
+    "fraction_reference_shortfall_recovered": 0.03363108801519068,
+    "reference_net_signal_mid_bps": -9.739638306490786,
+    "remaining_zero_delay_shortfall_bps": 9.412083673369072,
+    "zero_delay_break_even_fee_bps_per_fill": 0.29396551919627584,
+    "zero_delay_net_signal_mid_bps": -9.412083673369072
+  },
+  "primary_fee_bps_per_fill": 5,
+  "question": "Would zero-delay recorded-book entry rescue the fixed 50ms taker case at 5 bps commission per fill?",
+  "reference_delay_ms": 50,
+  "retained_trading_decision": "DO_NOT_DEPLOY",
+  "source_sha256": {
+    "reports/latency_cost_20261124/analysis.json": "56b93de2575201c904a8917e5dce7b819e7612e740750263e89b0565858ccd71",
+    "reports/latency_cost_20261124/checksums.json": "67f754e903a6ca5cc4833b3edccdd75187df73858de9472185f57d0c4c7b50ca",
+    "reports/latency_cost_20261124/protocol.json": "f7594cb3acb05970dafc7147faee129ba9a9563417e2a808e7f456ca67b9546c",
+    "reports/latency_cost_20261124/session-results.json": "066b3e5625ce5331c47a09f405584424fe9322c68008f9f775d550efcbca927c"
+  },
+  "source_verification": {
+    "dates": 21,
+    "mean_entry_notional_bps_50ms_5bps_per_fill": -9.73966721646677,
+    "overlapping_signals": 11441,
+    "scope": "Reaggregates all saved sessions and recomputes selected trace examples; does not replay raw tapes or establish new alpha.",
+    "slots": 56,
+    "trace_cells_recomputed": 528,
+    "trace_examples_recomputed": 22,
+    "usable_slots": 22
+  },
+  "statistical_inference_performed": false,
+  "status": "VERIFIED_CONDITIONAL_LATENCY_VALUE"
+}
