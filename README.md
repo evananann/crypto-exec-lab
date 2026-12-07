@@ -124,6 +124,9 @@ The [private fill-validation workflow](docs/PRIVATE_FILL_VALIDATION.md) now acce
 these four inputs through the workbench, freezes a review and verifies/reopens
 saved findings after restart. User-supplied records require a store outside the
 checkout; preparation is not preregistration or empirical validation.
+A [fill-history audit](docs/FILL_VALIDATION_HISTORY.md) now flags repeated lifecycle
+content, cropped overlap and changed development/evaluation roles across retained
+cases, while preserving incomplete attempts and unknown replication status.
 [Fill prediction diagnostics](docs/MAKER_FILL_CALIBRATION.md) score terminal-fill
 probabilities and quantity fractions against reconciled maker orders, including
 rejections, with fixed controls and descriptive reliability bins.
