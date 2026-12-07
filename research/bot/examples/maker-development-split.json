@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "family": "maker_development_prior_v1",
+  "session_id": "synthetic-development-evaluation",
+  "clock": "local_monotonic_ns",
+  "split_local_ns": 1250000000,
+  "baseline": "empirical_development_rate_and_mean_fraction",
+  "primary_metric": "brier_any_fill"
+}

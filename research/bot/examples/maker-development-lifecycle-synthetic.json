@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic",
+  "environment": "demo",
+  "clock": "local_monotonic_ns",
+  "session_id": "synthetic-development-evaluation",
+  "instrument_metadata": {
+    "instId": "BTC-USDT-SWAP",
+    "ctVal": "0.01",
+    "ctMult": "1",
+    "ctValCcy": "BTC",
+    "settleCcy": "USDT",
+    "lotSz": "0.1",
+    "tickSz": "0.1"
+  },
+  "declared_order_ids": [
+    "maker-partial",
+    "maker-filled",
+    "maker-rejected",
+    "evaluation-maker-partial",
+    "evaluation-maker-filled",
+    "evaluation-maker-rejected"
+  ],
+  "events": [
+    {
+      "kind": "intent",
+      "local_ns": 1000000000,
+      "order_id": "maker-partial",
+      "side": "buy",
+      "ordType": "post_only",
+      "sz": "2",
+      "px": "60000"
+    },
+    {
+      "kind": "ack",
+      "local_ns": 1010000000,
+      "order_id": "maker-partial",
+      "accepted": true
+    },
+    {
+      "kind": "cancel_request",
+      "local_ns": 1020000000,
+      "order_id": "maker-partial",
+      "request_id": "cancel-a"
+    },
+    {
+      "kind": "cancel_response",
+      "local_ns": 1030000000,
+      "order_id": "maker-partial",
+      "request_id": "cancel-a",
+      "accepted": true
+    },
+    {
+      "kind": "terminal",
+      "local_ns": 1040000000,
+      "order_id": "maker-partial",
+      "state": "canceled",
+      "accFillSz": "1"
+    },
+    {
+      "kind": "fill",
+      "local_ns": 1050000000,
+      "order_id": "maker-partial",
+      "trade_id": "fill-a",
+      "instId": "BTC-USDT-SWAP",
+      "side": "buy",
+      "fillSz": "1",
+      "fillPx": "59999.9",
+      "fee": "-0.01",
+      "feeCcy": "USDT",
+      "liquidity": "M",
+      "venue_time_ms": 1700000000000
+    },
+    {
+      "kind": "fill",
+      "local_ns": 1060000000,
+      "order_id": "maker-partial",
+      "trade_id": "fill-a",
+      "instId": "BTC-USDT-SWAP",
+      "side": "buy",
+      "fillSz": "1",
+      "fillPx": "59999.9",
+      "fee": "-0.01",
+      "feeCcy": "USDT",
+      "liquidity": "M",
+      "venue_time_ms": 1700000000000
+    },
+    {
+      "kind": "intent",
+      "local_ns": 1100000000,
+      "order_id": "maker-filled",
+      "side": "sell",
+      "ordType": "post_only",
+      "sz": "1",
+      "px": "60001"
+    },
+    {
+      "kind": "ack",
+      "local_ns": 1110000000,
+      "order_id": "maker-filled",
+      "accepted": true
+    },
+    {
+      "kind": "fill",
+      "local_ns": 1120000000,
+      "order_id": "maker-filled",
+      "trade_id": "fill-b",
+      "instId": "BTC-USDT-SWAP",
+      "side": "sell",
+      "fillSz": "1",
+      "fillPx": "60001.2",
+      "fee": "0.005",
+      "feeCcy": "USDT",
+      "liquidity": "M",
+      "venue_time_ms": 1700000000001
+    },
+    {
+      "kind": "terminal",
+      "local_ns": 1130000000,
+      "order_id": "maker-filled",
+      "state": "filled",
+      "accFillSz": "1"
+    },
+    {
+      "kind": "intent",
+      "local_ns": 1200000000,
+      "order_id": "maker-rejected",
+      "side": "buy",
+      "ordType": "post_only",
+      "sz": "1",
+      "px": "60000"
+    },
+    {
+      "kind": "ack",
+      "local_ns": 1210000000,
+      "order_id": "maker-rejected",
+      "accepted": false
+    },
+    {
+      "kind": "terminal",
+      "local_ns": 1220000000,
+      "order_id": "maker-rejected",
+      "state": "rejected",
+      "accFillSz": "0"
+    },
+    {
+      "kind": "intent",
+      "local_ns": 2000000000,
+      "order_id": "evaluation-maker-partial",
+      "side": "buy",
+      "ordType": "post_only",
+      "sz": "2",
+      "px": "60000"
+    },
+    {
+      "kind": "ack",
+      "local_ns": 2010000000,
+      "order_id": "evaluation-maker-partial",
+      "accepted": true
+    },
+    {
+      "kind": "cancel_request",
+      "local_ns": 2020000000,
+      "order_id": "evaluation-maker-partial",
+      "request_id": "cancel-a"
+    },
+    {
+      "kind": "cancel_response",
+      "local_ns": 2030000000,
+      "order_id": "evaluation-maker-partial",
+      "request_id": "cancel-a",
+      "accepted": true
+    },
+    {
+      "kind": "terminal",
+      "local_ns": 2040000000,
+      "order_id": "evaluation-maker-partial",
+      "state": "canceled",
+      "accFillSz": "0.5"
+    },
+    {
+      "kind": "fill",
+      "local_ns": 2050000000,
+      "order_id": "evaluation-maker-partial",
+      "trade_id": "fill-a",
+      "instId": "BTC-USDT-SWAP",
+      "side": "buy",
+      "fillSz": "0.5",
+      "fillPx": "59999.9",
+      "fee": "-0.01",
+      "feeCcy": "USDT",
+      "liquidity": "M",
+      "venue_time_ms": 1700000000000
+    },
+    {
+      "kind": "fill",
+      "local_ns": 2060000000,
+      "order_id": "evaluation-maker-partial",
+      "trade_id": "fill-a",
+      "instId": "BTC-USDT-SWAP",
+      "side": "buy",
+      "fillSz": "0.5",
+      "fillPx": "59999.9",
+      "fee": "-0.01",
+      "feeCcy": "USDT",
+      "liquidity": "M",
+      "venue_time_ms": 1700000000000
+    },
+    {
+      "kind": "intent",
+      "local_ns": 2100000000,
+      "order_id": "evaluation-maker-filled",
+      "side": "sell",
+      "ordType": "post_only",
+      "sz": "1",
+      "px": "60001"
+    },
+    {
+      "kind": "ack",
+      "local_ns": 2110000000,
+      "order_id": "evaluation-maker-filled",
+      "accepted": true
+    },
+    {
+      "kind": "fill",
+      "local_ns": 2120000000,
+      "order_id": "evaluation-maker-filled",
+      "trade_id": "fill-b",
+      "instId": "BTC-USDT-SWAP",
+      "side": "sell",
+      "fillSz": "1",
+      "fillPx": "60001.2",
+      "fee": "0.005",
+      "feeCcy": "USDT",
+      "liquidity": "M",
+      "venue_time_ms": 1700000000001
+    },
+    {
+      "kind": "terminal",
+      "local_ns": 2130000000,
+      "order_id": "evaluation-maker-filled",
+      "state": "filled",
+      "accFillSz": "1"
+    },
+    {
+      "kind": "intent",
+      "local_ns": 2200000000,
+      "order_id": "evaluation-maker-rejected",
+      "side": "buy",
+      "ordType": "post_only",
+      "sz": "1",
+      "px": "60000"
+    },
+    {
+      "kind": "ack",
+      "local_ns": 2210000000,
+      "order_id": "evaluation-maker-rejected",
+      "accepted": false
+    },
+    {
+      "kind": "terminal",
+      "local_ns": 2220000000,
+      "order_id": "evaluation-maker-rejected",
+      "state": "rejected",
+      "accFillSz": "0"
+    }
+  ]
+}

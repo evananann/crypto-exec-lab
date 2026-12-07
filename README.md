@@ -114,6 +114,9 @@ draft actions from prior quotes and evaluates every fallback on shared fill/canc
 scenarios. Its retained example is **synthetic**: positive incremental utility
 can coexist with negative absolute utility, and missing outcomes stay unavailable.
 No economic estimate is inferred from the real quote-only recordings.
+A [development-only fill prior](docs/MAKER_DEVELOPMENT_BASELINE.md) compares later
+forecasts against earlier reconciled orders, enforcing the declared split without
+using evaluation labels to fit the benchmark.
 [Fill prediction diagnostics](docs/MAKER_FILL_CALIBRATION.md) score terminal-fill
 probabilities and quantity fractions against reconciled maker orders, including
 rejections, with fixed controls and descriptive reliability bins.
