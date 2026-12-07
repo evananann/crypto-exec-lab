@@ -1,0 +1,142 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Operational readiness observations</title><pre style="white-space:pre-wrap;overflow-wrap:anywhere"># Fresh operational readiness observations
+
+**Evidence gates remain. No production host or target execution is qualified.**
+
+Receipt exported at 2026-12-07T15:30:03.072011+00:00. Checks were sequential, not an atomic live status query.
+
+Target GET-only status: **BLOCKED_SPOT_ONLY_MODE**. Orders submitted: 0. Account-mode changes: 0.
+
+Public metadata: binance reachable, okx reachable.
+
+Bounded rehearsal: **QUALIFICATION_INCOMPLETE**.
+
+| Fixed rehearsal check | Result |
+|---|---|
+| main duration | PASS |
+| main exit clean | PASS |
+| both feeds | PASS |
+| minimum receive span | PASS |
+| receive gaps | PASS |
+| queue p99 | PASS |
+| no source errors | PASS |
+| integrity | PASS |
+| restart clean | PASS |
+| old files retained | PASS |
+| daemon clock diagnostics | NOT PASSED |
+
+Private main/final measurement replay: True. Main elapsed seconds: 600.1834640660018.
+
+Daemon synchronization estimates available in 0/24 samples; synchronized estimates in 0/24. Missing daemon diagnostics do not prove clock inaccuracy.
+
+Raw market records are acquisition observations only; zero strategy outcomes were calculated and no study session was enrolled. A bounded rehearsal does not certify long-term uptime, independent UTC accuracy, remote retention or a compatible trading account.
+
+Dated sequential local observations, not an atomic live status query. Public metadata reachability and a bounded workspace rehearsal do not qualify an always-on acquisition host. Export replays private captured measurements when originals remain available; public hashes do not independently authenticate venue/account responses or private originals. Exact account observation UTC is not established by the software monotonic journal. Raw private account bodies, public-feed frames, host clock details and order/session identifiers are omitted. No orders, mode changes, scientific enrollment or strategy outcomes.
+
+```json
+{
+  &quot;absolute_utc_accuracy_verified&quot;: false,
+  &quot;candidate_selected&quot;: false,
+  &quot;clock_diagnostic_counts&quot;: {
+    &quot;available_samples&quot;: 0,
+    &quot;synchronized_samples&quot;: 0,
+    &quot;total_samples&quot;: 24
+  },
+  &quot;deployment_authorized&quot;: false,
+  &quot;exported_at_utc&quot;: &quot;2026-12-07T15:30:03.072011+00:00&quot;,
+  &quot;final_metrics&quot;: {
+    &quot;all_daemon_sync_estimates_available&quot;: false,
+    &quot;clock_samples&quot;: 24,
+    &quot;enqueue_to_writer&quot;: {
+      &quot;maximum_ms&quot;: 33.394063,
+      &quot;n&quot;: 571390,
+      &quot;p99_ms&quot;: 3.234461
+    },
+    &quot;maximum_receive_gap_ms&quot;: {
+      &quot;binance-bbo&quot;: 10388.122507,
+      &quot;okx-bbo&quot;: 10597.469109
+    },
+    &quot;parse_or_subscription_errors&quot;: {},
+    &quot;receive_span_seconds&quot;: {
+      &quot;binance-bbo&quot;: 623.945675842,
+      &quot;okx-bbo&quot;: 623.808063132
+    },
+    &quot;recognized_bbo_counts&quot;: {
+      &quot;binance-bbo&quot;: 539297,
+      &quot;okx-bbo&quot;: 32091
+    },
+    &quot;wire_counts&quot;: {
+      &quot;binance-bbo&quot;: 539297,
+      &quot;okx-bbo&quot;: 32093
+    }
+  },
+  &quot;formal_conclusion_authorized&quot;: false,
+  &quot;main_metrics&quot;: {
+    &quot;all_daemon_sync_estimates_available&quot;: false,
+    &quot;clock_samples&quot;: 22,
+    &quot;enqueue_to_writer&quot;: {
+      &quot;maximum_ms&quot;: 33.394063,
+      &quot;n&quot;: 562616,
+      &quot;p99_ms&quot;: 3.230342
+    },
+    &quot;maximum_receive_gap_ms&quot;: {
+      &quot;binance-bbo&quot;: 412.182047,
+      &quot;okx-bbo&quot;: 429.613608
+    },
+    &quot;parse_or_subscription_errors&quot;: {},
+    &quot;receive_span_seconds&quot;: {
+      &quot;binance-bbo&quot;: 599.315990933,
+      &quot;okx-bbo&quot;: 599.190359466
+    },
+    &quot;recognized_bbo_counts&quot;: {
+      &quot;binance-bbo&quot;: 531121,
+      &quot;okx-bbo&quot;: 31494
+    },
+    &quot;wire_counts&quot;: {
+      &quot;binance-bbo&quot;: 531121,
+      &quot;okx-bbo&quot;: 31495
+    }
+  },
+  &quot;main_process&quot;: {
+    &quot;elapsed_seconds&quot;: 600.1834640660018,
+    &quot;exit_code&quot;: 0,
+    &quot;forced_kill&quot;: false
+  },
+  &quot;metadata_observed_at_utc&quot;: &quot;2026-12-07T09:14:43.926191+00:00&quot;,
+  &quot;orders_submitted&quot;: 0,
+  &quot;private_rehearsal_measurements_reproduced&quot;: true,
+  &quot;production_host_qualified&quot;: false,
+  &quot;public_metadata&quot;: {
+    &quot;binance&quot;: true,
+    &quot;okx&quot;: true
+  },
+  &quot;rehearsal_checks&quot;: {
+    &quot;both_feeds&quot;: true,
+    &quot;daemon_clock_diagnostics&quot;: false,
+    &quot;integrity&quot;: true,
+    &quot;main_duration&quot;: true,
+    &quot;main_exit_clean&quot;: true,
+    &quot;minimum_receive_span&quot;: true,
+    &quot;no_source_errors&quot;: true,
+    &quot;old_files_retained&quot;: true,
+    &quot;queue_p99&quot;: true,
+    &quot;receive_gaps&quot;: true,
+    &quot;restart_clean&quot;: true
+  },
+  &quot;rehearsal_status&quot;: &quot;QUALIFICATION_INCOMPLETE&quot;,
+  &quot;remote_retention_verified&quot;: false,
+  &quot;restart_process&quot;: {
+    &quot;elapsed_seconds&quot;: 15.047141038001428,
+    &quot;exit_code&quot;: 0,
+    &quot;forced_kill&quot;: false
+  },
+  &quot;scope&quot;: &quot;Dated sequential local observations, not an atomic live status query. Public metadata reachability and a bounded workspace rehearsal do not qualify an always-on acquisition host. Export replays private captured measurements when originals remain available; public hashes do not independently authenticate venue/account responses or private originals. Exact account observation UTC is not established by the software monotonic journal. Raw private account bodies, public-feed frames, host clock details and order/session identifiers are omitted. No orders, mode changes, scientific enrollment or strategy outcomes.&quot;,
+  &quot;status&quot;: &quot;OPERATIONAL_EVIDENCE_GATES_REMAIN&quot;,
+  &quot;strategy_outcomes_evaluated&quot;: 0,
+  &quot;study_enrolled&quot;: false,
+  &quot;target_authenticated_get_succeeded&quot;: true,
+  &quot;target_execution_validated&quot;: false,
+  &quot;target_mode_changed&quot;: false,
+  &quot;target_status&quot;: &quot;BLOCKED_SPOT_ONLY_MODE&quot;
+}
+```
+</pre>

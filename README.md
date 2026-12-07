@@ -18,6 +18,20 @@ source failures and the limits of each comparison.
 - **[Open the portfolio](https://evananann.github.io/crypto-exec-lab/)**
 - **[Reproduce V1](docs/V1_CLOSEOUT.md)** · [Structured decision and source hashes](reports/v1_closeout_20261201/v1-decision.json)
 
+## Current economic finding and operational evidence
+
+[Would faster entry solve the cost gap?](docs/LATENCY_ECONOMIC_VALUE.md)
+The retained book replay gains **0.328 bps** by moving from 50 ms to zero modeled
+entry delay, yet remains **−9.412 bps net** at 5 bps commission per fill. All original
+72 scenario cells and missing-coverage limitations remain; this is conditional
+economic diagnosis, not a profitable strategy or a new significance claim.
+
+[Fresh acquisition readiness](docs/OPERATIONAL_READINESS_RECEIPT.md): a fixed
+600-second public-feed rehearsal plus restart retained **571,388 BBO records**.
+Ten of eleven checks passed; unavailable clock diagnostics prevent qualification.
+The GET-only demo account check still blocks target swaps in spot-only mode.
+Public source tapes are preserved separately from private account evidence.
+
 ## Research bot MVP
 
 **Hypothesis → frozen protocol → checked evidence → scoped conclusion.** Run a local

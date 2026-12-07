@@ -1,0 +1,23 @@
+{
+  "status": "REMOTE_READBACK_VERIFIED",
+  "manifest_blob": "11f299490990c05ed2efbcb0d1d5c1a8f49a36f4",
+  "manifest_sha256": "4d8ecb38f78c4190158a2df56d2d20b83106c9045f094758f9a1edaca6ebaee8",
+  "release_url": "https://github.com/evananann/crypto-exec-lab/releases/tag/qualification-cloud-workspace-rehearsal-20261207",
+  "assets": [
+    {
+      "bytes": 27900545,
+      "name": "qualification.tar.gz",
+      "sha256": "09ec8a9e0e42f2d70e13804ca671a1530e6902038437715acd2683a18cba02a0"
+    },
+    {
+      "bytes": 7071,
+      "name": "checksums.json",
+      "sha256": "ae265410b867a63d5c8e9899718bcd0cf7589b52d2a2ac801d284395c2c834d4"
+    }
+  ],
+  "members_verified": 53,
+  "worm_or_object_lock": false,
+  "scientific_enrollment": false,
+  "production_host_qualified": false,
+  "scope": "Authenticated repository worker assembled public blobs, verified every member, uploaded without replacement and downloaded exact remote assets. Integrity/readback, not immutable storage or UTC qualification."
+}
