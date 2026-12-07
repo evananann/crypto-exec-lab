@@ -69,7 +69,8 @@ case; it does not rerun or overwrite it. A case that belongs to another request 
 is incomplete is rejected. Prepared inputs remain immutable and retained; failed
 case folders remain visible under saved cases. Inspect and preserve failures,
 then prepare a new intake if a new attempt is needed. Distinct IDs are not new
-independent evidence. All versions of code, inputs and outputs should be retained.
+independent evidence. The [maker history audit](MAKER_RESEARCH_HISTORY.md)
+shows retained attempts and declared observation reuse without pooling results. All versions of code, inputs and outputs should be retained.
 
 ## CLI equivalent
 
