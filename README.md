@@ -1,5 +1,10 @@
 # crypto-exec-lab
 
+Start with the [question-first study library and offline walkthrough](docs/RESEARCH_WALKTHROUGH.md):
+run both supported workflows on explicitly synthetic examples, then inspect the
+separate source-verified public decision. The workbench now puts template selection
+and direct navigation first; choosing a template does not run a study.
+
 [![CI](https://github.com/evananann/crypto-exec-lab/actions/workflows/test.yml/badge.svg)](https://github.com/evananann/crypto-exec-lab/actions/workflows/test.yml)
 
 **V1 is closed with limitations. Scientific disposition: inconclusive. Decision: DO NOT DEPLOY.**

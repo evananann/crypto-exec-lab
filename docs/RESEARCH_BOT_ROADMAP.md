@@ -243,3 +243,16 @@ without claiming chronology or that a model actually trained on those labels.
 Renamed identifiers and formatting do not automatically become fresh outcomes.
 Independent replication, full search history and cross-study selection correction
 remain unestablished; no result is pooled or authorized for advancement.
+
+## Question-first library and reviewer walkthrough
+
+Stages 2/3/7 now have an [executable study library and offline walkthrough](RESEARCH_WALKTHROUGH.md).
+The first workbench section declares each supported question's controls, units,
+inputs and limits, checks defaults against the existing engine and loads the form
+without evaluating outcomes. Navigation exposes the study form and public decision
+before the detailed diagnostic workflows. The finite walkthrough freezes both
+synthetic example protocols first, runs them, verifies the separate public decision
+brief, and produces a printable linked index. Completed parts can be verified and
+resumed; partial parts remain blocked. Neither this local analysis automation nor
+the synthetic examples qualify the stage 5 acquisition host, create new market
+observations or replace prospective execution validation.

@@ -81,6 +81,20 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path == "/study-library":
+                from research.bot import study_library
+
+                try:
+                    self.response(200, study_library.catalog())
+                except (core.StudyError, OSError, ValueError, TypeError, KeyError):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_STUDY_LIBRARY",
+                            message="Supported templates did not match the current engine contract.",
+                        ),
+                    )
+                return
             if self.path in ("/fill-validation-history", "/fill-validation-history.html"):
                 from research.bot import maker_fill_history
 
