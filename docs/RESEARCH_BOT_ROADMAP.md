@@ -271,3 +271,12 @@ The separately preserved public archive supports original measurement replay,
 not UTC accuracy, immutable storage, an unattended host or new strategy outcomes.
 This advances evidence and reproducibility while keeping the final empirical
 execution and prospective campaign gates open.
+
+## Operations inspection without losing failure evidence
+
+Stage 5 now uses a [bounded read-only timeline delivery layer](OPERATIONS.md#bounded-timeline-delivery-and-partial-evidence)
+with transient retries, request/time budgets, checked pagination and preserved
+partial reports. Unresolved metadata errors still fail inspection and remain in
+the uploaded diagnostics. The registered interpreter and collectors are unchanged;
+truncated history is explicit. This strengthens operations reporting, without
+qualifying the collection host, starting a campaign or creating market outcomes.

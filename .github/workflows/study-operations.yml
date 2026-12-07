@@ -7,6 +7,8 @@ on:
     paths:
       - 'scripts/study_monitor.py'
       - 'scripts/collection_timeline.py'
+      - 'research/roadmap/operations_timeline.py'
+      - 'tests/test_operations_timeline.py'
       - '.github/workflows/study-operations.yml'
   workflow_run:
     workflows: [frozen live study, preregistered replication collection]
@@ -65,7 +67,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
-        run: uv run --frozen python -m scripts.collection_timeline --repository "$REPOSITORY" --out data/raw/operations/collection-timeline.json
+        run: uv run --frozen python -m research.roadmap.operations_timeline --repository "$REPOSITORY" --out data/raw/operations/collection-timeline.json --summary "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node 24
         if: always() && steps.window.outputs.run == 'true'
         with:

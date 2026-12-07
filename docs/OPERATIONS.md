@@ -166,3 +166,52 @@ not production readiness. Deployment, a long soak, feed semantics, clock drift,
 backlog/drop measurements and immutable remote readback remain acceptance work.
 The worker cannot relabel or backfill the active study's slots. GitHub Releases
 remain the approved archive destination; a WORM object store is not configured.
+
+## Bounded timeline delivery and partial evidence
+
+The automated workflow now calls
+`research.roadmap.operations_timeline`, preserving the registered
+`scripts/collection_timeline.py` interpreter and collector sources unchanged.
+The new delivery layer makes GET requests only, uses a 30-second per-request
+ceiling and a 600-second total reader deadline, and permits at most three
+attempts per request and 512 attempts overall. Only recognized temporary
+transport failures and selected HTTP 5xx responses are retried.
+Authentication/permission failures without rate-limit evidence, not-found
+responses, rate limits, invalid JSON and provenance errors are not retried as successes.
+Retry delays are bounded at one and two seconds. Rate limits stop that request
+immediately and require later review; they never cause an immediate retry burst.
+
+The December 7 UTC [monitor failure](https://github.com/evananann/crypto-exec-lab/actions/runs/47864897567)
+occurred in timeline inspection after coverage/archive checks succeeded. Its
+detailed logs were unavailable through the inspection connection. A later
+unchanged-reader inspection succeeded over 120 returned runs; the exact earlier
+cause remains **unknown**. These protections address concrete delivery gaps;
+they do not establish that a particular transient response caused that failure.
+
+A failed request retains other verified run records, available workflow inventory,
+fixed error classifications and attempt counts in `collection-timeline.json`.
+The job summary labels the snapshot `INCOMPLETE_EVIDENCE`, and the process exits
+nonzero. No failed request becomes an empty successful history. Raw subprocess
+streams, remote errors and credential values are never emitted. The artifact
+upload remains `always()`, so a partial result survives a failed inspection.
+A hard runner termination can still prevent publication; this is not a durable
+acquisition service or a complete guarantee against lost diagnostics.
+
+The history scope is explicit: latest 100 main runs per collector workflow and
+at most 1,000 latest-attempt jobs per run, with truncated workflow history
+reported. Duplicate jobs, inconsistent pagination, foreign run IDs, naive
+run timestamps and untrusted workflow provenance prevent a complete status.
+Snapshots are non-atomic; they cannot identify the intended cron slot, infer
+pre-creation scheduler delay, or turn successful steps into verified collection.
+Neither inspection status authorizes scientific enrollment or host qualification.
+
+```bash
+uv run --frozen python -m research.roadmap.operations_timeline \
+  --repository evananann/crypto-exec-lab \
+  --out data/raw/operations-review/collection-timeline.json
+```
+
+Choose a fresh output path for each inspection. Prior partial and failed results
+are preserved. This change supports roadmap stage 5 reliability and reviewer
+transparency while leaving the account, capture-host and execution-evidence gates
+open.
