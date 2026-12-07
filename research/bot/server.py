@@ -81,6 +81,63 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path == "/examples/maker-economics-synthetic.json":
+                from research.bot.maker_economics import EXAMPLE
+
+                self.send(200, EXAMPLE.read_bytes())
+                return
+            if self.path == "/maker-intakes" or self.path.startswith("/maker-intakes/"):
+                from research.bot import maker_intake
+
+                try:
+                    intakes = store / "maker-intakes"
+                    if intakes.is_symlink() or (intakes.exists() and not intakes.is_dir()):
+                        raise ValueError("Invalid intake store")
+                    if self.path == "/maker-intakes":
+                        entries = []
+                        for root in sorted(intakes.iterdir()) if intakes.exists() else []:
+                            if (
+                                re.fullmatch(r"[0-9a-f]{32}", root.name)
+                                and root.is_dir()
+                                and not root.is_symlink()
+                            ):
+                                entries.append(
+                                    dict(
+                                        id=root.name,
+                                        status="REVIEW_REQUIRES_VERIFICATION"
+                                        if (root / "checksums.json").is_file()
+                                        else "INCOMPLETE_RETAINED",
+                                    )
+                                )
+                            if len(entries) >= MAX_JOBS:
+                                break
+                        self.response(200, dict(intakes=entries))
+                        return
+                    match = re.fullmatch(r"/maker-intakes/([0-9a-f]{32})", self.path)
+                    if not match:
+                        self.response(404, dict(error="Unknown intake resource."))
+                        return
+                    self.response(
+                        200,
+                        dict(intake_id=match[1], review=maker_intake.verify(intakes / match[1])),
+                    )
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_INTAKE",
+                            message="Prepared evidence did not verify. Preserve the retained files.",
+                        ),
+                    )
+                return
             if self.path == "/maker-cases" or self.path.startswith("/maker-cases/"):
                 from research.bot import maker_case
 
@@ -458,6 +515,8 @@ def handler(store, recordings_dir=None):
                 "/challengers/prepare",
                 "/run",
                 "/maker-cases",
+                "/maker-intakes/prepare",
+                "/maker-intakes/run",
             ):
                 self.response(404, {"error": "Unsupported endpoint."})
                 return
@@ -483,7 +542,62 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
-                    if self.path == "/maker-cases":
+                    if self.path in ("/maker-intakes/prepare", "/maker-intakes/run"):
+                        from research.bot import maker_intake
+
+                        intakes = store / "maker-intakes"
+                        if intakes.is_symlink():
+                            raise ValueError("Invalid intake store")
+                        if self.path == "/maker-intakes/prepare":
+                            from base64 import b64decode
+
+                            if (
+                                set(value) != {"hypothesis", "bundle_base64"}
+                                or not isinstance(value["bundle_base64"], str)
+                                or len(value["bundle_base64"]) > 5_333_336
+                            ):
+                                raise ValueError("One bounded evidence upload required")
+                            data = b64decode(value["bundle_base64"], validate=True)
+                            intakes.mkdir(exist_ok=True, mode=0o700)
+                            if sum(p.is_dir() for p in intakes.iterdir()) >= MAX_JOBS:
+                                raise core.StudyError(
+                                    "STORAGE_LIMIT",
+                                    "Preserve existing reviews and use a new store.",
+                                )
+                            intake_id = uuid4().hex
+                            review = maker_intake.prepare(
+                                value["hypothesis"], data, intakes / intake_id
+                            )
+                            self.response(200, dict(intake_id=intake_id, review=review))
+                        else:
+                            if (
+                                set(value) != {"intake_id"}
+                                or not isinstance(value["intake_id"], str)
+                                or not re.fullmatch(r"[0-9a-f]{32}", value["intake_id"])
+                            ):
+                                raise ValueError("Use a prepared intake ID")
+                            cases = store / "maker-cases"
+                            if cases.is_symlink():
+                                raise ValueError("Invalid case store")
+                            cases.mkdir(exist_ok=True, mode=0o700)
+                            case_id = value["intake_id"]
+                            if (
+                                not (cases / case_id).exists()
+                                and sum(p.is_dir() for p in cases.iterdir()) >= MAX_JOBS
+                            ):
+                                raise core.StudyError(
+                                    "STORAGE_LIMIT", "Preserve existing cases and use a new store."
+                                )
+                            completed = maker_intake.execute(intakes / case_id, cases / case_id)
+                            self.response(
+                                200,
+                                dict(
+                                    case_id=case_id,
+                                    report_url=f"/maker-cases/{case_id}/report.html",
+                                    **completed,
+                                ),
+                            )
+                    elif self.path == "/maker-cases":
                         from research.bot import maker_case
 
                         if set(value) != {"hypothesis"}:
@@ -648,7 +762,15 @@ def handler(store, recordings_dir=None):
                         )
                 finally:
                     gate.release()
-            except (core.StudyError, ValueError, TypeError, OSError, KeyError) as error:
+            except (
+                core.StudyError,
+                ValueError,
+                TypeError,
+                OSError,
+                KeyError,
+                ArithmeticError,
+                RecursionError,
+            ) as error:
                 self.response(
                     400,
                     dict(

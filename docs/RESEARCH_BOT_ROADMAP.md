@@ -165,3 +165,12 @@ absolute utility reported separately. Exact action-count slopes reconcile to
 source replay. The synthetic case still fails the all-world incremental hurdle
 at zero cancellation request cost because its late-cancel world adds no value.
 This is conditional diagnosis, not a tuned candidate or new empirical evidence.
+
+## User-supplied maker evidence without manual request files
+
+The [private intake](PRIVATE_MAKER_INTAKE.md) now freezes submitted bundle bytes,
+generates the matching request and exposes header review before execution. The
+workbench restores reviews after restart and verifies matching completed runs
+instead of overwriting them. Full content validation remains a run-time check;
+private counterfactuals stay outside the repository and cannot become empirical
+evidence through upload, repetition or favorable conditional results.

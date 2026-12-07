@@ -48,8 +48,10 @@ uv run --frozen python -m research.bot serve --store data/raw/research-bot
 Open `http://127.0.0.1:3000`, expand **Run a maker hypothesis case**, enter your
 hypothesis context, and select **Run complete synthetic case**. The displayed
 question, fixed 0.01 bps hurdle and synthetic evidence notice define the run.
-The browser does not upload a private bundle, accept a path, contact OKX, generate
-strategy code or submit an order.
+The default browser action runs the retained synthetic bundle. The separate
+[private evidence intake](PRIVATE_MAKER_INTAKE.md) can freeze, review and run a
+supported uploaded bundle. Neither flow accepts a path, contacts OKX, generates
+strategy code or submits an order.
 After running or reopening a case, inspect its [cancellation-cost frontier](MAKER_CANCEL_COST_FRONTIER.md)
 to distinguish a charge budget from an execution-world failure. The saved case is unchanged.
 
