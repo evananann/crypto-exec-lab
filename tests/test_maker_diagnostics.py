@@ -110,6 +110,10 @@ class MakerDiagnosticsTests(unittest.TestCase):
         r = self.inspect()
         self.assertIn("WRONG_QUANTITY_UNIT", self.codes(r))
         self.assertIn("INVALID_EVENT_SIDE", self.codes(r))
+        e["kind"] = "unsupported"
+        result = self.inspect()
+        self.assertIn("UNSUPPORTED_EVENT", self.codes(result))
+        self.assertFalse(result["checks_completed"])
 
     def test_out_of_order_and_out_of_coverage_events(self):
         row = self.bundle["economics"]["opportunities"][0]

@@ -203,6 +203,8 @@ class Inspector:
                         "Use a nonnegative integer offset, or null when unavailable.",
                     )
                     valid &= ok
+            if not valid:
+                self.complete = False
             if valid and (
                 row["coverage_end_offset_ms"] is None
                 or row["coverage_end_offset_ms"] < horizon
@@ -242,6 +244,7 @@ class Inspector:
                     "trade",
                     "queue_cancel",
                 ):
+                    self.complete = False
                     self.add(
                         ep, "UNSUPPORTED_EVENT", "Use a documented trade or queue_cancel record."
                     )
@@ -296,6 +299,8 @@ class Inspector:
                             "An event cannot be later than the declared captured coverage.",
                         )
                     previous = time
+                else:
+                    self.complete = False
 
 
 def inspect_bytes(data):
