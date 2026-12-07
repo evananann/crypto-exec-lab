@@ -544,6 +544,7 @@ def handler(store, recordings_dir=None):
                 "/run",
                 "/maker-cases",
                 "/maker-intakes/prepare",
+                "/maker-intakes/diagnose",
                 "/maker-intakes/run",
             ):
                 self.response(404, {"error": "Unsupported endpoint."})
@@ -570,7 +571,19 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
-                    if self.path in ("/maker-intakes/prepare", "/maker-intakes/run"):
+                    if self.path == "/maker-intakes/diagnose":
+                        from base64 import b64decode
+                        from research.bot import maker_diagnostics
+
+                        if (
+                            set(value) != {"bundle_base64"}
+                            or not isinstance(value["bundle_base64"], str)
+                            or len(value["bundle_base64"]) > 5_333_336
+                        ):
+                            raise ValueError("One bounded evidence input required")
+                        data = b64decode(value["bundle_base64"], validate=True)
+                        self.response(200, maker_diagnostics.inspect_bytes(data))
+                    elif self.path in ("/maker-intakes/prepare", "/maker-intakes/run"):
                         from research.bot import maker_intake
 
                         intakes = store / "maker-intakes"

@@ -183,3 +183,11 @@ shared declared execution observations and coordinate overlap. Changed costs,
 sizing, features, IDs or evidence labels cannot automatically become fresh
 outcomes. Prepared-only reviews are not evaluated. Independent replication remains
 unestablished; no pooled inference, research selection or promotion is performed.
+
+## Actionable maker input diagnostics
+
+The [read-only checker](MAKER_INPUT_DIAGNOSTICS.md) now explains common schema,
+unit, quote-order and event faults before execution, with missing/stale valuation
+coverage treated as a warning. It exposes no received values, changes no inputs
+and computes no policy or PnL results. Passing these implemented checks is not data
+qualification and does not replace the original execution validator.

@@ -22,7 +22,9 @@ uv run --frozen python -m research.bot serve --store ../private-maker-store
 
 1. Open `http://127.0.0.1:3000` and expand **Run a maker hypothesis case**.
 2. Enter hypothesis context, then expand **Use your own supported evidence bundle**.
-3. Choose a JSON file up to 4 MB. The downloadable example is explicitly synthetic.
+3. Choose a JSON file up to 4 MB. The downloadable example is explicitly synthetic. Optionally
+   select **Check input problems** for [safe field diagnostics](MAKER_INPUT_DIAGNOSTICS.md)
+   before preparation; this computes no policy or economic results.
 4. Select **Prepare uploaded evidence for review**. Inspect the supported question,
    instrument, units, declared clock/calendar, opportunity count, hurdle, controls,
    scenario assumptions and SHA-256 binding.
