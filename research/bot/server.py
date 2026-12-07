@@ -507,6 +507,34 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/label-windows", "/label-windows.html"):
+                from research.bot import label_windows
+
+                try:
+                    value = label_windows.inspect(store)
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200, label_windows.render(value)[1].encode(), "text/html; charset=utf-8"
+                        )
+                    else:
+                        self.response(200, value)
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_LABEL_WINDOWS",
+                            message="Retained sources, declared windows or audit budgets did not verify.",
+                        ),
+                    )
+                return
             if self.path == "/history-audit":
                 from research.bot.history import inspect
 

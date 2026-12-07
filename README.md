@@ -18,6 +18,11 @@ source failures and the limits of each comparison.
 - **[Open the portfolio](https://evananann.github.io/crypto-exec-lab/)**
 - **[Reproduce V1](docs/V1_CLOSEOUT.md)** · [Structured decision and source hashes](reports/v1_closeout_20261201/v1-decision.json)
 
+A [forecast-window history audit](docs/FORECAST_WINDOW_HISTORY.md) now detects
+shared label windows across shifted evaluation timestamps and different horizons.
+It retains unresolved requests and reports dependence warnings without changing
+study verdicts or claiming independent replications.
+
 ## Current economic finding and operational evidence
 
 [Would faster entry solve the cost gap?](docs/LATENCY_ECONOMIC_VALUE.md)

@@ -280,3 +280,15 @@ partial reports. Unresolved metadata errors still fail inspection and remain in
 the uploaded diagnostics. The registered interpreter and collectors are unchanged;
 truncated history is explicit. This strengthens operations reporting, without
 qualifying the collection host, starting a campaign or creating market outcomes.
+
+## Shared label windows across shifted evaluation grids
+
+Stage 6 now has a [declared forecast-window audit](FORECAST_WINDOW_HISTORY.md)
+that complements exact target/coordinate reuse checks. Verified cohorts with
+shifted starts or different horizons can expose overlapping return windows even
+when no timestamps match. Calendar and eligible contact, within-cohort overlap,
+identical windows and boundary-only contact remain distinct. Source failures and
+prepared requests stay visible; no independent count, leakage conclusion,
+cross-study correction, model selection or research advancement is produced.
+The local workbench and offline synthetic example make this diagnostic reviewable
+without a collection server. Fresh evidence and qualified execution remain open.
