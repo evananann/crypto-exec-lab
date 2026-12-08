@@ -507,6 +507,36 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/matured-calibration", "/matured-calibration.html"):
+                from research.bot import matured_calibration
+
+                try:
+                    value = matured_calibration.build()
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200,
+                            matured_calibration.render(value)[1].encode(),
+                            "text/html; charset=utf-8",
+                        )
+                    else:
+                        self.response(200, value)
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_MATURED_REPLAY",
+                            message="Original sources, fixed replay plan, maturity rules or loss identities did not verify.",
+                        ),
+                    )
+                return
             if self.path in ("/mae-scaling", "/mae-scaling.html"):
                 from research.bot import mae_scaling
 
