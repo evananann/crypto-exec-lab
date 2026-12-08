@@ -127,6 +127,13 @@ opportunity_id,decision_time_ms,quote_status,missing_reason,decision_quote_time_
 - `EXCLUDED`: allowed only for an excluded forecast row, with the same original
   reason and empty quote cells. It cannot turn an original exclusion into a trade.
 
+This intake uses the declared millisecond timestamp as snapshot identity. It
+cannot distinguish multiple different updates quantized to the same millisecond;
+such ambiguous inputs are blocked, not resolved by choosing a favorable update.
+A sequence-aware source adapter would be needed for that case. Do not modify
+original timestamps, drop conflicting updates or change target labels to make an
+export pass this contract.
+
 Each active side needs the full declared quantity at both entry and exit BBOs.
 Insufficient size is `UNKNOWN_INSUFFICIENT_DEPTH`. The method does not invent a
 rejection, assume a partial position can be closed, or silently remove that event.
