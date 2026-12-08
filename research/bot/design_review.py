@@ -60,7 +60,28 @@ def review(request, protocol):
     checks = []
 
     def check(name, expected, actual):
-        checks.append(dict(name=name, planned=expected, frozen=actual, matched=expected == actual))
+        labels = {
+            "candidate_count": "Candidate count",
+            "comparison_family_size": "Comparison family size",
+            "controls": "Controls",
+            "metric": "Primary loss",
+            "target_horizon_ms": "Target horizon (ms)",
+            "family_alpha": "Two-sided family alpha",
+            "interval_requested": "Interval analysis requested",
+            "block_ms": "Block duration (ms)",
+            "minimum_reduction": "Required loss reduction",
+            "evaluation_span_ms": "Evaluation span (ms)",
+            "complete_planned_blocks": "Complete planned block boundaries",
+        }
+        parts = name.split(":")
+        label = labels[parts[-1]]
+        if len(parts) == 2:
+            label = "Candidate " + parts[0].split("_")[-1] + ": " + label
+        checks.append(
+            dict(
+                name=name, label=label, planned=expected, frozen=actual, matched=expected == actual
+            )
+        )
 
     check("candidate_count", r["candidate_count"], len(contracts))
     check(
@@ -134,6 +155,18 @@ def review(request, protocol):
     )
 
 
+def display(value):
+    if value is None:
+        return "Not requested"
+    if type(value) is bool:
+        return "Yes" if value else "No"
+    if isinstance(value, list):
+        return "; ".join(display(v) for v in value)
+    return {"mae": "MAE", "mse": "MSE", "baseline": "Local-only", "zero": "Predict zero"}.get(
+        str(value), str(value)
+    )
+
+
 def render(result):
     text = "# Does the frozen study match its design assumptions?\n\n"
     text += (
@@ -144,7 +177,7 @@ def render(result):
     text += f"Planning assumptions: {result['planning_assumptions_kind']}. Frozen source evidence class: {', '.join(result['frozen_evidence_kinds'])}. These are separate caller declarations, not authenticated provenance.\n\n"
     text += "| Setting | Planned | Frozen specification | Matches? |\n|---|---|---|---|\n"
     for row in result["checks"]:
-        text += f"| {row['name']} | {row['planned']} | {row['frozen']} | {row['matched']} |\n"
+        text += f"| {row['label']} | {display(row['planned'])} | {display(row['frozen'])} | {display(row['matched'])} |\n"
     text += (
         "\nAll noise scenarios fit the conditional budget: "
         + str(result["all_noise_scenarios_fit_budget"])
