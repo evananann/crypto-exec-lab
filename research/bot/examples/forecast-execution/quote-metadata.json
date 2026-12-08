@@ -1,0 +1,9 @@
+{
+  "clock": "synthetic_time_ms",
+  "evidence_kind": "synthetic",
+  "forecast_csv_sha256": "fbceb05d7f87817fa913c74be96adad4c7b17d8dab4b2530c13e9adf0b675e3b",
+  "horizon_ms": 5000,
+  "instrument": "SYNTHETIC-BTC/USDT",
+  "quantity_unit": "base_asset",
+  "schema_version": 1
+}
