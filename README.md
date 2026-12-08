@@ -32,7 +32,9 @@ candidate family, without reading outcomes, enrolling a holdout or claiming
 validated power. The hypothetical example is separate from historical findings. A [frozen-specification
 review](docs/DESIGN_SPECIFICATION_REVIEW.md) checks whether a saved forecast study
 actually matches those design settings, without scoring outcomes or silently
-repairing mismatches.
+repairing mismatches. [Downloaded designs and reviews can be reopened after
+restart](docs/VERIFIED_DESIGN_RESTORE.md), with calculations recomputed and reviews
+checked against their original frozen study before display.
 
 ## Current economic finding and operational evidence
 

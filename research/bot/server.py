@@ -971,6 +971,7 @@ def handler(store, recordings_dir=None):
                 "/research-answer",
                 "/design-budget",
                 "/design-review",
+                "/design-restore",
                 "/prepare",
                 "/market/prepare",
                 "/challengers/prepare",
@@ -996,7 +997,9 @@ def handler(store, recordings_dir=None):
             try:
                 length = int(self.headers["Content-Length"])
                 budget = (
-                    4096
+                    100000
+                    if self.path == "/design-restore"
+                    else 4096
                     if self.path in ("/research-answer", "/design-budget", "/design-review")
                     else core.MAX_BYTES
                 )
@@ -1011,6 +1014,11 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
+                    if self.path == "/design-restore":
+                        from research.bot import design_restore
+
+                        self.response(200, design_restore.from_request(value, store))
+                        return
                     if self.path == "/design-review":
                         from research.bot import design_review
 

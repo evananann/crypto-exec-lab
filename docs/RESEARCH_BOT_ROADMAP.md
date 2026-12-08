@@ -354,3 +354,14 @@ shortfalls and mismatches remain distinct; no rows are scored and no settings ar
 repaired. This closes the planning handoff gap, not empirical qualification.
 Actual coverage, dependence, variance, untouched evaluation and host/execution
 evidence remain open. Historical studies retain their original execution rules.
+
+## Restore the planning handoff after restart
+
+Stages 2/3/7 now include [verified download restoration](VERIFIED_DESIGN_RESTORE.md).
+The workbench reopens design and specification-review JSON only after current
+calculation and method checks; reviews additionally bind their original saved
+protocol and source files. Rejected uploads never populate inputs, delayed
+responses cannot attach to edited designs or another study, and no source files
+are changed. Actual process-restart browser checks demonstrate this local
+lifecycle. They do not qualify the unattended acquisition host, establish file
+creation time or replace the stage 4 execution evidence requirement.
