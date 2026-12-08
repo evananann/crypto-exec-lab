@@ -61,6 +61,27 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path == "/released-forecast-execution.html":
+                from research.bot import released_execution
+
+                try:
+                    result = released_execution.verify(released_execution.PUBLICATION)
+                    self.send(
+                        200,
+                        released_execution.render(result)[1].encode(),
+                        "text/html; charset=utf-8",
+                    )
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(409, dict(error="Retained execution diagnostic did not verify."))
+                return
             if self.path in ("/bootstrap-diagnostic", "/bootstrap-diagnostic.html"):
                 from research.bot import bootstrap_diagnostic
 
