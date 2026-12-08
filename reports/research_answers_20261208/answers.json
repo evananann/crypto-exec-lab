@@ -1,0 +1,704 @@
+{
+  "answers": [
+    {
+      "account_actions_performed": 0,
+      "canonical_question": "Did cross-venue information beat local and zero forecasts in the closed campaign?",
+      "columns": [
+        {
+          "format": "text",
+          "key": "day",
+          "label": "UTC session"
+        },
+        {
+          "format": "integer",
+          "key": "points",
+          "label": "Eligible points"
+        },
+        {
+          "format": "decimal6",
+          "key": "local",
+          "label": "Local MAE bps"
+        },
+        {
+          "format": "decimal6",
+          "key": "candidate",
+          "label": "Candidate MAE bps"
+        },
+        {
+          "format": "decimal6",
+          "key": "zero",
+          "label": "Zero MAE bps"
+        },
+        {
+          "format": "text",
+          "key": "original_verdict",
+          "label": "Original verdict"
+        }
+      ],
+      "conclusion": "The retained candidate has higher observed MAE than zero on 3/3 campaign dates. Relative local-model gains do not establish success against both controls.",
+      "controls": [
+        "Original local-only forecast",
+        "Zero-return forecast"
+      ],
+      "decision": "DO_NOT_DEPLOY",
+      "deployment_authorized": false,
+      "evidence_window": "2026-12-02 through 2026-12-04; all three closed sessions retained separately.",
+      "finding": "CLOSED_CAMPAIGN_BENCHMARK_FAILURE",
+      "formal_conclusion_authorized": false,
+      "interpreted_scope": "BTC-USDT-SWAP, five-second forecast horizon, December 2\u20134 closed campaign; observed/exploratory losses, not trading profit.",
+      "limitations": [
+        "Post-outcome descriptive attribution on already inspected data; no new observations or independent replication.",
+        "The exact MSE identity does not decompose MAE, the frozen campaign's primary loss. No test or campaign verdict is changed.",
+        "Cross-moments and directional hit rates are sample summaries, not proof of predictive skill, miscalibration or a profitable trade.",
+        "No fitted calibration slope, optimal shrinkage, threshold search, model ranking, pooling or deployment is performed.",
+        "Answers concern declared retained evidence only. Separate experiments, dates, units and controls are not pooled into one backtest.",
+        "Verification concerns retained report identities and replayed calculations. It does not independently authenticate market/account observations, qualify a host or validate execution.",
+        "This lookup recomputes existing published work. It does not create a new study, acquire new observations, authenticate live status, authorize research advancement or submit account actions.",
+        "Text routing uses exact declared examples after case/punctuation normalization. Unrecognized modifiers, assets, periods or assumptions are unresolved; no general hypothesis interpretation or silent parameter substitution is performed."
+      ],
+      "live_status_checked": false,
+      "methods": {
+        "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+        "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+        "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
+      },
+      "new_observations": 0,
+      "new_study_created": false,
+      "next_action": "Keep the closed benchmark failures. Declare a separate development procedure and obtain qualified untouched evaluation before advancing a new candidate.",
+      "question_id": "forecast_value",
+      "recomputed_evidence_sha256": "dd2d59eeac71870c9363f2c24b4a0640c2dafe16fd8ed853e37fcd2010726342",
+      "research_advancement_authorized": false,
+      "rows": [
+        {
+          "candidate": 1.0090879287705306,
+          "day": "2026-12-02",
+          "local": 0.9990146137044635,
+          "original_verdict": "OBSERVED_BENCHMARK_FAILURE",
+          "points": 130,
+          "zero": 0.9829562896650611
+        },
+        {
+          "candidate": 1.1114961895649973,
+          "day": "2026-12-03",
+          "local": 1.1205304416787467,
+          "original_verdict": "OBSERVED_BENCHMARK_FAILURE",
+          "points": 130,
+          "zero": 1.0245633472163413
+        },
+        {
+          "candidate": 6.589970804505393,
+          "day": "2026-12-04",
+          "local": 6.650801978779854,
+          "original_verdict": "OBSERVED_BENCHMARK_FAILURE",
+          "points": 130,
+          "zero": 3.223192046191925
+        }
+      ],
+      "schema_version": 1,
+      "source_receipts": {
+        "reports/forecast_diagnostics_20261204/checksums.json": "cc1214b3330d9664f6570bb5ef502fff6e9520b3f7f1f2be5e8a5fa8ca4d58ba",
+        "research/bot/campaign_diagnostics.py": "4e0548b890ebbd6266217c4e535545c94efef1481fb50ac6564afa85a3bae606"
+      },
+      "sources": [
+        {
+          "label": "Verified source report",
+          "url": "https://github.com/evananann/crypto-exec-lab/blob/main/reports/forecast_diagnostics_20261204/README.md"
+        }
+      ],
+      "status": "VERIFIED_RETAINED_ANSWER"
+    },
+    {
+      "account_actions_performed": 0,
+      "canonical_question": "Would faster entry close the retained quoted execution cost gap?",
+      "columns": [
+        {
+          "format": "text",
+          "key": "phase",
+          "label": "Original phase"
+        },
+        {
+          "format": "text",
+          "key": "slots",
+          "label": "Available/planned slots"
+        },
+        {
+          "format": "decimal6",
+          "key": "reference",
+          "label": "50ms net signal-mid bps"
+        },
+        {
+          "format": "decimal6",
+          "key": "zero",
+          "label": "Zero-delay net signal-mid bps"
+        },
+        {
+          "format": "decimal6",
+          "key": "gain",
+          "label": "Change signal-mid bps"
+        }
+      ],
+      "conclusion": "At 5 bps commission per fill, moving from 50ms to zero modeled delay gains 0.327555 signal-mid bps; the retained full-set zero-delay net remains -9.412084 bps.",
+      "controls": [
+        "Fixed 50ms recorded-book case",
+        "Zero-delay recorded-book counterfactual; same common-set weights"
+      ],
+      "decision": "DO_NOT_DEPLOY",
+      "deployment_authorized": false,
+      "evidence_window": "Original November 24 recorded-book replay; full set has 22/56 planned slots across 21 observed dates. Historical holdout already inspected.",
+      "finding": "ZERO_DELAY_STILL_BELOW_QUOTED_HURDLE",
+      "formal_conclusion_authorized": false,
+      "interpreted_scope": "Original 50ms versus zero-delay recorded-book contrast at 5 bps commission per fill; signal-mid units.",
+      "limitations": [
+        "Descriptive fixed contrast on already-inspected, ex-post common opportunities, not a new registered experiment, untouched holdout or identified causal latency effect.",
+        "All additive contributions use signal-mid notional. The separate entry-notional returns are retained but never inserted into this waterfall or subtracted from signal-notional components.",
+        "Each observed day receives equal weight; within each day the original available-session means are equally weighted. Signals overlap; missing slots are not zero outcomes and counts are not independent trades.",
+        "Zero-delay replay uses only quotes available by the original signal record. It is a hypothetical recorded-book benchmark, not achievable transport, race performance, actual fill probability or a best possible execution bound.",
+        "Gross endpoint movement and exit quotes are held fixed. Changing arrival also changes entry spread and entry fee, so the net gain is not simply the latency-drag component.",
+        "All six original delays, four fee assumptions and three phases remain visible. Historical holdout data are already inspected; no delay, phase or fee tier is selected as a winner.",
+        "Algebraic break-even fees hold prices, fills, depth eligibility and weights fixed. They are not an available account fee tier, maker rebate, price-impact model or funding/margin reconciliation.",
+        "Saved original replay outputs are verified and reaggregated. This report does not replay raw market tapes, submit orders, acquire new observations or establish population significance.",
+        "Answers concern declared retained evidence only. Separate experiments, dates, units and controls are not pooled into one backtest.",
+        "Verification concerns retained report identities and replayed calculations. It does not independently authenticate market/account observations, qualify a host or validate execution.",
+        "This lookup recomputes existing published work. It does not create a new study, acquire new observations, authenticate live status, authorize research advancement or submit account actions.",
+        "Text routing uses exact declared examples after case/punctuation normalization. Unrecognized modifiers, assets, periods or assumptions are unresolved; no general hypothesis interpretation or silent parameter substitution is performed."
+      ],
+      "live_status_checked": false,
+      "methods": {
+        "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+        "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+        "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
+      },
+      "new_observations": 0,
+      "new_study_created": false,
+      "next_action": "Do not treat lower modeled latency as validated execution. Retain missing coverage and obtain target-matched execution evidence before any tradability claim.",
+      "question_id": "latency_economics",
+      "recomputed_evidence_sha256": "c94758cb9ec5d60901e456eab34b819388c630a3bd9c81bc503affa36cb80163",
+      "research_advancement_authorized": false,
+      "rows": [
+        {
+          "gain": 0.3224918683002418,
+          "phase": "development",
+          "reference": -9.753451273628514,
+          "slots": "19/42",
+          "zero": -9.430959405328272
+        },
+        {
+          "gain": 0.35793122205054395,
+          "phase": "Historical holdout (already inspected)",
+          "reference": -9.65676050366442,
+          "slots": "3/14",
+          "zero": -9.298829281613877
+        },
+        {
+          "gain": 0.3275546331217143,
+          "phase": "full",
+          "reference": -9.739638306490786,
+          "slots": "22/56",
+          "zero": -9.412083673369072
+        }
+      ],
+      "schema_version": 1,
+      "source_receipts": {
+        "reports/latency_value_20261207/checksums.json": "0a2a5b0f5acc8eca8114aca96b6b765f3dbd593f480d3e1661d50404605640bb",
+        "research/bot/latency_value.py": "191cd70fa1917fe05f37ba60b0e66e1fc20ebe36062b65a529c62e368cc28e7e"
+      },
+      "sources": [
+        {
+          "label": "Verified source report",
+          "url": "https://github.com/evananann/crypto-exec-lab/blob/main/reports/latency_value_20261207/README.md"
+        }
+      ],
+      "status": "VERIFIED_RETAINED_ANSWER"
+    },
+    {
+      "account_actions_performed": 0,
+      "canonical_question": "Can a positive constant multiplier make the retained cross-venue forecasts beat zero MAE?",
+      "columns": [
+        {
+          "format": "text",
+          "key": "day",
+          "label": "UTC session"
+        },
+        {
+          "format": "text",
+          "key": "comparison",
+          "label": "Fixed path"
+        },
+        {
+          "format": "integer",
+          "key": "points",
+          "label": "Points"
+        },
+        {
+          "format": "decimal6",
+          "key": "reference",
+          "label": "Reference MAE bps"
+        },
+        {
+          "format": "decimal6",
+          "key": "alternative",
+          "label": "Alternative MAE bps"
+        },
+        {
+          "format": "decimal9",
+          "key": "slope",
+          "label": "Initial slope bps/unit weight"
+        },
+        {
+          "format": "text",
+          "key": "certificate",
+          "label": "Exact sample certificate"
+        }
+      ],
+      "conclusion": "On 3/3 retained sessions, every positive constant multiplier of the fixed cross-venue forecast has strictly higher sample MAE than zero. Shrinking can reduce full-weight error without beating zero.",
+      "controls": [
+        "Zero to local",
+        "Zero to cross-venue",
+        "Local to cross-venue"
+      ],
+      "decision": "DO_NOT_DEPLOY",
+      "deployment_authorized": false,
+      "evidence_window": "All inspected December 2\u20134 samples; all nine fixed date/comparison combinations retained.",
+      "finding": "POSITIVE_SCALING_STRICTLY_WORSE_THAN_ZERO_ON_EVERY_RETAINED_SESSION",
+      "formal_conclusion_authorized": false,
+      "interpreted_scope": "BTC-USDT-SWAP five-second forecasts on the three inspected samples; exact convexity diagnosis, no fitted repair or future guarantee.",
+      "limitations": [
+        "Retrospective deterministic loss geometry on all already-inspected December 2\u20134 points, motivated by observed failures. Not preregistration, a new holdout, an independent replication or a population guarantee.",
+        "MAE(alpha) is the empirical mean of |reference + alpha*(alternative-reference) - target|. The supporting-line certificate applies to alpha >= 0 on these exact points only; it does not cover sign flips, nonlinear calibration, new features or future markets.",
+        "Shrinking may reduce error relative to the original full-weight forecast. A scaling certificate rules out beating the reference benchmark, not every reduction in error relative to the alternative.",
+        "A negative right derivative establishes some local observed-sample improvement, not that alpha=1 improves, a selected scale, a stable calibrator or positive expected trading value.",
+        "Signs and certificates use bounded exact rational arithmetic on the recorded decimal strings. Display floats are rounded summaries and do not determine the certificate.",
+        "All source dates, calendars, eligible points and both fixed controls remain. Overlapping labels are not independent trades. No pooling, parameter grid, coefficient fitting, ranking, confidence interval, p-value or multiplicity correction is performed.",
+        "Exact arithmetic concerns retained decimal values. It does not remove measurement, timestamp, source-authentication or model uncertainty.",
+        "The original campaign is closed at OBSERVED_BENCHMARK_FAILURE. Existing decisions, execution-validation requirements, host qualification and DO_NOT_DEPLOY remain unchanged.",
+        "Answers concern declared retained evidence only. Separate experiments, dates, units and controls are not pooled into one backtest.",
+        "Verification concerns retained report identities and replayed calculations. It does not independently authenticate market/account observations, qualify a host or validate execution.",
+        "This lookup recomputes existing published work. It does not create a new study, acquire new observations, authenticate live status, authorize research advancement or submit account actions.",
+        "Text routing uses exact declared examples after case/punctuation normalization. Unrecognized modifiers, assets, periods or assumptions are unresolved; no general hypothesis interpretation or silent parameter substitution is performed."
+      ],
+      "live_status_checked": false,
+      "methods": {
+        "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+        "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+        "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
+      },
+      "new_observations": 0,
+      "new_study_created": false,
+      "next_action": "A positive constant multiplier does not repair these fixed sample forecasts. Any different calibration rule needs its own development procedure and fresh qualified evaluation.",
+      "question_id": "magnitude_scaling",
+      "recomputed_evidence_sha256": "28899752930ecb23099f8c90f40d869bd215feaeb71feef7360c82cad8301c64",
+      "research_advancement_authorized": false,
+      "rows": [
+        {
+          "alternative": 0.9990146137044635,
+          "certificate": "LOCAL_IMPROVEMENT_EXISTS_ON_OBSERVED_SAMPLE",
+          "comparison": "zero_to_baseline",
+          "day": "2026-12-02",
+          "points": 130,
+          "reference": 0.9829562896650611,
+          "slope": -0.004092964151238281
+        },
+        {
+          "alternative": 1.0090879287705306,
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "comparison": "zero_to_candidate",
+          "day": "2026-12-02",
+          "points": 130,
+          "reference": 0.9829562896650611,
+          "slope": 6.349808301635107e-05
+        },
+        {
+          "alternative": 1.0090879287705306,
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "comparison": "baseline_to_candidate",
+          "day": "2026-12-02",
+          "points": 130,
+          "reference": 0.9990146137044635,
+          "slope": 0.00867607948874417
+        },
+        {
+          "alternative": 1.1205304416787467,
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "comparison": "zero_to_baseline",
+          "day": "2026-12-03",
+          "points": 130,
+          "reference": 1.0245633472163413,
+          "slope": 0.0838901375316478
+        },
+        {
+          "alternative": 1.1114961895649973,
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "comparison": "zero_to_candidate",
+          "day": "2026-12-03",
+          "points": 130,
+          "reference": 1.0245633472163413,
+          "slope": 0.07361284473128163
+        },
+        {
+          "alternative": 1.1114961895649973,
+          "certificate": "LOCAL_IMPROVEMENT_EXISTS_ON_OBSERVED_SAMPLE",
+          "comparison": "baseline_to_candidate",
+          "day": "2026-12-03",
+          "points": 130,
+          "reference": 1.1205304416787467,
+          "slope": -0.012750867791926844
+        },
+        {
+          "alternative": 6.650801978779854,
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "comparison": "zero_to_baseline",
+          "day": "2026-12-04",
+          "points": 130,
+          "reference": 3.2231920461919246,
+          "slope": 0.3893128687838074
+        },
+        {
+          "alternative": 6.589970804505393,
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "comparison": "zero_to_candidate",
+          "day": "2026-12-04",
+          "points": 130,
+          "reference": 3.2231920461919246,
+          "slope": 0.36836172857276395
+        },
+        {
+          "alternative": 6.589970804505393,
+          "certificate": "LOCAL_IMPROVEMENT_EXISTS_ON_OBSERVED_SAMPLE",
+          "comparison": "baseline_to_candidate",
+          "day": "2026-12-04",
+          "points": 130,
+          "reference": 6.650801978779854,
+          "slope": -0.07137024675474175
+        }
+      ],
+      "schema_version": 1,
+      "source_receipts": {
+        "reports/mae_scaling_20261208/checksums.json": "0b46deac52336b09ada71250892da816470708d3e24dc5f517333c9e0f9c0d02",
+        "research/bot/mae_scaling.py": "2449ed15adb736b42388695af425619503e18d66b856160bbf58e9bef70ab138"
+      },
+      "sources": [
+        {
+          "label": "Verified source report",
+          "url": "https://github.com/evananann/crypto-exec-lab/blob/main/reports/mae_scaling_20261208/README.md"
+        }
+      ],
+      "status": "VERIFIED_RETAINED_ANSWER"
+    },
+    {
+      "account_actions_performed": 0,
+      "canonical_question": "Did the matured-error correction beat zero and matched adaptive controls?",
+      "columns": [
+        {
+          "format": "text",
+          "key": "day",
+          "label": "UTC session"
+        },
+        {
+          "format": "integer",
+          "key": "points",
+          "label": "Points"
+        },
+        {
+          "format": "integer",
+          "key": "startup",
+          "label": "Startup points"
+        },
+        {
+          "format": "decimal6",
+          "key": "zero",
+          "label": "zero MAE bps"
+        },
+        {
+          "format": "decimal6",
+          "key": "baseline",
+          "label": "baseline MAE bps"
+        },
+        {
+          "format": "decimal6",
+          "key": "candidate",
+          "label": "candidate MAE bps"
+        },
+        {
+          "format": "decimal6",
+          "key": "matured_target_median",
+          "label": "matured target median MAE bps"
+        },
+        {
+          "format": "decimal6",
+          "key": "baseline_residual_median",
+          "label": "baseline residual median MAE bps"
+        },
+        {
+          "format": "decimal6",
+          "key": "candidate_residual_median",
+          "label": "candidate residual median MAE bps"
+        }
+      ],
+      "conclusion": "The corrected candidate fails at least one fixed observed control on 3/3 retained dates. On 2026-12-04, original candidate MAE is 6.589971, corrected MAE is 3.643481, zero is 3.223192 and the adaptive target median is 3.310759 bps.",
+      "controls": [
+        "Zero",
+        "Local plus the same past-residual median rule",
+        "Median of the same matured past targets"
+      ],
+      "decision": "DO_NOT_DEPLOY",
+      "deployment_authorized": false,
+      "evidence_window": "Fixed retrospective December 2\u20134 replay; 130 points per date including six startup points. Nominal label maturity only.",
+      "finding": "ADAPTIVE_CORRECTION_DOES_NOT_CLEAR_ALL_RETAINED_CONTROLS",
+      "formal_conclusion_authorized": false,
+      "interpreted_scope": "BTC-USDT-SWAP five-second forecasts; fixed retrospective median-calibration replay with nominal maturity, not authenticated delivery or fixed holdout.",
+      "limitations": [
+        "Retrospective policy development on already-inspected December 2\u20134 recordings, motivated by prior forecast failures. No fresh observations, untouched holdout or independent replication.",
+        "A historical label is admitted only when its declared decision time + target horizon + 1ms is no later than the current decision. This nominal availability contract is not authenticated label delivery or independent UTC accuracy.",
+        "The source common eligibility set is retrospective and requires future target availability. Missing rows remain excluded for every policy; their absent forecasts are not reconstructed. The replay does not establish executable online eligibility.",
+        "Corrections estimate an expanding median of past residuals against original unadjusted forecasts. They learn from matured evaluation-stream labels; base models are not refitted, but this is not a fixed held-out forecast comparison.",
+        "All six policies, three dates and startup observations remain. State resets each session. No window, scale, candidate ranking or winner selection is performed; the same admitted labels feed both residual corrections and the adaptive target-median control.",
+        "Exact rational replay arithmetic concerns retained decimal values. It does not remove source/measurement uncertainty. Forecast MAE is not execution utility, returns or trading profit.",
+        "No inference or calibration-estimation uncertainty is computed. Overlapping targets and adaptive parameter estimation prevent these point results from establishing population advantage or deployment readiness.",
+        "The original campaign stays closed at OBSERVED_BENCHMARK_FAILURE / DO_NOT_DEPLOY. Qualified acquisition, target execution evidence and genuinely new evaluation remain separate gates.",
+        "Answers concern declared retained evidence only. Separate experiments, dates, units and controls are not pooled into one backtest.",
+        "Verification concerns retained report identities and replayed calculations. It does not independently authenticate market/account observations, qualify a host or validate execution.",
+        "This lookup recomputes existing published work. It does not create a new study, acquire new observations, authenticate live status, authorize research advancement or submit account actions.",
+        "Text routing uses exact declared examples after case/punctuation normalization. Unrecognized modifiers, assets, periods or assumptions are unresolved; no general hypothesis interpretation or silent parameter substitution is performed."
+      ],
+      "live_status_checked": false,
+      "methods": {
+        "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+        "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+        "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
+      },
+      "new_observations": 0,
+      "new_study_created": false,
+      "next_action": "Keep all six policies and their failed controls. Validate actual label delivery and current eligibility on a qualified host before a newly declared independent learning study.",
+      "question_id": "matured_calibration",
+      "recomputed_evidence_sha256": "c9d77216aa33feef5ca14dc0560e37b1625943762e17a772007f5db317b535aa",
+      "research_advancement_authorized": false,
+      "rows": [
+        {
+          "baseline": 0.9990146137044635,
+          "baseline_residual_median": 1.0441813298072804,
+          "candidate": 1.0090879287705306,
+          "candidate_residual_median": 1.0541196461626492,
+          "day": "2026-12-02",
+          "matured_target_median": 1.0424265980357104,
+          "points": 130,
+          "startup": 6,
+          "zero": 0.9829562896650611
+        },
+        {
+          "baseline": 1.1205304416787467,
+          "baseline_residual_median": 1.1387147238529851,
+          "candidate": 1.1114961895649973,
+          "candidate_residual_median": 1.1308025602174534,
+          "day": "2026-12-03",
+          "matured_target_median": 1.0811521237579211,
+          "points": 130,
+          "startup": 6,
+          "zero": 1.0245633472163413
+        },
+        {
+          "baseline": 6.650801978779854,
+          "baseline_residual_median": 3.726073408999935,
+          "candidate": 6.589970804505393,
+          "candidate_residual_median": 3.643481452753009,
+          "day": "2026-12-04",
+          "matured_target_median": 3.310758557154846,
+          "points": 130,
+          "startup": 6,
+          "zero": 3.2231920461919246
+        }
+      ],
+      "schema_version": 1,
+      "source_receipts": {
+        "reports/matured_calibration_20261208/checksums.json": "17b34ff47fae560c020364b11da52ac22a3048851cc4d2ffb005e6d664877e9f",
+        "research/bot/matured_calibration.py": "59188c4c7f017817378549ec5d76dce9f10adf86afe5490923953331fcd5e0c6"
+      },
+      "sources": [
+        {
+          "label": "Verified source report",
+          "url": "https://github.com/evananann/crypto-exec-lab/blob/main/reports/matured_calibration_20261208/README.md"
+        }
+      ],
+      "status": "VERIFIED_RETAINED_ANSWER"
+    },
+    {
+      "account_actions_performed": 0,
+      "canonical_question": "Which readiness gates remain in the retained operational receipts?",
+      "columns": [
+        {
+          "format": "text",
+          "key": "exported",
+          "label": "Receipt export UTC"
+        },
+        {
+          "format": "text",
+          "key": "target",
+          "label": "Account gate recorded then"
+        },
+        {
+          "format": "text",
+          "key": "checks",
+          "label": "Bounded rehearsal checks passed"
+        },
+        {
+          "format": "text",
+          "key": "clock",
+          "label": "Daemon estimates available"
+        },
+        {
+          "format": "integer",
+          "key": "bbo",
+          "label": "Recognized BBO records"
+        },
+        {
+          "format": "text",
+          "key": "host",
+          "label": "Host qualified"
+        },
+        {
+          "format": "text",
+          "key": "execution",
+          "label": "Target execution validated"
+        },
+        {
+          "format": "text",
+          "key": "readback",
+          "label": "Later archive readback"
+        }
+      ],
+      "conclusion": "The retained receipts do not establish a qualified acquisition host or target-matched execution. Public archive readback was subsequently verified; this does not qualify the host or authenticate label delivery.",
+      "controls": [
+        "Declared acquisition checks",
+        "Target execution evidence requirement",
+        "Separate archive integrity/readback check"
+      ],
+      "decision": "DO_NOT_DEPLOY",
+      "deployment_authorized": false,
+      "evidence_window": "Dated December 7 operational receipt and separate subsequent archive-readback receipt. No current account or host query.",
+      "finding": "RETAINED_READINESS_GATES_OPEN",
+      "formal_conclusion_authorized": false,
+      "interpreted_scope": "Dated capability and acquisition receipts plus subsequent archive readback; not current account or host status.",
+      "limitations": [
+        "The spot-only profile is a dated retained observation, not a statement of current account settings. Receipt export time is not an authenticated account-observation UTC timestamp.",
+        "A 600-second workspace rehearsal and restart do not qualify a multi-day unattended host. Unavailable clock diagnostics do not prove clock inaccuracy.",
+        "Later readback verification does not alter the earlier capture report. GitHub Releases are not WORM/Object Lock or a retention SLA.",
+        "Answers concern declared retained evidence only. Separate experiments, dates, units and controls are not pooled into one backtest.",
+        "Verification concerns retained report identities and replayed calculations. It does not independently authenticate market/account observations, qualify a host or validate execution.",
+        "This lookup recomputes existing published work. It does not create a new study, acquire new observations, authenticate live status, authorize research advancement or submit account actions.",
+        "Text routing uses exact declared examples after case/punctuation normalization. Unrecognized modifiers, assets, periods or assumptions are unresolved; no general hypothesis interpretation or silent parameter substitution is performed."
+      ],
+      "live_status_checked": false,
+      "methods": {
+        "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+        "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+        "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
+      },
+      "new_observations": 0,
+      "new_study_created": false,
+      "next_action": "Obtain a qualified collection host with clock diagnostics, authenticated prediction/label delivery and target-matched order/fill evidence. This answer performs no account or hosting action.",
+      "question_id": "readiness_gates",
+      "recomputed_evidence_sha256": "a7b6ed575734b205280d15c15e440c05f42c87d0ea7146f7219222efd0620db3",
+      "research_advancement_authorized": false,
+      "rows": [
+        {
+          "bbo": 571388,
+          "checks": "10/11",
+          "clock": "0/24",
+          "execution": false,
+          "exported": "2026-12-07T15:30:03.072011+00:00",
+          "host": false,
+          "readback": "REMOTE_READBACK_VERIFIED",
+          "target": "BLOCKED_SPOT_ONLY_MODE"
+        }
+      ],
+      "schema_version": 1,
+      "source_receipts": {
+        "reports/acquisition_preservation_20261207/checksums.json": "e7d1fd58f281cf1ce7f8e9ab191079273ac2520000a14f931871b8f9ce159f61",
+        "reports/roadmap_readiness_20261207/checksums.json": "210de44c7b26d435169c7db74da0ce745bfec34fca948e368e359047d8971577",
+        "research/bot/operational_readiness.py": "9cb5894a315bf9fddf404598b392f4e8b318234938264ae6eb586cad164444eb"
+      },
+      "sources": [
+        {
+          "label": "Verified source report",
+          "url": "https://github.com/evananann/crypto-exec-lab/blob/main/reports/roadmap_readiness_20261207/README.md"
+        }
+      ],
+      "status": "VERIFIED_RETAINED_ANSWER"
+    }
+  ],
+  "catalog": {
+    "live_status_checked": false,
+    "methods": {
+      "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+      "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+      "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
+    },
+    "new_study_created": false,
+    "questions": [
+      {
+        "examples": [
+          "Does Binance add forecast value?",
+          "Did the forecasts beat zero?",
+          "Does Binance improve OKX forecasts?"
+        ],
+        "id": "forecast_value",
+        "question": "Did cross-venue information beat local and zero forecasts in the closed campaign?",
+        "scope": "BTC-USDT-SWAP, five-second forecast horizon, December 2\u20134 closed campaign; observed/exploratory losses, not trading profit."
+      },
+      {
+        "examples": [
+          "Would faster entry help?",
+          "Can latency fix the cost gap?",
+          "Would removing 50ms of delay clear fees?"
+        ],
+        "id": "latency_economics",
+        "question": "Would faster entry close the retained quoted execution cost gap?",
+        "scope": "Original 50ms versus zero-delay recorded-book contrast at 5 bps commission per fill; signal-mid units."
+      },
+      {
+        "examples": [
+          "Can shrinking fix forecasts?",
+          "Would magnitude scaling beat zero?",
+          "Can forecast rescaling repair the benchmark failure?"
+        ],
+        "id": "magnitude_scaling",
+        "question": "Can a positive constant multiplier make the retained cross-venue forecasts beat zero MAE?",
+        "scope": "BTC-USDT-SWAP five-second forecasts on the three inspected samples; exact convexity diagnosis, no fitted repair or future guarantee."
+      },
+      {
+        "examples": [
+          "Does past-error calibration help?",
+          "Did adaptive residual correction beat the controls?",
+          "Can matured errors improve the forecasts?"
+        ],
+        "id": "matured_calibration",
+        "question": "Did the matured-error correction beat zero and matched adaptive controls?",
+        "scope": "BTC-USDT-SWAP five-second forecasts; fixed retrospective median-calibration replay with nominal maturity, not authenticated delivery or fixed holdout."
+      },
+      {
+        "examples": [
+          "Can I deploy?",
+          "Is the research ready for live trading?",
+          "What readiness gates remain?"
+        ],
+        "id": "readiness_gates",
+        "question": "Which readiness gates remain in the retained operational receipts?",
+        "scope": "Dated capability and acquisition receipts plus subsequent archive readback; not current account or host status."
+      }
+    ],
+    "routing_policy": "Text routing uses exact declared examples after case/punctuation normalization. Unrecognized modifiers, assets, periods or assumptions are unresolved; no general hypothesis interpretation or silent parameter substitution is performed.",
+    "status": "SUPPORTED_RETAINED_QUESTIONS"
+  },
+  "kind": "RETAINED_ANSWER_BOOK",
+  "methods": {
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
+  },
+  "schema_version": 1,
+  "scope": [
+    "Answers concern declared retained evidence only. Separate experiments, dates, units and controls are not pooled into one backtest.",
+    "Verification concerns retained report identities and replayed calculations. It does not independently authenticate market/account observations, qualify a host or validate execution.",
+    "This lookup recomputes existing published work. It does not create a new study, acquire new observations, authenticate live status, authorize research advancement or submit account actions.",
+    "Text routing uses exact declared examples after case/punctuation normalization. Unrecognized modifiers, assets, periods or assumptions are unresolved; no general hypothesis interpretation or silent parameter substitution is performed."
+  ]
+}

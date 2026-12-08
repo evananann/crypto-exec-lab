@@ -507,6 +507,41 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path == "/research-answers" or self.path.startswith("/research-answers/"):
+                from research.bot import research_answers
+
+                try:
+                    if self.path == "/research-answers":
+                        self.response(200, research_answers.catalog())
+                    else:
+                        match = re.fullmatch(r"/research-answers/([a-z_]+)\.html", self.path)
+                        if not match or match[1] not in {
+                            q["id"] for q in research_answers.QUESTIONS
+                        }:
+                            self.response(404, {"error": "Unsupported retained question."})
+                            return
+                        self.send(
+                            200,
+                            research_answers.render(research_answers.package(match[1]))[1].encode(),
+                            "text/html; charset=utf-8",
+                        )
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_RETAINED_EVIDENCE",
+                            message="Relevant retained evidence or report identities did not verify.",
+                        ),
+                    )
+                return
             if self.path in ("/matured-calibration", "/matured-calibration.html"):
                 from research.bot import matured_calibration
 
@@ -905,6 +940,7 @@ def handler(store, recordings_dir=None):
                 self.response(403, {"error": "Local origin required."})
                 return
             if self.path not in (
+                "/research-answer",
                 "/prepare",
                 "/market/prepare",
                 "/challengers/prepare",
@@ -929,7 +965,8 @@ def handler(store, recordings_dir=None):
                 return
             try:
                 length = int(self.headers["Content-Length"])
-                if not 0 < length <= core.MAX_BYTES:
+                budget = 4096 if self.path == "/research-answer" else core.MAX_BYTES
+                if not 0 < length <= budget:
                     raise core.StudyError("INVALID_REQUEST", "Request exceeds the byte budget.")
                 value = core.strict_json(self.rfile.read(length))
                 if not isinstance(value, dict):
@@ -940,6 +977,11 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
+                    if self.path == "/research-answer":
+                        from research.bot import research_answers
+
+                        self.response(200, research_answers.answer(value))
+                        return
                     if self.path in ("/fill-validations/prepare", "/fill-validations/run"):
                         from research.bot import maker_fill_case
 
