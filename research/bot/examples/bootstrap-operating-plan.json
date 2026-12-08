@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "SYNTHETIC_METHOD_DIAGNOSTIC_NOT_MARKET_VALIDATION",
+  "points_per_trial": 120,
+  "trials_per_cell": 100,
+  "bootstrap_replications": 500,
+  "master_seed": 20261208,
+  "grid_ms": 1000,
+  "horizon_ms": 1000,
+  "block_ms": [1000, 3000, 6000],
+  "positive_target_probabilities": [0.5, 0.65],
+  "persistence": [0, 0.8],
+  "baseline_prediction_bps": -0.5,
+  "candidate_prediction_bps": 0.5,
+  "minimum_effect": 0,
+  "family_size": 2,
+  "familywise_confidence": 0.95,
+  "selection": "Retain all twelve cells and every trial. Do not select or qualify a block length.",
+  "scope": "Stationary binary-refresh targets and constant forecasts test the actual MAE benchmark screen. They are not cross-venue models, exchange observations, power calibration for market data or a new holdout."
+}

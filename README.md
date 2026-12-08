@@ -36,6 +36,13 @@ repairing mismatches. [Downloaded designs and reviews can be reopened after
 restart](docs/VERIFIED_DESIGN_RESTORE.md), with calculations recomputed and reviews
 checked against their original frozen study before display.
 
+A [synthetic bootstrap stress test](docs/BOOTSTRAP_OPERATING_CHARACTERISTICS.md)
+now measures the actual benchmark screen under known truths. The persistent
+zero-edge case produces false positive benchmark gates in **11–25 of 100 trials**
+across the fixed block sizes, versus **0–3 of 100** for independent targets. All
+cells, Monte Carlo intervals and trial traces remain; no block size is qualified
+and no market advantage is inferred.
+
 ## Current economic finding and operational evidence
 
 A [label-delivery stress test](docs/LABEL_DELIVERY_STRESS.md) retains six fixed

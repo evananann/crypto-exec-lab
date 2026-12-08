@@ -365,3 +365,14 @@ responses cannot attach to edited designs or another study, and no source files
 are changed. Actual process-restart browser checks demonstrate this local
 lifecycle. They do not qualify the unattended acquisition host, establish file
 creation time or replace the stage 4 execution evidence requirement.
+
+## Check the inference engine under known truths
+
+Stages 3/6/7 now include [synthetic bootstrap operating characteristics](BOOTSTRAP_OPERATING_CHARACTERISTICS.md).
+The unchanged benchmark screen is exercised across twelve fixed null/alternative,
+independent/persistent-target and block-size cells. Every trial, no-interval status,
+pointwise Monte Carlo interval and source hash remains. Persistent zero-edge
+simulations produce 11–25 false positive benchmark gates per 100 trials; the
+20-block scenario still has only 80/100 observed joint coverage. No block is
+selected or qualified. This exposes assumption sensitivity without changing the
+original engine, validating market power or closing execution/host evidence gates.

@@ -21,6 +21,7 @@ def handler(store, recordings_dir=None):
     if inbox.is_symlink():
         raise ValueError("use a regular recording inbox")
     gate = Lock()
+    bootstrap_replay_gate = Lock()
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "ResearchLab/1"
@@ -59,6 +60,43 @@ def handler(store, recordings_dir=None):
         def do_GET(self):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
+                return
+            if self.path in ("/bootstrap-diagnostic", "/bootstrap-diagnostic.html"):
+                from research.bot import bootstrap_diagnostic
+
+                if not bootstrap_replay_gate.acquire(blocking=False):
+                    self.response(
+                        409, dict(error="A synthetic diagnostic replay is already running.")
+                    )
+                    return
+                try:
+                    value = bootstrap_diagnostic.verify(bootstrap_diagnostic.PUBLICATION)
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200,
+                            bootstrap_diagnostic.render(value)[1].encode(),
+                            "text/html; charset=utf-8",
+                        )
+                    else:
+                        self.response(200, value)
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_BOOTSTRAP_DIAGNOSTIC",
+                            message="The fixed synthetic recipe, original methods or retained operating-characteristic report did not reproduce.",
+                        ),
+                    )
+                finally:
+                    bootstrap_replay_gate.release()
                 return
             if self.path in ("/campaign", "/recordings", "/jobs"):
                 from research.bot import workbench
