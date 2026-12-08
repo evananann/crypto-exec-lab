@@ -50,6 +50,14 @@ and preserves negative or inconclusive findings. Packets include source data;
 they are not anonymized or independent replications. A synthetic example is
 included for a clean-checkout replay.
 
+A [matched forecast-to-execution diagnostic](docs/MATCHED_FORECAST_EXECUTION.md)
+now compares local-only, cross-venue and abstaining under identical quotes,
+latency, quantity and fees. It audits target alignment and preserves unknown
+utility when data or depth are insufficient. The invented example improves on
+the baseline by 3 bps per opportunity yet loses after fees; better forecasting
+alone does not establish a tradable edge. CLI bundles and the local workbench
+support replay without claiming actual fills or a new empirical finding.
+
 ## Current economic finding and operational evidence
 
 A [label-delivery stress test](docs/LABEL_DELIVERY_STRESS.md) retains six fixed

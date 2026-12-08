@@ -26,6 +26,13 @@ The next software extension should be driven by an actual research or execution
 validation gap. Software changes alone cannot qualify a host, validate execution
 or create new independent observations.
 
+Stages 2/3 now include a [matched forecast-to-execution comparison](MATCHED_FORECAST_EXECUTION.md).
+Completed supplied forecasts can be evaluated as identical threshold policies
+against local-only and abstaining, with quote/label identity checks, bid/ask costs,
+per-leg commissions and explicit unknown outcomes. The synthetic counterexample
+separates incremental information from absolute economic value. No real fill
+calibration, new observations or unattended qualification is supplied by this step.
+
 ## Current finish line and next evidence gates
 
 The reviewer handoff and the original three-date forecast campaign are delivered.

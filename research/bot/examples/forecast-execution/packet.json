@@ -1,0 +1,115 @@
+{
+  "account_actions_performed": 0,
+  "creation_time_authenticated": false,
+  "deployment_authorized": false,
+  "expected": {
+    "benchmark_decision": {
+      "benchmarks": {
+        "baseline": {
+          "loss_reduction": 1.65,
+          "observed_clear": true
+        },
+        "zero": {
+          "loss_reduction": 0.9,
+          "observed_clear": true
+        }
+      },
+      "minimum_effect": 0,
+      "primary_metric": "mae_bps",
+      "research_candidate": false,
+      "simultaneous_uncertainty": {
+        "assumptions": [
+          "Stationary paired loss differences and clock blocks long enough to capture dependence are unverified assumptions.",
+          "Bonferroni coverage is conditional on the marginal bootstrap approximation; block/observation floors are not power guarantees.",
+          "Repeated model selection or unplanned questions are not corrected by this declared family."
+        ],
+        "family_size": 2,
+        "familywise_confidence": 0.95,
+        "intervals": {},
+        "performed": false,
+        "status": "NOT_REQUESTED"
+      },
+      "verdict": "INCONCLUSIVE_UNCERTAINTY"
+    },
+    "evaluation": {
+      "conclusion": "DESCRIPTIVE_IMPROVEMENT",
+      "declared_clock": "synthetic_time_ms",
+      "eligible_opportunities": 40,
+      "evidence_kind": "synthetic",
+      "excluded_opportunities": 0,
+      "metrics": {
+        "baseline": {
+          "mae_bps": 2.25,
+          "mse_bps_squared": 6.75
+        },
+        "candidate": {
+          "mae_bps": 0.6,
+          "mse_bps_squared": 0.4800000000000001
+        },
+        "zero": {
+          "mae_bps": 1.5,
+          "mse_bps_squared": 3.0
+        }
+      },
+      "paired_loss_reduction": 1.65,
+      "primary_metric": "mae_bps",
+      "raw_provenance_independently_verified": false,
+      "total_opportunities": 40
+    }
+  },
+  "independent_replication": false,
+  "inference": null,
+  "inputs": {
+    "csv_base64": "b3Bwb3J0dW5pdHlfaWQsZGVjaXNpb25fdGltZV9tcyxlbGlnaWJsZSxleGNsdXNpb25fcmVhc29uLGZlYXR1cmVfY3V0b2ZmX21zLGJhc2VsaW5lX3ByZWRpY3Rpb25fYnBzLGNhbmRpZGF0ZV9wcmVkaWN0aW9uX2Jwcyx0YXJnZXRfYnBzCmV4YW1wbGUtMCwxMDAwMDAwLDEsLDk5OTk5OSwwLjAsMC4wLDAKZXhhbXBsZS0xLDEwMTAwMDAsMSwsMTAwOTk5OSwxLjAsLTEuMiwtMgpleGFtcGxlLTIsMTAyMDAwMCwxLCwxMDE5OTk5LC0xLjAsMS4yLDIKZXhhbXBsZS0zLDEwMzAwMDAsMSwsMTAyOTk5OSwxLjAsLTEuMiwtMgpleGFtcGxlLTQsMTA0MDAwMCwxLCwxMDM5OTk5LDAuMCwwLjAsMApleGFtcGxlLTUsMTA1MDAwMCwxLCwxMDQ5OTk5LDEuMCwtMS4yLC0yCmV4YW1wbGUtNiwxMDYwMDAwLDEsLDEwNTk5OTksLTEuMCwxLjIsMgpleGFtcGxlLTcsMTA3MDAwMCwxLCwxMDY5OTk5LDEuMCwtMS4yLC0yCmV4YW1wbGUtOCwxMDgwMDAwLDEsLDEwNzk5OTksMC4wLDAuMCwwCmV4YW1wbGUtOSwxMDkwMDAwLDEsLDEwODk5OTksMS4wLC0xLjIsLTIKZXhhbXBsZS0xMCwxMTAwMDAwLDEsLDEwOTk5OTksLTEuMCwxLjIsMgpleGFtcGxlLTExLDExMTAwMDAsMSwsMTEwOTk5OSwxLjAsLTEuMiwtMgpleGFtcGxlLTEyLDExMjAwMDAsMSwsMTExOTk5OSwwLjAsMC4wLDAKZXhhbXBsZS0xMywxMTMwMDAwLDEsLDExMjk5OTksMS4wLC0xLjIsLTIKZXhhbXBsZS0xNCwxMTQwMDAwLDEsLDExMzk5OTksLTEuMCwxLjIsMgpleGFtcGxlLTE1LDExNTAwMDAsMSwsMTE0OTk5OSwxLjAsLTEuMiwtMgpleGFtcGxlLTE2LDExNjAwMDAsMSwsMTE1OTk5OSwwLjAsMC4wLDAKZXhhbXBsZS0xNywxMTcwMDAwLDEsLDExNjk5OTksMS4wLC0xLjIsLTIKZXhhbXBsZS0xOCwxMTgwMDAwLDEsLDExNzk5OTksLTEuMCwxLjIsMgpleGFtcGxlLTE5LDExOTAwMDAsMSwsMTE4OTk5OSwxLjAsLTEuMiwtMgpleGFtcGxlLTIwLDEyMDAwMDAsMSwsMTE5OTk5OSwwLjAsMC4wLDAKZXhhbXBsZS0yMSwxMjEwMDAwLDEsLDEyMDk5OTksMS4wLC0xLjIsLTIKZXhhbXBsZS0yMiwxMjIwMDAwLDEsLDEyMTk5OTksLTEuMCwxLjIsMgpleGFtcGxlLTIzLDEyMzAwMDAsMSwsMTIyOTk5OSwxLjAsLTEuMiwtMgpleGFtcGxlLTI0LDEyNDAwMDAsMSwsMTIzOTk5OSwwLjAsMC4wLDAKZXhhbXBsZS0yNSwxMjUwMDAwLDEsLDEyNDk5OTksMS4wLC0xLjIsLTIKZXhhbXBsZS0yNiwxMjYwMDAwLDEsLDEyNTk5OTksLTEuMCwxLjIsMgpleGFtcGxlLTI3LDEyNzAwMDAsMSwsMTI2OTk5OSwxLjAsLTEuMiwtMgpleGFtcGxlLTI4LDEyODAwMDAsMSwsMTI3OTk5OSwwLjAsMC4wLDAKZXhhbXBsZS0yOSwxMjkwMDAwLDEsLDEyODk5OTksMS4wLC0xLjIsLTIKZXhhbXBsZS0zMCwxMzAwMDAwLDEsLDEyOTk5OTksLTEuMCwxLjIsMgpleGFtcGxlLTMxLDEzMTAwMDAsMSwsMTMwOTk5OSwxLjAsLTEuMiwtMgpleGFtcGxlLTMyLDEzMjAwMDAsMSwsMTMxOTk5OSwwLjAsMC4wLDAKZXhhbXBsZS0zMywxMzMwMDAwLDEsLDEzMjk5OTksMS4wLC0xLjIsLTIKZXhhbXBsZS0zNCwxMzQwMDAwLDEsLDEzMzk5OTksLTEuMCwxLjIsMgpleGFtcGxlLTM1LDEzNTAwMDAsMSwsMTM0OTk5OSwxLjAsLTEuMiwtMgpleGFtcGxlLTM2LDEzNjAwMDAsMSwsMTM1OTk5OSwwLjAsMC4wLDAKZXhhbXBsZS0zNywxMzcwMDAwLDEsLDEzNjk5OTksMS4wLC0xLjIsLTIKZXhhbXBsZS0zOCwxMzgwMDAwLDEsLDEzNzk5OTksLTEuMCwxLjIsMgpleGFtcGxlLTM5LDEzOTAwMDAsMSwsMTM4OTk5OSwxLjAsLTEuMiwtMgo=",
+    "metadata_base64": "ewogICJjYWxlbmRhciI6IHsKICAgICJlbmRfbXMiOiAxNDAwMDAwLAogICAgImdyaWRfbXMiOiAxMDAwMCwKICAgICJzdGFydF9tcyI6IDEwMDAwMDAKICB9LAogICJjbG9jayI6ICJzeW50aGV0aWNfdGltZV9tcyIsCiAgImRhdGFfZW5kX21zIjogMTQwNTAwMCwKICAiZXZpZGVuY2Vfa2luZCI6ICJzeW50aGV0aWMiLAogICJmYW1pbHkiOiAiZm9yZWNhc3RfaW5mb3JtYXRpb25fdmFsdWUiLAogICJob3Jpem9uX21zIjogNTAwMCwKICAiaW5zdHJ1bWVudCI6ICJTWU5USEVUSUMtQlRDL1VTRFQiLAogICJsaW1pdGF0aW9ucyI6IFsKICAgICJJbnZlbnRlZCBtZWNoYW5pY2FsIGV4YW1wbGUsIG5vdCBtYXJrZXQgZXZpZGVuY2UuIgogIF0sCiAgIm1vZGVsX3RyYWluaW5nX2VuZF9tcyI6IDk5OTAwMCwKICAic2NoZW1hX3ZlcnNpb24iOiAxCn0K"
+  },
+  "kind": "PORTABLE_CSV_FORECAST_REPLAY_V1",
+  "limitations": [
+    "The packet contains the exact source CSV and metadata, including any identifiers or private text they contain. It is not an anonymized dataset. Inspect and protect the download before sharing.",
+    "Private workspace paths and free-form question context are omitted. A canonical forecast-comparison question replaces that context; structured parameters, controls, input bytes and numerical outputs are preserved.",
+    "Replaying creates temporary local source bindings, not the original frozen protocol identity. The original study is unchanged. The replay identity hashes bundled bytes, settings and methods; it is not a physical-event identifier or proof of independent evidence.",
+    "Matching calculations and byte hashes do not authenticate source origin, creation time, model training, unseen data or independent preregistration. A self-consistent packet can be constructed by another caller.",
+    "Both local-only and zero controls, all declared opportunities, coverage failures and exploratory uncertainty remain. Same-evidence replay adds no observations and authorizes no research advancement or deployment.",
+    "Only completed single CSV forecast benchmark studies are supported. Challenger families, market fitting, cost studies and incomplete/error results are not silently converted or reduced to a selected candidate."
+  ],
+  "methods": {
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/decisions.py": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",
+    "research/bot/design_restore.py": "4cece41a3a03cdfc283966dee1f429327755fa862e20947b3c7331b7795dfb15",
+    "research/bot/forecast_packet.py": "56b0683cdc9046dc0e1b7772fe98a2fc10c9c3860feb11e0d03e25463b0d1b13",
+    "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e",
+    "uv.lock": "0e4d843c3c53685af45dafca003f7d0944ba4fe324b6c44509b74e4024810cf7"
+  },
+  "new_market_observations": 0,
+  "parameters": {
+    "horizon_ms": 5000,
+    "metric": "mae"
+  },
+  "policy": {
+    "benchmarks": [
+      "baseline",
+      "zero"
+    ],
+    "deployment_authorized": false,
+    "family_size": 2,
+    "familywise_confidence": 0.95,
+    "formal_conclusion_authorized": false,
+    "interval_method": "Paired fixed-clock blocks, shared resampling indices, Bonferroni two-sided percentile intervals",
+    "minimum_effect": 0,
+    "policy_sha256": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",
+    "positive_verdict": "FURTHER_RESEARCH_ONLY",
+    "scope": "Exploratory benchmark screening; no deployment, independent preregistration, power or population guarantee.",
+    "version": 1
+  },
+  "question": "Does the candidate improve a forecast?",
+  "replay_identity_sha256": "3cc9288a772645370100dd6c7d6264be38a166ebcb8dbd4259abdcddffa91f18",
+  "research_advancement_authorized": false,
+  "same_evidence_replay": true,
+  "schema_version": 1,
+  "source_origin_authenticated": false,
+  "source_sha256": {
+    "csv": "fbceb05d7f87817fa913c74be96adad4c7b17d8dab4b2530c13e9adf0b675e3b",
+    "metadata": "b2ddd31fbdfc903a4463e66b44e13dac1830a1ae86ca2383b05f13ee089653ab"
+  }
+}

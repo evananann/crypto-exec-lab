@@ -1,0 +1,8 @@
+{
+  "delay_ms": 50,
+  "fee_bps_per_fill": "5",
+  "max_quote_age_ms": 500,
+  "quantity_base": "0.001",
+  "schema_version": 1,
+  "threshold_bps": "0.5"
+}

@@ -1012,6 +1012,7 @@ def handler(store, recordings_dir=None):
                 "/design-restore",
                 "/forecast-packet/export",
                 "/forecast-packet/replay",
+                "/forecast-execution",
                 "/prepare",
                 "/market/prepare",
                 "/challengers/prepare",
@@ -1037,7 +1038,9 @@ def handler(store, recordings_dir=None):
             try:
                 length = int(self.headers["Content-Length"])
                 budget = (
-                    5500000
+                    8200000
+                    if self.path == "/forecast-execution"
+                    else 5500000
                     if self.path == "/forecast-packet/replay"
                     else 4096
                     if self.path == "/forecast-packet/export"
@@ -1058,6 +1061,15 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
+                    if self.path == "/forecast-execution":
+                        from research.bot import forecast_execution
+
+                        result = forecast_execution.from_upload(value)
+                        self.response(
+                            200,
+                            dict(result=result, report_html=forecast_execution.render(result)[1]),
+                        )
+                        return
                     if self.path == "/forecast-packet/export":
                         from research.bot import forecast_packet
 
