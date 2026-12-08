@@ -1,0 +1,14 @@
+{
+  "anticipated_reduction": 0.15,
+  "block_ms": 60000,
+  "candidate_count": 2,
+  "development_block_sd": 0.5,
+  "evaluation_budget_ms": 21600000,
+  "evidence_kind": "synthetic",
+  "family_alpha": 0.05,
+  "family_power": 0.8,
+  "label_horizon_ms": 5000,
+  "metric": "mae",
+  "minimum_reduction": 0.05,
+  "schema_version": 1
+}

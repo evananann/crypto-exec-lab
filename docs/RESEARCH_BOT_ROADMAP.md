@@ -331,3 +331,15 @@ unchanged target horizons and complete eligible startup denominators. None of
 1 ms replay reproduces exactly. Independent prefix and nonanticipation checks
 test mechanics; delivery authentication, fresh evaluation and host/execution
 gates remain outstanding. No scenario is selected or promoted.
+
+## Budget the next experiment before collecting outcomes
+
+Stages 3/6/7 now include a [conditional evaluation-budget planner](EXPERIMENT_DESIGN_BUDGET.md).
+The request declares an improvement hurdle, anticipated reduction, conservative
+paired block-mean SD, complete candidate family, block duration and time budget.
+Normal-model alpha and failure budgets cover both local and zero comparisons for
+every candidate; all three noise scenarios remain. The workbench and verifiable
+CLI export separate assumptions from results and create no enrolled experiment.
+Actual block dependence, variance provenance, bootstrap power, untouched data,
+host qualification and execution validation remain open. This closes the planning
+interface gap without treating an administrative observation floor as power.

@@ -1,0 +1,120 @@
+{
+  "all_scenarios_meet_conditional_design": false,
+  "block_independence_verified": false,
+  "candidate_selection_performed": false,
+  "comparison_family_size": 4,
+  "controls": [
+    "local_only",
+    "zero"
+  ],
+  "critical_normal_quantile": 2.4977054744123737,
+  "deployment_authorized": false,
+  "development_variance_authenticated": false,
+  "experiment_executed": false,
+  "formal_power_established": false,
+  "holdout_enrolled": false,
+  "improvement_above_hurdle": 0.09999999999999999,
+  "limitations": [
+    "Planning only: inputs are hypothetical or caller-supplied assumptions. No outcomes are read, no variance is estimated, and no experiment is enrolled or executed.",
+    "The normal-means approximation assumes independent, stationary, equally weighted complete block means with a known worst-comparison standard deviation. Neither independence, stationarity, variance nor normal approximation is verified.",
+    "The anticipated reduction must hold separately against local-only and zero for every declared candidate. A favorable average across controls is insufficient. The supplied SD is assumed to upper-bound every paired comparison.",
+    "Alpha is Bonferroni allocated across two-sided intervals for the full two-controls-per-candidate family. Failure probability is also union-bound allocated across comparisons to target the all-comparison power bound; comparison independence is not assumed.",
+    "Block duration covering the label horizon is only a necessary design guard; overlapping labels, serial dependence and cross-block regime shifts can invalidate the independent-block approximation. Longer blocks are not automatically independent.",
+    "Budget counts complete evaluation blocks only, assuming complete eligible coverage. Training, warm-up, label completion, missing blocks, outages and operational qualification require additional collection time. No calendar finish date is promised.",
+    "The minimum reporting floor of 20 blocks matches the current exploratory evaluator. It is not a power or coverage guarantee. This planner does not establish power for the actual percentile-bootstrap implementation.",
+    "All three fixed noise multipliers are retained; no candidate, block length or favorable scenario is selected. Development variance estimation and selection uncertainty are not quantified.",
+    "MAE reductions have bps units and MSE reductions have bps-squared units. These are forecast-loss hurdles, not net returns, transaction-cost budgets or proof of trading value.",
+    "A saved local design and its hashes establish reproducibility, not independent preregistration, untouched data, authenticated provenance, formal power, research advancement or deployment readiness."
+  ],
+  "marginal_power_required": 0.95,
+  "methods": {
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/design_budget.py": "08a982ec7a806eae1af6082623f5604eb097a97bc0afa2ec1aa9dca414bc2acb",
+    "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e"
+  },
+  "minimum_reporting_blocks": 20,
+  "next_action": "Use a separate sealed development pilot to justify the worst-comparison block SD and dependence length. Freeze the complete candidate/control family and an untouched evaluation calendar before outcomes. Qualify acquisition and execution separately; do not enroll or stop a campaign based only on this approximation.",
+  "observations_acquired": 0,
+  "outcomes_read": 0,
+  "power_normal_quantile": 1.6448536269514715,
+  "question": "How many evaluation blocks might a declared forecast improvement require?",
+  "request": {
+    "anticipated_reduction": 0.15,
+    "block_ms": 60000,
+    "candidate_count": 2,
+    "development_block_sd": 0.5,
+    "evaluation_budget_ms": 21600000,
+    "evidence_kind": "synthetic",
+    "family_alpha": 0.05,
+    "family_power": 0.8,
+    "label_horizon_ms": 5000,
+    "metric": "mae",
+    "minimum_reduction": 0.05,
+    "schema_version": 1
+  },
+  "research_advancement_authorized": false,
+  "scenarios": [
+    {
+      "analytic_blocks_required": 430,
+      "assumed_block_sd": 0.5,
+      "at_budget": {
+        "all_comparison_power_lower_bound": 0.6107567000531979,
+        "marginal_detection_probability": 0.9026891750132995
+      },
+      "at_required_blocks": {
+        "all_comparison_power_lower_bound": 0.8019434078776713,
+        "marginal_detection_probability": 0.9504858519694178
+      },
+      "blocks_required_with_reporting_floor": 430,
+      "blocks_short_of_design": 70,
+      "complete_blocks_in_budget": 360,
+      "evaluation_span_ms": 25800000,
+      "meets_conditional_design": false,
+      "minimum_anticipated_reduction_for_budget": 0.15916601751808407,
+      "sd_multiplier": 1.0
+    },
+    {
+      "analytic_blocks_required": 966,
+      "assumed_block_sd": 0.75,
+      "at_budget": {
+        "all_comparison_power_lower_bound": 0.0,
+        "marginal_detection_probability": 0.5128104887443599
+      },
+      "at_required_blocks": {
+        "all_comparison_power_lower_bound": 0.8006233883066529,
+        "marginal_detection_probability": 0.9501558470766632
+      },
+      "blocks_required_with_reporting_floor": 966,
+      "blocks_short_of_design": 606,
+      "complete_blocks_in_budget": 360,
+      "evaluation_span_ms": 57960000,
+      "meets_conditional_design": false,
+      "minimum_anticipated_reduction_for_budget": 0.21374902627712605,
+      "sd_multiplier": 1.5
+    },
+    {
+      "analytic_blocks_required": 1717,
+      "assumed_block_sd": 1.0,
+      "at_budget": {
+        "all_comparison_power_lower_bound": 0.0,
+        "marginal_detection_probability": 0.2741402066408346
+      },
+      "at_required_blocks": {
+        "all_comparison_power_lower_bound": 0.8004578213056908,
+        "marginal_detection_probability": 0.9501144553264227
+      },
+      "blocks_required_with_reporting_floor": 1717,
+      "blocks_short_of_design": 1357,
+      "complete_blocks_in_budget": 360,
+      "evaluation_span_ms": 103020000,
+      "meets_conditional_design": false,
+      "minimum_anticipated_reduction_for_budget": 0.2683320350361681,
+      "sd_multiplier": 2.0
+    }
+  ],
+  "schema_version": 1,
+  "status": "CONDITIONAL_PLANNING_ONLY",
+  "two_sided_family_alpha": 0.05,
+  "unit": "bps_mae_reduction"
+}
