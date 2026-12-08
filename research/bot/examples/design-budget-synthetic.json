@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic",
+  "metric": "mae",
+  "label_horizon_ms": 5000,
+  "block_ms": 60000,
+  "evaluation_budget_ms": 21600000,
+  "candidate_count": 2,
+  "minimum_reduction": 0.05,
+  "anticipated_reduction": 0.15,
+  "development_block_sd": 0.5,
+  "family_alpha": 0.05,
+  "family_power": 0.8
+}

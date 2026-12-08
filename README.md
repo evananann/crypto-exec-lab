@@ -25,6 +25,12 @@ shared label windows across shifted evaluation timestamps and different horizons
 It retains unresolved requests and reports dependence warnings without changing
 study verdicts or claiming independent replications.
 
+A [conditional experiment-design planner](docs/EXPERIMENT_DESIGN_BUDGET.md) now
+estimates the evaluation budget for a declared forecast-loss improvement against
+both local-only and zero controls. It retains noise sensitivity and the complete
+candidate family, without reading outcomes, enrolling a holdout or claiming
+validated power. The hypothetical example is separate from historical findings.
+
 ## Current economic finding and operational evidence
 
 A [label-delivery stress test](docs/LABEL_DELIVERY_STRESS.md) retains six fixed

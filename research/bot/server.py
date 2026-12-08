@@ -969,6 +969,7 @@ def handler(store, recordings_dir=None):
                 return
             if self.path not in (
                 "/research-answer",
+                "/design-budget",
                 "/prepare",
                 "/market/prepare",
                 "/challengers/prepare",
@@ -993,7 +994,9 @@ def handler(store, recordings_dir=None):
                 return
             try:
                 length = int(self.headers["Content-Length"])
-                budget = 4096 if self.path == "/research-answer" else core.MAX_BYTES
+                budget = (
+                    4096 if self.path in ("/research-answer", "/design-budget") else core.MAX_BYTES
+                )
                 if not 0 < length <= budget:
                     raise core.StudyError("INVALID_REQUEST", "Request exceeds the byte budget.")
                 value = core.strict_json(self.rfile.read(length))
@@ -1005,6 +1008,11 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
+                    if self.path == "/design-budget":
+                        from research.bot import design_budget
+
+                        self.response(200, design_budget.evaluate(value))
+                        return
                     if self.path == "/research-answer":
                         from research.bot import research_answers
 
