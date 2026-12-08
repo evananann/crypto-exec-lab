@@ -43,6 +43,13 @@ across the fixed block sizes, versus **0–3 of 100** for independent targets. A
 cells, Monte Carlo intervals and trial traces remain; no block size is qualified
 and no market advantage is inferred.
 
+A [portable forecast replay packet](docs/PORTABLE_FORECAST_REPLAY.md) now carries
+a completed CSV study's exact inputs, controls and expected results to another
+machine. It recomputes the same-evidence result without original workspace paths
+and preserves negative or inconclusive findings. Packets include source data;
+they are not anonymized or independent replications. A synthetic example is
+included for a clean-checkout replay.
+
 ## Current economic finding and operational evidence
 
 A [label-delivery stress test](docs/LABEL_DELIVERY_STRESS.md) retains six fixed

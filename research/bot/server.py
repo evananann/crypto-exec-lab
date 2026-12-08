@@ -1010,6 +1010,8 @@ def handler(store, recordings_dir=None):
                 "/design-budget",
                 "/design-review",
                 "/design-restore",
+                "/forecast-packet/export",
+                "/forecast-packet/replay",
                 "/prepare",
                 "/market/prepare",
                 "/challengers/prepare",
@@ -1035,7 +1037,11 @@ def handler(store, recordings_dir=None):
             try:
                 length = int(self.headers["Content-Length"])
                 budget = (
-                    100000
+                    5500000
+                    if self.path == "/forecast-packet/replay"
+                    else 4096
+                    if self.path == "/forecast-packet/export"
+                    else 100000
                     if self.path == "/design-restore"
                     else 4096
                     if self.path in ("/research-answer", "/design-budget", "/design-review")
@@ -1052,6 +1058,30 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
+                    if self.path == "/forecast-packet/export":
+                        from research.bot import forecast_packet
+
+                        if (
+                            set(value) != {"job_id"}
+                            or not isinstance(value["job_id"], str)
+                            or not re.fullmatch(r"[0-9a-f]{32}", value["job_id"])
+                        ):
+                            raise core.StudyError(
+                                "INVALID_REQUEST", "Choose a completed single CSV forecast study."
+                            )
+                        root = store / value["job_id"]
+                        if root.is_symlink():
+                            raise ValueError("Invalid saved study")
+                        self.response(200, forecast_packet.export(root / "run"))
+                        return
+                    if self.path == "/forecast-packet/replay":
+                        from research.bot import forecast_packet
+
+                        result = forecast_packet.from_upload(value)
+                        self.response(
+                            200, dict(result=result, report_html=forecast_packet.render(result)[1])
+                        )
+                        return
                     if self.path == "/design-restore":
                         from research.bot import design_restore
 
@@ -1384,6 +1414,15 @@ def handler(store, recordings_dir=None):
                                 result=result,
                                 reused=reused,
                                 report_url=f"/runs/{value['job_id']}/report.html",
+                                forecast_packet_supported=(
+                                    p.get("product") == decisions.PRODUCT
+                                    and p.get("policy", {}).get("family_size") == 2
+                                    and p["evaluation"].get("source") == "csv"
+                                    and p["evaluation"].get("data_state") == "ATTACHED"
+                                    and "message" not in result
+                                    and "benchmark_decision" in result
+                                    and "metrics" in result
+                                ),
                             ),
                         )
                 finally:
