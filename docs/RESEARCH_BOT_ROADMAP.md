@@ -343,3 +343,14 @@ CLI export separate assumptions from results and create no enrolled experiment.
 Actual block dependence, variance provenance, bootstrap power, untouched data,
 host qualification and execution validation remain open. This closes the planning
 interface gap without treating an administrative observation floor as power.
+
+## Bind planning assumptions to the frozen study
+
+Stages 2/3/6/7 now include a [design-to-specification review](DESIGN_SPECIFICATION_REVIEW.md).
+A saved CSV forecast or challenger protocol is reverified and compared with the
+planner's candidate family, controls, metric, horizon, interval request, block
+length, hurdle, alpha and exact calendar. Matching settings, conditional budget
+shortfalls and mismatches remain distinct; no rows are scored and no settings are
+repaired. This closes the planning handoff gap, not empirical qualification.
+Actual coverage, dependence, variance, untouched evaluation and host/execution
+evidence remain open. Historical studies retain their original execution rules.

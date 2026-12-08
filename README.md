@@ -29,7 +29,10 @@ A [conditional experiment-design planner](docs/EXPERIMENT_DESIGN_BUDGET.md) now
 estimates the evaluation budget for a declared forecast-loss improvement against
 both local-only and zero controls. It retains noise sensitivity and the complete
 candidate family, without reading outcomes, enrolling a holdout or claiming
-validated power. The hypothetical example is separate from historical findings.
+validated power. The hypothetical example is separate from historical findings. A [frozen-specification
+review](docs/DESIGN_SPECIFICATION_REVIEW.md) checks whether a saved forecast study
+actually matches those design settings, without scoring outcomes or silently
+repairing mismatches.
 
 ## Current economic finding and operational evidence
 
