@@ -321,3 +321,13 @@ no policy advances. Exact per-decision traces, nonanticipation tests and the
 workbench make the learning mechanism reviewable. Label delivery and executable
 eligibility remain unauthenticated, the period is already inspected, and no live
 learning, host qualification or deployment is enabled.
+
+## Label-delivery assumptions under stress
+
+Stages 3/6/7 now include a [fixed delayed-feedback stress test](LABEL_DELIVERY_STRESS.md).
+Six illustrative label delays retain all three dates and all six policies, with
+unchanged target horizons and complete eligible startup denominators. None of
+18 scenario-date cells passes the full descriptive control screen. The original
+1 ms replay reproduces exactly. Independent prefix and nonanticipation checks
+test mechanics; delivery authentication, fresh evaluation and host/execution
+gates remain outstanding. No scenario is selected or promoted.
