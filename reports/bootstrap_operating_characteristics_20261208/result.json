@@ -1,0 +1,642 @@
+{
+  "block_length_selected": false,
+  "cells": [
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "block_ms": 1000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.9455138038212947,
+          0.9982325679358592
+        ],
+        "rate": 0.99,
+        "successes": 99,
+        "trials": 100
+      },
+      "family_false_claim_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.9455138038212947,
+          0.9982325679358592
+        ],
+        "rate": 0.99,
+        "successes": 99,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.0,
+      "planned_blocks": 120,
+      "positive_probability": 0.5,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.0,
+        "zero": 0.0
+      }
+    },
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.0017674320641406435,
+          0.054486196178705294
+        ],
+        "rate": 0.01,
+        "successes": 1,
+        "trials": 100
+      },
+      "block_ms": 3000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.9154806357094724,
+          0.9897454759759611
+        ],
+        "rate": 0.97,
+        "successes": 97,
+        "trials": 100
+      },
+      "family_false_claim_rate": {
+        "mc_ci_95": [
+          0.0017674320641406435,
+          0.054486196178705294
+        ],
+        "rate": 0.01,
+        "successes": 1,
+        "trials": 100
+      },
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.9154806357094724,
+          0.9897454759759611
+        ],
+        "rate": 0.97,
+        "successes": 97,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.0,
+      "planned_blocks": 40,
+      "positive_probability": 0.5,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.0,
+        "zero": 0.0
+      }
+    },
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.010254524024038925,
+          0.08451936429052759
+        ],
+        "rate": 0.03,
+        "successes": 3,
+        "trials": 100
+      },
+      "block_ms": 6000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.8882495307680808,
+          0.9784563208456319
+        ],
+        "rate": 0.95,
+        "successes": 95,
+        "trials": 100
+      },
+      "family_false_claim_rate": {
+        "mc_ci_95": [
+          0.010254524024038925,
+          0.08451936429052759
+        ],
+        "rate": 0.03,
+        "successes": 3,
+        "trials": 100
+      },
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.8882495307680808,
+          0.9784563208456319
+        ],
+        "rate": 0.95,
+        "successes": 95,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.0,
+      "planned_blocks": 20,
+      "positive_probability": 0.5,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.0,
+        "zero": 0.0
+      }
+    },
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.17545211362287674,
+          0.34304463548061603
+        ],
+        "rate": 0.25,
+        "successes": 25,
+        "trials": 100
+      },
+      "block_ms": 1000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.41348011934027173,
+          0.6057800106955886
+        ],
+        "rate": 0.51,
+        "successes": 51,
+        "trials": 100
+      },
+      "family_false_claim_rate": {
+        "mc_ci_95": [
+          0.17545211362287674,
+          0.34304463548061603
+        ],
+        "rate": 0.25,
+        "successes": 25,
+        "trials": 100
+      },
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.41348011934027173,
+          0.6057800106955886
+        ],
+        "rate": 0.51,
+        "successes": 51,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.8,
+      "planned_blocks": 120,
+      "positive_probability": 0.5,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.0,
+        "zero": 0.0
+      }
+    },
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.1170022549894635,
+          0.26667358386300727
+        ],
+        "rate": 0.18,
+        "successes": 18,
+        "trials": 100
+      },
+      "block_ms": 3000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.5627772885472463,
+          0.7453847920265183
+        ],
+        "rate": 0.66,
+        "successes": 66,
+        "trials": 100
+      },
+      "family_false_claim_rate": {
+        "mc_ci_95": [
+          0.1170022549894635,
+          0.26667358386300727
+        ],
+        "rate": 0.18,
+        "successes": 18,
+        "trials": 100
+      },
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.5627772885472463,
+          0.7453847920265183
+        ],
+        "rate": 0.66,
+        "successes": 66,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.8,
+      "planned_blocks": 40,
+      "positive_probability": 0.5,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.0,
+        "zero": 0.0
+      }
+    },
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.0625419635706457,
+          0.1863129650308031
+        ],
+        "rate": 0.11,
+        "successes": 11,
+        "trials": 100
+      },
+      "block_ms": 6000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.7111708344068413,
+          0.8666330666689674
+        ],
+        "rate": 0.8,
+        "successes": 80,
+        "trials": 100
+      },
+      "family_false_claim_rate": {
+        "mc_ci_95": [
+          0.0625419635706457,
+          0.1863129650308031
+        ],
+        "rate": 0.11,
+        "successes": 11,
+        "trials": 100
+      },
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.7111708344068413,
+          0.8666330666689674
+        ],
+        "rate": 0.8,
+        "successes": 80,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.8,
+      "planned_blocks": 20,
+      "positive_probability": 0.5,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.0,
+        "zero": 0.0
+      }
+    },
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.8500189229905127,
+          0.9589065385156194
+        ],
+        "rate": 0.92,
+        "successes": 92,
+        "trials": 100
+      },
+      "block_ms": 1000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.9016292856411208,
+          0.9843366960084523
+        ],
+        "rate": 0.96,
+        "successes": 96,
+        "trials": 100
+      },
+      "family_false_claim_rate": null,
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.9016292856411208,
+          0.9843366960084523
+        ],
+        "rate": 0.96,
+        "successes": 96,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.0,
+      "planned_blocks": 120,
+      "positive_probability": 0.65,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.3,
+        "zero": 0.15
+      }
+    },
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.837737871472837,
+          0.9519274599974348
+        ],
+        "rate": 0.91,
+        "successes": 91,
+        "trials": 100
+      },
+      "block_ms": 3000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.9016292856411208,
+          0.9843366960084523
+        ],
+        "rate": 0.96,
+        "successes": 96,
+        "trials": 100
+      },
+      "family_false_claim_rate": null,
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.9016292856411208,
+          0.9843366960084523
+        ],
+        "rate": 0.96,
+        "successes": 96,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.0,
+      "planned_blocks": 40,
+      "positive_probability": 0.65,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.3,
+        "zero": 0.15
+      }
+    },
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.8500189229905127,
+          0.9589065385156194
+        ],
+        "rate": 0.92,
+        "successes": 92,
+        "trials": 100
+      },
+      "block_ms": 6000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.8882495307680808,
+          0.9784563208456319
+        ],
+        "rate": 0.95,
+        "successes": 95,
+        "trials": 100
+      },
+      "family_false_claim_rate": null,
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.8882495307680808,
+          0.9784563208456319
+        ],
+        "rate": 0.95,
+        "successes": 95,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.0,
+      "planned_blocks": 20,
+      "positive_probability": 0.65,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.3,
+        "zero": 0.15
+      }
+    },
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.5525444329688796,
+          0.7363575175690247
+        ],
+        "rate": 0.65,
+        "successes": 65,
+        "trials": 100
+      },
+      "block_ms": 1000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.36560808309024106,
+          0.5573513967663177
+        ],
+        "rate": 0.46,
+        "successes": 46,
+        "trials": 100
+      },
+      "family_false_claim_rate": null,
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.36560808309024106,
+          0.5573513967663177
+        ],
+        "rate": 0.46,
+        "successes": 46,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.8,
+      "planned_blocks": 120,
+      "positive_probability": 0.65,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.3,
+        "zero": 0.15
+      }
+    },
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.384645517580519,
+          0.5768342223477603
+        ],
+        "rate": 0.48,
+        "successes": 48,
+        "trials": 100
+      },
+      "block_ms": 3000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.6041514536665333,
+          0.7810511470506722
+        ],
+        "rate": 0.7,
+        "successes": 70,
+        "trials": 100
+      },
+      "family_false_claim_rate": null,
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.6041514536665333,
+          0.7810511470506722
+        ],
+        "rate": 0.7,
+        "successes": 70,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.8,
+      "planned_blocks": 40,
+      "positive_probability": 0.65,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.3,
+        "zero": 0.15
+      }
+    },
+    {
+      "all_control_screen_rate": {
+        "mc_ci_95": [
+          0.3094012864324589,
+          0.4979974132089382
+        ],
+        "rate": 0.4,
+        "successes": 40,
+        "trials": 100
+      },
+      "block_ms": 6000,
+      "conditional_coverage_when_issued": {
+        "mc_ci_95": [
+          0.7445199523239887,
+          0.8910643388594006
+        ],
+        "rate": 0.83,
+        "successes": 83,
+        "trials": 100
+      },
+      "family_false_claim_rate": null,
+      "interval_status_counts": {
+        "EXPLORATORY_SIMULTANEOUS_INTERVALS": 100
+      },
+      "intervals_issued": 100,
+      "issued_and_covered_frequency": {
+        "mc_ci_95": [
+          0.7445199523239887,
+          0.8910643388594006
+        ],
+        "rate": 0.83,
+        "successes": 83,
+        "trials": 100
+      },
+      "no_interval_trials": 0,
+      "persistence": 0.8,
+      "planned_blocks": 20,
+      "positive_probability": 0.65,
+      "trials": 100,
+      "true_mean_mae_reduction_bps": {
+        "baseline": 0.3,
+        "zero": 0.15
+      }
+    }
+  ],
+  "deployment_authorized": false,
+  "evidence_kind": "synthetic",
+  "formal_power_established": false,
+  "limitations": [
+    "Synthetic method diagnostic, not market evidence, cross-venue alpha, execution validation, independent holdout evaluation or a power guarantee for real observations.",
+    "Targets are stationary binary refresh chains with known marginal probability and persistence. Baseline and candidate forecasts are constants, so every forecast is available before its label. This stylized process is not a fitted trading model.",
+    "The null case gives both controls zero true expected MAE reduction; the alternative gives positive reductions. Persistent targets deliberately challenge the independent-block approximation. A failure under that stress is not proof of an implementation bug.",
+    "The paired gain series against the two controls are exactly proportional in this construction. This exercises the two-control code path, not calibration across diverse candidates or arbitrary cross-comparison dependence.",
+    "All twelve fixed cells and every trial remain. Neither a block length nor a candidate is selected or qualified. Common random numbers pair cells; their estimates must not be treated as independent replications or pooled observations.",
+    "Each rate has a pointwise 95% Wilson Monte Carlo interval across independent seeded synthetic trials within that cell. These intervals describe simulation sampling precision, not market uncertainty or simultaneous coverage across the diagnostic grid.",
+    "No-interval trials stay in screen/false-claim denominators. Issued-and-covered frequency uses all trials; interval coverage conditional on issuance has its own explicit denominator. Missing intervals are never counted as covered.",
+    "The fixed 500 bootstrap draws are the existing supported reporting minimum, not proof of tail accuracy. The 20-block floor does not establish independence, coverage or power.",
+    "The experiment exercises unchanged CSV validation, descriptive loss evaluation and the actual benchmark assessment/paired bootstrap. It does not run or enroll a market campaign, authenticate source timing or validate the normal-model design planner.",
+    "All original publications and closed campaign verdicts remain unchanged. New market observations: zero; research advancement and deployment remain unauthorized."
+  ],
+  "market_campaign_enrolled": false,
+  "market_interval_coverage_validated": false,
+  "market_observations": 0,
+  "methods": {
+    "research/bot/bootstrap_diagnostic.py": "c63c373f433304ab4d656b8215dbf0a5e69e9294e6af588d162ac69af8b76009",
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/decisions.py": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",
+    "research/bot/examples/bootstrap-operating-plan.json": "39c2495459d6b71b159b9eadaf21114911985e16eb5a6307b61bbe954d8ebe47",
+    "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e",
+    "uv.lock": "0e4d843c3c53685af45dafca003f7d0944ba4fe324b6c44509b74e4024810cf7"
+  },
+  "plan": {
+    "baseline_prediction_bps": -0.5,
+    "block_ms": [
+      1000,
+      3000,
+      6000
+    ],
+    "bootstrap_replications": 500,
+    "candidate_prediction_bps": 0.5,
+    "family_size": 2,
+    "familywise_confidence": 0.95,
+    "grid_ms": 1000,
+    "horizon_ms": 1000,
+    "master_seed": 20261208,
+    "minimum_effect": 0,
+    "persistence": [
+      0,
+      0.8
+    ],
+    "points_per_trial": 120,
+    "positive_target_probabilities": [
+      0.5,
+      0.65
+    ],
+    "schema_version": 1,
+    "scope": "Stationary binary-refresh targets and constant forecasts test the actual MAE benchmark screen. They are not cross-venue models, exchange observations, power calibration for market data or a new holdout.",
+    "selection": "Retain all twelve cells and every trial. Do not select or qualify a block length.",
+    "status": "SYNTHETIC_METHOD_DIAGNOSTIC_NOT_MARKET_VALIDATION",
+    "trials_per_cell": 100
+  },
+  "research_advancement_authorized": false,
+  "schema_version": 1,
+  "status": "SYNTHETIC_BOOTSTRAP_OPERATING_CHARACTERISTICS",
+  "trace_rows": 1200
+}
