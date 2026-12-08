@@ -104,7 +104,7 @@ def catalog():
     return dict(
         status="SUPPORTED_RETAINED_QUESTIONS",
         questions=[dict(q, examples=list(q["examples"])) for q in QUESTIONS],
-        routing_policy=GLOBAL_LIMITS[2],
+        routing_policy=GLOBAL_LIMITS[-1],
         live_status_checked=False,
         new_study_created=False,
         methods=methods(),
@@ -518,6 +518,7 @@ def render(bundle):
         )
         text += "\n".join("- " + v for v in a["limitations"]) + "\n\n"
         text += "\n".join("[" + s["label"] + "](" + s["url"] + ")" for s in a["sources"]) + "\n\n"
+    text = text.rstrip() + "\n"
     html = brief.html_document(text).replace(
         "<title>Research decision brief</title>", "<title>Retained research answers</title>"
     )

@@ -1,9 +1,11 @@
 # crypto-exec-lab
 
-Start with the [question-first study library and offline walkthrough](docs/RESEARCH_WALKTHROUGH.md):
-run both supported workflows on explicitly synthetic examples, then inspect the
-separate source-verified public decision. The workbench now puts template selection
-and direct navigation first; choosing a template does not run a study.
+Start with [five economic questions and verified conclusions](docs/RETAINED_RESEARCH_ANSWERS.md).
+The local workbench answers supported questions from retained evidence, shows the
+controls and limitations, and links every conclusion to a reproducible source.
+For a new supported experiment, use the separate [study library and offline
+walkthrough](docs/RESEARCH_WALKTHROUGH.md): synthetic examples demonstrate the workflow,
+while the public findings remain a distinct evidence source.
 
 [![CI](https://github.com/evananann/crypto-exec-lab/actions/workflows/test.yml/badge.svg)](https://github.com/evananann/crypto-exec-lab/actions/workflows/test.yml)
 

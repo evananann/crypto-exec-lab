@@ -53,6 +53,7 @@ class RoutingTests(unittest.TestCase):
         r = answers.answer({"question": private})
         self.assertNotIn(private, core.encoded(r).decode())
         c = answers.catalog()
+        self.assertIn("exact declared examples", c["routing_policy"])
         c["questions"][0]["examples"].append(private)
         self.assertEqual(
             answers.resolve({"question": private})["status"], "UNSUPPORTED_RETAINED_QUESTION"

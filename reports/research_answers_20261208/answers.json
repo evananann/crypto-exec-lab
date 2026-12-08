@@ -60,7 +60,7 @@
       "methods": {
         "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
         "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
-        "research/bot/research_answers.py": "1667c40dfdb3ef422d2569431813aa9c51da858d5c57d5e10900034f8c5fbaef"
+        "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
       },
       "new_observations": 0,
       "new_study_created": false,
@@ -166,7 +166,7 @@
       "methods": {
         "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
         "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
-        "research/bot/research_answers.py": "1667c40dfdb3ef422d2569431813aa9c51da858d5c57d5e10900034f8c5fbaef"
+        "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
       },
       "new_observations": 0,
       "new_study_created": false,
@@ -280,7 +280,7 @@
       "methods": {
         "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
         "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
-        "research/bot/research_answers.py": "1667c40dfdb3ef422d2569431813aa9c51da858d5c57d5e10900034f8c5fbaef"
+        "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
       },
       "new_observations": 0,
       "new_study_created": false,
@@ -464,7 +464,7 @@
       "methods": {
         "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
         "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
-        "research/bot/research_answers.py": "1667c40dfdb3ef422d2569431813aa9c51da858d5c57d5e10900034f8c5fbaef"
+        "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
       },
       "new_observations": 0,
       "new_study_created": false,
@@ -590,7 +590,7 @@
       "methods": {
         "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
         "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
-        "research/bot/research_answers.py": "1667c40dfdb3ef422d2569431813aa9c51da858d5c57d5e10900034f8c5fbaef"
+        "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
       },
       "new_observations": 0,
       "new_study_created": false,
@@ -630,7 +630,7 @@
     "methods": {
       "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
       "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
-      "research/bot/research_answers.py": "1667c40dfdb3ef422d2569431813aa9c51da858d5c57d5e10900034f8c5fbaef"
+      "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
     },
     "new_study_created": false,
     "questions": [
@@ -685,14 +685,14 @@
         "scope": "Dated capability and acquisition receipts plus subsequent archive readback; not current account or host status."
       }
     ],
-    "routing_policy": "This lookup recomputes existing published work. It does not create a new study, acquire new observations, authenticate live status, authorize research advancement or submit account actions.",
+    "routing_policy": "Text routing uses exact declared examples after case/punctuation normalization. Unrecognized modifiers, assets, periods or assumptions are unresolved; no general hypothesis interpretation or silent parameter substitution is performed.",
     "status": "SUPPORTED_RETAINED_QUESTIONS"
   },
   "kind": "RETAINED_ANSWER_BOOK",
   "methods": {
     "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
     "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
-    "research/bot/research_answers.py": "1667c40dfdb3ef422d2569431813aa9c51da858d5c57d5e10900034f8c5fbaef"
+    "research/bot/research_answers.py": "55c4c68920422169a6cb482df130b15bc327f9f6dcfaba590bc2dd4e25474d00"
   },
   "schema_version": 1,
   "scope": [

@@ -16,6 +16,12 @@ uncertainty → conclusion and next action**. A research verdict never authorize
 | 6. Controlled improvement | Record all challengers, use development data for diagnosis, freeze bounded tests and evaluate untouched data before advancement. | A [bounded challenger runner](CHALLENGER_STUDIES.md) now freezes a finite set, enforces shared opportunities and controls, retains every result and adjusts requested intervals across the full family. A [released-ledger error diagnosis](../reports/forecast_diagnostics_20261204/README.md) explains observed forecast failures without fitting corrections or changing campaign verdicts. A [local history audit](RESEARCH_HISTORY.md) now exposes exact declared-outcome reuse and shared declared timestamps across cropped windows or changed eligibility masks in retained requests, with failed and unfinished attempts visible. Automated proposals, complete cross-campaign history, cross-study multiplicity correction and independent promotion remain unimplemented. No automatic tuning or deployment is enabled. |
 | 7. Portfolio demonstration | A reviewer can reproduce a source-backed result, inspect a readable decision and explain its limits. | Delivered: [one source-verified reviewer brief](REVIEWER_BRIEF.md), downloadable from the workbench and reproducible offline, with exact evidence and remaining gates. Source archives and numeric replay remain separate checks. The [closed-campaign example](../reports/reviewer_brief_20261204/brief.md) retains all three dispositions; a profitable strategy is not claimed. |
 
+Stages 2/3/7 now also deliver [five supported questions to verified retained
+conclusions](RETAINED_RESEARCH_ANSWERS.md). The first workbench panel resolves an
+explicit scope, recomputes its sources and exposes controls, limitations and next
+action. Unsupported questions do not become guessed experiments. A reproducible
+answer book completes this bounded reviewer handoff; it does not close stages 4/5.
+
 The next software extension should be driven by an actual research or execution
 validation gap. Software changes alone cannot qualify a host, validate execution
 or create new independent observations.
@@ -247,7 +253,7 @@ remain unestablished; no result is pooled or authorized for advancement.
 ## Question-first library and reviewer walkthrough
 
 Stages 2/3/7 now have an [executable study library and offline walkthrough](RESEARCH_WALKTHROUGH.md).
-The first workbench section declares each supported question's controls, units,
+The study-library section declares each supported question's controls, units,
 inputs and limits, checks defaults against the existing engine and loads the form
 without evaluating outcomes. Navigation exposes the study form and public decision
 before the detailed diagnostic workflows. The finite walkthrough freezes both
