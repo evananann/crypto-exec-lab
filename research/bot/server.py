@@ -970,6 +970,7 @@ def handler(store, recordings_dir=None):
             if self.path not in (
                 "/research-answer",
                 "/design-budget",
+                "/design-review",
                 "/prepare",
                 "/market/prepare",
                 "/challengers/prepare",
@@ -995,7 +996,9 @@ def handler(store, recordings_dir=None):
             try:
                 length = int(self.headers["Content-Length"])
                 budget = (
-                    4096 if self.path in ("/research-answer", "/design-budget") else core.MAX_BYTES
+                    4096
+                    if self.path in ("/research-answer", "/design-budget", "/design-review")
+                    else core.MAX_BYTES
                 )
                 if not 0 < length <= budget:
                     raise core.StudyError("INVALID_REQUEST", "Request exceeds the byte budget.")
@@ -1008,6 +1011,30 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
+                    if self.path == "/design-review":
+                        from research.bot import design_review
+
+                        if (
+                            set(value) != {"job_id", "request"}
+                            or not isinstance(value["job_id"], str)
+                            or not re.fullmatch(r"[0-9a-f]{32}", value["job_id"])
+                        ):
+                            raise core.StudyError(
+                                "INVALID_REQUEST",
+                                "Choose a saved forecast job and one design request.",
+                            )
+                        root = store / value["job_id"]
+                        path = root / "protocol.json"
+                        if (
+                            root.is_symlink()
+                            or path.is_symlink()
+                            or path.stat().st_size > core.MAX_BYTES
+                        ):
+                            raise ValueError("Invalid saved protocol")
+                        protocol = core.strict_json(path.read_bytes())
+                        result = design_review.review(value["request"], protocol)
+                        self.response(200, dict(job_id=value["job_id"], result=result))
+                        return
                     if self.path == "/design-budget":
                         from research.bot import design_budget
 
