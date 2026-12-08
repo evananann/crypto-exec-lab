@@ -376,3 +376,15 @@ simulations produce 11–25 false positive benchmark gates per 100 trials; the
 20-block scenario still has only 80/100 observed joint coverage. No block is
 selected or qualified. This exposes assumption sensitivity without changing the
 original engine, validating market power or closing execution/host evidence gates.
+
+## Share a complete forecast calculation without private path bindings
+
+Stages 2/3/7 now include [portable supplied-forecast replay packets](PORTABLE_FORECAST_REPLAY.md).
+Export re-verifies completed metrics and both controls, copies exact input bytes
+and omits original workspace bindings and question context. Recipient replay uses
+private temporary paths and compares every expected calculation, without creating
+a new study or independent replication. Larger comparison-family members cannot
+be exported alone. The explicit synthetic packet works from a clean checkout;
+source data inside real packets remain private unless intentionally shared.
+This closes a reproducibility handoff gap, not the target-execution, qualified-host
+or untouched-evaluation evidence gates.
