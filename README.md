@@ -60,6 +60,15 @@ support replay without claiming actual fills or a new empirical finding.
 
 ## Current economic finding and operational evidence
 
+A [retained-market execution diagnostic](docs/RELEASED_FORECAST_EXECUTION.md) now
+replays original quotes, normalized BTC depth and archived forecasts on all three
+130-second evaluation calendars. At a fixed 10 bps forecast threshold, both
+models abstain on December 2 and 3. Each acts once at a different timestamp on
+December 4: the candidate earns about 0.478 bps gross but loses 9.523 bps after
+commissions on its active opportunity. Abstaining beats both policies. All
+390 calendar opportunities and raw-line witnesses remain; this small retrospective
+sample is not a new holdout, a significance result or verified execution P&L.
+
 A [label-delivery stress test](docs/LABEL_DELIVERY_STRESS.md) retains six fixed
 feedback delays across all three dates. None of the 18 scenario/date cells beats
 the required controls. Original five-second targets and startup points stay in

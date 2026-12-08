@@ -1,0 +1,9 @@
+{
+  "clock": "recorded_writer_time_ms",
+  "evidence_kind": "user_supplied",
+  "forecast_csv_sha256": "22d62b0ac45010882f2a7609879ebf904116b999c1733bfd3140db9b1816fa64",
+  "horizon_ms": 5000,
+  "instrument": "BTC-USDT-SWAP",
+  "quantity_unit": "base_asset",
+  "schema_version": 1
+}

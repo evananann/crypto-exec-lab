@@ -33,6 +33,15 @@ per-leg commissions and explicit unknown outcomes. The synthetic counterexample
 separates incremental information from absolute economic value. No real fill
 calibration, new observations or unattended qualification is supplied by this step.
 
+The [retained-market execution diagnostic](RELEASED_FORECAST_EXECUTION.md) now
+connects stage 3 to original quotes and normalized depth across all three closed
+campaign windows. The fixed nominal commission-hurdle policy abstains in the first
+two windows and acts once per model in the third. The candidate's quoted gross
+gain does not clear commissions. All 390 opportunities, source-line witnesses,
+controls and parent verdicts remain. Original-archive CI replays the complete
+artifact separately from arithmetic-only verification. This is an inspected-data
+cost diagnosis, not fresh evidence for stage 4 or qualification for stage 5.
+
 ## Current finish line and next evidence gates
 
 The reviewer handoff and the original three-date forecast campaign are delivered.
