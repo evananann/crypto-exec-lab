@@ -542,6 +542,34 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/label-delay", "/label-delay.html"):
+                from research.bot import label_delay
+
+                try:
+                    value = label_delay.verify(label_delay.PUBLICATION)
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200, label_delay.render(value)[1].encode(), "text/html; charset=utf-8"
+                        )
+                    else:
+                        self.response(200, value)
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_LABEL_DELAY_STRESS",
+                            message="Retained sources or fixed delay stress results did not verify.",
+                        ),
+                    )
+                return
             if self.path in ("/matured-calibration", "/matured-calibration.html"):
                 from research.bot import matured_calibration
 

@@ -27,6 +27,11 @@ study verdicts or claiming independent replications.
 
 ## Current economic finding and operational evidence
 
+A [label-delivery stress test](docs/LABEL_DELIVERY_STRESS.md) retains six fixed
+feedback delays across all three dates. None of the 18 scenario/date cells beats
+the required controls. Original five-second targets and startup points stay in
+the denominator; assumed label timing is distinguished from measured delivery.
+
 A [matured-label learning replay](docs/MATURED_LABEL_REPLAY.md) now tests an
 expanding-median correction against equally adaptive controls. It reduces the
 candidate's December 4 MAE from **6.590 to 3.643 bps**, but still loses to zero and
