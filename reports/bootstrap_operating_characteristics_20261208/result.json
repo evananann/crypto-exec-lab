@@ -597,7 +597,7 @@
   "market_interval_coverage_validated": false,
   "market_observations": 0,
   "methods": {
-    "research/bot/bootstrap_diagnostic.py": "338ab4d1df466b9cee3d741838872123acd69dca21282f049806532a7e3bc22f",
+    "research/bot/bootstrap_diagnostic.py": "c63c373f433304ab4d656b8215dbf0a5e69e9294e6af588d162ac69af8b76009",
     "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
     "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
     "research/bot/decisions.py": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",

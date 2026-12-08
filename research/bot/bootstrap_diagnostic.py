@@ -394,7 +394,7 @@ def chart_svg(result):
         )
         stream = io.StringIO()
         figure.savefig(stream, format="svg", metadata={"Date": None, "Creator": "crypto-exec-lab"})
-        return stream.getvalue()
+        return "\n".join(line.rstrip() for line in stream.getvalue().splitlines()) + "\n"
 
 
 def rate(value):
