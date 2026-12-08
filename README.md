@@ -25,6 +25,14 @@ study verdicts or claiming independent replications.
 
 ## Current economic finding and operational evidence
 
+A [matured-label learning replay](docs/MATURED_LABEL_REPLAY.md) now tests an
+expanding-median correction against equally adaptive controls. It reduces the
+candidate's December 4 MAE from **6.590 to 3.643 bps**, but still loses to zero and
+the past-target-median control on all three retained dates. Every policy, startup
+point and exact trace is retained; this inspected-data replay enables no live
+learning or deployment.
+
+
 A [source-verified scaling diagnosis](docs/MAE_SCALING_DIAGNOSIS.md) now answers
 whether prediction magnitude alone explains the forecast failures. On each
 retained December 2–4 sample, exact absolute-loss convexity rules out every

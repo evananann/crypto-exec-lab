@@ -303,3 +303,15 @@ and zero controls, remain visible. No coefficient is fitted or chosen, and no
 confidence interval or new independent observation is claimed. This narrows a
 possible repair mechanism while keeping the original benchmark failures and
 execution/host gates unchanged. The workbench and CLI reproduce the same finding.
+
+## Adaptive policy replay with matured-label controls
+
+Stages 3/6/7 now include a [retrospective residual-median learning replay](MATURED_LABEL_REPLAY.md).
+The new policy estimates corrections from nominally matured past evaluation
+labels, with matched adaptive local and target-median controls. All six policies,
+three dates and startup points remain. The candidate's December 4 MAE falls
+substantially, yet it loses to zero and the target-median control on every date;
+no policy advances. Exact per-decision traces, nonanticipation tests and the
+workbench make the learning mechanism reviewable. Label delivery and executable
+eligibility remain unauthenticated, the period is already inspected, and no live
+learning, host qualification or deployment is enabled.

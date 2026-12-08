@@ -1,0 +1,460 @@
+{
+  "base_models_refitted": false,
+  "calibration_uses_matured_evaluation_stream": true,
+  "current_eligibility_is_retrospective": true,
+  "decision": "DO_NOT_DEPLOY",
+  "deployment_authorized": false,
+  "fixed_holdout": false,
+  "formal_conclusion_authorized": false,
+  "hyperparameter_search": false,
+  "independent_replications": null,
+  "label_delivery_authenticated": false,
+  "limitations": [
+    "Retrospective policy development on already-inspected December 2\u20134 recordings, motivated by prior forecast failures. No fresh observations, untouched holdout or independent replication.",
+    "A historical label is admitted only when its declared decision time + target horizon + 1ms is no later than the current decision. This nominal availability contract is not authenticated label delivery or independent UTC accuracy.",
+    "The source common eligibility set is retrospective and requires future target availability. Missing rows remain excluded for every policy; their absent forecasts are not reconstructed. The replay does not establish executable online eligibility.",
+    "Corrections estimate an expanding median of past residuals against original unadjusted forecasts. They learn from matured evaluation-stream labels; base models are not refitted, but this is not a fixed held-out forecast comparison.",
+    "All six policies, three dates and startup observations remain. State resets each session. No window, scale, candidate ranking or winner selection is performed; the same admitted labels feed both residual corrections and the adaptive target-median control.",
+    "Exact rational replay arithmetic concerns retained decimal values. It does not remove source/measurement uncertainty. Forecast MAE is not execution utility, returns or trading profit.",
+    "No inference or calibration-estimation uncertainty is computed. Overlapping targets and adaptive parameter estimation prevent these point results from establishing population advantage or deployment readiness.",
+    "The original campaign stays closed at OBSERVED_BENCHMARK_FAILURE / DO_NOT_DEPLOY. Qualified acquisition, target execution evidence and genuinely new evaluation remain separate gates."
+  ],
+  "methods": {
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/campaign_diagnostics.py": "4e0548b890ebbd6266217c4e535545c94efef1481fb50ac6564afa85a3bae606",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/examples/matured-calibration-replay.json": "93d1b64d38b63fa264b306c187f6bdc6af8a2c9fec265d5c20d5d56b99d81588",
+    "research/bot/mae_scaling.py": "2449ed15adb736b42388695af425619503e18d66b856160bbf58e9bef70ab138",
+    "research/bot/matured_calibration.py": "59188c4c7f017817378549ec5d76dce9f10adf86afe5490923953331fcd5e0c6"
+  },
+  "model_selected": false,
+  "new_observations": 0,
+  "observed_control_fail_dates": [
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "observed_control_pass_dates": [],
+  "observed_control_screen_passed_on_all_dates": false,
+  "online_calibration_estimated": true,
+  "original_campaign_verdict": "OBSERVED_BENCHMARK_FAILURE",
+  "plan": {
+    "availability_scope": "Nominal maturity in declared recorded-writer milliseconds; actual label delivery, executable eligibility, independent UTC accuracy and an always-on host are not authenticated.",
+    "correction": "Median of all previously admitted target minus original unadjusted policy forecast residuals; added to the current original forecast. Even-count median is the midpoint of the two central observations.",
+    "deployment_authorized": false,
+    "drift_control": "Median of the same admitted past targets; zero before the first admitted label.",
+    "formal_conclusion_authorized": false,
+    "label_availability": "decision_ms + horizon_ms + 1 <= current_decision_ms",
+    "loss": "full-eligible-calendar MAE in bps; all startup points retained",
+    "maturity_lag_ms": 1,
+    "minimum_matured_labels": 1,
+    "policies": [
+      "zero",
+      "baseline",
+      "candidate",
+      "matured_target_median",
+      "baseline_residual_median",
+      "candidate_residual_median"
+    ],
+    "primary_controls": [
+      "zero",
+      "baseline_residual_median",
+      "matured_target_median"
+    ],
+    "primary_policy": "candidate_residual_median",
+    "question": "Can an expanding median correction from nominally matured past residuals improve the retained cross-venue forecast against zero and equally adaptive local and target-median controls?",
+    "reset_each_session": true,
+    "schema_version": 1,
+    "selection": "Keep all six policies and all three dates; no window search, winner selection or coefficient tuning.",
+    "sessions": [
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "source_status": "All data were already inspected. Recipe motivated by closed-campaign failures and the scaling diagnosis. This is not preregistration, fresh holdout evidence or a replacement campaign.",
+    "startup": "Use the original forecast before the first admitted label. Do not discard startup observations.",
+    "status": "RETROSPECTIVE_NOMINAL_MATURITY_REPLAY"
+  },
+  "production_online_learning_enabled": false,
+  "schema_version": 1,
+  "sessions": [
+    {
+      "adaptive_opportunities": 124,
+      "archive_sha256": "469f674c7bae53ac41c5a151ed38117d91018d02bcdfbecb55277b061d1bf8ba",
+      "day": "2026-12-02",
+      "eligible_opportunities": 130,
+      "excluded_opportunities": 0,
+      "matured_labels_at_last_decision": 124,
+      "metrics": {
+        "baseline": {
+          "mae_bps": 0.9990146137044635,
+          "mae_exact": {
+            "denominator": "1300000000000000000000",
+            "numerator": "1298718997815802631673"
+          },
+          "mean_error_bps": 0.42410606090108854,
+          "mean_error_exact": {
+            "denominator": "1300000000000000000000",
+            "numerator": "551337879171415078593"
+          },
+          "points": 130
+        },
+        "baseline_residual_median": {
+          "mae_bps": 1.0441813298072804,
+          "mae_exact": {
+            "denominator": "325000000000000000000",
+            "numerator": "339358932187366126007"
+          },
+          "mean_error_bps": 0.3069032634130137,
+          "mean_error_exact": {
+            "denominator": "650000000000000000000",
+            "numerator": "199487121218458930549"
+          },
+          "points": 130
+        },
+        "candidate": {
+          "mae_bps": 1.0090879287705306,
+          "mae_exact": {
+            "denominator": "130000000000000000000",
+            "numerator": "131181430740168970849"
+          },
+          "mean_error_bps": 0.42012195977176514,
+          "mean_error_exact": {
+            "denominator": "208000000000000000",
+            "numerator": "87385367632527149"
+          },
+          "points": 130
+        },
+        "candidate_residual_median": {
+          "mae_bps": 1.0541196461626492,
+          "mae_exact": {
+            "denominator": "260000000000000000000",
+            "numerator": "274071108002288809521"
+          },
+          "mean_error_bps": 0.3108817563119483,
+          "mean_error_exact": {
+            "denominator": "260000000000000000000",
+            "numerator": "80829256641106558811"
+          },
+          "points": 130
+        },
+        "matured_target_median": {
+          "mae_bps": 1.0424265980357104,
+          "mae_exact": {
+            "denominator": "52000000000000000000",
+            "numerator": "54206183097856943339"
+          },
+          "mean_error_bps": 0.18627540081652907,
+          "mean_error_exact": {
+            "denominator": "52000000000000000000",
+            "numerator": "9686320842459512503"
+          },
+          "points": 130
+        },
+        "zero": {
+          "mae_bps": 0.9829562896650611,
+          "mae_exact": {
+            "denominator": "13000000000000000000",
+            "numerator": "12778431765645794361"
+          },
+          "mean_error_bps": 0.24639051607937829,
+          "mean_error_exact": {
+            "denominator": "13000000000000000000",
+            "numerator": "3203076709031917727"
+          },
+          "points": 130
+        }
+      },
+      "observed_control_screen_passed": false,
+      "original_conclusion": "OBSERVED_BENCHMARK_FAILURE",
+      "primary_comparisons": {
+        "baseline_residual_median": {
+          "mae_reduction_bps": -0.00993831635536888,
+          "mae_reduction_exact": {
+            "denominator": "1300000000000000000000",
+            "numerator": "-12919811261979543577"
+          },
+          "strict_observed_improvement": false
+        },
+        "matured_target_median": {
+          "mae_reduction_bps": -0.011693048126938818,
+          "mae_reduction_exact": {
+            "denominator": "130000000000000000000",
+            "numerator": "-1520096256502046413"
+          },
+          "strict_observed_improvement": false
+        },
+        "zero": {
+          "mae_reduction_bps": -0.07116335649758816,
+          "mae_reduction_exact": {
+            "denominator": "260000000000000000000",
+            "numerator": "-18502472689372922301"
+          },
+          "strict_observed_improvement": false
+        }
+      },
+      "source_sha256": {
+        "data": "22d62b0ac45010882f2a7609879ebf904116b999c1733bfd3140db9b1816fa64",
+        "metadata": "a835a514611e305efc45516ed68e5d3558dc637aa9a432c875ebbe763f4b25b7"
+      },
+      "startup_opportunities": 6,
+      "status": "NOMINAL_MATURITY_REPLAY",
+      "total_opportunities": 130,
+      "trace_file": "2026-12-02-trace.csv",
+      "trace_sha256": "8614a694f143edcc195ae6eb8a901b03357af4a0c581b4f8b37696ff6d0e4e6e"
+    },
+    {
+      "adaptive_opportunities": 124,
+      "archive_sha256": "0e5e75c0a0be0b7411f0d11453f277a1a35802f133b6a28b7006a54034979e40",
+      "day": "2026-12-03",
+      "eligible_opportunities": 130,
+      "excluded_opportunities": 0,
+      "matured_labels_at_last_decision": 124,
+      "metrics": {
+        "baseline": {
+          "mae_bps": 1.1205304416787467,
+          "mae_exact": {
+            "denominator": "325000000000000000000",
+            "numerator": "364172393545592704039"
+          },
+          "mean_error_bps": -0.4275967833080282,
+          "mean_error_exact": {
+            "denominator": "162500000000000000000",
+            "numerator": "-69484477287554579063"
+          },
+          "points": 130
+        },
+        "baseline_residual_median": {
+          "mae_bps": 1.1387147238529851,
+          "mae_exact": {
+            "denominator": "1300000000000000000000",
+            "numerator": "1480329141008880536941"
+          },
+          "mean_error_bps": -0.11493737080101837,
+          "mean_error_exact": {
+            "denominator": "1300000000000000000000",
+            "numerator": "-149418582041323893989"
+          },
+          "points": 130
+        },
+        "candidate": {
+          "mae_bps": 1.1114961895649973,
+          "mae_exact": {
+            "denominator": "65000000000000000000",
+            "numerator": "72247252321724828253"
+          },
+          "mean_error_bps": -0.4289769857897191,
+          "mean_error_exact": {
+            "denominator": "4062500000000000000",
+            "numerator": "-1742719004770733939"
+          },
+          "points": 130
+        },
+        "candidate_residual_median": {
+          "mae_bps": 1.1308025602174534,
+          "mae_exact": {
+            "denominator": "260000000000000000000",
+            "numerator": "294008665656537872629"
+          },
+          "mean_error_bps": -0.11939839432084555,
+          "mean_error_exact": {
+            "denominator": "260000000000000000000",
+            "numerator": "-31043582523419844159"
+          },
+          "points": 130
+        },
+        "matured_target_median": {
+          "mae_bps": 1.0811521237579211,
+          "mae_exact": {
+            "denominator": "32500000000000000000",
+            "numerator": "35137444022132436923"
+          },
+          "mean_error_bps": -0.03914405320252434,
+          "mean_error_exact": {
+            "denominator": "5000000000000000000",
+            "numerator": "-195720266012621723"
+          },
+          "points": 130
+        },
+        "zero": {
+          "mae_bps": 1.0245633472163413,
+          "mae_exact": {
+            "denominator": "32500000000000000000",
+            "numerator": "33298308784531096173"
+          },
+          "mean_error_bps": -0.164183190713638,
+          "mean_error_exact": {
+            "denominator": "16250000000000000000",
+            "numerator": "-2667976849096617501"
+          },
+          "points": 130
+        }
+      },
+      "observed_control_screen_passed": false,
+      "original_conclusion": "OBSERVED_BENCHMARK_FAILURE",
+      "primary_comparisons": {
+        "baseline_residual_median": {
+          "mae_reduction_bps": 0.007912163635531672,
+          "mae_reduction_exact": {
+            "denominator": "325000000000000000000",
+            "numerator": "2571453181547793449"
+          },
+          "strict_observed_improvement": true
+        },
+        "matured_target_median": {
+          "mae_reduction_bps": -0.04965043645953222,
+          "mae_reduction_exact": {
+            "denominator": "52000000000000000000",
+            "numerator": "-2581822695895675449"
+          },
+          "strict_observed_improvement": false
+        },
+        "zero": {
+          "mae_reduction_bps": -0.10623921300111193,
+          "mae_reduction_exact": {
+            "denominator": "52000000000000000000",
+            "numerator": "-5524439076057820649"
+          },
+          "strict_observed_improvement": false
+        }
+      },
+      "source_sha256": {
+        "data": "7606865f98de7515126f420d402e6c4c66b1c47c419268927d691cb009051d3c",
+        "metadata": "9b0d60d7f924bb0b7b8a2170891060710cb4a85a7f173ca1e7643daee994621b"
+      },
+      "startup_opportunities": 6,
+      "status": "NOMINAL_MATURITY_REPLAY",
+      "total_opportunities": 130,
+      "trace_file": "2026-12-03-trace.csv",
+      "trace_sha256": "38d4f1c4be58f884968246bba59ad742c4808e119b9295362d90434eb2909f3e"
+    },
+    {
+      "adaptive_opportunities": 124,
+      "archive_sha256": "f16485183ae27e91f3fd55e2717b947ab131e3cfc1b5be68d5b88e36fdb7e175",
+      "day": "2026-12-04",
+      "eligible_opportunities": 130,
+      "excluded_opportunities": 0,
+      "matured_labels_at_last_decision": 124,
+      "metrics": {
+        "baseline": {
+          "mae_bps": 6.650801978779854,
+          "mae_exact": {
+            "denominator": "6500000000000000000",
+            "numerator": "43230212862069051179"
+          },
+          "mean_error_bps": 6.500847389371965,
+          "mean_error_exact": {
+            "denominator": "6500000000000000000",
+            "numerator": "42255508030917774477"
+          },
+          "points": 130
+        },
+        "baseline_residual_median": {
+          "mae_bps": 3.726073408999935,
+          "mae_exact": {
+            "denominator": "1040000000000000000",
+            "numerator": "3875116345359932821"
+          },
+          "mean_error_bps": 2.3514786934205123,
+          "mean_error_exact": {
+            "denominator": "26000000000000000000",
+            "numerator": "61138446028933319329"
+          },
+          "points": 130
+        },
+        "candidate": {
+          "mae_bps": 6.589970804505393,
+          "mae_exact": {
+            "denominator": "1000000000000000000",
+            "numerator": "6589970804505393351"
+          },
+          "mean_error_bps": 6.485801825032452,
+          "mean_error_exact": {
+            "denominator": "13000000000000000000",
+            "numerator": "84315423725421870783"
+          },
+          "points": 130
+        },
+        "candidate_residual_median": {
+          "mae_bps": 3.643481452753009,
+          "mae_exact": {
+            "denominator": "1300000000000000000",
+            "numerator": "4736525888578911571"
+          },
+          "mean_error_bps": 2.286913544203304,
+          "mean_error_exact": {
+            "denominator": "203125000000000000",
+            "numerator": "464529313666296121"
+          },
+          "points": 130
+        },
+        "matured_target_median": {
+          "mae_bps": 3.310758557154846,
+          "mae_exact": {
+            "denominator": "26000000000000000000",
+            "numerator": "86079722486026004607"
+          },
+          "mean_error_bps": 0.48549567743465794,
+          "mean_error_exact": {
+            "denominator": "26000000000000000000",
+            "numerator": "12622887613301106189"
+          },
+          "points": 130
+        },
+        "zero": {
+          "mae_bps": 3.2231920461919246,
+          "mae_exact": {
+            "denominator": "6500000000000000000",
+            "numerator": "20950748300247510691"
+          },
+          "mean_error_bps": 1.1221845313560954,
+          "mean_error_exact": {
+            "denominator": "1625000000000000000",
+            "numerator": "1823549863453655157"
+          },
+          "points": 130
+        }
+      },
+      "observed_control_screen_passed": false,
+      "original_conclusion": "OBSERVED_BENCHMARK_FAILURE",
+      "primary_comparisons": {
+        "baseline_residual_median": {
+          "mae_reduction_bps": 0.0825919562469265,
+          "mae_reduction_exact": {
+            "denominator": "5200000000000000000",
+            "numerator": "429478172484017821"
+          },
+          "strict_observed_improvement": true
+        },
+        "matured_target_median": {
+          "mae_reduction_bps": -0.3327228955981626,
+          "mae_reduction_exact": {
+            "denominator": "26000000000000000000",
+            "numerator": "-8650795285552226813"
+          },
+          "strict_observed_improvement": false
+        },
+        "zero": {
+          "mae_reduction_bps": -0.42028940656108416,
+          "mae_reduction_exact": {
+            "denominator": "1625000000000000000",
+            "numerator": "-682970285661761791"
+          },
+          "strict_observed_improvement": false
+        }
+      },
+      "source_sha256": {
+        "data": "dd3b901cf9d9ecfb9c4560c7964760692bbc72adf87d45aaa89b3f9b56e31e75",
+        "metadata": "96de87c0d50cb9457dda2de0f28e0ffc4163410c8046115046f30ff8f6255a7f"
+      },
+      "startup_opportunities": 6,
+      "status": "NOMINAL_MATURITY_REPLAY",
+      "total_opportunities": 130,
+      "trace_file": "2026-12-04-trace.csv",
+      "trace_sha256": "eda01efd07c79b9832dfe3f0103e6264922d0a4cf3bf29820f9d69ac1d74fbf8"
+    }
+  ],
+  "source_publication_sha256": "cc1214b3330d9664f6570bb5ef502fff6e9520b3f7f1f2be5e8a5fa8ca4d58ba",
+  "statistical_inference_performed": false,
+  "status": "RETROSPECTIVE_NOMINAL_MATURITY_REPLAY"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "RETROSPECTIVE_NOMINAL_MATURITY_REPLAY",
+  "question": "Can an expanding median correction from nominally matured past residuals improve the retained cross-venue forecast against zero and equally adaptive local and target-median controls?",
+  "sessions": ["2026-12-02", "2026-12-03", "2026-12-04"],
+  "policies": ["zero", "baseline", "candidate", "matured_target_median", "baseline_residual_median", "candidate_residual_median"],
+  "primary_policy": "candidate_residual_median",
+  "primary_controls": ["zero", "baseline_residual_median", "matured_target_median"],
+  "loss": "full-eligible-calendar MAE in bps; all startup points retained",
+  "label_availability": "decision_ms + horizon_ms + 1 <= current_decision_ms",
+  "maturity_lag_ms": 1,
+  "minimum_matured_labels": 1,
+  "correction": "Median of all previously admitted target minus original unadjusted policy forecast residuals; added to the current original forecast. Even-count median is the midpoint of the two central observations.",
+  "drift_control": "Median of the same admitted past targets; zero before the first admitted label.",
+  "startup": "Use the original forecast before the first admitted label. Do not discard startup observations.",
+  "reset_each_session": true,
+  "selection": "Keep all six policies and all three dates; no window search, winner selection or coefficient tuning.",
+  "source_status": "All data were already inspected. Recipe motivated by closed-campaign failures and the scaling diagnosis. This is not preregistration, fresh holdout evidence or a replacement campaign.",
+  "availability_scope": "Nominal maturity in declared recorded-writer milliseconds; actual label delivery, executable eligibility, independent UTC accuracy and an always-on host are not authenticated.",
+  "formal_conclusion_authorized": false,
+  "deployment_authorized": false
+}
