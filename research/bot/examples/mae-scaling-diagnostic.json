@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "RETROSPECTIVE_FIXED_DIAGNOSTIC",
+  "question": "Can nonnegative magnitude scaling of the retained local or cross-venue forecast beat zero MAE, and can a nonnegative candidate blend beat the retained local forecast, on each observed session?",
+  "sessions": ["2026-12-02", "2026-12-03", "2026-12-04"],
+  "comparisons": ["zero_to_baseline", "zero_to_candidate", "baseline_to_candidate"],
+  "path": "reference + alpha * (alternative - reference), alpha >= 0",
+  "loss": "full-eligible-sample mean absolute error in bps",
+  "method": "Exact rational right derivative at alpha=0; convex supporting-line bound. No fitted coefficient, scale grid, ranking or confidence interval.",
+  "interpretation": "Nonnegative derivative rules out a strict MAE improvement anywhere on this nonnegative ray for these observed points. Negative derivative gives local observed-sample headroom, not a chosen scale or future expected value.",
+  "source_status": "All campaign data were already inspected; the question was motivated by observed forecast failures. This is not preregistration, a new holdout, new observations or a replacement campaign.",
+  "formal_conclusion_authorized": false,
+  "deployment_authorized": false
+}

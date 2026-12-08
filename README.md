@@ -25,6 +25,14 @@ study verdicts or claiming independent replications.
 
 ## Current economic finding and operational evidence
 
+A [source-verified scaling diagnosis](docs/MAE_SCALING_DIAGNOSIS.md) now answers
+whether prediction magnitude alone explains the forecast failures. On each
+retained December 2–4 sample, exact absolute-loss convexity rules out every
+positive scaling of the cross-venue forecast beating zero. This is a completed
+sample-level finding; it introduces no fitted coefficient or future-performance
+claim and preserves the original campaign verdict.
+
+
 [Would faster entry solve the cost gap?](docs/LATENCY_ECONOMIC_VALUE.md)
 The retained book replay gains **0.328 bps** by moving from 50 ms to zero modeled
 entry delay, yet remains **−9.412 bps net** at 5 bps commission per fill. All original
