@@ -1,0 +1,591 @@
+{
+  "candidate_scaling_summary": {
+    "dates_checked": [
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "every_positive_weight_strictly_worse_dates": [
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "finding": "POSITIVE_SCALING_STRICTLY_WORSE_THAN_ZERO_ON_EVERY_RETAINED_SESSION",
+    "local_observed_headroom_dates": [],
+    "strict_improvement_ruled_out_dates": [
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+    ]
+  },
+  "closed_campaign_verdict": "OBSERVED_BENCHMARK_FAILURE",
+  "decision": "DO_NOT_DEPLOY",
+  "deployment_authorized": false,
+  "formal_conclusion_authorized": false,
+  "limitations": [
+    "Retrospective deterministic loss geometry on all already-inspected December 2\u20134 points, motivated by observed failures. Not preregistration, a new holdout, an independent replication or a population guarantee.",
+    "MAE(alpha) is the empirical mean of |reference + alpha*(alternative-reference) - target|. The supporting-line certificate applies to alpha >= 0 on these exact points only; it does not cover sign flips, nonlinear calibration, new features or future markets.",
+    "Shrinking may reduce error relative to the original full-weight forecast. A scaling certificate rules out beating the reference benchmark, not every reduction in error relative to the alternative.",
+    "A negative right derivative establishes some local observed-sample improvement, not that alpha=1 improves, a selected scale, a stable calibrator or positive expected trading value.",
+    "Signs and certificates use bounded exact rational arithmetic on the recorded decimal strings. Display floats are rounded summaries and do not determine the certificate.",
+    "All source dates, calendars, eligible points and both fixed controls remain. Overlapping labels are not independent trades. No pooling, parameter grid, coefficient fitting, ranking, confidence interval, p-value or multiplicity correction is performed.",
+    "Exact arithmetic concerns retained decimal values. It does not remove measurement, timestamp, source-authentication or model uncertainty.",
+    "The original campaign is closed at OBSERVED_BENCHMARK_FAILURE. Existing decisions, execution-validation requirements, host qualification and DO_NOT_DEPLOY remain unchanged."
+  ],
+  "methods": {
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/campaign_diagnostics.py": "4e0548b890ebbd6266217c4e535545c94efef1481fb50ac6564afa85a3bae606",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/examples/mae-scaling-diagnostic.json": "b3bfb63c6ef189b30fa0e621c8652efce56846b4c90aa346c701703ea1d3a207",
+    "research/bot/forecast_diagnostics.py": "0b518770528a0fe1d23993bed43940b1e3d51f51ad08e27384bad3b064376568",
+    "research/bot/mae_scaling.py": "2449ed15adb736b42388695af425619503e18d66b856160bbf58e9bef70ab138"
+  },
+  "models_fitted": false,
+  "new_observations": 0,
+  "parameters_searched": false,
+  "plan": {
+    "comparisons": [
+      "zero_to_baseline",
+      "zero_to_candidate",
+      "baseline_to_candidate"
+    ],
+    "deployment_authorized": false,
+    "formal_conclusion_authorized": false,
+    "interpretation": "Nonnegative derivative rules out a strict MAE improvement anywhere on this nonnegative ray for these observed points. Negative derivative gives local observed-sample headroom, not a chosen scale or future expected value.",
+    "loss": "full-eligible-sample mean absolute error in bps",
+    "method": "Exact rational right derivative at alpha=0; convex supporting-line bound. No fitted coefficient, scale grid, ranking or confidence interval.",
+    "path": "reference + alpha * (alternative - reference), alpha >= 0",
+    "question": "Can nonnegative magnitude scaling of the retained local or cross-venue forecast beat zero MAE, and can a nonnegative candidate blend beat the retained local forecast, on each observed session?",
+    "schema_version": 1,
+    "sessions": [
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "source_status": "All campaign data were already inspected; the question was motivated by observed forecast failures. This is not preregistration, a new holdout, new observations or a replacement campaign.",
+    "status": "RETROSPECTIVE_FIXED_DIAGNOSTIC"
+  },
+  "scale_selected": false,
+  "schema_version": 1,
+  "sessions": [
+    {
+      "archive_sha256": "469f674c7bae53ac41c5a151ed38117d91018d02bcdfbecb55277b061d1bf8ba",
+      "comparisons": {
+        "baseline_to_candidate": {
+          "alpha_one_support_slack_bps": 0.0013972355773228125,
+          "alpha_one_support_slack_exact": {
+            "denominator": "65000000000000000000",
+            "numerator": "90820312525982817"
+          },
+          "alternative_mae_bps": 1.0090879287705306,
+          "alternative_mae_exact": {
+            "denominator": "130000000000000000000",
+            "numerator": "131181430740168970849"
+          },
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "components": {
+            "reference_above_target": {
+              "contribution_bps_per_unit_alpha": 0.0023459891797103934,
+              "contribution_exact": {
+                "denominator": "1300000000000000000000",
+                "numerator": "3049785933623511567"
+              },
+              "points": 77
+            },
+            "reference_below_target": {
+              "contribution_bps_per_unit_alpha": 0.006330090309033776,
+              "contribution_exact": {
+                "denominator": "130000000000000000000",
+                "numerator": "822911740174390891"
+              },
+              "points": 53
+            },
+            "reference_equals_target": {
+              "contribution_bps_per_unit_alpha": 0.0,
+              "contribution_exact": {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              "points": 0
+            }
+          },
+          "derivative_sign": 1,
+          "points": 130,
+          "reference_mae_bps": 0.9990146137044635,
+          "reference_mae_exact": {
+            "denominator": "1300000000000000000000",
+            "numerator": "1298718997815802631673"
+          },
+          "right_derivative_bps_per_unit_alpha": 0.00867607948874417,
+          "right_derivative_exact": {
+            "denominator": "1300000000000000000000",
+            "numerator": "11278903335367420477"
+          },
+          "strict_improvement_ruled_out_for_all_alpha_nonnegative": true
+        },
+        "zero_to_baseline": {
+          "alpha_one_support_slack_bps": 0.02015128819064074,
+          "alpha_one_support_slack_exact": {
+            "denominator": "6500000000000000000",
+            "numerator": "130983373239164801"
+          },
+          "alternative_mae_bps": 0.9990146137044635,
+          "alternative_mae_exact": {
+            "denominator": "1300000000000000000000",
+            "numerator": "1298718997815802631673"
+          },
+          "certificate": "LOCAL_IMPROVEMENT_EXISTS_ON_OBSERVED_SAMPLE",
+          "components": {
+            "reference_above_target": {
+              "contribution_bps_per_unit_alpha": 0.05980619167677983,
+              "contribution_exact": {
+                "denominator": "1300000000000000000000",
+                "numerator": "77748049179813780133"
+              },
+              "points": 65
+            },
+            "reference_below_target": {
+              "contribution_bps_per_unit_alpha": -0.09562841915655344,
+              "contribution_exact": {
+                "denominator": "65000000000000000000",
+                "numerator": "-6215847245175973683"
+              },
+              "points": 50
+            },
+            "reference_equals_target": {
+              "contribution_bps_per_unit_alpha": 0.03172926332853533,
+              "contribution_exact": {
+                "denominator": "13000000000000000000",
+                "numerator": "412480423270959289"
+              },
+              "points": 15
+            }
+          },
+          "derivative_sign": -1,
+          "points": 130,
+          "reference_mae_bps": 0.9829562896650611,
+          "reference_mae_exact": {
+            "denominator": "13000000000000000000",
+            "numerator": "12778431765645794361"
+          },
+          "right_derivative_bps_per_unit_alpha": -0.004092964151238281,
+          "right_derivative_exact": {
+            "denominator": "1300000000000000000000",
+            "numerator": "-5320853396609764627"
+          },
+          "strict_improvement_ruled_out_for_all_alpha_nonnegative": false
+        },
+        "zero_to_candidate": {
+          "alpha_one_support_slack_bps": 0.026068141022453088,
+          "alpha_one_support_slack_exact": {
+            "denominator": "162500000000000000",
+            "numerator": "4236072916148627"
+          },
+          "alternative_mae_bps": 1.0090879287705306,
+          "alternative_mae_exact": {
+            "denominator": "130000000000000000000",
+            "numerator": "131181430740168970849"
+          },
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "components": {
+            "reference_above_target": {
+              "contribution_bps_per_unit_alpha": 0.059092742882692756,
+              "contribution_exact": {
+                "denominator": "65000000000000000000",
+                "numerator": "3841028287375029221"
+              },
+              "points": 65
+            },
+            "reference_below_target": {
+              "contribution_bps_per_unit_alpha": -0.09238701882405757,
+              "contribution_exact": {
+                "denominator": "65000000000000000000",
+                "numerator": "-6005156223563741839"
+              },
+              "points": 50
+            },
+            "reference_equals_target": {
+              "contribution_bps_per_unit_alpha": 0.033357774024381164,
+              "contribution_exact": {
+                "denominator": "1040000000000000000",
+                "numerator": "34692084985356407"
+              },
+              "points": 15
+            }
+          },
+          "derivative_sign": 1,
+          "points": 130,
+          "reference_mae_bps": 0.9829562896650611,
+          "reference_mae_exact": {
+            "denominator": "13000000000000000000",
+            "numerator": "12778431765645794361"
+          },
+          "right_derivative_bps_per_unit_alpha": 6.349808301635107e-05,
+          "right_derivative_exact": {
+            "denominator": "130000000000000000000",
+            "numerator": "8254750792125639"
+          },
+          "strict_improvement_ruled_out_for_all_alpha_nonnegative": true
+        }
+      },
+      "day": "2026-12-02",
+      "eligible_opportunities": 130,
+      "exclusions": {},
+      "original_conclusion": "OBSERVED_BENCHMARK_FAILURE",
+      "points": 130,
+      "source_sha256": {
+        "data": "22d62b0ac45010882f2a7609879ebf904116b999c1733bfd3140db9b1816fa64",
+        "metadata": "a835a514611e305efc45516ed68e5d3558dc637aa9a432c875ebbe763f4b25b7"
+      },
+      "status": "EXACT_OBSERVED_SAMPLE_DIAGNOSIS",
+      "total_opportunities": 130
+    },
+    {
+      "archive_sha256": "0e5e75c0a0be0b7411f0d11453f277a1a35802f133b6a28b7006a54034979e40",
+      "comparisons": {
+        "baseline_to_candidate": {
+          "alpha_one_support_slack_bps": 0.003716615678177421,
+          "alpha_one_support_slack_exact": {
+            "denominator": "65000000000000000000",
+            "numerator": "241580019081532359"
+          },
+          "alternative_mae_bps": 1.1114961895649973,
+          "alternative_mae_exact": {
+            "denominator": "65000000000000000000",
+            "numerator": "72247252321724828253"
+          },
+          "certificate": "LOCAL_IMPROVEMENT_EXISTS_ON_OBSERVED_SAMPLE",
+          "components": {
+            "reference_above_target": {
+              "contribution_bps_per_unit_alpha": -0.0070655351368088945,
+              "contribution_exact": {
+                "denominator": "650000000000000000000",
+                "numerator": "-4592597838925781563"
+              },
+              "points": 39
+            },
+            "reference_below_target": {
+              "contribution_bps_per_unit_alpha": -0.00568533265511795,
+              "contribution_exact": {
+                "denominator": "26000000000000000000",
+                "numerator": "-147818649033066703"
+              },
+              "points": 91
+            },
+            "reference_equals_target": {
+              "contribution_bps_per_unit_alpha": 0.0,
+              "contribution_exact": {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              "points": 0
+            }
+          },
+          "derivative_sign": -1,
+          "points": 130,
+          "reference_mae_bps": 1.1205304416787467,
+          "reference_mae_exact": {
+            "denominator": "325000000000000000000",
+            "numerator": "364172393545592704039"
+          },
+          "right_derivative_bps_per_unit_alpha": -0.012750867791926844,
+          "right_derivative_exact": {
+            "denominator": "325000000000000000000",
+            "numerator": "-4144032032376224569"
+          },
+          "strict_improvement_ruled_out_for_all_alpha_nonnegative": false
+        },
+        "zero_to_baseline": {
+          "alpha_one_support_slack_bps": 0.01207695693075756,
+          "alpha_one_support_slack_exact": {
+            "denominator": "1625000000000000000",
+            "numerator": "19625055012481033"
+          },
+          "alternative_mae_bps": 1.1205304416787467,
+          "alternative_mae_exact": {
+            "denominator": "325000000000000000000",
+            "numerator": "364172393545592704039"
+          },
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "components": {
+            "reference_above_target": {
+              "contribution_bps_per_unit_alpha": -0.09026425474379045,
+              "contribution_exact": {
+                "denominator": "325000000000000000000",
+                "numerator": "-29335882791731896733"
+              },
+              "points": 40
+            },
+            "reference_below_target": {
+              "contribution_bps_per_unit_alpha": 0.15773397407012338,
+              "contribution_exact": {
+                "denominator": "130000000000000000000",
+                "numerator": "20505416629116039143"
+              },
+              "points": 71
+            },
+            "reference_equals_target": {
+              "contribution_bps_per_unit_alpha": 0.016420418205314875,
+              "contribution_exact": {
+                "denominator": "650000000000000000000",
+                "numerator": "10673271833454669169"
+              },
+              "points": 19
+            }
+          },
+          "derivative_sign": 1,
+          "points": 130,
+          "reference_mae_bps": 1.0245633472163413,
+          "reference_mae_exact": {
+            "denominator": "32500000000000000000",
+            "numerator": "33298308784531096173"
+          },
+          "right_derivative_bps_per_unit_alpha": 0.0838901375316478,
+          "right_derivative_exact": {
+            "denominator": "325000000000000000000",
+            "numerator": "27264294697785535709"
+          },
+          "strict_improvement_ruled_out_for_all_alpha_nonnegative": true
+        },
+        "zero_to_candidate": {
+          "alpha_one_support_slack_bps": 0.013319997617374301,
+          "alpha_one_support_slack_exact": {
+            "denominator": "13000000000000000000",
+            "numerator": "173159969025865921"
+          },
+          "alternative_mae_bps": 1.1114961895649973,
+          "alternative_mae_exact": {
+            "denominator": "65000000000000000000",
+            "numerator": "72247252321724828253"
+          },
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "components": {
+            "reference_above_target": {
+              "contribution_bps_per_unit_alpha": -0.09689400138336333,
+              "contribution_exact": {
+                "denominator": "32500000000000000000",
+                "numerator": "-3149055044959308591"
+              },
+              "points": 40
+            },
+            "reference_below_target": {
+              "contribution_bps_per_unit_alpha": 0.15222240903263073,
+              "contribution_exact": {
+                "denominator": "65000000000000000000",
+                "numerator": "9894456587120998291"
+              },
+              "points": 71
+            },
+            "reference_equals_target": {
+              "contribution_bps_per_unit_alpha": 0.018284437082014233,
+              "contribution_exact": {
+                "denominator": "65000000000000000000",
+                "numerator": "1188488410330925193"
+              },
+              "points": 19
+            }
+          },
+          "derivative_sign": 1,
+          "points": 130,
+          "reference_mae_bps": 1.0245633472163413,
+          "reference_mae_exact": {
+            "denominator": "32500000000000000000",
+            "numerator": "33298308784531096173"
+          },
+          "right_derivative_bps_per_unit_alpha": 0.07361284473128163,
+          "right_derivative_exact": {
+            "denominator": "32500000000000000000",
+            "numerator": "2392417453766653151"
+          },
+          "strict_improvement_ruled_out_for_all_alpha_nonnegative": true
+        }
+      },
+      "day": "2026-12-03",
+      "eligible_opportunities": 130,
+      "exclusions": {},
+      "original_conclusion": "OBSERVED_BENCHMARK_FAILURE",
+      "points": 130,
+      "source_sha256": {
+        "data": "7606865f98de7515126f420d402e6c4c66b1c47c419268927d691cb009051d3c",
+        "metadata": "9b0d60d7f924bb0b7b8a2170891060710cb4a85a7f173ca1e7643daee994621b"
+      },
+      "status": "EXACT_OBSERVED_SAMPLE_DIAGNOSIS",
+      "total_opportunities": 130
+    },
+    {
+      "archive_sha256": "f16485183ae27e91f3fd55e2717b947ab131e3cfc1b5be68d5b88e36fdb7e175",
+      "comparisons": {
+        "baseline_to_candidate": {
+          "alpha_one_support_slack_bps": 0.010539072480281077,
+          "alpha_one_support_slack_exact": {
+            "denominator": "6500000000000000000",
+            "numerator": "68503971121826997"
+          },
+          "alternative_mae_bps": 6.589970804505393,
+          "alternative_mae_exact": {
+            "denominator": "1000000000000000000",
+            "numerator": "6589970804505393351"
+          },
+          "certificate": "LOCAL_IMPROVEMENT_EXISTS_ON_OBSERVED_SAMPLE",
+          "components": {
+            "reference_above_target": {
+              "contribution_bps_per_unit_alpha": -0.04320790554712773,
+              "contribution_exact": {
+                "denominator": "1269531250000000",
+                "numerator": "-54853786339127"
+              },
+              "points": 122
+            },
+            "reference_below_target": {
+              "contribution_bps_per_unit_alpha": -0.028162341207614024,
+              "contribution_exact": {
+                "denominator": "13000000000000000000",
+                "numerator": "-366110435698982309"
+              },
+              "points": 8
+            },
+            "reference_equals_target": {
+              "contribution_bps_per_unit_alpha": 0.0,
+              "contribution_exact": {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              "points": 0
+            }
+          },
+          "derivative_sign": -1,
+          "points": 130,
+          "reference_mae_bps": 6.650801978779854,
+          "reference_mae_exact": {
+            "denominator": "6500000000000000000",
+            "numerator": "43230212862069051179"
+          },
+          "right_derivative_bps_per_unit_alpha": -0.07137024675474175,
+          "right_derivative_exact": {
+            "denominator": "1000000000000000000",
+            "numerator": "-71370246754741753"
+          },
+          "strict_improvement_ruled_out_for_all_alpha_nonnegative": false
+        },
+        "zero_to_baseline": {
+          "alpha_one_support_slack_bps": 3.038297063804122,
+          "alpha_one_support_slack_exact": {
+            "denominator": "6500000000000000000",
+            "numerator": "19748930914726792537"
+          },
+          "alternative_mae_bps": 6.650801978779854,
+          "alternative_mae_exact": {
+            "denominator": "6500000000000000000",
+            "numerator": "43230212862069051179"
+          },
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "components": {
+            "reference_above_target": {
+              "contribution_bps_per_unit_alpha": 2.8110682123559876,
+              "contribution_exact": {
+                "denominator": "130000000000000000",
+                "numerator": "365438867606278363"
+              },
+              "points": 69
+            },
+            "reference_below_target": {
+              "contribution_bps_per_unit_alpha": -2.494674994616031,
+              "contribution_exact": {
+                "denominator": "6500000000000000000",
+                "numerator": "-16215387465004202949"
+              },
+              "points": 60
+            },
+            "reference_equals_target": {
+              "contribution_bps_per_unit_alpha": 0.07291965104385119,
+              "contribution_exact": {
+                "denominator": "26000000000000000",
+                "numerator": "1895910927140131"
+              },
+              "points": 1
+            }
+          },
+          "derivative_sign": 1,
+          "points": 130,
+          "reference_mae_bps": 3.2231920461919246,
+          "reference_mae_exact": {
+            "denominator": "6500000000000000000",
+            "numerator": "20950748300247510691"
+          },
+          "right_derivative_bps_per_unit_alpha": 0.3893128687838074,
+          "right_derivative_exact": {
+            "denominator": "6500000000000000000",
+            "numerator": "2530533647094747951"
+          },
+          "strict_improvement_ruled_out_for_all_alpha_nonnegative": true
+        },
+        "zero_to_candidate": {
+          "alpha_one_support_slack_bps": 2.9984170297407045,
+          "alpha_one_support_slack_exact": {
+            "denominator": "3250000000000000000",
+            "numerator": "9744855346657290157"
+          },
+          "alternative_mae_bps": 6.589970804505393,
+          "alternative_mae_exact": {
+            "denominator": "1000000000000000000",
+            "numerator": "6589970804505393351"
+          },
+          "certificate": "ALL_POSITIVE_WEIGHTS_STRICTLY_WORSE_ON_OBSERVED_SAMPLE",
+          "components": {
+            "reference_above_target": {
+              "contribution_bps_per_unit_alpha": 2.815609599384726,
+              "contribution_exact": {
+                "denominator": "162500000000000000",
+                "numerator": "457536559900017983"
+              },
+              "points": 69
+            },
+            "reference_below_target": {
+              "contribution_bps_per_unit_alpha": -2.4976277825517963,
+              "contribution_exact": {
+                "denominator": "13000000000000000000",
+                "numerator": "-32469161173173348987"
+              },
+              "points": 60
+            },
+            "reference_equals_target": {
+              "contribution_bps_per_unit_alpha": 0.05037991173983399,
+              "contribution_exact": {
+                "denominator": "130000000000000000",
+                "numerator": "6549388526178419"
+              },
+              "points": 1
+            }
+          },
+          "derivative_sign": 1,
+          "points": 130,
+          "reference_mae_bps": 3.2231920461919246,
+          "reference_mae_exact": {
+            "denominator": "6500000000000000000",
+            "numerator": "20950748300247510691"
+          },
+          "right_derivative_bps_per_unit_alpha": 0.36836172857276395,
+          "right_derivative_exact": {
+            "denominator": "13000000000000000000",
+            "numerator": "4788702471445931553"
+          },
+          "strict_improvement_ruled_out_for_all_alpha_nonnegative": true
+        }
+      },
+      "day": "2026-12-04",
+      "eligible_opportunities": 130,
+      "exclusions": {},
+      "original_conclusion": "OBSERVED_BENCHMARK_FAILURE",
+      "points": 130,
+      "source_sha256": {
+        "data": "dd3b901cf9d9ecfb9c4560c7964760692bbc72adf87d45aaa89b3f9b56e31e75",
+        "metadata": "96de87c0d50cb9457dda2de0f28e0ffc4163410c8046115046f30ff8f6255a7f"
+      },
+      "status": "EXACT_OBSERVED_SAMPLE_DIAGNOSIS",
+      "total_opportunities": 130
+    }
+  ],
+  "source_publication_sha256": "cc1214b3330d9664f6570bb5ef502fff6e9520b3f7f1f2be5e8a5fa8ca4d58ba",
+  "statistical_inference_performed": false,
+  "status": "RETROSPECTIVE_SAMPLE_CONVEXITY_DIAGNOSIS"
+}

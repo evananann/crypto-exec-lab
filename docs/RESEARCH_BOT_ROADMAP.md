@@ -292,3 +292,14 @@ prepared requests stay visible; no independent count, leakage conclusion,
 cross-study correction, model selection or research advancement is produced.
 The local workbench and offline synthetic example make this diagnostic reviewable
 without a collection server. Fresh evidence and qualified execution remain open.
+
+## Model diagnosis beyond a parameter search
+
+Stages 3/6/7 now include a [sample MAE scaling diagnosis](MAE_SCALING_DIAGNOSIS.md).
+Exact right derivatives and convex supporting lines show that every positive
+magnitude of the original cross-venue forecast is strictly worse than zero on
+each retained December 2–4 sample. All nine fixed comparisons, including local
+and zero controls, remain visible. No coefficient is fitted or chosen, and no
+confidence interval or new independent observation is claimed. This narrows a
+possible repair mechanism while keeping the original benchmark failures and
+execution/host gates unchanged. The workbench and CLI reproduce the same finding.

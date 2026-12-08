@@ -507,6 +507,34 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/mae-scaling", "/mae-scaling.html"):
+                from research.bot import mae_scaling
+
+                try:
+                    value = mae_scaling.build()
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200, mae_scaling.render(value)[1].encode(), "text/html; charset=utf-8"
+                        )
+                    else:
+                        self.response(200, value)
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        400,
+                        dict(
+                            conclusion="BLOCKED_MAE_SCALING",
+                            message="Closed-campaign sources, fixed diagnostic plan or exact loss identities did not verify.",
+                        ),
+                    )
+                return
             if self.path in ("/label-windows", "/label-windows.html"):
                 from research.bot import label_windows
 
