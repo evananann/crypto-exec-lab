@@ -42,6 +42,14 @@ controls and parent verdicts remain. Original-archive CI replays the complete
 artifact separately from arithmetic-only verification. This is an inspected-data
 cost diagnosis, not fresh evidence for stage 4 or qualification for stage 5.
 
+A [December 9 operational closeout](COLLECTION_WORKFLOW_RETIREMENT.md) retires
+three expired collection workflows through GitHub settings while retaining
+registered source bytes, run history and artifacts. Nine protected workflows
+remained active. This stops expired collector wake-ups; green date-gate skips do
+not imply new evidence. The frozen successor registration's historical state is
+separate from the current repository workflow setting. This lifecycle cleanup
+does not qualify an unattended host or close target-execution validation.
+
 ## Current finish line and next evidence gates
 
 The reviewer handoff and the original three-date forecast campaign are delivered.
