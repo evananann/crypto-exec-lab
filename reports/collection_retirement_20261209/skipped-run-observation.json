@@ -1,0 +1,30 @@
+{
+  "artifacts_returned": 0,
+  "collection_gate_skip_messages": 2,
+  "inspected_log_sha256": "2c7df96880423b4ac72671c4f7725bfefb7b7ebd7733569e14ccce6ae3b0462d",
+  "jobs": [
+    {
+      "conclusion": "success",
+      "gate_reason": "outside frozen dates or slot",
+      "name": "collect (bybit)"
+    },
+    {
+      "conclusion": "success",
+      "gate_reason": "outside frozen dates or slot",
+      "name": "collect (okx)"
+    }
+  ],
+  "repository": "evananann/crypto-exec-lab",
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-09T01:18:35Z",
+    "event": "schedule",
+    "head_sha": "b6716c3089cd1dbf45193158c326f5bb64ca66f9",
+    "html_url": "https://github.com/evananann/crypto-exec-lab/actions/runs/48203712526",
+    "id": 48203712526,
+    "name": "preregistered replication collection",
+    "status": "completed"
+  },
+  "schema_version": 1,
+  "scope": "Dated completed-run observation. Successful gate skips are not collected market data or independent evidence. GitHub logs can expire; this summary is not a signed attestation."
+}

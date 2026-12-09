@@ -60,6 +60,12 @@ support replay without claiming actual fills or a new empirical finding.
 
 ## Current economic finding and operational evidence
 
+The [three expired collection workflows were retired on December 9](docs/COLLECTION_WORKFLOW_RETIREMENT.md)
+through GitHub settings, with their frozen files, run history and artifacts
+retained. The inspected green collection run had skipped outside its registered
+window; it supplied no new data. Preservation, monitoring, reporting and the
+research controller remain enabled, as recorded in the dated receipt.
+
 A [retained-market execution diagnostic](docs/RELEASED_FORECAST_EXECUTION.md) now
 replays original quotes, normalized BTC depth and archived forecasts on all three
 130-second evaluation calendars. At a fixed 10 bps forecast threshold, both

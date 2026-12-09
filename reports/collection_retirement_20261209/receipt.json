@@ -1,0 +1,180 @@
+{
+  "account_actions_performed": 0,
+  "artifacts_deleted": 0,
+  "deployment_authorized": false,
+  "frozen_integrity": {
+    "frozen_files_modified": false,
+    "verified_source_bindings": 184
+  },
+  "host_qualified": false,
+  "kind": "DATED_CLOSED_COLLECTION_WORKFLOW_RETIREMENT_RECEIPT",
+  "limitations": [
+    "Dated public repository API observation, not a continuously monitored current-state claim or signed attestation.",
+    "GitHub disabled_manually prevents scheduled and manually dispatched runs until re-enabled. Original source, run history and artifacts are retained.",
+    "Re-enabling does not extend frozen dates or authorize a new campaign. Original time gates remain.",
+    "Frozen successor registration retains its historical registered_active field; GitHub workflow state is a separate operational setting.",
+    "Preservation, monitoring, reporting and the research controller remain enabled. No claim that all scheduled workflows create new evidence.",
+    "This closes expired collection wake-ups, not host qualification, fresh evaluation, target-matched fill validation or research deployment gates."
+  ],
+  "new_market_observations": 0,
+  "observed_at_utc": "2026-12-09T01:59:34.599327+00:00",
+  "protected_workflows_unchanged": {
+    ".github/workflows/automated-research-lab.yml": {
+      "id": 429224667,
+      "name": "automated research lab",
+      "path": ".github/workflows/automated-research-lab.yml",
+      "state": "active"
+    },
+    ".github/workflows/maker-shadow-replay.yml": {
+      "id": 442222673,
+      "name": "released maker policy replay",
+      "path": ".github/workflows/maker-shadow-replay.yml",
+      "state": "active"
+    },
+    ".github/workflows/project-status.yml": {
+      "id": 389074435,
+      "name": "project status",
+      "path": ".github/workflows/project-status.yml",
+      "state": "active"
+    },
+    ".github/workflows/research-bot.yml": {
+      "id": 436671811,
+      "name": "research-bot",
+      "path": ".github/workflows/research-bot.yml",
+      "state": "active"
+    },
+    ".github/workflows/research-note.yml": {
+      "id": 392718105,
+      "name": "released empirical research note",
+      "path": ".github/workflows/research-note.yml",
+      "state": "active"
+    },
+    ".github/workflows/study-operations.yml": {
+      "id": 387410907,
+      "name": "study operations monitor",
+      "path": ".github/workflows/study-operations.yml",
+      "state": "active"
+    },
+    ".github/workflows/study-preservation.yml": {
+      "id": 387447782,
+      "name": "durable study preservation",
+      "path": ".github/workflows/study-preservation.yml",
+      "state": "active"
+    },
+    ".github/workflows/successor-study-report.yml": {
+      "id": 392447094,
+      "name": "successor released study report",
+      "path": ".github/workflows/successor-study-report.yml",
+      "state": "active"
+    },
+    ".github/workflows/test.yml": {
+      "id": 360400281,
+      "name": "test",
+      "path": ".github/workflows/test.yml",
+      "state": "active"
+    }
+  },
+  "registered_plans_modified": false,
+  "repository": "evananann/crypto-exec-lab",
+  "retired_workflows": [
+    {
+      "after": {
+        "id": 386275758,
+        "name": "frozen live study",
+        "path": ".github/workflows/live-study.yml",
+        "state": "disabled_manually"
+      },
+      "before": {
+        "id": 386275758,
+        "name": "frozen live study",
+        "path": ".github/workflows/live-study.yml",
+        "state": "active"
+      },
+      "in_flight_runs_observed": 0,
+      "source_inventory": [
+        {
+          "path": ".github/workflows/live-study.yml",
+          "sha256": "b63056bf560c660243ee4d63420621989d38872f960d9cae4fc2dd9e36d1ec65"
+        },
+        {
+          "collection_window_ended_before_utc": "2026-10-24T00:00:00+00:00",
+          "end_date_utc": "2026-10-23",
+          "path": "configs/study_v1.json",
+          "sha256": "4491514e20149d138669f6979a785ec1e7eaa56ec28749282eec0a683997e6ed",
+          "study_id": "btc-execution-v1"
+        }
+      ],
+      "verified_at_utc": "2026-12-09T01:59:44.418401+00:00"
+    },
+    {
+      "after": {
+        "id": 387366648,
+        "name": "preregistered replication collection",
+        "path": ".github/workflows/replication-study.yml",
+        "state": "disabled_manually"
+      },
+      "before": {
+        "id": 387366648,
+        "name": "preregistered replication collection",
+        "path": ".github/workflows/replication-study.yml",
+        "state": "active"
+      },
+      "in_flight_runs_observed": 0,
+      "source_inventory": [
+        {
+          "path": ".github/workflows/replication-study.yml",
+          "sha256": "031afe9eb669a295eea67ab0e97394ed176ce081f85829afe414c6cc0ab1327c"
+        },
+        {
+          "collection_window_ended_before_utc": "2026-11-23T00:00:00+00:00",
+          "end_date_utc": "2026-11-22",
+          "path": "configs/study_v2_okx.json",
+          "sha256": "793075d10cbd14f9bc471b7df256ae648d2b427f9105c8993a4ce96d21ee72d9",
+          "study_id": "btc-replication-v2-okx"
+        },
+        {
+          "collection_window_ended_before_utc": "2026-11-23T00:00:00+00:00",
+          "end_date_utc": "2026-11-22",
+          "path": "configs/study_v2_bybit.json",
+          "sha256": "cd4605e0c51843058e96a3f3c8448021d0a90a7b3c89b836a89989c77ad44a56",
+          "study_id": "btc-replication-v2-bybit"
+        }
+      ],
+      "verified_at_utc": "2026-12-09T01:59:45.547155+00:00"
+    },
+    {
+      "after": {
+        "id": 392447095,
+        "name": "successor registered study",
+        "path": ".github/workflows/successor-study.yml",
+        "state": "disabled_manually"
+      },
+      "before": {
+        "id": 392447095,
+        "name": "successor registered study",
+        "path": ".github/workflows/successor-study.yml",
+        "state": "active"
+      },
+      "in_flight_runs_observed": 0,
+      "source_inventory": [
+        {
+          "path": ".github/workflows/successor-study.yml",
+          "sha256": "4f7e633cff6a354e0233a18ae2be0009eece94a8e4faa9624025c1c38be326c5"
+        },
+        {
+          "collection_window_ended_before_utc": "2026-11-22T00:00:00+00:00",
+          "end_date_utc": "2026-11-21",
+          "path": "configs/successor/registered_study.json",
+          "sha256": "a88368184d02eac11180ef878518fa9d11a103fe907a41a464c741270b86fb21",
+          "study_id": "btc-successor-v3-20261025"
+        }
+      ],
+      "verified_at_utc": "2026-12-09T01:59:46.600759+00:00"
+    }
+  ],
+  "runs_cancelled": 0,
+  "schema_version": 1,
+  "source_main_commit": "b6716c3089cd1dbf45193158c326f5bb64ca66f9",
+  "verified_at_utc": "2026-12-09T01:59:47.295016+00:00",
+  "workflow_source_files_modified": false
+}
