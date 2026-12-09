@@ -21,7 +21,7 @@ def handler(store, recordings_dir=None):
     if inbox.is_symlink():
         raise ValueError("use a regular recording inbox")
     gate = Lock()
-    bootstrap_replay_gate = Lock()
+    chart_replay_gate = Lock()
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "ResearchLab/1"
@@ -61,6 +61,33 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path == "/execution-attribution.html":
+                from research.bot import execution_attribution
+
+                if not chart_replay_gate.acquire(blocking=False):
+                    self.response(409, dict(error="An audited chart report is already running."))
+                    return
+                try:
+                    result = execution_attribution.verify(execution_attribution.PUBLICATION)
+                    svg = execution_attribution.chart(result)
+                    self.send(
+                        200,
+                        execution_attribution.render(result, svg)[1].encode(),
+                        "text/html; charset=utf-8",
+                    )
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(409, dict(error="Execution cost attribution did not reconcile."))
+                finally:
+                    chart_replay_gate.release()
+                return
             if self.path == "/released-forecast-execution.html":
                 from research.bot import released_execution
 
@@ -85,10 +112,8 @@ def handler(store, recordings_dir=None):
             if self.path in ("/bootstrap-diagnostic", "/bootstrap-diagnostic.html"):
                 from research.bot import bootstrap_diagnostic
 
-                if not bootstrap_replay_gate.acquire(blocking=False):
-                    self.response(
-                        409, dict(error="A synthetic diagnostic replay is already running.")
-                    )
+                if not chart_replay_gate.acquire(blocking=False):
+                    self.response(409, dict(error="An audited chart report is already running."))
                     return
                 try:
                     value = bootstrap_diagnostic.verify(bootstrap_diagnostic.PUBLICATION)
@@ -117,7 +142,7 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 finally:
-                    bootstrap_replay_gate.release()
+                    chart_replay_gate.release()
                 return
             if self.path in ("/campaign", "/recordings", "/jobs"):
                 from research.bot import workbench

@@ -1,0 +1,271 @@
+{
+  "account_actions_performed": 0,
+  "actual_fills_validated": false,
+  "decision": "DO_NOT_DEPLOY",
+  "deployment_authorized": false,
+  "formal_conclusion_authorized": false,
+  "kind": "RETAINED_QUOTED_EXECUTION_ATTRIBUTION_V1",
+  "limitations": [
+    "Deterministic accounting on the same inspected three 130-second windows and original fixed policies. All 390 opportunities and all three controls remain; overlapping targets are not independent trades. No new observations, fitted repair, statistical inference or promotion.",
+    "Forecast gap is signed prediction minus realized decision-mid markout on active decisions. It describes ex-post prediction error, not a cash cost. It is never added to or subtracted from realized P&L.",
+    "Entry-mid change is the signed price movement between the recorded decision and assumed arrival snapshots. It can help or hurt. It does not identify physical transport latency, an available zero-delay fill or the effect of a network upgrade.",
+    "Spread crossing is already inside quoted entry and exit prices. The waterfall decomposes it for explanation, rather than charging it again. Commissions use each leg's own notional; every bps component shares the original decision-mid notional denominator.",
+    "Full-calendar means include abstentions. Missing active utilities withhold component means and fee frontiers. Active-only forecasts and charts have explicit separate denominators; no active event is selected by outcome.",
+    "The break-even per-fill commission is an algebraic boundary on the unchanged recorded actions and quotes, using equal-opportunity bps weights. It is not an offered fee tier, a fitted strategy, a maker rebate estimate or evidence that lower fees would cause profitable future fills.",
+    "The candidate and baseline each act once at different timestamps in the last window. Their difference is a paired calendar-utility contrast, not the same trade with better execution. No pooling across dates or comparison of annualized returns is made.",
+    "This layer verifies derived-input arithmetic. Original raw-line selection is checked by the separate original-archive replay chain. Displayed BBO size, receive/writer clocks, funding, borrowing, impact and actual fills retain their parent limitations.",
+    "The original campaign and DO_NOT_DEPLOY decision remain unchanged. Target-matched fill validation, untouched evaluation and qualified acquisition remain open."
+  ],
+  "methods": {
+    "reports/forecast_replication_20261202/archive-members.json": "ef090a438085361d76b1d70249e5a2e9563645f769cafccd131d0e8575fa6d32",
+    "reports/forecast_replication_20261202/archive.json": "2cf4b1814705a4de7ea61ffeaab79b6c4fb1eb2d636fc7c8f87d34ff0ef2a337",
+    "reports/forecast_replication_20261202/first-session.json": "5db3a8252d6c34c311956de5cdd2cbe14e4b9e42ed39d229913534e8ad685d9c",
+    "reports/forecast_replication_20261203/archive-members.json": "8bc515def76892a62eb364076c85b1b7f197de13bf82b02d6f20ba7582a7ab9a",
+    "reports/forecast_replication_20261203/archive.json": "cb8f584b531681d7039ba5e242055918273bf13da2cecf8d6d5e94d23c20e8ed",
+    "reports/forecast_replication_20261203/session-2026-12-03.json": "4676e49a6266317179acf368d69dab9140f3c6168333c0ffd99f74600be2cfbb",
+    "reports/forecast_replication_20261204/archive-members.json": "96cfedd43a868354a9fb6c8dd809c6e75af481f1ba883c8d801c3cc7256da2b7",
+    "reports/forecast_replication_20261204/archive.json": "2741a232cc3c63766ec04ac4f275c3b15ba2fb5f935dd70ef531c796c5a607e0",
+    "reports/forecast_replication_20261204/session-2026-12-04.json": "4250fb4051ff311a67cf327e78e58456e06c555fdbce6c535f8cb3b1cfcc2ee2",
+    "research/autolab/native_forecast.py": "ca371090d45ec045d8b4b307c41c7b536fa6a82494e897819fc5970d4a3db685",
+    "research/autolab/native_grid.py": "acdb1aac4834d748716e1f3e67010284026dd4540e94ddb12acb6e97cfe2d265",
+    "research/autolab/qualification.py": "8548a6b030278623faf880a35f8c58b6d3b294279a60c929eacd0e8349217a47",
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/decisions.py": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",
+    "research/bot/design_restore.py": "4cece41a3a03cdfc283966dee1f429327755fa862e20947b3c7331b7795dfb15",
+    "research/bot/examples/maker-decisions-synthetic.json": "72f3b235e1dfceda7c0e0527e5d206738f1c2fc66c817aba7a27d731236d4731",
+    "research/bot/examples/maker-shadow-plan.json": "87d7a6d6a4070863306bd896c3738e4336196822bda1847b7276ec652b388c81",
+    "research/bot/examples/released-forecast-execution-plan.json": "7164a09fedc65cf02dbd5a03c2aeb759549a2d09f8d0daf4c01e2e43902a1c69",
+    "research/bot/execution_attribution.py": "bfd58498013546ce717ba505435d7ce28a3d219d7557d6afa32a6a2f15c0b0fa",
+    "research/bot/forecast_execution.py": "4bad1cebb3ee86bc61bde2c9def40b31e43d48a66c105b2692565a4aaf44030b",
+    "research/bot/forecast_packet.py": "56b0683cdc9046dc0e1b7772fe98a2fc10c9c3860feb11e0d03e25463b0d1b13",
+    "research/bot/maker_decisions.py": "7f075f4984ba70b61ff1e97a3d00a00f7292038c89843d5d688d71a85c075069",
+    "research/bot/maker_lifecycle.py": "efd61e5bd25f0731ad31c31cc3ab90b1f94f4863043ee8430669643980f3659e",
+    "research/bot/maker_policy.py": "8fc9bee8063a45f5299d144cbad2cfa1f4a19b1c8449e56460b16f995bb9c8df",
+    "research/bot/maker_shadow.py": "fa6fa47327684d1c02bba84f9d36a82fdb424ac8340856b2a4318e3c21812ad1",
+    "research/bot/market.py": "4a2f9ad3fec69158ac1c1480e05c09e587f969752ccb5e9d63601e7a6fce8242",
+    "research/bot/released_execution.py": "31e5105b39070a06986fb6b130939251e92b553be913bcc3a36a98bfbeac744d",
+    "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e",
+    "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
+    "research/roadmap/archive_transfer.py": "5ff9c9a444b965afc9e5a4485ad0307c0ab08da1e4453a9df15340ec8aef8528",
+    "research/roadmap/empirical_pipeline.py": "00de5fa27129bbe65d23d63a8df2dd67f7621cf61b3f048426d29ea9d5586f87",
+    "research/roadmap/feed_activity.py": "c0b323369ded11496c33a2503babd2dd83f16a59eb9a02ef3343f944d562c33c",
+    "research/roadmap/public_instruments.py": "0edbb84279d511ac41c761b9e87fa5eee89aca7c131d169b9d1906d344e5a9cd",
+    "uv.lock": "0e4d843c3c53685af45dafca003f7d0944ba4fe324b6c44509b74e4024810cf7"
+  },
+  "models_fitted": false,
+  "new_market_observations": 0,
+  "research_advancement_authorized": false,
+  "schema_version": 1,
+  "sessions": [
+    {
+      "day": "2026-12-02",
+      "parent_disposition": "NO_OBSERVED_INCREMENTAL_VALUE",
+      "policies": {
+        "baseline": {
+          "active_mean_forecast_gap_bps": null,
+          "active_mean_signed_forecast_bps": null,
+          "active_opportunities": 0,
+          "fee_frontier": {
+            "signed_break_even_fee_bps_per_fill": null,
+            "status": "NO_ACTIONS_NO_FEE_FRONTIER"
+          },
+          "mean_bps_per_opportunity": {
+            "commission_cost_bps": 0.0,
+            "decision_mid_markout_bps": 0.0,
+            "entry_mid_change_cost_bps": 0.0,
+            "fee_exposure_factor": 0.0,
+            "quoted_gross_bps": 0.0,
+            "quoted_net_bps": 0.0,
+            "spread_cross_cost_bps": 0.0
+          },
+          "observed_accounting_diagnosis": "NO_ACTIONS_NO_ECONOMIC_DIAGNOSIS",
+          "opportunities": 130,
+          "unknown_opportunities": 0
+        },
+        "candidate": {
+          "active_mean_forecast_gap_bps": null,
+          "active_mean_signed_forecast_bps": null,
+          "active_opportunities": 0,
+          "fee_frontier": {
+            "signed_break_even_fee_bps_per_fill": null,
+            "status": "NO_ACTIONS_NO_FEE_FRONTIER"
+          },
+          "mean_bps_per_opportunity": {
+            "commission_cost_bps": 0.0,
+            "decision_mid_markout_bps": 0.0,
+            "entry_mid_change_cost_bps": 0.0,
+            "fee_exposure_factor": 0.0,
+            "quoted_gross_bps": 0.0,
+            "quoted_net_bps": 0.0,
+            "spread_cross_cost_bps": 0.0
+          },
+          "observed_accounting_diagnosis": "NO_ACTIONS_NO_ECONOMIC_DIAGNOSIS",
+          "opportunities": 130,
+          "unknown_opportunities": 0
+        },
+        "do_nothing": {
+          "active_mean_forecast_gap_bps": null,
+          "active_mean_signed_forecast_bps": null,
+          "active_opportunities": 0,
+          "fee_frontier": {
+            "signed_break_even_fee_bps_per_fill": null,
+            "status": "NO_ACTIONS_NO_FEE_FRONTIER"
+          },
+          "mean_bps_per_opportunity": {
+            "commission_cost_bps": 0.0,
+            "decision_mid_markout_bps": 0.0,
+            "entry_mid_change_cost_bps": 0.0,
+            "fee_exposure_factor": 0.0,
+            "quoted_gross_bps": 0.0,
+            "quoted_net_bps": 0.0,
+            "spread_cross_cost_bps": 0.0
+          },
+          "observed_accounting_diagnosis": "NO_ACTIONS_NO_ECONOMIC_DIAGNOSIS",
+          "opportunities": 130,
+          "unknown_opportunities": 0
+        }
+      }
+    },
+    {
+      "day": "2026-12-03",
+      "parent_disposition": "NO_OBSERVED_INCREMENTAL_VALUE",
+      "policies": {
+        "baseline": {
+          "active_mean_forecast_gap_bps": null,
+          "active_mean_signed_forecast_bps": null,
+          "active_opportunities": 0,
+          "fee_frontier": {
+            "signed_break_even_fee_bps_per_fill": null,
+            "status": "NO_ACTIONS_NO_FEE_FRONTIER"
+          },
+          "mean_bps_per_opportunity": {
+            "commission_cost_bps": 0.0,
+            "decision_mid_markout_bps": 0.0,
+            "entry_mid_change_cost_bps": 0.0,
+            "fee_exposure_factor": 0.0,
+            "quoted_gross_bps": 0.0,
+            "quoted_net_bps": 0.0,
+            "spread_cross_cost_bps": 0.0
+          },
+          "observed_accounting_diagnosis": "NO_ACTIONS_NO_ECONOMIC_DIAGNOSIS",
+          "opportunities": 130,
+          "unknown_opportunities": 0
+        },
+        "candidate": {
+          "active_mean_forecast_gap_bps": null,
+          "active_mean_signed_forecast_bps": null,
+          "active_opportunities": 0,
+          "fee_frontier": {
+            "signed_break_even_fee_bps_per_fill": null,
+            "status": "NO_ACTIONS_NO_FEE_FRONTIER"
+          },
+          "mean_bps_per_opportunity": {
+            "commission_cost_bps": 0.0,
+            "decision_mid_markout_bps": 0.0,
+            "entry_mid_change_cost_bps": 0.0,
+            "fee_exposure_factor": 0.0,
+            "quoted_gross_bps": 0.0,
+            "quoted_net_bps": 0.0,
+            "spread_cross_cost_bps": 0.0
+          },
+          "observed_accounting_diagnosis": "NO_ACTIONS_NO_ECONOMIC_DIAGNOSIS",
+          "opportunities": 130,
+          "unknown_opportunities": 0
+        },
+        "do_nothing": {
+          "active_mean_forecast_gap_bps": null,
+          "active_mean_signed_forecast_bps": null,
+          "active_opportunities": 0,
+          "fee_frontier": {
+            "signed_break_even_fee_bps_per_fill": null,
+            "status": "NO_ACTIONS_NO_FEE_FRONTIER"
+          },
+          "mean_bps_per_opportunity": {
+            "commission_cost_bps": 0.0,
+            "decision_mid_markout_bps": 0.0,
+            "entry_mid_change_cost_bps": 0.0,
+            "fee_exposure_factor": 0.0,
+            "quoted_gross_bps": 0.0,
+            "quoted_net_bps": 0.0,
+            "spread_cross_cost_bps": 0.0
+          },
+          "observed_accounting_diagnosis": "NO_ACTIONS_NO_ECONOMIC_DIAGNOSIS",
+          "opportunities": 130,
+          "unknown_opportunities": 0
+        }
+      }
+    },
+    {
+      "day": "2026-12-04",
+      "parent_disposition": "INCREMENTAL_BUT_NONPOSITIVE_VS_ABSTAIN",
+      "policies": {
+        "baseline": {
+          "active_mean_forecast_gap_bps": 16.818930133159036,
+          "active_mean_signed_forecast_bps": 10.198593106491671,
+          "active_opportunities": 1,
+          "fee_frontier": {
+            "signed_break_even_fee_bps_per_fill": -3.3208071469877036,
+            "status": "NO_NONNEGATIVE_FEE_PRODUCES_POSITIVE_UTILITY"
+          },
+          "mean_bps_per_opportunity": {
+            "commission_cost_bps": 0.07689761408835898,
+            "decision_mid_markout_bps": -0.050925669435902814,
+            "entry_mid_change_cost_bps": 0.0,
+            "fee_exposure_factor": 0.015379522817671794,
+            "quoted_gross_bps": -0.051072429290184955,
+            "quoted_net_bps": -0.12797004337854392,
+            "spread_cross_cost_bps": 0.00014675985428214068
+          },
+          "observed_accounting_diagnosis": "NONPOSITIVE_GROSS_BEFORE_FEES",
+          "opportunities": 130,
+          "unknown_opportunities": 0
+        },
+        "candidate": {
+          "active_mean_forecast_gap_bps": 9.507184269788251,
+          "active_mean_signed_forecast_bps": 10.004003195531974,
+          "active_opportunities": 1,
+          "fee_frontier": {
+            "signed_break_even_fee_bps_per_fill": 0.2388493195182887,
+            "status": "POSITIVE_CONDITIONAL_FEE_BUDGET"
+          },
+          "mean_bps_per_opportunity": {
+            "commission_cost_bps": 0.07692498776509901,
+            "decision_mid_markout_bps": 0.0038216840441824894,
+            "entry_mid_change_cost_bps": 0.0,
+            "fee_exposure_factor": 0.015384997553019803,
+            "quoted_gross_bps": 0.0036746961963293164,
+            "quoted_net_bps": -0.0732502915687697,
+            "spread_cross_cost_bps": 0.00014698784785317266
+          },
+          "observed_accounting_diagnosis": "POSITIVE_GROSS_ERASED_BY_FEES",
+          "opportunities": 130,
+          "unknown_opportunities": 0
+        },
+        "do_nothing": {
+          "active_mean_forecast_gap_bps": null,
+          "active_mean_signed_forecast_bps": null,
+          "active_opportunities": 0,
+          "fee_frontier": {
+            "signed_break_even_fee_bps_per_fill": null,
+            "status": "NO_ACTIONS_NO_FEE_FRONTIER"
+          },
+          "mean_bps_per_opportunity": {
+            "commission_cost_bps": 0.0,
+            "decision_mid_markout_bps": 0.0,
+            "entry_mid_change_cost_bps": 0.0,
+            "fee_exposure_factor": 0.0,
+            "quoted_gross_bps": 0.0,
+            "quoted_net_bps": 0.0,
+            "spread_cross_cost_bps": 0.0
+          },
+          "observed_accounting_diagnosis": "NO_ACTIONS_NO_ECONOMIC_DIAGNOSIS",
+          "opportunities": 130,
+          "unknown_opportunities": 0
+        }
+      }
+    }
+  ],
+  "source_manifest_sha256": "a6f06d81ec8eec422d8d5b355271b3409604a0ac39d23f691c22b32ec89b59d7",
+  "statistical_inference_performed": false
+}
