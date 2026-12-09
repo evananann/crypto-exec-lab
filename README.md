@@ -60,6 +60,14 @@ support replay without claiming actual fills or a new empirical finding.
 
 ## Current economic finding and operational evidence
 
+A [reconciled execution-cost waterfall](docs/EXECUTION_COST_ATTRIBUTION.md) now
+explains the retained decisions. The candidate predicted 10.004 bps but realized
+0.497 bps of mid-price movement on its single active opportunity. Recorded
+entry-mid movement contributed zero; spread and commissions led to -9.523 bps
+quoted net. The baseline lost before fees. Full calendars, separate forecast
+errors and conditional fee boundaries remain visible; no fitted repair or new
+empirical validation is claimed.
+
 The [three expired collection workflows were retired on December 9](docs/COLLECTION_WORKFLOW_RETIREMENT.md)
 through GitHub settings, with their frozen files, run history and artifacts
 retained. The inspected green collection run had skipped outside its registered

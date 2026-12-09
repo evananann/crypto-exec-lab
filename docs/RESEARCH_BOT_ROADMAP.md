@@ -50,6 +50,14 @@ not imply new evidence. The frozen successor registration's historical state is
 separate from the current repository workflow setting. This lifecycle cleanup
 does not qualify an unattended host or close target-execution validation.
 
+The [retained cost attribution](EXECUTION_COST_ATTRIBUTION.md) now explains
+forecast error separately from the realized quote accounting in stages 3/6/7.
+Decision-mid markout, recorded entry-mid movement, both spread crossings and
+own-notional commissions reconcile to the parent net utility for both sides.
+Full calendars, no-action fee states, a deterministic chart and all active cases
+remain. The same-data diagnostic fits no correction, selects no fee tier and
+supplies no fresh validation or target-matched execution evidence.
+
 ## Current finish line and next evidence gates
 
 The reviewer handoff and the original three-date forecast campaign are delivered.
