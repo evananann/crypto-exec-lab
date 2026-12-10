@@ -500,3 +500,9 @@ feature schema, so source admission is not relabeled as computation or delivery.
 Witnessed timing and source qualification, future enrollment, untouched scoring,
 target execution evidence and a qualified host remain open; stages 4/5 are not
 closed and the existing campaign verdict is unchanged.
+
+The same work also fixes a workbench response-lock race exposed by CI. Chart
+computation remains serialized, but the shared computation lock is released
+before completed success/error responses are written to the client. Deterministic
+blocked-response tests preserve genuine concurrent-computation rejection while
+preventing a completed request from causing a spurious busy response.
