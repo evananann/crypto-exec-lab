@@ -506,3 +506,22 @@ computation remains serialized, but the shared computation lock is released
 before completed success/error responses are written to the client. Deterministic
 blocked-response tests preserve genuine concurrent-computation rejection while
 preventing a completed request from causing a spurious busy response.
+
+## Observe computation without backfilling historical clocks
+
+Stages 2/5/7 now include [current-process timing instrumentation](OBSERVED_COMPUTE_TIMING.md)
+and a bounded offline rehearsal. A monotonic-clock recorder wraps feature
+arithmetic, both frozen synthetic-model predictions and per-intent flush/fsync;
+acknowledgements are observed after fsync returns. All 390 cycles, sequence/hash
+links, stage timestamps, setup phases and overruns remain in a portable receipt.
+The published run recorded 16 cycles over an illustrative 1 ms budget; no faster
+run or budget is selected to pass. CI verifies recorded arithmetic and runs a
+separate rehearsal without performance thresholds.
+
+This is not original writer time, source acquisition latency, live feature or
+consumer delivery, independent clock authentication or qualified collection.
+Historical delivery fields remain null and original source packets unchanged.
+The recorder is reusable for future qualified callbacks, but a live adapter,
+common witnessed clocks, model publication, consumer receipts, prospective design,
+untouched evaluation and target execution evidence remain necessary. Stage 5 and
+stage 4 remain open; no host, research candidate or deployment is promoted.
