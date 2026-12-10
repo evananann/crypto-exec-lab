@@ -1,0 +1,278 @@
+{
+  "account_actions_performed": 0,
+  "available_opportunities": 390,
+  "deployment_authorized": false,
+  "feature_delivery_observed": false,
+  "forecast_delivery_observed": false,
+  "forecasts_generated": false,
+  "kind": "RETAINED_SOURCE_MODEL_FEATURES_V1",
+  "limitations": [
+    "Same three already-inspected closed-campaign archives and original 130-second calendars; 390 opportunities, not three full trading days or new independent observations.",
+    "The fixed one-second lookback, one-millisecond receipt guard, two-second age ceilings and top-book imbalance definition are a new unregistered feature recipe. They are not the original model's spread feature or 100 ms leader lag; no old result is replaced.",
+    "Feature values and availability depend only on selected predeadline quotes. No target, future quote, forecast, fill or outcome is used to exclude an opportunity. Valid future suffixes and missing later targets do not change a prefix feature row.",
+    "The archive and metadata are sealed retrospective integrity checks, not online operational qualification. Whole-recording faults can block source loading. No future-extent check is used to decide feature availability; source completeness and feature eligibility are distinct.",
+    "Quote availability is original single-writer admission, after callback receipt/enqueue. Freshness checks both callback and admission ages so queue delay cannot make an old received quote fresh again. Neither is an authenticated exchange-time or UTC-accuracy measurement.",
+    "Selected raw segment hashes, line numbers, offsets, prices, normalized BTC sizes and exact nanoseconds are retained. Derived verification checks witness consistency and feature arithmetic only; original archive replay is required to prove quote selection and original-line membership.",
+    "Actual feature computation and forecast delivery were not recorded. Their times remain null and this packet is deliberately not a ready-to-predict model FEATURES CSV. No timing row or model prediction is fabricated to bridge that gap.",
+    "No models are fitted or scored, no policies selected, no alpha, fee-adjusted P&L, inference or new holdout is reported. The original closed campaign remains OBSERVED_BENCHMARK_FAILURE / DO_NOT_DEPLOY.",
+    "This closes a source-to-feature calculation gap only. Authenticated source clocks, witnessed model/feature delivery, untouched evaluation, target execution calibration and a qualified collection host remain open. No enrollment, advancement or deployment is authorized."
+  ],
+  "methods": {
+    "reports/forecast_replication_20261202/archive-members.json": "ef090a438085361d76b1d70249e5a2e9563645f769cafccd131d0e8575fa6d32",
+    "reports/forecast_replication_20261202/archive.json": "2cf4b1814705a4de7ea61ffeaab79b6c4fb1eb2d636fc7c8f87d34ff0ef2a337",
+    "reports/forecast_replication_20261202/first-session.json": "5db3a8252d6c34c311956de5cdd2cbe14e4b9e42ed39d229913534e8ad685d9c",
+    "reports/forecast_replication_20261203/archive-members.json": "8bc515def76892a62eb364076c85b1b7f197de13bf82b02d6f20ba7582a7ab9a",
+    "reports/forecast_replication_20261203/archive.json": "cb8f584b531681d7039ba5e242055918273bf13da2cecf8d6d5e94d23c20e8ed",
+    "reports/forecast_replication_20261203/session-2026-12-03.json": "4676e49a6266317179acf368d69dab9140f3c6168333c0ffd99f74600be2cfbb",
+    "reports/forecast_replication_20261204/archive-members.json": "96cfedd43a868354a9fb6c8dd809c6e75af481f1ba883c8d801c3cc7256da2b7",
+    "reports/forecast_replication_20261204/archive.json": "2741a232cc3c63766ec04ac4f275c3b15ba2fb5f935dd70ef531c796c5a607e0",
+    "reports/forecast_replication_20261204/session-2026-12-04.json": "4250fb4051ff311a67cf327e78e58456e06c555fdbce6c535f8cb3b1cfcc2ee2",
+    "reports/maker_shadow_20261205/run/2026-12-02-protocol.json": "97bbcb65c931a5898469b8f4eb885f6bdcc3fa489398a9f16d1f6cbd5efb5777",
+    "reports/maker_shadow_20261205/run/2026-12-03-protocol.json": "a7b46a9f7d718f24ad71577e30e4605daefec51a7c095195e0d932d0318ff471",
+    "reports/maker_shadow_20261205/run/2026-12-04-protocol.json": "e1795aafc973bf649c1c2b35d836670ba5d71d0d336a94ba393dc24efd1c59a3",
+    "research/autolab/native_forecast.py": "ca371090d45ec045d8b4b307c41c7b536fa6a82494e897819fc5970d4a3db685",
+    "research/autolab/native_grid.py": "acdb1aac4834d748716e1f3e67010284026dd4540e94ddb12acb6e97cfe2d265",
+    "research/autolab/qualification.py": "8548a6b030278623faf880a35f8c58b6d3b294279a60c929eacd0e8349217a47",
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/cost_gate_proposal.py": "63f2db39e3fe776c887e5dcc2559b88407ffe7b5613601ce1f985a892a7f5cbb",
+    "research/bot/cost_gate_trial.py": "248b8bbe4813d18a25bf1903520dcdaa6a4f078d741b9ac96f8b334aed710ed8",
+    "research/bot/decisions.py": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",
+    "research/bot/design_restore.py": "4cece41a3a03cdfc283966dee1f429327755fa862e20947b3c7331b7795dfb15",
+    "research/bot/examples/maker-decisions-synthetic.json": "72f3b235e1dfceda7c0e0527e5d206738f1c2fc66c817aba7a27d731236d4731",
+    "research/bot/examples/maker-shadow-plan.json": "87d7a6d6a4070863306bd896c3738e4336196822bda1847b7276ec652b388c81",
+    "research/bot/examples/predecision-cost-gate-v1.json": "358e35c4a60715d5ece23a961546507d8d0b8c478925de7964660dde44489d5d",
+    "research/bot/examples/released-forecast-execution-plan.json": "7164a09fedc65cf02dbd5a03c2aeb759549a2d09f8d0daf4c01e2e43902a1c69",
+    "research/bot/forecast_execution.py": "4bad1cebb3ee86bc61bde2c9def40b31e43d48a66c105b2692565a4aaf44030b",
+    "research/bot/forecast_packet.py": "56b0683cdc9046dc0e1b7772fe98a2fc10c9c3860feb11e0d03e25463b0d1b13",
+    "research/bot/maker_decisions.py": "7f075f4984ba70b61ff1e97a3d00a00f7292038c89843d5d688d71a85c075069",
+    "research/bot/maker_lifecycle.py": "efd61e5bd25f0731ad31c31cc3ab90b1f94f4863043ee8430669643980f3659e",
+    "research/bot/maker_policy.py": "8fc9bee8063a45f5299d144cbad2cfa1f4a19b1c8449e56460b16f995bb9c8df",
+    "research/bot/maker_shadow.py": "fa6fa47327684d1c02bba84f9d36a82fdb424ac8340856b2a4318e3c21812ad1",
+    "research/bot/market.py": "4a2f9ad3fec69158ac1c1480e05c09e587f969752ccb5e9d63601e7a6fce8242",
+    "research/bot/prelabel_models.py": "1a144726740bc61acd75681bc65d30088fccbafb513221bdb4f484eb5b286b6b",
+    "research/bot/released_execution.py": "31e5105b39070a06986fb6b130939251e92b553be913bcc3a36a98bfbeac744d",
+    "research/bot/source_model_features.py": "e850ac24a8d5512178449bad95cf179c7edcef3f71be1ca1035b614e71dbbf43",
+    "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e",
+    "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
+    "research/roadmap/archive_transfer.py": "5ff9c9a444b965afc9e5a4485ad0307c0ab08da1e4453a9df15340ec8aef8528",
+    "research/roadmap/empirical_pipeline.py": "00de5fa27129bbe65d23d63a8df2dd67f7621cf61b3f048426d29ea9d5586f87",
+    "research/roadmap/feed_activity.py": "c0b323369ded11496c33a2503babd2dd83f16a59eb9a02ef3343f944d562c33c",
+    "research/roadmap/public_instruments.py": "0edbb84279d511ac41c761b9e87fa5eee89aca7c131d169b9d1906d344e5a9cd",
+    "uv.lock": "0e4d843c3c53685af45dafca003f7d0944ba4fe324b6c44509b74e4024810cf7"
+  },
+  "model_runner_input_ready": false,
+  "models_fitted": false,
+  "new_market_observations": 0,
+  "recipe": {
+    "age_clock": "both callback receipt and writer admission",
+    "exported_precision": "6 decimal places, exact integer HALF_EVEN; no clipping",
+    "kind": "PREDECISION_QUOTE_FEATURES_V1",
+    "leader_momentum": "10000 * (current Binance midpoint / past Binance midpoint - 1)",
+    "local_imbalance": "(current OKX bid BTC size - ask BTC size) / sum of both BTC sizes",
+    "local_momentum": "10000 * (current OKX midpoint / past OKX midpoint - 1)",
+    "lookback_ms": 1000,
+    "maximum_quote_age_ms": 2000,
+    "processing_or_forecast_delivery_times_invented": false,
+    "receipt_guard_ms": 1,
+    "selection": "last original quote strictly before each information deadline; no future-extent gate"
+  },
+  "research_advancement_authorized": false,
+  "sessions": {
+    "2026-12-02": {
+      "available": 130,
+      "feature_delivery_observed": false,
+      "fixed_endpoint_examples": [
+        {
+          "ask": "59627.1",
+          "bid": "59627",
+          "decision_status": "AVAILABLE",
+          "decision_time_ms": "16803000",
+          "information_cutoff_ns": "16802999000000",
+          "leader_momentum_bps": "0.000000",
+          "local_imbalance": "-0.483872",
+          "local_momentum_bps": "0.000000",
+          "max_source_available_ns": "16802974789454",
+          "missing_reason": "",
+          "opportunity_id": "writer-16803000",
+          "quote_available_ns": "16802974789454"
+        },
+        {
+          "ask": "59588.3",
+          "bid": "59588.2",
+          "decision_status": "AVAILABLE",
+          "decision_time_ms": "16932000",
+          "information_cutoff_ns": "16931999000000",
+          "leader_momentum_bps": "-1.342220",
+          "local_imbalance": "0.387565",
+          "local_momentum_bps": "-1.677902",
+          "max_source_available_ns": "16931995169175",
+          "missing_reason": "",
+          "opportunity_id": "writer-16932000",
+          "quote_available_ns": "16931995169175"
+        }
+      ],
+      "forecast_delivery_observed": false,
+      "missing": 0,
+      "missing_reasons": {},
+      "model_runner_input_ready": false,
+      "opportunities": 130
+    },
+    "2026-12-03": {
+      "available": 130,
+      "feature_delivery_observed": false,
+      "fixed_endpoint_examples": [
+        {
+          "ask": "59336.8",
+          "bid": "59336.7",
+          "decision_status": "AVAILABLE",
+          "decision_time_ms": "235000",
+          "information_cutoff_ns": "234999000000",
+          "leader_momentum_bps": "0.000000",
+          "local_imbalance": "0.792168",
+          "local_momentum_bps": "0.000000",
+          "max_source_available_ns": "234990481350",
+          "missing_reason": "",
+          "opportunity_id": "writer-235000",
+          "quote_available_ns": "234988797666"
+        },
+        {
+          "ask": "59366.5",
+          "bid": "59366.4",
+          "decision_status": "AVAILABLE",
+          "decision_time_ms": "364000",
+          "information_cutoff_ns": "363999000000",
+          "leader_momentum_bps": "-1.717951",
+          "local_imbalance": "-0.880563",
+          "local_momentum_bps": "-1.701008",
+          "max_source_available_ns": "363974199193",
+          "missing_reason": "",
+          "opportunity_id": "writer-364000",
+          "quote_available_ns": "363908914863"
+        }
+      ],
+      "forecast_delivery_observed": false,
+      "missing": 0,
+      "missing_reasons": {},
+      "model_runner_input_ready": false,
+      "opportunities": 130
+    },
+    "2026-12-04": {
+      "available": 130,
+      "feature_delivery_observed": false,
+      "fixed_endpoint_examples": [
+        {
+          "ask": "52496",
+          "bid": "52495.9",
+          "decision_status": "AVAILABLE",
+          "decision_time_ms": "317000",
+          "information_cutoff_ns": "316999000000",
+          "leader_momentum_bps": "0.247653",
+          "local_imbalance": "-0.770199",
+          "local_momentum_bps": "0.152395",
+          "max_source_available_ns": "316996793272",
+          "missing_reason": "",
+          "opportunity_id": "writer-317000",
+          "quote_available_ns": "316979755613"
+        },
+        {
+          "ask": "52344.1",
+          "bid": "52344",
+          "decision_status": "AVAILABLE",
+          "decision_time_ms": "446000",
+          "information_cutoff_ns": "445999000000",
+          "leader_momentum_bps": "-0.783252",
+          "local_imbalance": "-0.088622",
+          "local_momentum_bps": "-0.305661",
+          "max_source_available_ns": "445970971290",
+          "missing_reason": "",
+          "opportunity_id": "writer-446000",
+          "quote_available_ns": "445962843531"
+        }
+      ],
+      "forecast_delivery_observed": false,
+      "missing": 0,
+      "missing_reasons": {},
+      "model_runner_input_ready": false,
+      "opportunities": 130
+    }
+  },
+  "source_clock_authenticated": false,
+  "source_contexts": {
+    "2026-12-02": {
+      "archive_sha256": "469f674c7bae53ac41c5a151ed38117d91018d02bcdfbecb55277b061d1bf8ba",
+      "calendar": {
+        "end_ms": 16933000,
+        "grid_ms": 1000,
+        "start_ms": 16803000
+      },
+      "release_tag": "qualification-cloud-forecast-replication-20261202",
+      "segment_hashes": [
+        "49d8abe7eed89cb0186aaddeb06cca3f311f0b38f84dec2f01ac57f6f6316918",
+        "6158c9d5e1c1efd783a514297329041264580f246320f11b810b007925ace096",
+        "693a00d6071adffadcefa389b201527f3885395ec21a39ff375895a04aec63d1",
+        "8790616beca2a8b6e0d31f60e2a3abde95996652c6c4830c56b8a3314f626619",
+        "8a0a292acbed0906aa35ffed915ea0213d6c45159c9be4e8c12a61a3e9aa628f",
+        "a327d668a0a20b91c97b74736e193529a0c316062e8a74b38255f045068f30af",
+        "b7e95a7e85d1d3732effb1b644b8fb5c8609fb516f747055a3e3ebeb6a416dda",
+        "c43f58ab8ace8d9d7695ae41ce57e7361ac083257e9e84d881b080dfe5d33c88",
+        "e0f9fe5779054a06630ea908e4ad5d5c3a8488ebd7a3015dd3ea10deb9e47300",
+        "e42ee4ea6486df9e667295c21f0ed62dd04ea0c52185d609c5efb8f3e3b395a1",
+        "fd2349057eca95d2a8f59f6ddd7c4bf8bc7b6d45a74e05ac5dffcd80bb63eeef",
+        "ff53c963c26df46e130c196909985023f468bf757a369ceae8bde90550d96ed7"
+      ],
+      "verified_members": 72
+    },
+    "2026-12-03": {
+      "archive_sha256": "0e5e75c0a0be0b7411f0d11453f277a1a35802f133b6a28b7006a54034979e40",
+      "calendar": {
+        "end_ms": 365000,
+        "grid_ms": 1000,
+        "start_ms": 235000
+      },
+      "release_tag": "qualification-cloud-forecast-replication-20261203",
+      "segment_hashes": [
+        "2f835f1d54b740a675c7ef7ca64467eb91a2ec9871bc74038077fc8edaf56521",
+        "456dcfc096e7400ffdc6b8fc2f126d4b6cd3213130b2bb073fda10d15753edba",
+        "582867fcb7c30c5c8baf18f21b8145cbecc749329027582a8a1edfd15a082e43",
+        "598de00244eb646b16935480019ed162536b6a4d8f025d2bf227c9c69c389e40",
+        "77163c6a8513a5860da661a72b2b1621f07a3f965bf115bea20366c5dfe25493",
+        "beabb8b126134b9f24094be60a74c7d78a1aa7a4ab73488d87ff1a37cdb91565",
+        "c30f3498aab960fce78c4257d21734ffd468ef5a0eea5cdde2f056ed91a59d53",
+        "e33b5bddf9c3ce77acaf0a28639d9f9e74aa3332c20c59cc0fb0c7f57c326eca",
+        "e78222c00638716a1c94dd0ff0a4b907589c9197bca69266ad2681a8b54e4bbf",
+        "ebb2749c09afb6daab201b07750b611b885ce458e705f3ba611ee3cac261eca8",
+        "f97c9fdfb60be9d684266748a5bf5f13876716b74a6aa2bda775d3de7ac12a99",
+        "fb814e2ec226968f16184e750a978428fb86097ce887fe0aed30944ba4404c96"
+      ],
+      "verified_members": 72
+    },
+    "2026-12-04": {
+      "archive_sha256": "f16485183ae27e91f3fd55e2717b947ab131e3cfc1b5be68d5b88e36fdb7e175",
+      "calendar": {
+        "end_ms": 447000,
+        "grid_ms": 1000,
+        "start_ms": 317000
+      },
+      "release_tag": "qualification-cloud-forecast-replication-20261204",
+      "segment_hashes": [
+        "1a7b7da8b1c4237399969145bb310fff5d45687e02a3f255602e2947d7af7bab",
+        "20fe8a756fa99fd6cd296aa887eac14f5f60b9ca425c6d2f67f4584bf6f06c07",
+        "23d7e9aea6928cf80edbac532b215d88df98c941bc45b517851568b9bde802e4",
+        "5d6d1332d8f77316ee5aeefc34afe2b57bed7d69f55244c0a2e8b250b2fd819b",
+        "635f1619c2204a26ec85335442196c5b1e65248c66d18f4742a00b369dfbbdd6",
+        "6776f3fa2267683fc878c71a132bfe2565e7e49d0ac9e8808f549100c4ff655a",
+        "74b53733d709655aa45d165b6bdc83898cf651b130b8a7fe571f22a2fdbd9cd6",
+        "806560fb06130025f6442c633fcf9eb249c430b1460c3560a2a0c6f6c9d8eed4",
+        "add5eb0df3fb5aa87dc5efa6c600ea204395cb7822cfb01385ed34e1985d356b",
+        "cc5fbe59bcf97ff5efcb9dff5cc06026f0bf2b502909bbb490fa0df9bf1240c4",
+        "e47b03038ae9b34b2e53e9ea308fbcccfbf4bb9e4f99f8cba35800ed8bc2488b",
+        "f8c0ef23bd704a05f1cff54ac113913a394eecaacdac62f09f3931d549b53eaa"
+      ],
+      "verified_members": 72
+    }
+  },
+  "statistical_inference_performed": false,
+  "status": "INSPECTED_SOURCE_FEATURE_CALCULATION_ONLY",
+  "total_opportunities": 390
+}

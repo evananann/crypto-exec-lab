@@ -61,6 +61,21 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path == "/source-model-features.html":
+                from research.bot import source_model_features
+
+                try:
+                    result = source_model_features.verify(source_model_features.PUBLICATION)
+                    self.send(
+                        200,
+                        source_model_features.render(result)[1].encode(),
+                        "text/html; charset=utf-8",
+                    )
+                except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
+                    self.response(
+                        409, dict(error="Retained source-feature arithmetic did not verify.")
+                    )
+                return
             if self.path == "/prelabel-models.html":
                 from research.bot import prelabel_models
 
@@ -139,7 +154,7 @@ def handler(store, recordings_dir=None):
                 try:
                     result = execution_attribution.verify(execution_attribution.PUBLICATION)
                     svg = execution_attribution.chart(result)
-                    self.send(
+                    reply = (
                         200,
                         execution_attribution.render(result, svg)[1].encode(),
                         "text/html; charset=utf-8",
@@ -153,9 +168,14 @@ def handler(store, recordings_dir=None):
                     ArithmeticError,
                     RecursionError,
                 ):
-                    self.response(409, dict(error="Execution cost attribution did not reconcile."))
+                    reply = (
+                        409,
+                        core.encoded(dict(error="Execution cost attribution did not reconcile.")),
+                        "application/json",
+                    )
                 finally:
                     chart_replay_gate.release()
+                self.send(*reply)
                 return
             if self.path == "/released-forecast-execution.html":
                 from research.bot import released_execution
@@ -187,13 +207,13 @@ def handler(store, recordings_dir=None):
                 try:
                     value = bootstrap_diagnostic.verify(bootstrap_diagnostic.PUBLICATION)
                     if self.path.endswith(".html"):
-                        self.send(
+                        reply = (
                             200,
                             bootstrap_diagnostic.render(value)[1].encode(),
                             "text/html; charset=utf-8",
                         )
                     else:
-                        self.response(200, value)
+                        reply = (200, core.encoded(value), "application/json")
                 except (
                     core.StudyError,
                     OSError,
@@ -203,15 +223,19 @@ def handler(store, recordings_dir=None):
                     ArithmeticError,
                     RecursionError,
                 ):
-                    self.response(
+                    reply = (
                         400,
-                        dict(
-                            conclusion="BLOCKED_BOOTSTRAP_DIAGNOSTIC",
-                            message="The fixed synthetic recipe, original methods or retained operating-characteristic report did not reproduce.",
+                        core.encoded(
+                            dict(
+                                conclusion="BLOCKED_BOOTSTRAP_DIAGNOSTIC",
+                                message="The fixed synthetic recipe, original methods or retained operating-characteristic report did not reproduce.",
+                            )
                         ),
+                        "application/json",
                     )
                 finally:
                     chart_replay_gate.release()
+                self.send(*reply)
                 return
             if self.path in ("/campaign", "/recordings", "/jobs"):
                 from research.bot import workbench
