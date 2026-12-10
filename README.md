@@ -60,6 +60,13 @@ support replay without claiming actual fills or a new empirical finding.
 
 ## Current economic finding and operational evidence
 
+An [unregistered predecision cost-gate proposal](docs/PREDECISION_COST_GATE.md)
+now checks whether a point forecast implies positive net utility under declared
+current-quote and fee assumptions. The shared rule vetoes one nominal candidate
+action whose implied net is negative, while leaving the baseline action unchanged.
+It retains all opportunities and unknown states. This is an action audit with
+no new-policy P&L, avoided-loss claim, registration or automatic promotion.
+
 A [reconciled execution-cost waterfall](docs/EXECUTION_COST_ATTRIBUTION.md) now
 explains the retained decisions. The candidate predicted 10.004 bps but realized
 0.497 bps of mid-price movement on its single active opportunity. Recorded

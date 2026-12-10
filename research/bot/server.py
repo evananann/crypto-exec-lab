@@ -61,6 +61,32 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path in ("/cost-gate-proposal.html", "/cost-gate-proposal.json"):
+                from research.bot import cost_gate_proposal
+
+                try:
+                    result = cost_gate_proposal.verify(cost_gate_proposal.PUBLICATION)
+                    if self.path.endswith(".json"):
+                        self.send(200, cost_gate_proposal.SPEC.read_bytes())
+                    else:
+                        self.send(
+                            200,
+                            cost_gate_proposal.render(result)[1].encode(),
+                            "text/html; charset=utf-8",
+                        )
+                except (
+                    core.StudyError,
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                ):
+                    self.response(
+                        409, dict(error="Unregistered cost-gate proposal did not verify.")
+                    )
+                return
             if self.path == "/execution-attribution.html":
                 from research.bot import execution_attribution
 
