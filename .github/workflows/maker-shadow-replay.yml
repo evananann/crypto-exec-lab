@@ -2,10 +2,10 @@ name: released maker policy replay
 on:
   workflow_dispatch:
   pull_request:
-    paths: ['tests/test_cost_gate_proposal.py', 'docs/PREDECISION_COST_GATE.md', 'reports/cost_gate_proposal_20261210/**', 'tests/test_execution_attribution.py', 'docs/EXECUTION_COST_ATTRIBUTION.md', 'reports/execution_attribution_20261209/**', 'tests/test_released_execution.py', 'docs/RELEASED_FORECAST_EXECUTION.md', 'reports/released_execution_20261208/**', 'research/bot/**', 'research/roadmap/empirical_pipeline.py', 'research/roadmap/feed_activity.py', 'research/roadmap/public_instruments.py', 'research/roadmap/archive_transfer.py', 'research/continuous_capture.py', 'research/autolab/qualification.py', 'reports/maker_shadow_20261205/**', 'tests/test_maker_shadow.py', 'tests/test_maker_development.py', 'tests/test_maker_proposal.py', 'reports/maker_proposal_20261206/**', 'reports/maker_development_20261206/**', '.github/workflows/maker-shadow-replay.yml']
+    paths: ['tests/test_source_model_features.py', 'docs/SOURCE_MODEL_FEATURES.md', 'reports/source_model_features_20261210/**', 'tests/test_cost_gate_proposal.py', 'docs/PREDECISION_COST_GATE.md', 'reports/cost_gate_proposal_20261210/**', 'tests/test_execution_attribution.py', 'docs/EXECUTION_COST_ATTRIBUTION.md', 'reports/execution_attribution_20261209/**', 'tests/test_released_execution.py', 'docs/RELEASED_FORECAST_EXECUTION.md', 'reports/released_execution_20261208/**', 'research/bot/**', 'research/roadmap/empirical_pipeline.py', 'research/roadmap/feed_activity.py', 'research/roadmap/public_instruments.py', 'research/roadmap/archive_transfer.py', 'research/continuous_capture.py', 'research/autolab/qualification.py', 'reports/maker_shadow_20261205/**', 'tests/test_maker_shadow.py', 'tests/test_maker_development.py', 'tests/test_maker_proposal.py', 'reports/maker_proposal_20261206/**', 'reports/maker_development_20261206/**', '.github/workflows/maker-shadow-replay.yml']
   push:
     branches: [main]
-    paths: ['tests/test_cost_gate_proposal.py', 'docs/PREDECISION_COST_GATE.md', 'reports/cost_gate_proposal_20261210/**', 'tests/test_execution_attribution.py', 'docs/EXECUTION_COST_ATTRIBUTION.md', 'reports/execution_attribution_20261209/**', 'tests/test_released_execution.py', 'docs/RELEASED_FORECAST_EXECUTION.md', 'reports/released_execution_20261208/**', 'research/bot/**', 'research/roadmap/empirical_pipeline.py', 'research/roadmap/feed_activity.py', 'research/roadmap/public_instruments.py', 'research/roadmap/archive_transfer.py', 'research/continuous_capture.py', 'research/autolab/qualification.py', 'reports/maker_shadow_20261205/**', 'tests/test_maker_shadow.py', 'tests/test_maker_development.py', 'tests/test_maker_proposal.py', 'reports/maker_proposal_20261206/**', 'reports/maker_development_20261206/**', '.github/workflows/maker-shadow-replay.yml']
+    paths: ['tests/test_source_model_features.py', 'docs/SOURCE_MODEL_FEATURES.md', 'reports/source_model_features_20261210/**', 'tests/test_cost_gate_proposal.py', 'docs/PREDECISION_COST_GATE.md', 'reports/cost_gate_proposal_20261210/**', 'tests/test_execution_attribution.py', 'docs/EXECUTION_COST_ATTRIBUTION.md', 'reports/execution_attribution_20261209/**', 'tests/test_released_execution.py', 'docs/RELEASED_FORECAST_EXECUTION.md', 'reports/released_execution_20261208/**', 'research/bot/**', 'research/roadmap/empirical_pipeline.py', 'research/roadmap/feed_activity.py', 'research/roadmap/public_instruments.py', 'research/roadmap/archive_transfer.py', 'research/continuous_capture.py', 'research/autolab/qualification.py', 'reports/maker_shadow_20261205/**', 'tests/test_maker_shadow.py', 'tests/test_maker_development.py', 'tests/test_maker_proposal.py', 'reports/maker_proposal_20261206/**', 'reports/maker_development_20261206/**', '.github/workflows/maker-shadow-replay.yml']
 permissions:
   contents: read
 concurrency:
@@ -115,6 +115,18 @@ jobs:
           sys.argv = ['cost_gate_proposal', '--source', 'data/raw/released-execution-reproduced', '--out', 'data/raw/cost-gate-proposal-reproduced', '--compare-published']
           runpy.run_module('research.bot.cost_gate_proposal', run_name='__main__')
           PYCODE
+      - name: Reproduce predecision model features from every original quote tape
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import runpy
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network unavailable during source replay')
+          sys.addaudithook(offline)
+          sys.argv = ['source_model_features', '--archives', 'data/raw/maker-shadow-archives', '--out', 'data/raw/source-model-features-reproduced', '--compare-published']
+          runpy.run_module('research.bot.source_model_features', run_name='__main__')
+          PYCODE
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
@@ -126,5 +138,6 @@ jobs:
             data/raw/released-execution-reproduced/
             data/raw/execution-attribution-reproduced/
             data/raw/cost-gate-proposal-reproduced/
+            data/raw/source-model-features-reproduced/
           if-no-files-found: warn
           retention-days: 14

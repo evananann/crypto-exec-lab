@@ -24,13 +24,16 @@ source failures and the limits of each comparison.
 
 | Step | Reproducible handoff |
 |---|---|
+| [Check original-source features](docs/SOURCE_MODEL_FEATURES.md) | Recompute strictly predecision momentum and imbalance on all 390 retained opportunities; preserve raw witnesses and unknown feature/forecast delivery times. |
 | [Fit and freeze models](docs/FROZEN_PRELABEL_MODELS.md) | Derive local-only and cross-venue ridge forecasts from pinned training rows and exact coefficients; admit decision-only features separately. |
 | [Commit policy decisions](docs/COST_GATE_TRIAL_JOURNAL.md) | Fix five policies and all five comparisons on the full calendar before admitting later measurements. |
 | [Interpret missing outcomes](docs/PAIRED_MISSINGNESS_AUDIT.md) | Preserve unknown absolute utilities; distinguish conditional shared-action cancellation from unresolved differences and show algebraic tipping values. |
 
-The included examples use invented data. Local hashes support reproducibility;
-they do not authenticate creation time, unseen evaluation, source truth or live
-prediction. No inference, strategy promotion or deployment is authorized.
+Model and policy examples use invented data. The separate source-feature check
+reuses inspected closed-campaign tapes and adds no forecasts or policy outcomes.
+Local hashes support replay; they do not authenticate creation time, unseen
+evaluation, source truth or live prediction. No inference, strategy promotion or
+deployment is authorized.
 
 A [forecast-window history audit](docs/FORECAST_WINDOW_HISTORY.md) now detects
 shared label windows across shifted evaluation timestamps and different horizons.

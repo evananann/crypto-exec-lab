@@ -481,3 +481,22 @@ Declared cutoffs and embargoes constrain these local inputs but cannot prove
 chronology or an unseen holdout. Original-source model/feature timing, prospective
 enrollment, dependence planning, target execution evidence and qualified capture
 remain required; no existing conclusion, registered study or model is changed.
+
+## Check model features against original quote records
+
+Stages 2/3/7 now include an [original-source feature calculation](SOURCE_MODEL_FEATURES.md)
+on all three exact closed-campaign archives. Fixed one-second local/leader
+momentum and OKX top-book imbalance retain all 390 opportunities, with strict
+predeadline source admission, callback/admission freshness, session checks and
+raw-line/normalized-position witnesses. Source CI reproduces the published packet
+from original archives with network disabled; derived verification separately
+checks arithmetic and internal witness consistency.
+
+All 390 feature rows are available under this new unregistered recipe. This is
+not new model performance, an independent sample, actual execution or future
+validation. Feature-completion and forecast-delivery timestamps were never
+recorded and remain null. The packet deliberately fails the model runner's ready
+feature schema, so source admission is not relabeled as computation or delivery.
+Witnessed timing and source qualification, future enrollment, untouched scoring,
+target execution evidence and a qualified host remain open; stages 4/5 are not
+closed and the existing campaign verdict is unchanged.

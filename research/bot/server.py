@@ -61,6 +61,21 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path == "/source-model-features.html":
+                from research.bot import source_model_features
+
+                try:
+                    result = source_model_features.verify(source_model_features.PUBLICATION)
+                    self.send(
+                        200,
+                        source_model_features.render(result)[1].encode(),
+                        "text/html; charset=utf-8",
+                    )
+                except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
+                    self.response(
+                        409, dict(error="Retained source-feature arithmetic did not verify.")
+                    )
+                return
             if self.path == "/prelabel-models.html":
                 from research.bot import prelabel_models
 
