@@ -4,9 +4,9 @@
 
 Training points: 128. Two fixed ridge models, one common training target and fixed physical feature scales.
 
-Model `3aecbfcfccd3d77d176863df90c820b32eb6864f48f83659326a55626477bb67`
+Model `a27ab7540bd983483af4cc1752e8daeff3c4182a4171d6004fe9bcc86ea7177f`
 
-Origin `f703c9600328d03ef94c3c93af16f63e405124f83a7a9a0bede4f98e19e29ac9`
+Origin `5e574090836439d9500f1be492e24f1bafe7c864d66dc56ebe666e43f362e254`
 
 Decision journal `bc600d8ef8dcfc1008ae7ba92b67f0961595562e4a9bf8407ff4e994253423b0`
 

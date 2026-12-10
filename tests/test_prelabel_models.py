@@ -147,6 +147,13 @@ class ModelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 models.train(self.config, models.csv_bytes(rows, models.TRAIN))
 
+    def test_serialized_model_must_fit_reader_budget_before_any_file_is_written(self):
+        out = self.root / "oversized-model.json"
+        with patch.object(trial, "MAX_BYTES", len(self.training) + 1):
+            with self.assertRaises(ValueError):
+                models.fit(self.config, self.training, out)
+        self.assertFalse(out.exists())
+
     def test_feature_input_cannot_contain_evaluation_targets(self):
         rows = [dict(r, target_bps="15") for r in self.rows]
         with self.assertRaises(ValueError):

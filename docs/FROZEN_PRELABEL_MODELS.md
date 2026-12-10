@@ -67,6 +67,8 @@ The model JSON contains exact raw training CSV bytes represented as text, the
 request, recipe, rational coefficients and method hashes. Its model ID binds that
 payload. Verification **refits from the embedded training rows**, so changing
 coefficients and recomputing a self-hash is insufficient.
+Both input CSV and complete serialized model must fit the 2 MB reader budget;
+JSON expansion is checked before a model file is written.
 
 ## Decision-only feature input
 

@@ -1,5 +1,5 @@
 {
-  "origin_id": "f703c9600328d03ef94c3c93af16f63e405124f83a7a9a0bede4f98e19e29ac9",
+  "origin_id": "5e574090836439d9500f1be492e24f1bafe7c864d66dc56ebe666e43f362e254",
   "payload": {
     "creation_time_authenticated": false,
     "deployment_authorized": false,
@@ -38,7 +38,7 @@
       "research/bot/maker_policy.py": "8fc9bee8063a45f5299d144cbad2cfa1f4a19b1c8449e56460b16f995bb9c8df",
       "research/bot/maker_shadow.py": "fa6fa47327684d1c02bba84f9d36a82fdb424ac8340856b2a4318e3c21812ad1",
       "research/bot/market.py": "4a2f9ad3fec69158ac1c1480e05c09e587f969752ccb5e9d63601e7a6fce8242",
-      "research/bot/prelabel_models.py": "3150dba93ce45646ab7bdc997245da98e495a8e206ccd8ccd2113d2d41483e6f",
+      "research/bot/prelabel_models.py": "90b617ef0a05820eafde3edecf95bfd6ee663486ea4ffcfabf1b2acec1276f95",
       "research/bot/released_execution.py": "31e5105b39070a06986fb6b130939251e92b553be913bcc3a36a98bfbeac744d",
       "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e",
       "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
@@ -48,7 +48,7 @@
       "research/roadmap/public_instruments.py": "0edbb84279d511ac41c761b9e87fa5eee89aca7c131d169b9d1906d344e5a9cd",
       "uv.lock": "0e4d843c3c53685af45dafca003f7d0944ba4fe324b6c44509b74e4024810cf7"
     },
-    "model_id": "3aecbfcfccd3d77d176863df90c820b32eb6864f48f83659326a55626477bb67",
-    "model_sha256": "88b0a3c209ee8fab1edaac8d2fa04bda2cc454201b1b4103bdf82b94c294fb77"
+    "model_id": "a27ab7540bd983483af4cc1752e8daeff3c4182a4171d6004fe9bcc86ea7177f",
+    "model_sha256": "ce203f541531db3acba615b53cdd088ea1eeb90eb7c10a18100b97c08e5ae61a"
   }
 }

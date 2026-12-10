@@ -197,10 +197,13 @@ def train(config, raw):
         deployment_authorized=False,
         limitations=list(LIMITS),
     )
-    return dict(model_id=trial.digest(core.encoded(payload)), payload=payload)
+    model = dict(model_id=trial.digest(core.encoded(payload)), payload=payload)
+    require(len(core.encoded(model)) <= trial.MAX_BYTES)
+    return model
 
 
 def verify_model(raw, expected_id):
+    require(type(raw) is bytes and 0 < len(raw) <= trial.MAX_BYTES)
     require(type(expected_id) is str and re.fullmatch(r"[0-9a-f]{64}", expected_id))
     model = core.strict_json(raw)
     require(set(model) == {"model_id", "payload"} and model["model_id"] == expected_id)
