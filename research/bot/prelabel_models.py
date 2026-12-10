@@ -2,7 +2,6 @@
 
 import argparse
 import csv
-from decimal import Decimal, localcontext, ROUND_HALF_EVEN
 from fractions import Fraction
 from html import escape
 import io
@@ -228,12 +227,13 @@ def forecast(weights, features):
         (Fraction(int(n), int(d)) * x for (n, d), x in zip(weights, features, strict=True)),
         Fraction(0),
     )
-    with localcontext() as context:
-        context.prec = 80
-        value = (Decimal(exact.numerator) / Decimal(exact.denominator)).quantize(
-            Decimal(".000000000001"), rounding=ROUND_HALF_EVEN
-        )
-    return format(abs(value) if value == 0 else value, "f")
+    scale = 10**12
+    scaled = abs(exact) * scale
+    whole, remainder = divmod(scaled.numerator, scaled.denominator)
+    if 2 * remainder > scaled.denominator or (2 * remainder == scaled.denominator and whole % 2):
+        whole += 1
+    sign = "-" if exact < 0 and whole else ""
+    return f"{sign}{whole // scale}.{whole % scale:012d}"
 
 
 def csv_bytes(rows, fields):

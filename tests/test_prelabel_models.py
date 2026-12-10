@@ -107,6 +107,20 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(models.forecast([["1", "2000000000000"]], [Fraction(1)]), "0.000000000000")
         self.assertEqual(models.forecast([["3", "2000000000000"]], [Fraction(1)]), "0.000000000002")
 
+    def test_rounding_either_side_of_tie_needs_no_decimal_working_precision(self):
+        half = Fraction(1, 2 * 10**12)
+        epsilon = Fraction(1, 10**100)
+        for exact, expected in (
+            (half - epsilon, "0.000000000000"),
+            (half + epsilon, "0.000000000001"),
+            (-half + epsilon, "0.000000000000"),
+            (-half - epsilon, "-0.000000000001"),
+        ):
+            self.assertEqual(
+                models.forecast([[str(exact.numerator), str(exact.denominator)]], [Fraction(1)]),
+                expected,
+            )
+
     def test_only_candidate_uses_leader_feature_at_prediction(self):
         first = models.decisions(self.model, self.c, self.features)
         rows = deepcopy(self.rows)

@@ -27,7 +27,8 @@ There is no evaluation normalization, validation-driven tuning or winner
 selection. Both models use every admitted training row and the same target.
 Forecasts are exported at **12 decimal places, HALF_EVEN**. That rounding defines
 the point forecast supplied to the existing exact-rational policy rule; it is not
-merely display rounding. Fixed scaling and penalty are modeling assumptions,
+merely display rounding. Integer quotient/remainder arithmetic implements ties
+without a decimal working-precision boundary. Fixed scaling and penalty are modeling assumptions,
 not empirically selected or validated choices.
 
 ## Training contract
