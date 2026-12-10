@@ -429,3 +429,19 @@ be exported alone. The explicit synthetic packet works from a clean checkout;
 source data inside real packets remain private unless intentionally shared.
 This closes a reproducibility handoff gap, not the target-execution, qualified-host
 or untouched-evaluation evidence gates.
+
+## Separate decision commitments from measurement admission
+
+Stages 2/3/6 now include a [local policy trial journal](COST_GATE_TRIAL_JOURNAL.md).
+A reviewed contract fixes five policies and five contrasts; decision-only intake
+commits actions on a complete calendar before the scorer opens later measurements.
+The original pinned identity prevents replacement by reindexed local edits.
+Missing labels preserve decisions and withhold affected full-calendar means.
+A portable result and the read-only workbench demonstration replay both complete
+and missing synthetic cases against the same journal. No market finding is added.
+
+This is an offline batch contract, not an authenticated per-event recording or
+future enrollment. The finite UTC window, frozen model/training lineage, witnessed
+timing/source acquisition, execution calibration and dependence/uncertainty design
+remain unmet. It advances the controlled workflow without closing stages 4/5 or
+reusing inspected campaign outcomes as a new test.

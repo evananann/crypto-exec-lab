@@ -61,6 +61,19 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path == "/cost-gate-trial.html":
+                from research.bot import cost_gate_trial
+
+                try:
+                    cost_gate_trial.verify_demonstration(cost_gate_trial.PUBLICATION)
+                    self.send(
+                        200,
+                        (cost_gate_trial.PUBLICATION / "report.html").read_bytes(),
+                        "text/html; charset=utf-8",
+                    )
+                except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
+                    self.response(409, dict(error="Synthetic policy trial did not verify."))
+                return
             if self.path in ("/cost-gate-proposal.html", "/cost-gate-proposal.json"):
                 from research.bot import cost_gate_proposal
 
