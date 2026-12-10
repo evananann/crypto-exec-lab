@@ -1,0 +1,16 @@
+{
+  "README.md": "ca3f14b93d270c40f44e1689b9d781fee0c9c7cdc0f9811e8dc8be1882df1a60",
+  "audit.json": "2bd3aa96e65e8898d04217a9238dbef80294454e88fe29fb7433f36d8da82876",
+  "paired-rows.csv": "adc2e35f5052433595a98a885a01672a16b5249fb5a260e18e95c5243641ec0b",
+  "report.html": "f930250eedbe7e86f527ab402c1dc48277e288229552d11f6f2ed100351fbe01",
+  "source/README.md": "10e146f09368f82f2728565f3fe88b30e3a1896f9f13bb846e86144fb98b5a6a",
+  "source/checksums.json": "6214dabdcfac302a473c23fd8864022dfe333f568cb29235380b3cf28e416587",
+  "source/journal-actions.json": "e11786cf1161da1bdadba22e7c188fdc7fc7cca0925477f60cf1bc836d2ea52e",
+  "source/journal-checksums.json": "74b84f28c057ec825ef3379f343248c00b27f93223af54b30af7a419d202041e",
+  "source/journal-commitment.json": "62803f78bd930a0b4e6478dfc8b62d11a49af8b01d810b5451da160423e68289",
+  "source/journal-contract.json": "2b8c35a6f1c2dc686824123a7a9c08f25d0b6a83d4a51b0af72e955e55162c43",
+  "source/journal-decisions.csv": "b95efdc4a89acbe28ddf7440755eacac217df0c5b3dac71e1e639071471ea469",
+  "source/labels.csv": "5a204e495ea3d17861806d810fe01f55683347ddb6ac78e484c7ef46b122360d",
+  "source/report.html": "a3537b733b4f3ac25aae16726a1f41bc0c19fe18568b2bb5181f85d455a68040",
+  "source/result.json": "89b760c0ddb2cf8912f9c4758240439186fdcc1fc040b3144856939ca577954b"
+}

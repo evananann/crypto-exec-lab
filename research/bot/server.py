@@ -61,6 +61,21 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path == "/paired-missingness.html":
+                from research.bot import paired_missingness
+
+                try:
+                    paired_missingness.verify_demonstration(paired_missingness.PUBLICATION)
+                    self.send(
+                        200,
+                        (paired_missingness.PUBLICATION / "report.html").read_bytes(),
+                        "text/html; charset=utf-8",
+                    )
+                except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
+                    self.response(
+                        409, dict(error="Synthetic paired missingness audit did not verify.")
+                    )
+                return
             if self.path == "/cost-gate-trial.html":
                 from research.bot import cost_gate_trial
 
