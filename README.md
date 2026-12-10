@@ -35,6 +35,11 @@ Local hashes support replay; they do not authenticate creation time, unseen
 evaluation, source truth or live prediction. No inference, strategy promotion or
 deployment is authorized.
 
+An [observed compute-timing receipt](docs/OBSERVED_COMPUTE_TIMING.md) now records
+current offline feature calculation, synthetic-model prediction and journal
+flush/fsync. Its 390-cycle workspace run retains 16 illustrative-budget overruns.
+These replay measurements do not fill historical delivery gaps or qualify a host.
+
 A [forecast-window history audit](docs/FORECAST_WINDOW_HISTORY.md) now detects
 shared label windows across shifted evaluation timestamps and different horizons.
 It retains unresolved requests and reports dependence warnings without changing

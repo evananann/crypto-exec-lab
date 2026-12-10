@@ -1,0 +1,27 @@
+{
+  "clock": {
+    "adjustable": false,
+    "domain": "CURRENT_PROCESS_REPLAY_MONOTONIC_NS",
+    "historical_writer_clock_alignment_established": false,
+    "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+    "independently_authenticated": false,
+    "monotonic": true,
+    "nominal_resolution_ns": 1
+  },
+  "kind": "LOCAL_REPLAY_CLOCK_OBSERVATIONS_V1",
+  "model_ready_replay_ns": 22812492660338,
+  "model_started_replay_ns": 22812482331174,
+  "runtime": {
+    "os_name": "posix",
+    "python_implementation": "CPython",
+    "python_version": [
+      3,
+      12,
+      14
+    ]
+  },
+  "session_ended_replay_ns": 22812774012684,
+  "session_started_replay_ns": 22812391107355,
+  "source_ready_replay_ns": 22812482328950,
+  "source_started_replay_ns": 22812391109198
+}
