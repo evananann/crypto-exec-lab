@@ -445,3 +445,20 @@ future enrollment. The finite UTC window, frozen model/training lineage, witness
 timing/source acquisition, execution calibration and dependence/uncertainty design
 remain unmet. It advances the controlled workflow without closing stages 4/5 or
 reusing inspected campaign outcomes as a new test.
+
+## Interpret paired missingness without inventing absolute outcomes
+
+Stages 3/6/7 now include a [paired missingness audit](PAIRED_MISSINGNESS_AUDIT.md)
+for verified local policy trials. It retains all five contrasts and the complete
+calendar, distinguishes conditional same-action cancellation from unresolved
+paired differences, and reports the algebraic unresolved average needed to reach
+zero. Unknown absolute utilities, original coverage flags and strict source means
+remain unchanged. The synthetic workbench example demonstrates why a conditional
+relative comparison can be available while absolute profitability stays unknown.
+
+Cancellation requires an explicit finite common-utility completion under the
+shared quoted execution rules; equal intents do not establish equal real fills or
+make inadequate depth executable. Tipping values are not estimates or confidence
+bounds. This is a descriptive research interpretation step, not source recovery,
+authenticated registration, inference, stage 4 execution calibration or stage 5
+host qualification. No old study or hypothesis conclusion is changed.

@@ -14,6 +14,11 @@ gate, keeps do-nothing and all five contrasts, and withholds means when outcomes
 are unknown. Local hashes support replay; they do not authenticate registration,
 freshness or a tradable edge.
 
+A [paired missingness audit](docs/PAIRED_MISSINGNESS_AUDIT.md) distinguishes
+conditional shared-action cancellation from unresolved comparisons. It preserves
+unknown absolute outcomes and reports algebraic tipping values without imputing
+missing profits, dropping opportunities or claiming statistical evidence.
+
 [![CI](https://github.com/evananann/crypto-exec-lab/actions/workflows/test.yml/badge.svg)](https://github.com/evananann/crypto-exec-lab/actions/workflows/test.yml)
 
 **V1 is closed with limitations. Scientific disposition: inconclusive. Decision: DO NOT DEPLOY.**
