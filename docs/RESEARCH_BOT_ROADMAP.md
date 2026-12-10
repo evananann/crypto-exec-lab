@@ -462,3 +462,22 @@ make inadequate depth executable. Tipping values are not estimates or confidence
 bounds. This is a descriptive research interpretation step, not source recovery,
 authenticated registration, inference, stage 4 execution calibration or stage 5
 host qualification. No old study or hypothesis conclusion is changed.
+
+## Derive journal forecasts from frozen model artifacts
+
+Stages 2/3/6 now include a [frozen-model prediction workflow](FROZEN_PRELABEL_MODELS.md).
+It fits fixed ridge models to declared pre-cutoff training labels, verifies their
+original model pin before admitting evaluation features, and derives a full
+five-policy journal without evaluation targets. The local-only model and the
+augmented model share training targets and local inputs; only the candidate adds
+leader momentum. Exact rational coefficients and fixed physical feature scales
+make refitting reproducible. An origin pin binds model, features and journal.
+Later measurements enter the unchanged scorer without refitting or selecting a
+policy; verification after relocation checks both origin and scored result.
+
+The workbench example is entirely invented. No actual feature extractor, source
+clock authentication, witnessed model publication or online delivery is supplied.
+Declared cutoffs and embargoes constrain these local inputs but cannot prove
+chronology or an unseen holdout. Original-source model/feature timing, prospective
+enrollment, dependence planning, target execution evidence and qualified capture
+remain required; no existing conclusion, registered study or model is changed.
