@@ -1,0 +1,11 @@
+{
+  "calendar": {
+    "end_ms": 1080000,
+    "grid_ms": 10000,
+    "start_ms": 1000000
+  },
+  "clock": "synthetic_time_ms",
+  "evidence_kind": "synthetic",
+  "instrument": "BTC-USDT-SWAP",
+  "schema_version": 1
+}
