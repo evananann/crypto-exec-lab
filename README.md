@@ -7,18 +7,6 @@ For a new supported experiment, use the separate [study library and offline
 walkthrough](docs/RESEARCH_WALKTHROUGH.md): synthetic examples demonstrate the workflow,
 while the public findings remain a distinct evidence source.
 
-A [commit-then-measure policy sandbox](docs/COST_GATE_TRIAL_JOURNAL.md) now fixes
-five policy actions on a shared calendar before admitting later measurements.
-The synthetic demonstration compares a nominal threshold with a predecision cost
-gate, keeps do-nothing and all five contrasts, and withholds means when outcomes
-are unknown. Local hashes support replay; they do not authenticate registration,
-freshness or a tradable edge.
-
-A [paired missingness audit](docs/PAIRED_MISSINGNESS_AUDIT.md) distinguishes
-conditional shared-action cancellation from unresolved comparisons. It preserves
-unknown absolute outcomes and reports algebraic tipping values without imputing
-missing profits, dropping opportunities or claiming statistical evidence.
-
 [![CI](https://github.com/evananann/crypto-exec-lab/actions/workflows/test.yml/badge.svg)](https://github.com/evananann/crypto-exec-lab/actions/workflows/test.yml)
 
 **V1 is closed with limitations. Scientific disposition: inconclusive. Decision: DO NOT DEPLOY.**
@@ -31,6 +19,18 @@ source failures and the limits of each comparison.
 - **[Read the final two-page memo](reports/v1_closeout_20261201/final-memo.pdf)**
 - **[Open the portfolio](https://evananann.github.io/crypto-exec-lab/)**
 - **[Reproduce V1](docs/V1_CLOSEOUT.md)** · [Structured decision and source hashes](reports/v1_closeout_20261201/v1-decision.json)
+
+## Offline controlled research workflow
+
+| Step | Reproducible handoff |
+|---|---|
+| [Fit and freeze models](docs/FROZEN_PRELABEL_MODELS.md) | Derive local-only and cross-venue ridge forecasts from pinned training rows and exact coefficients; admit decision-only features separately. |
+| [Commit policy decisions](docs/COST_GATE_TRIAL_JOURNAL.md) | Fix five policies and all five comparisons on the full calendar before admitting later measurements. |
+| [Interpret missing outcomes](docs/PAIRED_MISSINGNESS_AUDIT.md) | Preserve unknown absolute utilities; distinguish conditional shared-action cancellation from unresolved differences and show algebraic tipping values. |
+
+The included examples use invented data. Local hashes support reproducibility;
+they do not authenticate creation time, unseen evaluation, source truth or live
+prediction. No inference, strategy promotion or deployment is authorized.
 
 A [forecast-window history audit](docs/FORECAST_WINDOW_HISTORY.md) now detects
 shared label windows across shifted evaluation timestamps and different horizons.

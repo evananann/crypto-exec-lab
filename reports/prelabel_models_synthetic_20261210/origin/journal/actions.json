@@ -1,0 +1,122 @@
+[
+  {
+    "actions": {
+      "cross_cost_gate": 1,
+      "cross_nominal": 1,
+      "do_nothing": 0,
+      "local_cost_gate": 0,
+      "local_nominal": 0
+    },
+    "decision_time_ms": 1000000,
+    "opportunity_id": "invented-0",
+    "reasons": {
+      "cross": "PASS_CONDITIONAL_COST_HURDLE",
+      "local": "ABSTAIN_COST_HURDLE"
+    }
+  },
+  {
+    "actions": {
+      "cross_cost_gate": 1,
+      "cross_nominal": 1,
+      "do_nothing": 0,
+      "local_cost_gate": 0,
+      "local_nominal": 0
+    },
+    "decision_time_ms": 1010000,
+    "opportunity_id": "invented-1",
+    "reasons": {
+      "cross": "PASS_CONDITIONAL_COST_HURDLE",
+      "local": "ABSTAIN_COST_HURDLE"
+    }
+  },
+  {
+    "actions": {
+      "cross_cost_gate": -1,
+      "cross_nominal": -1,
+      "do_nothing": 0,
+      "local_cost_gate": 0,
+      "local_nominal": 0
+    },
+    "decision_time_ms": 1020000,
+    "opportunity_id": "invented-2",
+    "reasons": {
+      "cross": "PASS_CONDITIONAL_COST_HURDLE",
+      "local": "ABSTAIN_COST_HURDLE"
+    }
+  },
+  {
+    "actions": {
+      "cross_cost_gate": 0,
+      "cross_nominal": 0,
+      "do_nothing": 0,
+      "local_cost_gate": 0,
+      "local_nominal": 0
+    },
+    "decision_time_ms": 1030000,
+    "opportunity_id": "invented-3",
+    "reasons": {
+      "cross": "ABSTAIN_COST_HURDLE",
+      "local": "ABSTAIN_COST_HURDLE"
+    }
+  },
+  {
+    "actions": {
+      "cross_cost_gate": 0,
+      "cross_nominal": 0,
+      "do_nothing": 0,
+      "local_cost_gate": 0,
+      "local_nominal": 0
+    },
+    "decision_time_ms": 1040000,
+    "opportunity_id": "invented-4",
+    "reasons": {
+      "cross": "ABSTAIN_COST_HURDLE",
+      "local": "ABSTAIN_COST_HURDLE"
+    }
+  },
+  {
+    "actions": {
+      "cross_cost_gate": 1,
+      "cross_nominal": 1,
+      "do_nothing": 0,
+      "local_cost_gate": 0,
+      "local_nominal": 0
+    },
+    "decision_time_ms": 1050000,
+    "opportunity_id": "invented-5",
+    "reasons": {
+      "cross": "PASS_CONDITIONAL_COST_HURDLE",
+      "local": "ABSTAIN_COST_HURDLE"
+    }
+  },
+  {
+    "actions": {
+      "cross_cost_gate": -1,
+      "cross_nominal": -1,
+      "do_nothing": 0,
+      "local_cost_gate": 0,
+      "local_nominal": 0
+    },
+    "decision_time_ms": 1060000,
+    "opportunity_id": "invented-6",
+    "reasons": {
+      "cross": "PASS_CONDITIONAL_COST_HURDLE",
+      "local": "ABSTAIN_COST_HURDLE"
+    }
+  },
+  {
+    "actions": {
+      "cross_cost_gate": 0,
+      "cross_nominal": 0,
+      "do_nothing": 0,
+      "local_cost_gate": 0,
+      "local_nominal": 0
+    },
+    "decision_time_ms": 1070000,
+    "opportunity_id": "invented-7",
+    "reasons": {
+      "cross": "ABSTAIN_COST_HURDLE",
+      "local": "ABSTAIN_COST_HURDLE"
+    }
+  }
+]

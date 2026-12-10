@@ -1,0 +1,11 @@
+{
+  "creation_time_authenticated": false,
+  "journal_id": "bc600d8ef8dcfc1008ae7ba92b67f0961595562e4a9bf8407ff4e994253423b0",
+  "kind": "LOCAL_PRELABEL_DECISION_COMMITMENT_V1",
+  "source_sha256": {
+    "actions": "efb3a71074e0d4134b3f3d9c3bf9d8a1732b871a38410201113cf083fef59f1d",
+    "contract": "2b8c35a6f1c2dc686824123a7a9c08f25d0b6a83d4a51b0af72e955e55162c43",
+    "decisions": "2bb48dfbdbccbaab09abb95c79e90dd6a0e6f9a6208ac1f1401c75339f259b55"
+  },
+  "unseen_data_authenticated": false
+}

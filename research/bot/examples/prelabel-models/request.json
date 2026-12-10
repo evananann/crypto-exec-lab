@@ -1,0 +1,7 @@
+{
+  "clock": "synthetic_time_ms",
+  "evidence_kind": "synthetic",
+  "model_available_ms": 710000,
+  "schema_version": 1,
+  "training_cutoff_ms": 700000
+}
