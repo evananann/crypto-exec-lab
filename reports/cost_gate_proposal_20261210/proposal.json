@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "PREDECISION_STATIC_QUOTE_COST_GATE_V1",
+  "status": "UNREGISTERED_RETROSPECTIVE_PROPOSAL",
+  "quantity_base": "0.001",
+  "fee_bps_per_fill": "5",
+  "minimum_implied_net_bps": "0",
+  "max_decision_quote_age_ms": 2000,
+  "forecast_horizon_ms": 5000,
+  "entry_assumption": "decision_bbo_no_price_drift",
+  "exit_spread_assumption": "same_absolute_half_spread_as_decision",
+  "model_uncertainty_margin_bps": "0",
+  "requires_new_test_plan": true,
+  "deployment_authorized": false
+}
