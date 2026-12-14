@@ -381,7 +381,7 @@ class ModelCaseHTTPTests(unittest.TestCase):
         self.assertEqual(len(self.get("/model-cases")["cases"]), 2)
 
     def test_repository_store_rejection_writes_no_model_inputs(self):
-        with tempfile.TemporaryDirectory(dir=core.ROOT / "data/raw") as inside:
+        with tempfile.TemporaryDirectory(dir=core.ROOT) as inside:
             http = ThreadingHTTPServer(("127.0.0.1", 0), server.handler(Path(inside)))
             Thread(target=http.serve_forever, daemon=True).start()
             try:
