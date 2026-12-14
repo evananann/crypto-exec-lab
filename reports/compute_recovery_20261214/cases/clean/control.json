@@ -1,0 +1,10 @@
+{
+  "boundary_observed": false,
+  "journal_unchanged_by_reader": true,
+  "reader_pid": 1077,
+  "reader_returncode": 0,
+  "reader_started_after_writer_exit": true,
+  "termination_requested": "NONE",
+  "writer_pid": 1072,
+  "writer_returncode": 0
+}
