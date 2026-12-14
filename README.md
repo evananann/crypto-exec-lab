@@ -34,6 +34,7 @@ repeated analyses do not add independent evidence.
 |---|---|
 | [Check original-source features](docs/SOURCE_MODEL_FEATURES.md) | Recompute strictly predecision momentum and imbalance on all 390 retained opportunities; preserve raw witnesses and unknown feature/forecast delivery times. |
 | [Fit and freeze models](docs/FROZEN_PRELABEL_MODELS.md) | Derive local-only and cross-venue ridge forecasts from pinned training rows and exact coefficients; admit decision-only features separately. |
+| [Run a private model case](docs/PRIVATE_MODEL_CASES.md) | Fit and pin both models, admit features under that pin, then audit later measurements and reopen the saved conclusion. |
 | [Commit policy decisions](docs/COST_GATE_TRIAL_JOURNAL.md) | Fix five policies and all five comparisons on the full calendar before admitting later measurements. |
 | [Interpret missing outcomes](docs/PAIRED_MISSINGNESS_AUDIT.md) | Preserve unknown absolute utilities; distinguish conditional shared-action cancellation from unresolved differences and show algebraic tipping values. |
 
