@@ -609,3 +609,21 @@ training data, campaigns, private stores or external work. Global selection
 history is incomplete, independent replication/ESS remain unknown and no
 cross-study inference, fresh holdout or promotion is supplied. Target execution
 validation and qualified unattended collection remain open gates.
+
+## Run a private model case through the existing engines
+
+Stages 2/3/6/7 now include a [three-phase private model-case workflow](PRIVATE_MODEL_CASES.md).
+The browser and CLI connect training-only fitting, explicit model-stage pinning,
+decision-only feature intake, origin/journal pinning, later quoted measurements
+and an audited descriptive conclusion. All five fixed policies and contrasts
+remain; unknown utilities withhold affected means. Context text does not generate
+or tune strategies. Saved cases can be explicitly reverified after restart.
+
+Raw model/origin/measurement artifacts require a store outside the repository.
+Interrupted transitions remain preserved and blocked, with no automatic retry,
+repair or producer resume. Locally coherent hashes do not authenticate original
+chronology, unseen evaluation or delivery clocks; original pins must be retained
+independently. The synthetic example is a method check only, and supplied cases
+remain unauthenticated/descriptive. No new market observations, formal conclusion,
+advancement or deployment are authorized. Qualified hosting and target execution
+validation remain open.

@@ -760,6 +760,54 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path == "/model-cases" or self.path.startswith("/model-cases/"):
+                from research.bot import model_case
+
+                try:
+                    example_match = re.fullmatch(
+                        r"/model-cases/example/(training|features|measurements)", self.path
+                    )
+                    if example_match:
+                        self.response(200, model_case.example(example_match[1]))
+                    elif self.path == "/model-cases":
+                        self.response(200, model_case.inventory(store / "model-cases"))
+                    else:
+                        match = re.fullmatch(
+                            r"/model-cases/([0-9a-f]{32})(/report\.html)?", self.path
+                        )
+                        if not match:
+                            self.response(404, dict(error="Choose a saved model case."))
+                            return
+                        result = model_case.verify(
+                            model_case.case_path(store / "model-cases", match[1])
+                        )
+                        if match[2]:
+                            self.send(
+                                200,
+                                model_case.render(result)[1].encode(),
+                                "text/html; charset=utf-8",
+                            )
+                        else:
+                            self.response(200, dict(case_id=match[1], result=result))
+                except core.StudyError as error:
+                    self.response(409, dict(conclusion=error.code, message=str(error)))
+                except (
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                    UnicodeError,
+                ):
+                    self.response(
+                        409,
+                        dict(
+                            conclusion="BLOCKED_MODEL_CASE",
+                            message="Private case verification failed. Preserve incomplete attempts and original pins.",
+                        ),
+                    )
+                return
             if self.path in ("/source-reuse.html", "/source-reuse.json"):
                 from research.bot import source_reuse
 
@@ -1280,6 +1328,9 @@ def handler(store, recordings_dir=None):
                 self.response(403, {"error": "Local origin required."})
                 return
             if self.path not in (
+                "/model-cases/prepare",
+                "/model-cases/decide",
+                "/model-cases/score",
                 "/research-library/answer",
                 "/research-answer",
                 "/design-budget",
@@ -1342,6 +1393,60 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
+                    if self.path in (
+                        "/model-cases/prepare",
+                        "/model-cases/decide",
+                        "/model-cases/score",
+                    ):
+                        from research.bot import model_case
+
+                        root = model_case.private(store / "model-cases")
+                        if self.path.endswith("/prepare"):
+                            if (
+                                set(value)
+                                != {
+                                    "hypothesis_context",
+                                    "training_request",
+                                    "trial_request",
+                                    "training_csv",
+                                }
+                                or type(value["training_csv"]) is not str
+                            ):
+                                raise ValueError(
+                                    "Use only training inputs and the future trial specification."
+                                )
+                            current = model_case.inventory(root)
+                            if len(current["cases"]) >= MAX_JOBS:
+                                raise core.StudyError(
+                                    "STORAGE_LIMIT",
+                                    "Preserve existing cases and choose a new private store.",
+                                )
+                            case_id = uuid4().hex
+                            result = model_case.prepare(
+                                model_case.case_path(root, case_id),
+                                value["hypothesis_context"],
+                                core.encoded(value["training_request"]),
+                                core.encoded(value["trial_request"]),
+                                value["training_csv"].encode(),
+                            )
+                        else:
+                            if (
+                                set(value) != {"case_id", "expected_stage", "csv"}
+                                or type(value["csv"]) is not str
+                            ):
+                                raise ValueError(
+                                    "Use a saved case, its original stage pin and the next CSV only."
+                                )
+                            case_id = value["case_id"]
+                            folder = model_case.case_path(root, case_id)
+                            action = (
+                                model_case.decide
+                                if self.path.endswith("/decide")
+                                else model_case.score
+                            )
+                            result = action(folder, value["expected_stage"], value["csv"].encode())
+                        self.response(200, dict(case_id=case_id, result=result))
+                        return
                     if self.path == "/forecast-execution":
                         from research.bot import forecast_execution
 
