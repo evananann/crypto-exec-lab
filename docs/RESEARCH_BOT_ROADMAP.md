@@ -525,3 +525,19 @@ The recorder is reusable for future qualified callbacks, but a live adapter,
 common witnessed clocks, model publication, consumer receipts, prospective design,
 untouched evaluation and target execution evidence remain necessary. Stage 5 and
 stage 4 remain open; no host, research candidate or deployment is promoted.
+
+## Preserve interrupted compute attempts before considering restart
+
+Stages 2/5/7 now include a [read-only prefix auditor and process-death rehearsal](COMPUTE_JOURNAL_RECOVERY.md).
+All five fixed cases are retained: before commit, a deliberately torn write,
+a full intent without its acknowledgement, complete logs without a final
+receipt, and a clean control. The controller terminates only its own paused
+writers; fresh readers leave every journal unchanged. Source/model arithmetic,
+sequence/hash links and clock order are verified without producer restart or
+acknowledgement repair. Unknown acknowledgements remain unknown.
+
+This is local process-lifecycle evidence, not hardware power-loss durability,
+exchange recovery or qualified unattended collection. The synthetic model and
+retained inputs supply no new market observations, independent replication or
+strategy promotion. These stages remain partial until their outstanding source,
+host and execution-evidence requirements are met.

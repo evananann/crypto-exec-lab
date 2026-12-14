@@ -1,0 +1,38 @@
+{
+  "automatic_resume_authorized": false,
+  "complete_intents": 0,
+  "expected_opportunities": 390,
+  "independent_process_authentication": false,
+  "input_files_sha256": {
+    "intents.jsonl": "f8464b20b60081a3056ec61175369cd36a3e90e51a0165f695d08bfb7d241da7",
+    "protocol.json": "dcd8f83960ddd44699196374e21e421019368ca1ba93564ff7c03c81033b624a",
+    "receipts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "intent_tail": {
+    "bytes": 276,
+    "sha256": "f8464b20b60081a3056ec61175369cd36a3e90e51a0165f695d08bfb7d241da7"
+  },
+  "journal_mutated": false,
+  "kind": "READ_ONLY_COMPUTE_PREFIX_AUDIT_V1",
+  "last_recorded_ack_sequence": null,
+  "missing_profile_files": [
+    "README.md",
+    "checksums.json",
+    "observations.json",
+    "report.html",
+    "result.json"
+  ],
+  "missing_timestamps_backfilled": false,
+  "new_acknowledgements_created": false,
+  "normal_receipt_verified": false,
+  "opportunities_without_complete_intent": 390,
+  "producer_resumed": false,
+  "receipt_tail": {
+    "bytes": 0,
+    "sha256": null
+  },
+  "recorded_commit_acknowledgements": 0,
+  "status": "TORN_LOG_TAIL",
+  "unacknowledged_intents": 0,
+  "unacknowledged_source_cases": []
+}

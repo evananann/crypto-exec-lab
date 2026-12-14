@@ -61,6 +61,25 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path == "/compute-recovery.html":
+                from research.bot import compute_recovery
+
+                try:
+                    result = compute_recovery.verify(compute_recovery.PUBLICATION)
+                    self.send(
+                        200, compute_recovery.render(result)[1].encode(), "text/html; charset=utf-8"
+                    )
+                except (
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                    UnicodeError,
+                ):
+                    self.response(409, dict(error="Compute recovery observations did not verify."))
+                return
             if self.path == "/compute-timing.html":
                 from research.bot import compute_timing
 
