@@ -29,7 +29,13 @@ source failures and the limits of each comparison.
 | [Commit policy decisions](docs/COST_GATE_TRIAL_JOURNAL.md) | Fix five policies and all five comparisons on the full calendar before admitting later measurements. |
 | [Interpret missing outcomes](docs/PAIRED_MISSINGNESS_AUDIT.md) | Preserve unknown absolute utilities; distinguish conditional shared-action cancellation from unresolved differences and show algebraic tipping values. |
 
-Model and policy examples use invented data. The separate source-feature check
+A [source-derived development ablation](docs/RETAINED_MODEL_ABLATION.md) now fits
+local-only and cross-venue models on December 2 and evaluates all December 3–4
+opportunities against zero. The pooled MAE reduction is 0.004538 bps versus local,
+but one session deteriorates. All dates were already inspected: no new holdout,
+trading edge or promotion is claimed.
+
+The standalone model and policy examples use invented data. The source-feature check
 reuses inspected closed-campaign tapes and adds no forecasts or policy outcomes.
 Local hashes support replay; they do not authenticate creation time, unseen
 evaluation, source truth or live prediction. No inference, strategy promotion or
