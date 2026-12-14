@@ -541,3 +541,20 @@ exchange recovery or qualified unattended collection. The synthetic model and
 retained inputs supply no new market observations, independent replication or
 strategy promotion. These stages remain partial until their outstanding source,
 host and execution-evidence requirements are met.
+
+## Fit a source-derived model without relabeling development as holdout
+
+Stages 3/6/7 now include a [fixed retained-data ridge ablation](RETAINED_MODEL_ABLATION.md):
+130 December 2 training rows, two frozen models and all 260 December 3–4
+opportunities. Both zero and local-only controls, per-session errors, exact
+coefficients and every prediction remain. Evaluation labels cannot reach the
+fitter; perturbed evaluation labels leave model identity and forecasts unchanged.
+The candidate's pooled MAE reduction versus local is 0.004538 bps, but December 3
+deteriorates. The descriptive screen retains failure rather than hiding the
+session behind a favorable pooled result.
+
+All dates were inspected before the new recipe. The benchmark supplies no fresh
+holdout, authenticated historical prediction, inference, new-policy P&L or
+advancement permission. It closes the real-feature-to-fitted-model development
+gap while leaving untouched evaluation, host qualification and target execution
+validation open. Original campaign methods and verdicts remain unchanged.

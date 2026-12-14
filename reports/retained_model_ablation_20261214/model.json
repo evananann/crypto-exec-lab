@@ -1,0 +1,86 @@
+{
+  "coefficients": {
+    "cross_venue": [
+      [
+        "-1319206198227681211535054187910640585252791148603912570631",
+        "9143152043439264940364901270716018304851758437500000000000"
+      ],
+      [
+        "-35404068535546319010206126174120857174182867012837951",
+        "46812938462409036494668294506066013720841003200000000"
+      ],
+      [
+        "11275841084093867522791049221740016574273408523679147297",
+        "11703234615602259123667073626516503430210250800000000000"
+      ],
+      [
+        "-930302225035811160406426301596893864530512995128453921",
+        "1170323461560225912366707362651650343021025080000000000"
+      ]
+    ],
+    "local": [
+      [
+        "-5100379863600686786774397021822623391809262751",
+        "35580442023003761210519026074240000000000000000"
+      ],
+      [
+        "-17249870069159666871494580399708218356823",
+        "17790221011501880605259513037120000000000"
+      ],
+      [
+        "56171016541716219559334836421445799281803",
+        "59300736705006268684198376790400000000000"
+      ]
+    ]
+  },
+  "kind": "RETAINED_DEVELOPMENT_MODEL_PAIR_V1",
+  "live_delivery_claimed": false,
+  "recipe": {
+    "controls": [
+      "zero",
+      "local",
+      "cross_venue"
+    ],
+    "descriptive_screen": "Cross-venue MAE must be strictly lower than both controls in each evaluation session; pooled means cannot override a session failure",
+    "eligibility": "Complete original 130-point calendar per date; any missing input blocks the benchmark, never pairwise deletion",
+    "enrollment_authorized": false,
+    "error_arithmetic": "Exact paired errors before display rounding",
+    "evaluation_dates": [
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "independent_holdout": false,
+    "inference": "None: inspected dates, overlapping labels and only two short evaluation sessions",
+    "kind": "RETAINED_CHRONOLOGICAL_DEVELOPMENT_ABLATION_V1",
+    "model_recipe": {
+      "baseline_features": [
+        "intercept",
+        "local_momentum_bps / 10",
+        "local_imbalance"
+      ],
+      "candidate_features": [
+        "intercept",
+        "local_momentum_bps / 10",
+        "local_imbalance",
+        "leader_momentum_bps / 10"
+      ],
+      "intercept_penalized": false,
+      "prediction_rounding": "12 decimal places, HALF_EVEN; this defines the exported point forecast",
+      "ridge_penalty": "1",
+      "scaling": "fixed physical units, no evaluation normalization or parameter selection"
+    },
+    "primary_metric": "mae_bps",
+    "question": "Does adding Binance momentum improve five-second OKX return forecasts over local-only features and zero?",
+    "refit_on_evaluation": false,
+    "target": "Original archived five-second OKX midpoint-return label, unchanged",
+    "train_dates": [
+      "2026-12-02"
+    ]
+  },
+  "training_date": "2026-12-02",
+  "training_inputs_sha256": {
+    "2026-12-02-features.csv": "46b4f1ac29b5e798c96dcc3fb47cff2d9cfc832459e21349000599e92adf405c",
+    "2026-12-02-targets.csv": "fb925f6617aee9214268416562f3b57eea3a149eed75bdd82d4139e466a0855d"
+  },
+  "training_rows": 130
+}
