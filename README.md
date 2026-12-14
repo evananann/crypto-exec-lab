@@ -22,6 +22,11 @@ source failures and the limits of each comparison.
 
 ## Offline controlled research workflow
 
+The [scoped question library](docs/SCOPED_RESEARCH_LIBRARY.md) connects eight
+retained questions to verified answers and downloadable source-bound results.
+It asks which experiment a generic forecast question refers to, keeping the
+original campaign separate from later inspected-data development.
+
 | Step | Reproducible handoff |
 |---|---|
 | [Check original-source features](docs/SOURCE_MODEL_FEATURES.md) | Recompute strictly predecision momentum and imbalance on all 390 retained opportunities; preserve raw witnesses and unknown feature/forecast delivery times. |
