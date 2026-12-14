@@ -61,6 +61,29 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path == "/constant-controls.html":
+                from research.bot import constant_controls
+
+                try:
+                    result = constant_controls.verify(constant_controls.PUBLICATION)
+                    self.send(
+                        200,
+                        constant_controls.render(result)[1].encode(),
+                        "text/html; charset=utf-8",
+                    )
+                except (
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                    UnicodeError,
+                ):
+                    self.response(
+                        409, dict(error="Training constant control diagnostic did not verify.")
+                    )
+                return
             if self.path == "/retained-model-ablation.html":
                 from research.bot import retained_model_ablation
 
