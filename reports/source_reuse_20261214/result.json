@@ -1,0 +1,442 @@
+{
+  "account_actions_performed": 0,
+  "answer_dataset_links": 18,
+  "catalog_answer_scopes": 8,
+  "datasets": [
+    {
+      "archive_bytes": 7632182,
+      "archive_sha256": "469f674c7bae53ac41c5a151ed38117d91018d02bcdfbecb55277b061d1bf8ba",
+      "calendar": {
+        "end_ms": 16933000,
+        "grid_ms": 1000,
+        "start_ms": 16803000
+      },
+      "clock": "recorded_writer_time_ms",
+      "dataset_id": "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c",
+      "day": "2026-12-02",
+      "horizon_ms": 5000,
+      "instrument": "BTC-USDT-SWAP",
+      "original_metadata_member_sha256": "a835a514611e305efc45516ed68e5d3558dc637aa9a432c875ebbe763f4b25b7",
+      "original_predictions_member_sha256": "22d62b0ac45010882f2a7609879ebf904116b999c1733bfd3140db9b1816fa64",
+      "release_tag": "qualification-cloud-forecast-replication-20261202",
+      "target_fingerprint": "e88b346ece430b25c3814d29d065b0e23b58ea4f197582f74ca92461ec170a65",
+      "target_rows": 130
+    },
+    {
+      "archive_bytes": 7593716,
+      "archive_sha256": "0e5e75c0a0be0b7411f0d11453f277a1a35802f133b6a28b7006a54034979e40",
+      "calendar": {
+        "end_ms": 365000,
+        "grid_ms": 1000,
+        "start_ms": 235000
+      },
+      "clock": "recorded_writer_time_ms",
+      "dataset_id": "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+      "day": "2026-12-03",
+      "horizon_ms": 5000,
+      "instrument": "BTC-USDT-SWAP",
+      "original_metadata_member_sha256": "9b0d60d7f924bb0b7b8a2170891060710cb4a85a7f173ca1e7643daee994621b",
+      "original_predictions_member_sha256": "7606865f98de7515126f420d402e6c4c66b1c47c419268927d691cb009051d3c",
+      "release_tag": "qualification-cloud-forecast-replication-20261203",
+      "target_fingerprint": "b4d73c23c96eea831fa4029da30d971e83c582f4ef11b8cf7b6fa73c23008663",
+      "target_rows": 130
+    },
+    {
+      "archive_bytes": 16673945,
+      "archive_sha256": "f16485183ae27e91f3fd55e2717b947ab131e3cfc1b5be68d5b88e36fdb7e175",
+      "calendar": {
+        "end_ms": 447000,
+        "grid_ms": 1000,
+        "start_ms": 317000
+      },
+      "clock": "recorded_writer_time_ms",
+      "dataset_id": "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+      "day": "2026-12-04",
+      "horizon_ms": 5000,
+      "instrument": "BTC-USDT-SWAP",
+      "original_metadata_member_sha256": "96de87c0d50cb9457dda2de0f28e0ffc4163410c8046115046f30ff8f6255a7f",
+      "original_predictions_member_sha256": "dd3b901cf9d9ecfb9c4560c7964760692bbc72adf87d45aaa89b3f9b56e31e75",
+      "release_tag": "qualification-cloud-forecast-replication-20261204",
+      "target_fingerprint": "61db9002a0c0e50fd02dc51243bd32d74d3f1f8baab4786c14c09ec34ff53c74",
+      "target_rows": 130
+    }
+  ],
+  "decision": "DO_NOT_DEPLOY",
+  "deployment_authorized": false,
+  "effective_sample_size": null,
+  "fresh_holdout_established": false,
+  "global_selection_history_complete": false,
+  "independent_replications": null,
+  "input_receipts": {
+    "reports/acquisition_preservation_20261207/checksums.json": "e7d1fd58f281cf1ce7f8e9ab191079273ac2520000a14f931871b8f9ce159f61",
+    "reports/constant_controls_20261214/checksums.json": "6f978296f958952306f6bb6d7de3f6d06ac008749d8040b5fc27f1c440dea58a",
+    "reports/constant_controls_20261214/result.json": "c7b52c29aad0f1204a5bd0537901de2ae310791b513a713bf4094d1f8ffd5e61",
+    "reports/forecast_diagnostics_20261204/2026-12-02.csv": "22d62b0ac45010882f2a7609879ebf904116b999c1733bfd3140db9b1816fa64",
+    "reports/forecast_diagnostics_20261204/2026-12-02.json": "a835a514611e305efc45516ed68e5d3558dc637aa9a432c875ebbe763f4b25b7",
+    "reports/forecast_diagnostics_20261204/2026-12-03.csv": "7606865f98de7515126f420d402e6c4c66b1c47c419268927d691cb009051d3c",
+    "reports/forecast_diagnostics_20261204/2026-12-03.json": "9b0d60d7f924bb0b7b8a2170891060710cb4a85a7f173ca1e7643daee994621b",
+    "reports/forecast_diagnostics_20261204/2026-12-04.csv": "dd3b901cf9d9ecfb9c4560c7964760692bbc72adf87d45aaa89b3f9b56e31e75",
+    "reports/forecast_diagnostics_20261204/2026-12-04.json": "96de87c0d50cb9457dda2de0f28e0ffc4163410c8046115046f30ff8f6255a7f",
+    "reports/forecast_diagnostics_20261204/checksums.json": "cc1214b3330d9664f6570bb5ef502fff6e9520b3f7f1f2be5e8a5fa8ca4d58ba",
+    "reports/forecast_replication_20261202/archive-members.json": "ef090a438085361d76b1d70249e5a2e9563645f769cafccd131d0e8575fa6d32",
+    "reports/forecast_replication_20261202/archive.json": "2cf4b1814705a4de7ea61ffeaab79b6c4fb1eb2d636fc7c8f87d34ff0ef2a337",
+    "reports/forecast_replication_20261203/archive-members.json": "8bc515def76892a62eb364076c85b1b7f197de13bf82b02d6f20ba7582a7ab9a",
+    "reports/forecast_replication_20261203/archive.json": "cb8f584b531681d7039ba5e242055918273bf13da2cecf8d6d5e94d23c20e8ed",
+    "reports/forecast_replication_20261204/archive-members.json": "96cfedd43a868354a9fb6c8dd809c6e75af481f1ba883c8d801c3cc7256da2b7",
+    "reports/forecast_replication_20261204/archive.json": "2741a232cc3c63766ec04ac4f275c3b15ba2fb5f935dd70ef531c796c5a607e0",
+    "reports/latency_value_20261207/checksums.json": "0a2a5b0f5acc8eca8114aca96b6b765f3dbd593f480d3e1661d50404605640bb",
+    "reports/mae_scaling_20261208/checksums.json": "0b46deac52336b09ada71250892da816470708d3e24dc5f517333c9e0f9c0d02",
+    "reports/matured_calibration_20261208/checksums.json": "17b34ff47fae560c020364b11da52ac22a3048851cc4d2ffb005e6d664877e9f",
+    "reports/research_library_20261214/checksums.json": "da4cea522b922d6274dc9875a00c1da55dd463ddceab3d8b62566ae0dd005518",
+    "reports/retained_model_ablation_20261214/checksums.json": "f71766326563a946c91b3f2efea25e2ab97ceaac5a65052e82e063d51d2b64b4",
+    "reports/retained_model_ablation_20261214/result.json": "643729e99479685aab34005de9c0d186391ee4a74ede7e400fc4ab81d1bc7f6f",
+    "reports/roadmap_readiness_20261207/checksums.json": "210de44c7b26d435169c7db74da0ce745bfec34fca948e368e359047d8971577",
+    "research/bot/campaign_diagnostics.py": "4e0548b890ebbd6266217c4e535545c94efef1481fb50ac6564afa85a3bae606",
+    "research/bot/constant_controls.py": "ed0388519681a600c71a6de93ebdd5072fc45ca5131641f9c4455b646099b67d",
+    "research/bot/latency_value.py": "191cd70fa1917fe05f37ba60b0e66e1fc20ebe36062b65a529c62e368cc28e7e",
+    "research/bot/mae_scaling.py": "2449ed15adb736b42388695af425619503e18d66b856160bbf58e9bef70ab138",
+    "research/bot/matured_calibration.py": "59188c4c7f017817378549ec5d76dce9f10adf86afe5490923953331fcd5e0c6",
+    "research/bot/operational_readiness.py": "9cb5894a315bf9fddf404598b392f4e8b318234938264ae6eb586cad164444eb",
+    "research/bot/research_library.py": "448c114433a0ba34e02985b8dae7723e30073da55a0d915b2c7990e7db7deadc",
+    "research/bot/retained_model_ablation.py": "3dad63931f89db35ab94efe3e5508859e08c5cfa1289993dba10ed6ee2a612ca"
+  },
+  "kind": "BOUNDED_RESEARCH_SOURCE_REUSE_V1",
+  "limitations": [
+    "Bounded index of six forecast-related answer scopes in the eight-question library. The cost and readiness scopes remain explicitly unmapped, not declared independent, source-free or unverifiable.",
+    "Dataset identity binds the original archive hash, declared instrument/clock/horizon/calendar and exact normalized target fingerprint. Forecast values, derived report names and opportunity IDs do not create new target datasets. Archive identity remains a byte-level provenance claim, not authenticated exchange truth or UTC accuracy.",
+    "All indexed source calendars contain 130 overlapping five-second targets on one-second grids. Unique archive count and unique target-row count are not independent replications, effective sample size, full market days or a basis for statistical inference.",
+    "The index covers original evaluation-target inputs and their later reuse only. Original base-model training tapes, all other repository studies, private stores, unpublished attempts, external research and differently packaged source aliases are not comprehensively indexed.",
+    "December 2 original evaluation labels are explicitly reused as training inputs in the later declared development recipe. This role transition is disclosed provenance, not an assertion of misconduct or a fresh holdout. The December 3\u20134 development evaluation labels were already inspected too.",
+    "Matching normalized target fingerprints under different archive hashes are flagged as unresolved source aliases, not merged or declared independent. Different fingerprints or archives do not prove independence, nonoverlap in physical time or complete selection history.",
+    "Derived verification rechecks the library, relevant parent studies, member bindings and target arithmetic. The separate original-archive replay is needed to prove raw-line selection and membership; this index does not reopen raw archives or authenticate creation times.",
+    "Repeated answer/report exports add no market observations. This is not a complete cross-study multiplicity registry, independence certificate, new experiment or promotion gate. All original findings, DO_NOT_DEPLOY, execution requirements and host/evaluation blockers remain unchanged."
+  ],
+  "mapped_answer_scopes": [
+    "forecast_value",
+    "magnitude_scaling",
+    "matured_calibration",
+    "development_models",
+    "training_constants",
+    "development_loss_metrics"
+  ],
+  "methods": {
+    "research/bot/source_reuse.py": "09c66dddbdf7cac6fa6f01388aa0ed64f93a0a4b7d2110b4a7f6f4bd17d1d89a"
+  },
+  "new_observations": 0,
+  "original_evaluation_to_training_dependencies": [
+    {
+      "dataset_id": "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c",
+      "interpretation": "Disclosed reuse in declared retrospective development; no fresh holdout claimed",
+      "original_question": "forecast_value",
+      "original_role": "EVALUATION",
+      "training_dependency_questions": [
+        "development_models",
+        "training_constants",
+        "development_loss_metrics"
+      ],
+      "unique_target_rows": 130
+    }
+  ],
+  "referenced_target_rows_with_repetition": 2340,
+  "research_advancement_authorized": false,
+  "shared_target_input_pairs": [
+    {
+      "independence_established": false,
+      "question_ids": [
+        "forecast_value",
+        "magnitude_scaling"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "forecast_value",
+        "matured_calibration"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "forecast_value",
+        "development_models"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "forecast_value",
+        "training_constants"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "forecast_value",
+        "development_loss_metrics"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "magnitude_scaling",
+        "matured_calibration"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "magnitude_scaling",
+        "development_models"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "magnitude_scaling",
+        "training_constants"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "magnitude_scaling",
+        "development_loss_metrics"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "matured_calibration",
+        "development_models"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "matured_calibration",
+        "training_constants"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "matured_calibration",
+        "development_loss_metrics"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "development_models",
+        "training_constants"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "development_models",
+        "development_loss_metrics"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    },
+    {
+      "independence_established": false,
+      "question_ids": [
+        "training_constants",
+        "development_loss_metrics"
+      ],
+      "shared_dataset_ids": [
+        "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+        "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+        "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c"
+      ],
+      "shared_target_input_rows": 390
+    }
+  ],
+  "source_index_coverage": "PARTIAL_CATALOG_SOURCE_INDEX",
+  "statistical_inference_performed": false,
+  "unique_indexed_archives": 3,
+  "unique_indexed_target_datasets": 3,
+  "unique_indexed_target_rows": 390,
+  "unique_original_evaluation_rows_reused_as_training": 130,
+  "unmapped_answer_scopes": {
+    "latency_economics": "Different quoted-cost evidence; no evaluation-target archive adapter in this index.",
+    "readiness_gates": "Dated operational/account receipts; no evaluation-target archive adapter in this index."
+  },
+  "unresolved_source_aliases": [],
+  "uses": [
+    {
+      "dataset_id": "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c",
+      "question_id": "forecast_value",
+      "role": "EVALUATION"
+    },
+    {
+      "dataset_id": "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+      "question_id": "forecast_value",
+      "role": "EVALUATION"
+    },
+    {
+      "dataset_id": "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+      "question_id": "forecast_value",
+      "role": "EVALUATION"
+    },
+    {
+      "dataset_id": "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c",
+      "question_id": "magnitude_scaling",
+      "role": "DIAGNOSTIC_INPUT"
+    },
+    {
+      "dataset_id": "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+      "question_id": "magnitude_scaling",
+      "role": "DIAGNOSTIC_INPUT"
+    },
+    {
+      "dataset_id": "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+      "question_id": "magnitude_scaling",
+      "role": "DIAGNOSTIC_INPUT"
+    },
+    {
+      "dataset_id": "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c",
+      "question_id": "matured_calibration",
+      "role": "ADAPTIVE_EVALUATION"
+    },
+    {
+      "dataset_id": "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+      "question_id": "matured_calibration",
+      "role": "ADAPTIVE_EVALUATION"
+    },
+    {
+      "dataset_id": "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+      "question_id": "matured_calibration",
+      "role": "ADAPTIVE_EVALUATION"
+    },
+    {
+      "dataset_id": "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c",
+      "question_id": "development_models",
+      "role": "TRAINING"
+    },
+    {
+      "dataset_id": "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+      "question_id": "development_models",
+      "role": "EVALUATION"
+    },
+    {
+      "dataset_id": "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+      "question_id": "development_models",
+      "role": "EVALUATION"
+    },
+    {
+      "dataset_id": "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c",
+      "question_id": "training_constants",
+      "role": "TRAINING"
+    },
+    {
+      "dataset_id": "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+      "question_id": "training_constants",
+      "role": "EVALUATION"
+    },
+    {
+      "dataset_id": "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+      "question_id": "training_constants",
+      "role": "EVALUATION"
+    },
+    {
+      "dataset_id": "a89ef44ca6b5f7761cc3230759f3b791212cb76af0a2a8643b89f013d6c66e9c",
+      "question_id": "development_loss_metrics",
+      "role": "DERIVED_TRAINING_DEPENDENCY"
+    },
+    {
+      "dataset_id": "7f8b40c614941bc494753bbc9fbe76c82f29e4d3a06cdf7721d779cd58acb2bd",
+      "question_id": "development_loss_metrics",
+      "role": "DERIVED_EVALUATION"
+    },
+    {
+      "dataset_id": "03a347ee4d90ce24e3f8132034a0f466a09008f0ef6228c1d01e08712f832f59",
+      "question_id": "development_loss_metrics",
+      "role": "DERIVED_EVALUATION"
+    }
+  ]
+}
