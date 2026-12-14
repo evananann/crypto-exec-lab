@@ -760,6 +760,28 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in ("/source-reuse.html", "/source-reuse.json"):
+                from research.bot import source_reuse
+
+                try:
+                    result = source_reuse.verify(source_reuse.PUBLICATION)
+                    if self.path.endswith(".json"):
+                        self.response(200, result)
+                    else:
+                        self.send(
+                            200, source_reuse.render(result)[1].encode(), "text/html; charset=utf-8"
+                        )
+                except (
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                    UnicodeError,
+                ):
+                    self.response(409, dict(error="Bounded source reuse index did not verify."))
+                return
             if self.path == "/research-library" or self.path.startswith("/research-library/"):
                 from research.bot import research_library
 

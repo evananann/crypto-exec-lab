@@ -25,7 +25,10 @@ source failures and the limits of each comparison.
 The [scoped question library](docs/SCOPED_RESEARCH_LIBRARY.md) connects eight
 retained questions to verified answers and downloadable source-bound results.
 It asks which experiment a generic forecast question refers to, keeping the
-original campaign separate from later inspected-data development.
+original campaign separate from later inspected-data development. A
+[partial source-reuse index](docs/RESEARCH_SOURCE_REUSE.md) shows six forecast
+answer scopes sharing three archive identities and 390 indexed target rows;
+repeated analyses do not add independent evidence.
 
 | Step | Reproducible handoff |
 |---|---|

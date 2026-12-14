@@ -589,3 +589,23 @@ a different experiment. Original APIs, published reports, study code and verdict
 remain unchanged. This closes an interface/provenance gap; it does not create a
 new study, qualify a host, collect fresh observations or close execution and
 untouched-evaluation requirements.
+
+## Expose source reuse across published research answers
+
+Stages 2/6/7 now include a [bounded source-reuse index](RESEARCH_SOURCE_REUSE.md)
+for six forecast-related answer scopes. Verified archive/member identities and
+normalized target fingerprints collapse 18 answer-to-dataset links and 2,340 row
+references to three source-local target datasets with 390 rows. The matrix retains
+all roles, including 130 original December 2 evaluation labels later used as
+batch-training dependencies in explicit development. Adaptive evaluation-stream
+label use is separately classified and is not included in that batch-training
+count. Repeated reports are not new
+observations or replications.
+
+Cost and readiness scopes remain explicitly unmapped, and new catalog scopes
+cannot silently disappear. Matching fingerprints across different archives remain
+unresolved aliases. The index does not comprehensively cover all original model
+training data, campaigns, private stores or external work. Global selection
+history is incomplete, independent replication/ESS remain unknown and no
+cross-study inference, fresh holdout or promotion is supplied. Target execution
+validation and qualified unattended collection remain open gates.
