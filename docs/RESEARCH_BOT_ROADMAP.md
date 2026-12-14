@@ -558,3 +558,18 @@ holdout, authenticated historical prediction, inference, new-policy P&L or
 advancement permission. It closes the real-feature-to-fitted-model development
 gap while leaving untouched evaluation, host qualification and target execution
 validation open. Original campaign methods and verdicts remain unchanged.
+
+## Distinguish fitted-feature comparisons from constant forecasts
+
+Stages 3/6/7 now include [training-only mean and median controls](TRAINING_CONSTANT_CONTROLS.md)
+for the retained model ablation. Both use December 2 labels only; every December
+3–4 opportunity and parent forecast remains unchanged. Both fitted models beat
+the constants descriptively in both windows, but the local-only MAE advantage on
+December 3 remains. The supplement does not reverse the parent failure.
+
+Exact empirical MSE identities separate squared mean error from centered error;
+fixed constants correctly leave centered error unchanged. MAE/MSE disagreement
+is explicit, without changing the primary metric to a favorable secondary one.
+The control diagnostic was introduced after inspection, supplies no inference or
+new market observations and authorizes no promotion. Untouched evaluation, target
+execution calibration and qualified hosting remain open.

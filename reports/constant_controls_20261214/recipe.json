@@ -1,0 +1,27 @@
+{
+  "controls": [
+    "zero",
+    "training_mean",
+    "training_median",
+    "local",
+    "cross_venue"
+  ],
+  "decomposition": "Empirical MSE = squared mean signed error + mean squared centered error; divisor N throughout",
+  "deployment_authorized": false,
+  "error_sign": "prediction minus target",
+  "evaluation_dates": [
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "independent_holdout": false,
+  "inference": "None; this supplemental control was added after inspecting the parent result",
+  "kind": "TRAINING_CONSTANT_CONTROL_DIAGNOSTIC_V1",
+  "mean_rule": "Exact arithmetic mean of December 2 labels only",
+  "median_rule": "Midpoint of the two central sorted December 2 labels only",
+  "prediction_export": "12 decimal places HALF_EVEN, identical to the parent model export",
+  "question": "Does the retained cross-venue forecast improve on training-only constant forecasts, and how does its squared error differ from zero?",
+  "reductions": "Positive means control error minus cross-venue error is positive; comparison uses exact arithmetic before display rounding",
+  "training_date": "2026-12-02",
+  "training_points": 130,
+  "why_both": "Mean is an intercept-only squared-error fit; median is an intercept-only absolute-error fit. Both are retained without selecting a winner."
+}

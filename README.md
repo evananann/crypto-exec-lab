@@ -33,7 +33,9 @@ A [source-derived development ablation](docs/RETAINED_MODEL_ABLATION.md) now fit
 local-only and cross-venue models on December 2 and evaluates all December 3–4
 opportunities against zero. The pooled MAE reduction is 0.004538 bps versus local,
 but one session deteriorates. All dates were already inspected: no new holdout,
-trading edge or promotion is claimed.
+trading edge or promotion is claimed. A [training-constant diagnostic](docs/TRAINING_CONSTANT_CONTROLS.md)
+checks mean/median controls and exact squared-error accounting while preserving
+the parent MAE failure.
 
 The standalone model and policy examples use invented data. The source-feature check
 reuses inspected closed-campaign tapes and adds no forecasts or policy outcomes.
