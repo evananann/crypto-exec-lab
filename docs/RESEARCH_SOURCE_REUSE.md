@@ -16,7 +16,7 @@ report counts as replication counts.
 | Unique source-local target-row identities | 390 |
 | Answer-to-dataset links | 18 |
 | Target-row references including repetition | 2,340 |
-| Original evaluation rows later used as training dependencies | 130 |
+| Original evaluation rows in later batch-training dependencies | 130 |
 | New observations supplied by the index | 0 |
 | Independent replications / effective sample size | Unknown |
 
@@ -39,7 +39,12 @@ independent replications or full trading days.
 December 2's original 130 evaluation labels became training inputs in the later
 explicit development recipe. The metric explanation also depends on those fitted
 models and controls, but does not fit another model. That is disclosed reuse,
-not an assertion of misconduct or a restored holdout. December 3–4 had already
+not an assertion of misconduct or a restored holdout. The JSON field
+`unique_original_evaluation_rows_reused_as_training` counts the explicit batch-training
+and derived batch-training dependency roles shown here. It is not an exhaustive
+count of labels used by every adaptive estimator. The matured-calibration replay
+also learns from prior matured labels within each evaluation stream; that
+separate mechanism remains labeled `ADAPTIVE_EVALUATION`. December 3–4 had already
 been inspected before the new development recipe too.
 
 All six mapped answers share the same three indexed target datasets in some

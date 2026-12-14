@@ -597,7 +597,9 @@ for six forecast-related answer scopes. Verified archive/member identities and
 normalized target fingerprints collapse 18 answer-to-dataset links and 2,340 row
 references to three source-local target datasets with 390 rows. The matrix retains
 all roles, including 130 original December 2 evaluation labels later used as
-training dependencies in explicit development. Repeated reports are not new
+batch-training dependencies in explicit development. Adaptive evaluation-stream
+label use is separately classified and is not included in that batch-training
+count. Repeated reports are not new
 observations or replications.
 
 Cost and readiness scopes remain explicitly unmapped, and new catalog scopes
