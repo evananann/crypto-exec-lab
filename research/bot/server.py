@@ -760,6 +760,43 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path == "/research-library" or self.path.startswith("/research-library/"):
+                from research.bot import research_library
+
+                try:
+                    if self.path == "/research-library":
+                        self.response(200, research_library.catalog())
+                    else:
+                        match = re.fullmatch(r"/research-library/([a-z_]+)\.(html|json)", self.path)
+                        if not match or match[1] not in research_library.IDS:
+                            self.response(404, dict(error="Unsupported scoped question."))
+                            return
+                        bundle = research_library.package(match[1])
+                        if match[2] == "json":
+                            self.response(200, bundle)
+                        else:
+                            self.send(
+                                200,
+                                research_library.render(bundle)[1].encode(),
+                                "text/html; charset=utf-8",
+                            )
+                except (
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                    UnicodeError,
+                ):
+                    self.response(
+                        409,
+                        dict(
+                            conclusion="BLOCKED_RETAINED_EVIDENCE",
+                            message="Relevant scoped reports or source identities did not verify.",
+                        ),
+                    )
+                return
             if self.path == "/research-answers" or self.path.startswith("/research-answers/"):
                 from research.bot import research_answers
 
@@ -1221,6 +1258,7 @@ def handler(store, recordings_dir=None):
                 self.response(403, {"error": "Local origin required."})
                 return
             if self.path not in (
+                "/research-library/answer",
                 "/research-answer",
                 "/design-budget",
                 "/design-review",
@@ -1262,7 +1300,13 @@ def handler(store, recordings_dir=None):
                     else 100000
                     if self.path == "/design-restore"
                     else 4096
-                    if self.path in ("/research-answer", "/design-budget", "/design-review")
+                    if self.path
+                    in (
+                        "/research-library/answer",
+                        "/research-answer",
+                        "/design-budget",
+                        "/design-review",
+                    )
                     else core.MAX_BYTES
                 )
                 if not 0 < length <= budget:
@@ -1342,6 +1386,11 @@ def handler(store, recordings_dir=None):
                         from research.bot import design_budget
 
                         self.response(200, design_budget.evaluate(value))
+                        return
+                    if self.path == "/research-library/answer":
+                        from research.bot import research_library
+
+                        self.response(200, research_library.answer(value))
                         return
                     if self.path == "/research-answer":
                         from research.bot import research_answers

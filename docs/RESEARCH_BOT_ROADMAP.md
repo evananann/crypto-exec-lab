@@ -573,3 +573,19 @@ is explicit, without changing the primary metric to a favorable secondary one.
 The control diagnostic was introduced after inspection, supplies no inference or
 new market observations and authorizes no promotion. Untouched evaluation, target
 execution calibration and qualified hosting remain open.
+
+## Connect recent findings to the question-to-conclusion interface
+
+Stages 2/3/7 now include an [eight-question scoped research library](SCOPED_RESEARCH_LIBRARY.md).
+The primary question box composes the original five retained answers with the
+source-derived development ablation, training constants and MAE/MSE disagreement.
+Generic forecast-value wording requests the experiment scope instead of silently
+returning an older or more favorable model's result. Canonical selections expose
+controls, evidence dates, verified metrics, limitations and next action.
+
+Single-answer HTML/JSON downloads and a portable eight-answer book reverify source
+receipts and methods. Failed sources block their answer without falling back to
+a different experiment. Original APIs, published reports, study code and verdicts
+remain unchanged. This closes an interface/provenance gap; it does not create a
+new study, qualify a host, collect fresh observations or close execution and
+untouched-evaluation requirements.
