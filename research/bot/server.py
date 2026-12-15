@@ -61,6 +61,36 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path in (
+                "/case-bootstrap-diagnostic.html",
+                "/case-bootstrap-diagnostic.json",
+                "/case-bootstrap-diagnostic.svg",
+            ):
+                from research.bot import case_bootstrap_diagnostic as diagnostic
+
+                try:
+                    result = diagnostic.verify(diagnostic.PUBLICATION)
+                    if self.path.endswith(".json"):
+                        self.response(200, result)
+                    elif self.path.endswith(".svg"):
+                        self.send(
+                            200,
+                            (diagnostic.PUBLICATION / "operating-characteristics.svg").read_bytes(),
+                            "image/svg+xml",
+                        )
+                    else:
+                        self.send(
+                            200, diagnostic.render(result)[1].encode(), "text/html; charset=utf-8"
+                        )
+                except (OSError, ValueError, KeyError, TypeError, ArithmeticError):
+                    self.response(
+                        409,
+                        dict(
+                            conclusion="BLOCKED_METHOD_DIAGNOSTIC",
+                            message="The fixed synthetic recipe, source methods or publication runtime did not verify. No coverage qualification is available.",
+                        ),
+                    )
+                return
             if self.path == "/constant-controls.html":
                 from research.bot import constant_controls
 
