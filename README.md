@@ -437,3 +437,9 @@ Historical native publisher timestamps do not become measured receive times.
 Unqualified recordings and source failures never become registered holdout data.
 
 </details>
+
+A [conditional covariance-bound study](docs/CONDITIONAL_COVARIANCE_BOUNDS.md)
+provides an assumption-explicit alternative after the bootstrap undercoverage
+diagnostic. Its illustrative conservative design needs 16,200 opportunities
+for a 0.25 bps anticipated improvement. All 1,200 synthetic trials are retained;
+population assumptions and market profitability remain unvalidated.

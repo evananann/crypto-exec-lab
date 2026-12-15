@@ -1,0 +1,605 @@
+{
+  "cells": [
+    {
+      "actual_persistence": 0,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 120,
+      "radius_bps": 1.9364916731037085,
+      "scenario": "global_null",
+      "synthetic_opportunity_hours": 0.3333333333333333,
+      "trials": 100
+    },
+    {
+      "actual_persistence": 0,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 16200,
+      "radius_bps": 0.16666666666666669,
+      "scenario": "global_null",
+      "synthetic_opportunity_hours": 45.0,
+      "trials": 100
+    },
+    {
+      "actual_persistence": 0.8,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 120,
+      "radius_bps": 1.9364916731037085,
+      "scenario": "global_null",
+      "synthetic_opportunity_hours": 0.3333333333333333,
+      "trials": 100
+    },
+    {
+      "actual_persistence": 0.8,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 16200,
+      "radius_bps": 0.16666666666666669,
+      "scenario": "global_null",
+      "synthetic_opportunity_hours": 45.0,
+      "trials": 100
+    },
+    {
+      "actual_persistence": 0,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 120,
+      "radius_bps": 1.9364916731037085,
+      "scenario": "partial_null",
+      "synthetic_opportunity_hours": 0.3333333333333333,
+      "trials": 100
+    },
+    {
+      "actual_persistence": 0,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 16200,
+      "radius_bps": 0.16666666666666669,
+      "scenario": "partial_null",
+      "synthetic_opportunity_hours": 45.0,
+      "trials": 100
+    },
+    {
+      "actual_persistence": 0.8,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 120,
+      "radius_bps": 1.9364916731037085,
+      "scenario": "partial_null",
+      "synthetic_opportunity_hours": 0.3333333333333333,
+      "trials": 100
+    },
+    {
+      "actual_persistence": 0.8,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 16200,
+      "radius_bps": 0.16666666666666669,
+      "scenario": "partial_null",
+      "synthetic_opportunity_hours": 45.0,
+      "trials": 100
+    },
+    {
+      "actual_persistence": 0,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": null,
+        "rate": null,
+        "successes": 0,
+        "trials": 0
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 120,
+      "radius_bps": 1.9364916731037085,
+      "scenario": "positive",
+      "synthetic_opportunity_hours": 0.3333333333333333,
+      "trials": 100
+    },
+    {
+      "actual_persistence": 0,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": null,
+        "rate": null,
+        "successes": 0,
+        "trials": 0
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 16200,
+      "radius_bps": 0.16666666666666669,
+      "scenario": "positive",
+      "synthetic_opportunity_hours": 45.0,
+      "trials": 100
+    },
+    {
+      "actual_persistence": 0.8,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.0,
+          0.03699349820698566
+        ],
+        "rate": 0.0,
+        "successes": 0,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": null,
+        "rate": null,
+        "successes": 0,
+        "trials": 0
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 120,
+      "radius_bps": 1.9364916731037085,
+      "scenario": "positive",
+      "synthetic_opportunity_hours": 0.3333333333333333,
+      "trials": 100
+    },
+    {
+      "actual_persistence": 0.8,
+      "all_lower_bounds_positive_rate": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "any_false_claim_rate": {
+        "mc_ci_95": null,
+        "rate": null,
+        "successes": 0,
+        "trials": 0
+      },
+      "covariance_assumptions_hold_by_construction": true,
+      "joint_coverage": {
+        "mc_ci_95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "rate": 1.0,
+        "successes": 100,
+        "trials": 100
+      },
+      "points": 16200,
+      "radius_bps": 0.16666666666666669,
+      "scenario": "positive",
+      "synthetic_opportunity_hours": 45.0,
+      "trials": 100
+    }
+  ],
+  "deployment_authorized": false,
+  "design": {
+    "all_stresses_meet_design": false,
+    "covariance_assumptions_validated": false,
+    "decision": "DO_NOT_DEPLOY",
+    "deployment_authorized": false,
+    "family_size": 5,
+    "formal_power_established": false,
+    "geometric_variance_inflation_upper": 9.0,
+    "holdout_enrolled": false,
+    "kind": "CONDITIONAL_COVARIANCE_BOUND_DESIGN_V1",
+    "limitations": [
+      "Conditional design calculation only. No outcomes are read, no variance or serial dependence is estimated, no case plan is created and no experiment is enrolled. Inputs are hypothetical or caller-declared assumptions.",
+      "For each of the five paired utility differences, assume Var(X_t) <= v and absolute Cov(X_t, X_(t+k)) <= v*rho^k at every lag. These are unverified uniform population bounds, not sample variance or an observed autocorrelation fit. Cross-comparison independence is not required.",
+      "The interval targets each fixed-calendar average expectation. Chebyshev and a union bound give conditional simultaneous coverage when the declared covariance bounds hold. There is no normal approximation, bootstrap calibration, optional-stopping guarantee or protection against assumption violations.",
+      "The power bound additionally assumes every comparison's true average improvement exceeds the fixed hurdle by at least the anticipated gap. It is a conservative lower bound for all five clearing, not a market power guarantee or a forecast of future returns.",
+      "The covariance decay parameter is a per-grid-step bound. Changing grid changes the meaning of rho; it is not an automatic thinning rule. The inflation factor is not measured effective sample size, independent block count or host qualification.",
+      "All three fixed variance stresses remain; none is selected. A large requirement cannot be met by treating reused rows or overlapping outcomes as independent. The original private-case row limits and frozen analysis plans remain unchanged; this calculator does not bypass them.",
+      "Training, warm-up, final outcome completion, outages and metadata qualification require additional acquisition. Required opportunity span is not a completion date, a campaign stopping rule, permission to extend inspected evaluations or deployment clearance."
+    ],
+    "market_coverage_validated": false,
+    "maximum_supported_points": 10000000,
+    "methods": {
+      "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+      "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+      "research/bot/dependence_bound.py": "600564816076c0971dab08868e735e4853517d35cd62f1f0d6e51f69b5ee69c6",
+      "uv.lock": "0e4d843c3c53685af45dafca003f7d0944ba4fe324b6c44509b74e4024810cf7"
+    },
+    "original_case_protocol_changed": false,
+    "outcomes_read": 0,
+    "request": {
+      "anticipated_effect_bps": 0.25,
+      "correlation_decay_upper": 0.8,
+      "evaluation_points": 120,
+      "evidence_kind": "synthetic_assumptions",
+      "family_alpha": 0.05,
+      "family_power": 0.8,
+      "minimum_effect_bps": 0,
+      "opportunity_grid_ms": 10000,
+      "schema_version": 1,
+      "variance_upper_bps2": 0.5
+    },
+    "research_advancement_authorized": false,
+    "scenarios": [
+      {
+        "budget_satisfies_conditional_design": false,
+        "exact_requirement_verified": true,
+        "mean_variance_upper_bps2": 0.0375,
+        "opportunity_span_ms": 162000000,
+        "predecessor_fails": true,
+        "required_points": 16200,
+        "simultaneous_radius_at_budget_bps": 1.9364916731037085,
+        "variance_multiplier": 1
+      },
+      {
+        "budget_satisfies_conditional_design": false,
+        "exact_requirement_verified": true,
+        "mean_variance_upper_bps2": 0.075,
+        "opportunity_span_ms": 324000000,
+        "predecessor_fails": true,
+        "required_points": 32400,
+        "simultaneous_radius_at_budget_bps": 2.7386127875258306,
+        "variance_multiplier": 2
+      },
+      {
+        "budget_satisfies_conditional_design": false,
+        "exact_requirement_verified": true,
+        "mean_variance_upper_bps2": 0.15,
+        "opportunity_span_ms": 648000000,
+        "predecessor_fails": true,
+        "required_points": 64800,
+        "simultaneous_radius_at_budget_bps": 3.872983346207417,
+        "variance_multiplier": 4
+      }
+    ],
+    "status": "CONDITIONAL_ASSUMPTIONS_ONLY"
+  },
+  "evidence_kind": "synthetic",
+  "formal_conclusion_authorized": false,
+  "kind": "CONDITIONAL_COVARIANCE_BOUND_METHOD_DEVELOPMENT_V1",
+  "limitations": [
+    "New method development after inspecting the bootstrap failure, not an untouched market holdout. The fixed seed stream is separate from the earlier diagnostic; this does not authenticate independent financial evidence.",
+    "The covariance assumptions are true by construction for these synthetic policy utilities: each contrast has variance 0.5 and lag-k covariance 0.5*rho^k. The bound supplied to the method remains 0.8 for both actual persistence values; no oracle setting is chosen per cell.",
+    "The confidence and design bounds are mathematical implications of declared population assumptions. Their validity for real quotes, returns or strategy utilities is not established by this simulation, observed sample variance or a plausible-looking autocorrelation.",
+    "Both fixed sample counts, all three truth scenarios and both persistence levels remain. Larger samples are complete computer-generated synthetic sequences, not 45 hours of recorded market data. Prefixes, shifted scenarios and persistence cells share seeds; do not pool them as independent trials.",
+    "Monte Carlo Wilson intervals describe finite simulation precision, not proof of the theorem, market power, calibrated execution or a multiple-testing correction over the experiment grid. The positive scenario has no true null and its false-claim rate is not applicable.",
+    "No original resampling engine, case plan, row limit, source recording, account or historical conclusion is modified. The conditional planner does not enroll an experiment or remove the need for justified assumptions, fresh qualified evidence and execution validation."
+  ],
+  "market_covariance_assumptions_validated": false,
+  "market_observations": 0,
+  "methods": {
+    "reports/forecast_replication_20261202/archive-members.json": "ef090a438085361d76b1d70249e5a2e9563645f769cafccd131d0e8575fa6d32",
+    "reports/forecast_replication_20261202/archive.json": "2cf4b1814705a4de7ea61ffeaab79b6c4fb1eb2d636fc7c8f87d34ff0ef2a337",
+    "reports/forecast_replication_20261202/first-session.json": "5db3a8252d6c34c311956de5cdd2cbe14e4b9e42ed39d229913534e8ad685d9c",
+    "reports/forecast_replication_20261203/archive-members.json": "8bc515def76892a62eb364076c85b1b7f197de13bf82b02d6f20ba7582a7ab9a",
+    "reports/forecast_replication_20261203/archive.json": "cb8f584b531681d7039ba5e242055918273bf13da2cecf8d6d5e94d23c20e8ed",
+    "reports/forecast_replication_20261203/session-2026-12-03.json": "4676e49a6266317179acf368d69dab9140f3c6168333c0ffd99f74600be2cfbb",
+    "reports/forecast_replication_20261204/archive-members.json": "96cfedd43a868354a9fb6c8dd809c6e75af481f1ba883c8d801c3cc7256da2b7",
+    "reports/forecast_replication_20261204/archive.json": "2741a232cc3c63766ec04ac4f275c3b15ba2fb5f935dd70ef531c796c5a607e0",
+    "reports/forecast_replication_20261204/session-2026-12-04.json": "4250fb4051ff311a67cf327e78e58456e06c555fdbce6c535f8cb3b1cfcc2ee2",
+    "research/autolab/native_forecast.py": "ca371090d45ec045d8b4b307c41c7b536fa6a82494e897819fc5970d4a3db685",
+    "research/autolab/native_grid.py": "acdb1aac4834d748716e1f3e67010284026dd4540e94ddb12acb6e97cfe2d265",
+    "research/autolab/qualification.py": "8548a6b030278623faf880a35f8c58b6d3b294279a60c929eacd0e8349217a47",
+    "research/bot/bootstrap_diagnostic.py": "c63c373f433304ab4d656b8215dbf0a5e69e9294e6af588d162ac69af8b76009",
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/case_bootstrap_diagnostic.py": "fff305a3e6c56b7041ad20f807aefd9a1599de42f956859670581241b82f69ab",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/cost_gate_proposal.py": "63f2db39e3fe776c887e5dcc2559b88407ffe7b5613601ce1f985a892a7f5cbb",
+    "research/bot/cost_gate_trial.py": "248b8bbe4813d18a25bf1903520dcdaa6a4f078d741b9ac96f8b334aed710ed8",
+    "research/bot/covariance_bound_experiment.py": "82c8dfed55bc533ada0e7fc1c8f886660037b6013488e52562b15cc8ad24ef8a",
+    "research/bot/decisions.py": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",
+    "research/bot/dependence_bound.py": "600564816076c0971dab08868e735e4853517d35cd62f1f0d6e51f69b5ee69c6",
+    "research/bot/design_restore.py": "4cece41a3a03cdfc283966dee1f429327755fa862e20947b3c7331b7795dfb15",
+    "research/bot/examples/case-bootstrap-diagnostic.json": "bdbf0b881c71da5b0f025726e20b5e51c5ca484fe2ddf1f0f04b1656fc0535d5",
+    "research/bot/examples/covariance-bound-experiment.json": "a6564e830b47b410134c7236080179bf2a2d9b4dd36bcdde54f3ff45d577a09b",
+    "research/bot/examples/covariance-bound-plan.json": "635d6ee6480d910c7e3a76b38ad5f9213ab4a2be0166cacbd7a3418900582f63",
+    "research/bot/examples/maker-decisions-synthetic.json": "72f3b235e1dfceda7c0e0527e5d206738f1c2fc66c817aba7a27d731236d4731",
+    "research/bot/examples/maker-shadow-plan.json": "87d7a6d6a4070863306bd896c3738e4336196822bda1847b7276ec652b388c81",
+    "research/bot/examples/predecision-cost-gate-v1.json": "358e35c4a60715d5ece23a961546507d8d0b8c478925de7964660dde44489d5d",
+    "research/bot/examples/released-forecast-execution-plan.json": "7164a09fedc65cf02dbd5a03c2aeb759549a2d09f8d0daf4c01e2e43902a1c69",
+    "research/bot/forecast_execution.py": "4bad1cebb3ee86bc61bde2c9def40b31e43d48a66c105b2692565a4aaf44030b",
+    "research/bot/forecast_packet.py": "56b0683cdc9046dc0e1b7772fe98a2fc10c9c3860feb11e0d03e25463b0d1b13",
+    "research/bot/maker_decisions.py": "7f075f4984ba70b61ff1e97a3d00a00f7292038c89843d5d688d71a85c075069",
+    "research/bot/maker_lifecycle.py": "efd61e5bd25f0731ad31c31cc3ab90b1f94f4863043ee8430669643980f3659e",
+    "research/bot/maker_policy.py": "8fc9bee8063a45f5299d144cbad2cfa1f4a19b1c8449e56460b16f995bb9c8df",
+    "research/bot/maker_shadow.py": "fa6fa47327684d1c02bba84f9d36a82fdb424ac8340856b2a4318e3c21812ad1",
+    "research/bot/market.py": "4a2f9ad3fec69158ac1c1480e05c09e587f969752ccb5e9d63601e7a6fce8242",
+    "research/bot/model_case.py": "df05314cb665e3942651707c10adf738ea7c913acc318cc4187405e8dade4157",
+    "research/bot/model_case_decision.py": "4ace7a8b687cc7a70fac3e25a4dc398218f44552f96d62ff0fd8c54728edf809",
+    "research/bot/model_case_uncertainty.py": "753741a7099314b7ef16bcb789e25e5f61e8dfde5e03cdbe8292ca42803b9478",
+    "research/bot/prelabel_models.py": "1a144726740bc61acd75681bc65d30088fccbafb513221bdb4f484eb5b286b6b",
+    "research/bot/released_execution.py": "31e5105b39070a06986fb6b130939251e92b553be913bcc3a36a98bfbeac744d",
+    "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e",
+    "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
+    "research/roadmap/archive_transfer.py": "5ff9c9a444b965afc9e5a4485ad0307c0ab08da1e4453a9df15340ec8aef8528",
+    "research/roadmap/empirical_pipeline.py": "00de5fa27129bbe65d23d63a8df2dd67f7621cf61b3f048426d29ea9d5586f87",
+    "research/roadmap/feed_activity.py": "c0b323369ded11496c33a2503babd2dd83f16a59eb9a02ef3343f944d562c33c",
+    "research/roadmap/public_instruments.py": "0edbb84279d511ac41c761b9e87fa5eee89aca7c131d169b9d1906d344e5a9cd",
+    "uv.lock": "0e4d843c3c53685af45dafca003f7d0944ba4fe324b6c44509b74e4024810cf7"
+  },
+  "numpy_version": "2.5.4",
+  "recipe": {
+    "actual_persistence": [
+      0,
+      0.8
+    ],
+    "correlation_decay_upper": 0.8,
+    "family_alpha": 0.05,
+    "master_seed": 20261216,
+    "policy_means": {
+      "global_null": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "partial_null": [
+        0.25,
+        0.25,
+        0.25,
+        0.5
+      ],
+      "positive": [
+        -0.25,
+        -0.25,
+        0.25,
+        0.5
+      ]
+    },
+    "sample_counts": [
+      120,
+      16200
+    ],
+    "schema_version": 1,
+    "scope": "CONDITIONAL_METHOD_DEVELOPMENT_NOT_MARKET_VALIDATION",
+    "selection": "Retain all twelve cells and all 1200 trial rows. This is a newly declared method-development experiment after inspecting the bootstrap diagnostic, not an untouched market holdout.",
+    "trials_per_cell": 100,
+    "variance_upper_bps2": 0.5
+  },
+  "research_advancement_authorized": false,
+  "trace_rows": 1200
+}

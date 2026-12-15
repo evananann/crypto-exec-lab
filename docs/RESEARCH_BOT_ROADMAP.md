@@ -732,3 +732,18 @@ gap and supplies a concrete limitation, without changing source engines, case
 plans or earlier verdicts. Fresh qualified acquisition, independent registration,
 an empirically justified inferential design and target execution validation remain
 open gates.
+
+## Conditional inference and acquisition budgeting
+
+Stages 3/6/7 now include [covariance-bound inference and evidence budgets](CONDITIONAL_COVARIANCE_BOUNDS.md).
+An exact rational design calculation and outward-rounded intervals separate a
+conditional finite-sample guarantee from unverified market assumptions. A fixed
+12-condition, 1,200-trial synthetic experiment retains every scenario and records
+both conservative coverage and the substantial data requirement. The illustrative
+base design needs 16,200 opportunities, exceeding existing private-case limits;
+those protocols are not enlarged or retrospectively reanalyzed.
+
+The next substantive gates are independent justification of population bounds,
+a feasible registered acquisition design, fresh qualified measurements and target
+execution validation. Existing host deferral and account constraints remain;
+method development does not satisfy those gates or authorize deployment.
