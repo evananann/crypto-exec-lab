@@ -808,6 +808,34 @@ def handler(store, recordings_dir=None):
                     elif self.path == "/model-cases":
                         self.response(200, model_case.inventory(store / "model-cases"))
                     else:
+                        plan_match = re.fullmatch(
+                            r"/model-cases/([0-9a-f]{32})/uncertainty-plan\.json", self.path
+                        )
+                        uncertainty_match = re.fullmatch(
+                            r"/model-cases/([0-9a-f]{32})/uncertainty/([0-9a-f]{64})\.(json|html)",
+                            self.path,
+                        )
+                        if plan_match or uncertainty_match:
+                            from research.bot import model_case_uncertainty
+
+                            selected = plan_match or uncertainty_match
+                            folder = model_case.case_path(store / "model-cases", selected[1])
+                            plan = model_case.case_path(
+                                store / "model-uncertainty-plans", selected[1]
+                            )
+                            if plan_match:
+                                self.response(200, model_case_uncertainty.load_plan(folder, plan))
+                            else:
+                                result = model_case_uncertainty.inspect(folder, plan, selected[2])
+                                if selected[3] == "html":
+                                    self.send(
+                                        200,
+                                        model_case_uncertainty.render(result)[1].encode(),
+                                        "text/html; charset=utf-8",
+                                    )
+                                else:
+                                    self.response(200, result)
+                            return
                         economics_match = re.fullmatch(
                             r"/model-cases/([0-9a-f]{32})/economics/([0-9a-f]{64})\.(json|html)",
                             self.path,
@@ -1384,6 +1412,7 @@ def handler(store, recordings_dir=None):
                 self.response(403, {"error": "Local origin required."})
                 return
             if self.path not in (
+                "/model-cases/uncertainty-plan",
                 "/model-cases/prepare",
                 "/model-cases/decide",
                 "/model-cases/score",
@@ -1449,6 +1478,22 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
+                    if self.path == "/model-cases/uncertainty-plan":
+                        from research.bot import model_case, model_case_uncertainty
+
+                        if set(value) != {"case_id", "expected_stage", "settings"}:
+                            raise ValueError(
+                                "Use only the saved decision-stage pin and analysis settings."
+                            )
+                        folder = model_case.case_path(store / "model-cases", value["case_id"])
+                        plan = model_case.case_path(
+                            store / "model-uncertainty-plans", value["case_id"]
+                        )
+                        result = model_case_uncertainty.prepare(
+                            folder, value["expected_stage"], value["settings"], plan
+                        )
+                        self.response(200, result)
+                        return
                     if self.path in (
                         "/model-cases/prepare",
                         "/model-cases/decide",
