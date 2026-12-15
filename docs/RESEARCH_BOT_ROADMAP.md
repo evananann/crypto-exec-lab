@@ -659,3 +659,20 @@ is not source authentication; other stores and deleted attempts remain outside
 coverage. Global selection history, independent replication and effective sample
 size remain unresolved. Qualified collection, untouched evaluation and target
 execution validation remain open gates.
+
+## Turn private case results into explicit conditional economics
+
+Stages 2/3/7 now include a [fixed-decision economic audit](PRIVATE_CASE_ECONOMICS.md)
+for caller-pinned completed model cases. It reconciles the original quote-based
+utilities and all five paired contrasts before computing commission sensitivity
+on the unchanged full calendar. Absolute cross-policy value and incremental value
+versus local remain separate. Own-leg notionals, signed paired exposure differences,
+zero-action controls and unknown active outcomes retain their accounting meaning.
+
+The workbench and private CLI exports show every fixed fee scenario without
+retuning actions or selecting an optimum. Completion pins are checked before
+numerical admission, original case files are never changed, and exports reverify
+from the source case. These are descriptive conditional means, not calibrated
+fills, statistical evidence or clearance. Qualified collection, untouched
+measurement, dependence/uncertainty design and target execution validation remain
+required before a formal empirical advancement decision.
