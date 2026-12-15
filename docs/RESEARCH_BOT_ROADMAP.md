@@ -676,3 +676,20 @@ from the source case. These are descriptive conditional means, not calibrated
 fills, statistical evidence or clearance. Qualified collection, untouched
 measurement, dependence/uncertainty design and target execution validation remain
 required before a formal empirical advancement decision.
+
+## Plan uncertainty before private measurements are admitted
+
+Stages 2/3/6/7 now include [optional premeasurement uncertainty plans](PLANNED_CASE_UNCERTAINTY.md).
+The workbench and CLI freeze analysis settings and the complete original five-
+comparison family only while the caller-pinned case awaits measurements. Plans
+are separate immutable artifacts; incomplete planning remains blocked and no
+retrospective plan is created for a completed or partially scored case.
+
+The exploratory analysis preserves the full opportunity calendar, shares seeded
+clock-block draws across comparisons and applies Bonferroni nominal family
+allocation. Unknown family outcomes, too few blocks and degenerate support are
+explicit. Partial intervals cannot produce a full-family positive screen, and
+no interval grants formal-conclusion or promotion authority. Local stage pins
+remain unauthenticated, dependence and coverage remain unverified, and synthetic
+results remain method checks. Independent registration, fresh qualified evidence,
+execution validation and an empirically justified inferential design remain open.
