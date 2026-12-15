@@ -808,6 +808,26 @@ def handler(store, recordings_dir=None):
                     elif self.path == "/model-cases":
                         self.response(200, model_case.inventory(store / "model-cases"))
                     else:
+                        economics_match = re.fullmatch(
+                            r"/model-cases/([0-9a-f]{32})/economics/([0-9a-f]{64})\.(json|html)",
+                            self.path,
+                        )
+                        if economics_match:
+                            from research.bot import model_case_economics
+
+                            result = model_case_economics.inspect(
+                                model_case.case_path(store / "model-cases", economics_match[1]),
+                                economics_match[2],
+                            )
+                            if economics_match[3] == "html":
+                                self.send(
+                                    200,
+                                    model_case_economics.render(result)[1].encode(),
+                                    "text/html; charset=utf-8",
+                                )
+                            else:
+                                self.response(200, result)
+                            return
                         match = re.fullmatch(
                             r"/model-cases/([0-9a-f]{32})(/report\.html)?", self.path
                         )
