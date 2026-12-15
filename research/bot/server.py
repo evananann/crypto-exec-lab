@@ -61,6 +61,26 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path in ("/spot-repeat.html", "/spot-repeat.json"):
+                from research.bot import spot_repeat
+
+                try:
+                    result = spot_repeat.verify(spot_repeat.PUBLICATION)
+                    if self.path.endswith(".json"):
+                        self.response(200, result)
+                    else:
+                        self.send(
+                            200, spot_repeat.render(result)[1].encode(), "text/html; charset=utf-8"
+                        )
+                except (OSError, ValueError, KeyError, TypeError, ArithmeticError):
+                    self.response(
+                        409,
+                        dict(
+                            conclusion="BLOCKED_SPOT_REPEAT",
+                            message="The fixed redacted spot observations, source methods or accounting did not verify.",
+                        ),
+                    )
+                return
             if self.path in (
                 "/case-bootstrap-diagnostic.html",
                 "/case-bootstrap-diagnostic.json",

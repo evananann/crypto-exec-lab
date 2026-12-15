@@ -1,0 +1,721 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "net_balance_changes": {
+        "BTC": "0E-8",
+        "USDT": "-0.007509990816"
+      },
+      "orders": [
+        {
+          "accumulated_qty_btc": "0.00004",
+          "fills": [
+            {
+              "fee": "-0.00000008",
+              "feeCcy": "BTC",
+              "fillPx": "44965.5",
+              "fillSz": "0.00004"
+            }
+          ],
+          "intent": {
+            "instId": "BTC-USDT",
+            "ordType": "fok",
+            "px": "44988.5",
+            "side": "buy",
+            "sz": "0.00004",
+            "tdMode": "cash"
+          },
+          "key": "attempt-1-buy",
+          "receive_ns": 11759163238204,
+          "send_ns": 11758826547172,
+          "state": "filled"
+        },
+        {
+          "accumulated_qty_btc": "0.00003992",
+          "fills": [
+            {
+              "fee": "-0.003589398816",
+              "feeCcy": "USDT",
+              "fillPx": "44957.4",
+              "fillSz": "0.00003992"
+            }
+          ],
+          "intent": {
+            "instId": "BTC-USDT",
+            "ordType": "market",
+            "side": "sell",
+            "sz": "0.00003992",
+            "tdMode": "cash",
+            "tgtCcy": "base_ccy"
+          },
+          "key": "attempt-1-sell",
+          "receive_ns": 11761029522466,
+          "send_ns": 11760695889068,
+          "state": "filled"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "net_balance_changes": {
+        "BTC": "0E-8",
+        "USDT": "-0.007933271536"
+      },
+      "orders": [
+        {
+          "accumulated_qty_btc": "0.00004",
+          "fills": [
+            {
+              "fee": "-0.00000008",
+              "feeCcy": "BTC",
+              "fillPx": "44971.6",
+              "fillSz": "0.00004"
+            }
+          ],
+          "intent": {
+            "instId": "BTC-USDT",
+            "ordType": "fok",
+            "px": "44985.6",
+            "side": "buy",
+            "sz": "0.00004",
+            "tdMode": "cash"
+          },
+          "key": "attempt-2-buy",
+          "receive_ns": 11766925132836,
+          "send_ns": 11766593626249,
+          "state": "filled"
+        },
+        {
+          "accumulated_qty_btc": "0.00003992",
+          "fills": [
+            {
+              "fee": "-0.003589039536",
+              "feeCcy": "USDT",
+              "fillPx": "44952.9",
+              "fillSz": "0.00003992"
+            }
+          ],
+          "intent": {
+            "instId": "BTC-USDT",
+            "ordType": "market",
+            "side": "sell",
+            "sz": "0.00003992",
+            "tdMode": "cash",
+            "tgtCcy": "base_ccy"
+          },
+          "key": "attempt-2-sell",
+          "receive_ns": 11768577042253,
+          "send_ns": 11768254797614,
+          "state": "filled"
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "net_balance_changes": {
+        "BTC": "0E-8",
+        "USDT": "-0.007333974832"
+      },
+      "orders": [
+        {
+          "accumulated_qty_btc": "0.00004",
+          "fills": [
+            {
+              "fee": "-0.00000008",
+              "feeCcy": "BTC",
+              "fillPx": "44961",
+              "fillSz": "0.00004"
+            }
+          ],
+          "intent": {
+            "instId": "BTC-USDT",
+            "ordType": "fok",
+            "px": "44981.4",
+            "side": "buy",
+            "sz": "0.00004",
+            "tdMode": "cash"
+          },
+          "key": "attempt-3-buy",
+          "receive_ns": 11774355519133,
+          "send_ns": 11774034937677,
+          "state": "filled"
+        },
+        {
+          "accumulated_qty_btc": "0.00003992",
+          "fills": [
+            {
+              "fee": "-0.003589390832",
+              "feeCcy": "USDT",
+              "fillPx": "44957.3",
+              "fillSz": "0.00003992"
+            }
+          ],
+          "intent": {
+            "instId": "BTC-USDT",
+            "ordType": "market",
+            "side": "sell",
+            "sz": "0.00003992",
+            "tdMode": "cash",
+            "tgtCcy": "base_ccy"
+          },
+          "key": "attempt-3-sell",
+          "receive_ns": 11776035354122,
+          "send_ns": 11775717401769,
+          "state": "filled"
+        }
+      ]
+    }
+  ],
+  "declared_attempts": [
+    1,
+    2,
+    3
+  ],
+  "evidence_kind": "redacted_observed_demo",
+  "fee_unit": "native_currency",
+  "instrument": "BTC-USDT",
+  "market": "cash_spot",
+  "price_unit": "USDT_per_BTC",
+  "provenance": {
+    "created_at_utc": "2026-12-15T17:03:59.528498+00:00",
+    "enrollment_sha256": "f1644f8492cad9a6a78d99bda99379f832e25e186b04bdb6d38682c6067b0e2b",
+    "freeze_monotonic_ns": 11755965162504,
+    "journal_sha256": [
+      "c5aa537a69db9fe9ebf8e1195fff966f4de50a49aeb3539a284a51e4912e0fe9",
+      "ebcd7b9f50a7832386b6379a4dbf5c0e2098860237c4cd6718c1deb810eee9bd",
+      "c354f9141811ba4297d32a2a3b06e3f6462354f3fd89e8b5d886a30ed815ce6e"
+    ],
+    "local_enrollment_only": true,
+    "private_accounting_and_reference_rechecked": true,
+    "protocol_sha256": "7a15bb9a2fd1f14b4a1959f5e860134d8e51fa7731f5a9cc024f51dc69d1abfd",
+    "quote_tape_sha256": "cde5b27a78bfb0d073d44de5fcfa73bad934d4cc87686f5d596543b7f7d636e0",
+    "source_sha256": {
+      "okx_demo.py": "2852c67dc31f680d8675091833b2ce6c6a02de371421d2936d7755f9188edfa1",
+      "okx_demo_trial.py": "f0994b7fff48e6d3dc3e38dbef4f80d84d5c9a0d86e06d9e759919583ac7c464",
+      "okx_spot_audit.py": "d09bd354fe82de0f83eb108cb98178b97b79f94a108e17230c7f46cd4d31368e",
+      "okx_spot_trial.py": "b386fc07e50202c0bee9b0888617ec68e4dfce2a0352efc824e7612e0e32d36b",
+      "spot_validation.py": "7000570d42a3fb6f83bb1593ae56ecf664f71f9b558aa790ef858a49ad1af548",
+      "spot_validation_protocol.json": "7a15bb9a2fd1f14b4a1959f5e860134d8e51fa7731f5a9cc024f51dc69d1abfd"
+    },
+    "summary_sha256": "de7c1bf88bbf5739ac6df5db8ca7b066e01fb62d4be6dcfe0696e122b7759362"
+  },
+  "quantity_unit": "BTC",
+  "quotes": [
+    {
+      "data": {
+        "ask": "44949.6",
+        "ask_size": "0.07266278",
+        "bid": "44949.5",
+        "bid_size": "0.02273596"
+      },
+      "monotonic_ns": 11756331078666
+    },
+    {
+      "data": {
+        "ask": "44949.6",
+        "ask_size": "0.07266278",
+        "bid": "44949.5",
+        "bid_size": "0.02273596"
+      },
+      "monotonic_ns": 11756789895774
+    },
+    {
+      "data": {
+        "ask": "44968.5",
+        "ask_size": "0.02273596",
+        "bid": "44942.7",
+        "bid_size": "0.00037655"
+      },
+      "monotonic_ns": 11757278084698
+    },
+    {
+      "data": {
+        "ask": "44968.5",
+        "ask_size": "0.02273596",
+        "bid": "44942.7",
+        "bid_size": "0.00037655"
+      },
+      "monotonic_ns": 11757741243934
+    },
+    {
+      "data": {
+        "ask": "44966.1",
+        "ask_size": "0.00037655",
+        "bid": "44962",
+        "bid_size": "0.02273596"
+      },
+      "monotonic_ns": 11758241728658
+    },
+    {
+      "data": {
+        "ask": "44965.5",
+        "ask_size": "0.02273596",
+        "bid": "44965.4",
+        "bid_size": "0.00037655"
+      },
+      "monotonic_ns": 11758824667198
+    },
+    {
+      "data": {
+        "ask": "44966.1",
+        "ask_size": "2.70812475",
+        "bid": "44965.8",
+        "bid_size": "24.87877715"
+      },
+      "monotonic_ns": 11759236670874
+    },
+    {
+      "data": {
+        "ask": "44970.2",
+        "ask_size": "24.87877715",
+        "bid": "44965.8",
+        "bid_size": "24.87877715"
+      },
+      "monotonic_ns": 11759736431186
+    },
+    {
+      "data": {
+        "ask": "44970.2",
+        "ask_size": "24.87877715",
+        "bid": "44965.7",
+        "bid_size": "2.33709301"
+      },
+      "monotonic_ns": 11760181033297
+    },
+    {
+      "data": {
+        "ask": "44971.6",
+        "ask_size": "0.01556537",
+        "bid": "44957.4",
+        "bid_size": "24.87877715"
+      },
+      "monotonic_ns": 11760589471689
+    },
+    {
+      "data": {
+        "ask": "44971.6",
+        "ask_size": "0.01556537",
+        "bid": "44957.4",
+        "bid_size": "24.87873723"
+      },
+      "monotonic_ns": 11761034426462
+    },
+    {
+      "data": {
+        "ask": "44959.5",
+        "ask_size": "24.87895723",
+        "bid": "44957.9",
+        "bid_size": "2.52252891"
+      },
+      "monotonic_ns": 11761438118109
+    },
+    {
+      "data": {
+        "ask": "44959.5",
+        "ask_size": "24.87895723",
+        "bid": "44957.9",
+        "bid_size": "2.52252891"
+      },
+      "monotonic_ns": 11762130558011
+    },
+    {
+      "data": {
+        "ask": "44959.5",
+        "ask_size": "2.52252891",
+        "bid": "44959.4",
+        "bid_size": "24.87873723"
+      },
+      "monotonic_ns": 11762531577890
+    },
+    {
+      "data": {
+        "ask": "44959.5",
+        "ask_size": "2.52252891",
+        "bid": "44959.4",
+        "bid_size": "24.87873723"
+      },
+      "monotonic_ns": 11762928049091
+    },
+    {
+      "data": {
+        "ask": "44962.8",
+        "ask_size": "24.8942338",
+        "bid": "44959.4",
+        "bid_size": "2.50779333"
+      },
+      "monotonic_ns": 11763332124198
+    },
+    {
+      "data": {
+        "ask": "44962.8",
+        "ask_size": "24.8942338",
+        "bid": "44959.4",
+        "bid_size": "2.50779333"
+      },
+      "monotonic_ns": 11763738035450
+    },
+    {
+      "data": {
+        "ask": "44964",
+        "ask_size": "2.77216062",
+        "bid": "44962.2",
+        "bid_size": "0.00044"
+      },
+      "monotonic_ns": 11764193889136
+    },
+    {
+      "data": {
+        "ask": "44964",
+        "ask_size": "0.00044",
+        "bid": "44963.9",
+        "bid_size": "2.77216062"
+      },
+      "monotonic_ns": 11764580676866
+    },
+    {
+      "data": {
+        "ask": "44964",
+        "ask_size": "0.00044",
+        "bid": "44963.9",
+        "bid_size": "2.77216062"
+      },
+      "monotonic_ns": 11764983818654
+    },
+    {
+      "data": {
+        "ask": "44963.2",
+        "ask_size": "3.25645159",
+        "bid": "44961.7",
+        "bid_size": "0.00044"
+      },
+      "monotonic_ns": 11765430521348
+    },
+    {
+      "data": {
+        "ask": "44963.2",
+        "ask_size": "3.25645159",
+        "bid": "44961.7",
+        "bid_size": "0.00044"
+      },
+      "monotonic_ns": 11765831898094
+    },
+    {
+      "data": {
+        "ask": "44963.2",
+        "ask_size": "3.25645159",
+        "bid": "44960.3",
+        "bid_size": "3.02753455"
+      },
+      "monotonic_ns": 11766229978994
+    },
+    {
+      "data": {
+        "ask": "44971.6",
+        "ask_size": "0.01556537",
+        "bid": "44952.9",
+        "bid_size": "3.25645159"
+      },
+      "monotonic_ns": 11766637213306
+    },
+    {
+      "data": {
+        "ask": "44971.6",
+        "ask_size": "0.01552537",
+        "bid": "44952.9",
+        "bid_size": "3.25645159"
+      },
+      "monotonic_ns": 11767034203583
+    },
+    {
+      "data": {
+        "ask": "44953",
+        "ask_size": "3.25645159",
+        "bid": "44952.9",
+        "bid_size": "3.25645159"
+      },
+      "monotonic_ns": 11767480906236
+    },
+    {
+      "data": {
+        "ask": "44953",
+        "ask_size": "3.25645159",
+        "bid": "44952.9",
+        "bid_size": "3.25645159"
+      },
+      "monotonic_ns": 11767926033122
+    },
+    {
+      "data": {
+        "ask": "44953",
+        "ask_size": "3.25645159",
+        "bid": "44952.9",
+        "bid_size": "3.25645159"
+      },
+      "monotonic_ns": 11768336884506
+    },
+    {
+      "data": {
+        "ask": "44953",
+        "ask_size": "3.25645159",
+        "bid": "44952.9",
+        "bid_size": "3.25641167"
+      },
+      "monotonic_ns": 11768733373246
+    },
+    {
+      "data": {
+        "ask": "44953",
+        "ask_size": "3.25645159",
+        "bid": "44952.9",
+        "bid_size": "12.25313397"
+      },
+      "monotonic_ns": 11769186762262
+    },
+    {
+      "data": {
+        "ask": "44954.1",
+        "ask_size": "3.30226189",
+        "bid": "44952.9",
+        "bid_size": "12.25313397"
+      },
+      "monotonic_ns": 11769635931137
+    },
+    {
+      "data": {
+        "ask": "44954.1",
+        "ask_size": "3.30226189",
+        "bid": "44952.9",
+        "bid_size": "12.25313397"
+      },
+      "monotonic_ns": 11770030018015
+    },
+    {
+      "data": {
+        "ask": "44954.8",
+        "ask_size": "8.9994434",
+        "bid": "44954.1",
+        "bid_size": "11.30556281"
+      },
+      "monotonic_ns": 11770429374709
+    },
+    {
+      "data": {
+        "ask": "44954.8",
+        "ask_size": "8.9994434",
+        "bid": "44954.1",
+        "bid_size": "11.30556281"
+      },
+      "monotonic_ns": 11770842332778
+    },
+    {
+      "data": {
+        "ask": "44954.8",
+        "ask_size": "8.9994434",
+        "bid": "44954.1",
+        "bid_size": "11.30556281"
+      },
+      "monotonic_ns": 11771276426500
+    },
+    {
+      "data": {
+        "ask": "44954.8",
+        "ask_size": "8.9994434",
+        "bid": "44954.1",
+        "bid_size": "11.30556281"
+      },
+      "monotonic_ns": 11771695536868
+    },
+    {
+      "data": {
+        "ask": "44954.8",
+        "ask_size": "8.9994434",
+        "bid": "44954.7",
+        "bid_size": "8.9994434"
+      },
+      "monotonic_ns": 11772135662376
+    },
+    {
+      "data": {
+        "ask": "44954.8",
+        "ask_size": "8.9994434",
+        "bid": "44954.7",
+        "bid_size": "8.9994434"
+      },
+      "monotonic_ns": 11772536760348
+    },
+    {
+      "data": {
+        "ask": "44957.1",
+        "ask_size": "8.9994434",
+        "bid": "44954.1",
+        "bid_size": "8.9994434"
+      },
+      "monotonic_ns": 11772927580413
+    },
+    {
+      "data": {
+        "ask": "44959",
+        "ask_size": "2.61479434",
+        "bid": "44942.7",
+        "bid_size": "0.00037655"
+      },
+      "monotonic_ns": 11773333319513
+    },
+    {
+      "data": {
+        "ask": "44959",
+        "ask_size": "2.58699124",
+        "bid": "44942.7",
+        "bid_size": "0.00037655"
+      },
+      "monotonic_ns": 11773730912376
+    },
+    {
+      "data": {
+        "ask": "44961",
+        "ask_size": "0.00037655",
+        "bid": "44958.6",
+        "bid_size": "2.51768997"
+      },
+      "monotonic_ns": 11774141470287
+    },
+    {
+      "data": {
+        "ask": "44961",
+        "ask_size": "0.00033655",
+        "bid": "44958.6",
+        "bid_size": "2.51768997"
+      },
+      "monotonic_ns": 11774626631998
+    },
+    {
+      "data": {
+        "ask": "44959.9",
+        "ask_size": "2.81300014",
+        "bid": "44957.4",
+        "bid_size": "0.00037655"
+      },
+      "monotonic_ns": 11775031718748
+    },
+    {
+      "data": {
+        "ask": "44959.9",
+        "ask_size": "2.81337669",
+        "bid": "44957.3",
+        "bid_size": "0.00033655"
+      },
+      "monotonic_ns": 11775427672234
+    },
+    {
+      "data": {
+        "ask": "44957.4",
+        "ask_size": "1.81333669",
+        "bid": "44957.3",
+        "bid_size": "2.81337669"
+      },
+      "monotonic_ns": 11775840628713
+    },
+    {
+      "data": {
+        "ask": "44958.6",
+        "ask_size": "2.6096538",
+        "bid": "44958.3",
+        "bid_size": "2.6096538"
+      },
+      "monotonic_ns": 11776278087740
+    },
+    {
+      "data": {
+        "ask": "44960.1",
+        "ask_size": "2.81333677",
+        "bid": "44958.3",
+        "bid_size": "5.41250051"
+      },
+      "monotonic_ns": 11776788365686
+    },
+    {
+      "data": {
+        "ask": "44961.3",
+        "ask_size": "2.7067039",
+        "bid": "44960",
+        "bid_size": "0.019524"
+      },
+      "monotonic_ns": 11777196853477
+    },
+    {
+      "data": {
+        "ask": "44961.3",
+        "ask_size": "2.7067039",
+        "bid": "44960",
+        "bid_size": "0.019524"
+      },
+      "monotonic_ns": 11777634865062
+    },
+    {
+      "data": {
+        "ask": "44962.4",
+        "ask_size": "5.41250051",
+        "bid": "44961.2",
+        "bid_size": "2.63579458"
+      },
+      "monotonic_ns": 11778080780023
+    },
+    {
+      "data": {
+        "ask": "44966",
+        "ask_size": "0.019524",
+        "bid": "44961.5",
+        "bid_size": "0.01113186"
+      },
+      "monotonic_ns": 11778488232797
+    },
+    {
+      "data": {
+        "ask": "44967",
+        "ask_size": "0.01113186",
+        "bid": "44965.9",
+        "bid_size": "2.46574738"
+      },
+      "monotonic_ns": 11778885834432
+    },
+    {
+      "data": {
+        "ask": "44967",
+        "ask_size": "0.01113186",
+        "bid": "44965.9",
+        "bid_size": "2.46574738"
+      },
+      "monotonic_ns": 11779279354368
+    },
+    {
+      "data": {
+        "ask": "44967",
+        "ask_size": "0.01113186",
+        "bid": "44965.9",
+        "bid_size": "1.46574738"
+      },
+      "monotonic_ns": 11779675550253
+    }
+  ],
+  "reference_protocol": {
+    "assumed_fee_rate_each_fill": "0.002",
+    "attempts": 3,
+    "entry_fee_currency": "BTC",
+    "exit_fee_currency": "USDT",
+    "fee_assumption_origin": "Fixed from the earlier completed demo connectivity pilot; not estimated from this batch",
+    "instrument": "BTC-USDT",
+    "maximum_batch_opening_notional_usdt": "75",
+    "maximum_opening_notional_usdt_per_attempt": "25",
+    "maximum_receive_quote_age_ms": 1000,
+    "minimum_spacing_seconds": 2,
+    "mode": "demo_cash_spot",
+    "modeled_send_to_arrival_ms": 50,
+    "prediction": "Replay identical submitted orders using latest REST BBO received no later than modeled send+50ms. Full fill only if top depth suffices and entry ask clears its FOK limit. Unknown quote/depth stays unavailable; this is conditional same-order replay, not independent policy replication.",
+    "quote_poll_seconds": 0.2,
+    "schema_version": 1,
+    "scope": "Three sequential engineering observations in one short regime. No significance test, alpha claim, perpetual-study enrollment or production calibration. REST snapshots do not reveal the matching engine book between observations.",
+    "stop_rule": "Stop on the first exception, unresolved order, accounting discrepancy, quote-capture failure or leftover exposure; no replacement attempt, tuning or automatic order retry",
+    "study": "independent-demo-spot-execution-validation-v1"
+  },
+  "schema_version": 1
+}

@@ -747,3 +747,19 @@ The next substantive gates are independent justification of population bounds,
 a feasible registered acquisition design, fresh qualified measurements and target
 execution validation. Existing host deferral and account constraints remain;
 method development does not satisfy those gates or authorize deployment.
+
+## Extend observed execution evidence within its instrument scope
+
+Stages 2/4/7 now include a [later observed cash-spot batch](OBSERVED_SPOT_REPEAT.md),
+using the unchanged locally frozen three-attempt protocol. Six new filled orders
+and 55 REST BBO snapshots reconcile to native cash/inventory changes. The 50 ms
+same-order replay has one approximately 0.445 bps adverse price discrepancy, with
+zero later quantity or native-fee mismatches. Both the earlier and later batches
+and all six fixed delay assumptions remain; no optimal delay or tolerance is fitted.
+
+Private export checks source copies, unique native identities across attempts,
+continuous balances and local chronology. Public reproduction uses pinned
+allowlisted observations and does not independently authenticate private records.
+The workbench exposes the verified comparison without starting transactions.
+This advances the spot engineering evidence, while target-perpetual execution,
+qualified acquisition, independent enrollment and calibrated inference remain open.
