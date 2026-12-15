@@ -763,3 +763,18 @@ allowlisted observations and does not independently authenticate private records
 The workbench exposes the verified comparison without starting transactions.
 This advances the spot engineering evidence, while target-perpetual execution,
 qualified acquisition, independent enrollment and calibrated inference remain open.
+
+## Diagnose execution discrepancies before changing assumptions
+
+Stages 2/4/7 now include [exact native execution-error attribution](NATIVE_EXECUTION_ERROR_ATTRIBUTION.md)
+for both retained spot batches. All twelve orders and six delay assumptions remain.
+The earlier 50 ms raw fee mismatch is exactly explained by its changed fill-price
+basis; the original counter stays unchanged. Quantity, price and fee cash effects
+and the four fee components conserve BTC and USDT separately using rational
+arithmetic. Missing predictions withhold the full affected total.
+
+This supports a concrete model-diagnosis step without fitting a new fee rate,
+selecting a delay, rewriting a source result or treating accounting identities as
+execution accuracy. It adds no observations and does not advance the hypothesis.
+Target-perpetual evidence, qualified collection and justified inference remain
+unestablished; the research decision remains DO_NOT_DEPLOY.
