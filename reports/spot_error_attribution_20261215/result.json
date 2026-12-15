@@ -1,0 +1,5218 @@
+{
+  "cells": [
+    {
+      "assumed_delay_ms": 0,
+      "attributed_orders": 6,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.001268056"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.001268111888"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 1,
+      "raw_fee_error_orders": 1,
+      "status": "COMPLETE",
+      "total_orders": 6
+    },
+    {
+      "assumed_delay_ms": 25,
+      "attributed_orders": 6,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.001268056"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.001268111888"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 1,
+      "raw_fee_error_orders": 1,
+      "status": "COMPLETE",
+      "total_orders": 6
+    },
+    {
+      "assumed_delay_ms": 50,
+      "attributed_orders": 6,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.001268056"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.001268111888"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 1,
+      "raw_fee_error_orders": 1,
+      "status": "COMPLETE",
+      "total_orders": 6
+    },
+    {
+      "assumed_delay_ms": 100,
+      "attributed_orders": 6,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.001268056"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.001268111888"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 1,
+      "raw_fee_error_orders": 1,
+      "status": "COMPLETE",
+      "total_orders": 6
+    },
+    {
+      "assumed_delay_ms": 250,
+      "attributed_orders": 6,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "-0.000000015968"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.000835984"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.000835968032"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "-0.000000015968"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 1,
+      "raw_fee_error_orders": 1,
+      "status": "COMPLETE",
+      "total_orders": 6
+    },
+    {
+      "assumed_delay_ms": 500,
+      "attributed_orders": 6,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "-0.000000015968"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.000835984"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.000835968032"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "-0.000000015968"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 1,
+      "raw_fee_error_orders": 1,
+      "status": "COMPLETE",
+      "total_orders": 6
+    },
+    {
+      "assumed_delay_ms": 0,
+      "attributed_orders": 6,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.000416"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.000416"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 0,
+      "raw_fee_error_orders": 0,
+      "status": "COMPLETE",
+      "total_orders": 6
+    },
+    {
+      "assumed_delay_ms": 25,
+      "attributed_orders": 6,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.000416"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.000416"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 0,
+      "raw_fee_error_orders": 0,
+      "status": "COMPLETE",
+      "total_orders": 6
+    },
+    {
+      "assumed_delay_ms": 50,
+      "attributed_orders": 6,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.00008"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.00008"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 0,
+      "raw_fee_error_orders": 0,
+      "status": "COMPLETE",
+      "total_orders": 6
+    },
+    {
+      "assumed_delay_ms": 100,
+      "attributed_orders": 6,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.00008"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.00008"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 0,
+      "raw_fee_error_orders": 0,
+      "status": "COMPLETE",
+      "total_orders": 6
+    },
+    {
+      "assumed_delay_ms": 250,
+      "attributed_orders": 6,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 0,
+      "raw_fee_error_orders": 0,
+      "status": "COMPLETE",
+      "total_orders": 6
+    },
+    {
+      "assumed_delay_ms": 500,
+      "attributed_orders": 6,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.000024"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.000024"
+      },
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "observed_basis_fee_residual_orders": 0,
+      "parent_raw_fee_mismatch_orders": 0,
+      "raw_fee_error_orders": 0,
+      "status": "COMPLETE",
+      "total_orders": 6
+    }
+  ],
+  "conclusion": "DESCRIPTIVE_ACCOUNTING_ATTRIBUTION_ONLY",
+  "decision": "DO_NOT_DEPLOY",
+  "declared_fee_rates_by_batch": {
+    "earlier": "0.002",
+    "later": "0.002"
+  },
+  "deployment_authorized": false,
+  "evidence_kind": "redacted_observed_demo",
+  "fee_tier_verified": false,
+  "fixed_delays_ms": [
+    0,
+    25,
+    50,
+    100,
+    250,
+    500
+  ],
+  "formal_conclusion_authorized": false,
+  "kind": "OBSERVED_NATIVE_EXECUTION_ERROR_ATTRIBUTION_V1",
+  "latency_calibrated": false,
+  "limitations": [
+    "Post-inspection accounting attribution of the same twelve anonymous orders from two specified short demo cash-spot batches. The 72 trace rows reuse those orders at six fixed delays; they are not 72 trades, new observations or independent experiments.",
+    "A raw fee prediction error can arise from a changed quantity or fill-price basis. The observed-basis residual additionally includes fee-rule, rounding, rebate or currency differences; it alone does not identify an incorrect commission rate. No rate or best delay is fitted.",
+    "Native BTC and USDT vectors remain separate. There is no implicit currency conversion, mark-to-market wealth calculation or assumption that USDT equals USD.",
+    "Exact identities explain accounting differences; they do not establish predictive accuracy, target-perpetual validation, a verified account fee tier, market alpha, calibrated latency or future execution quality.",
+    "Same-order replay conditions on actual submitted orders and actual exit sizes after entry fees. REST quote cutoffs and client HTTP times do not identify the matching-engine book or one-way arrival time. Post-response cutoffs remain labelled.",
+    "Missing or non-full predictions retain their rows and withhold the entire affected batch/delay component total. No unknown loss or fee is replaced by zero and no condition is selected away.",
+    "Parent publications and historical mismatch counts remain unchanged. Public verification replays pinned redacted data and source bindings, not private native identities, balances, source authenticity or independently registered chronology."
+  ],
+  "methods": {
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/case_bootstrap_diagnostic.py": "fff305a3e6c56b7041ad20f807aefd9a1599de42f956859670581241b82f69ab",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/execution.py": "83a7e0f8a9b36f1d39832c9af6144e5f70c2dff183bec95f0f55ad4a40b0b6b2",
+    "research/bot/spot_error_attribution.py": "7c5efa9d55ea9263946a8c18aa465980b993ea0532b1f33fbf9dde04be6d68ea",
+    "research/bot/spot_repeat.py": "45fa02aafa20cab3496b6843703744e93f4a8f9a63447036a46b330064b53279",
+    "research/decision_study/okx_demo.py": "2852c67dc31f680d8675091833b2ce6c6a02de371421d2936d7755f9188edfa1",
+    "research/decision_study/okx_demo_trial.py": "f0994b7fff48e6d3dc3e38dbef4f80d84d5c9a0d86e06d9e759919583ac7c464",
+    "research/decision_study/okx_spot_audit.py": "d09bd354fe82de0f83eb108cb98178b97b79f94a108e17230c7f46cd4d31368e",
+    "research/decision_study/spot_validation.py": "7000570d42a3fb6f83bb1593ae56ecf664f71f9b558aa790ef858a49ad1af548"
+  },
+  "new_observations": 0,
+  "orders": [
+    {
+      "assumed_delay_ms": 0,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 0,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 0,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 0,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.000027944"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.000027888112"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575829688656"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0.000000055888"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575857576768"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 0,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.001296"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.001296"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.585872"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.587168"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 0,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.000027944"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.000027888112"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575829688656"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0.000000055888"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575857576768"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.001296"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.001296"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.585872"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.587168"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.000027944"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.000027888112"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575829688656"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0.000000055888"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575857576768"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.001296"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.001296"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.585872"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.587168"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.000027944"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.000027888112"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0.000000055888"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575829688656"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0.000000055888"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575857576768"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.001296"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.001296"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.585872"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.587168"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "-0.000000015968"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.000007984"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.000007968032"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "-0.000000015968"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575829688656"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "-0.000000015968"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575821720624"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.000828"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.000828"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.585872"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.5867"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586668"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.576327690656"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.586392"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "-0.000000015968"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.000007984"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.000007968032"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "-0.000000015968"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575829688656"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "-0.000000015968"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575821720624"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.000828"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.000828"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.585872"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-2.5867"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "earlier",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "2.575530887456"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 0,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79862"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79862"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 0,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 0,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.000336"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.000336"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798864"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798528"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 0,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 0,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.00008"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.00008"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79844"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79836"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 0,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79862"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79862"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.000336"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.000336"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798864"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798528"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.00008"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.00008"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79844"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79836"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 25,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79862"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79862"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798864"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798864"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.00008"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.00008"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79844"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79836"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 50,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79862"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79862"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798864"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798864"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "-0.00008"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "-0.00008"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79844"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79836"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 100,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79862"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79862"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798864"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798864"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79844"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79844"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 250,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": false,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0.000024"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0.000024"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79862"
+      },
+      "order_key": "attempt-1-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798644"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "order_key": "attempt-1-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791110009184"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798864"
+      },
+      "order_key": "attempt-2-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.798864"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "order_key": "attempt-2-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.790930728464"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "BTC",
+      "observed_fee_currencies": [
+        "BTC"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79844"
+      },
+      "order_key": "attempt-3-buy",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "0.00003992",
+        "USDT": "-1.79844"
+      },
+      "side": "buy",
+      "status": "ATTRIBUTED"
+    },
+    {
+      "assumed_delay_ms": 500,
+      "batch": "later",
+      "cash_components": {
+        "fee": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "cash_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "cutoff_after_http_response": true,
+      "declared_fee_rate_each_fill": "0.002",
+      "fee_components": {
+        "observed_basis_residual": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "prediction_arithmetic": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "price_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        },
+        "quantity_basis": {
+          "BTC": "0",
+          "USDT": "0"
+        }
+      },
+      "fee_currency_matches": true,
+      "identities_exact": true,
+      "modeled_fee_currency": "USDT",
+      "observed_fee_currencies": [
+        "USDT"
+      ],
+      "observed_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "order_key": "attempt-3-sell",
+      "prediction_status": "PREDICTED_FULL",
+      "raw_fee_error": {
+        "BTC": "0",
+        "USDT": "0"
+      },
+      "replay_native_cashflow": {
+        "BTC": "-0.00003992",
+        "USDT": "1.791106025168"
+      },
+      "side": "sell",
+      "status": "ATTRIBUTED"
+    }
+  ],
+  "orders_submitted": 0,
+  "reference_delay_ms": 50,
+  "research_advancement_authorized": false,
+  "source_inventories": {
+    "reports/execution_readiness_20261202/checksums.json": "fb5ae5faec1452bd2ac84568b75c9821be788a43a6cf7c1bab645e7be82ea500",
+    "reports/spot_repeat_20261215/checksums.json": "6398484428127040128ec69bd7c7fc5f29f765b241542e7e4c08e04296ab2723"
+  },
+  "source_order_count": 12,
+  "target_perpetual_execution_validated": false,
+  "trace_rows": 72
+}

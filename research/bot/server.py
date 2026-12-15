@@ -61,6 +61,29 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path in ("/spot-error-attribution.html", "/spot-error-attribution.json"):
+                from research.bot import spot_error_attribution
+                from research.decision_study.okx_demo import DemoError
+
+                try:
+                    result = spot_error_attribution.verify(spot_error_attribution.PUBLICATION)
+                    if self.path.endswith(".json"):
+                        self.response(200, result)
+                    else:
+                        self.send(
+                            200,
+                            spot_error_attribution.render(result)[1].encode(),
+                            "text/html; charset=utf-8",
+                        )
+                except (OSError, ValueError, KeyError, TypeError, ArithmeticError, DemoError):
+                    self.response(
+                        409,
+                        dict(
+                            conclusion="BLOCKED_NATIVE_ATTRIBUTION",
+                            message="The retained spot sources, native units or exact accounting identities did not verify.",
+                        ),
+                    )
+                return
             if self.path in ("/spot-repeat.html", "/spot-repeat.json"):
                 from research.bot import spot_repeat
 
