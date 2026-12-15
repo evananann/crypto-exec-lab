@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scope": "FIXED_SYNTHETIC_FIVE_CONTRAST_DIAGNOSTIC_NOT_MARKET_VALIDATION",
+  "points_per_trial": 120,
+  "trials_per_cell": 100,
+  "bootstrap_replications": 1000,
+  "master_seed": 20261215,
+  "grid_ms": 10000,
+  "horizon_ms": 5000,
+  "block_ms": [10000, 30000, 60000],
+  "persistence": [0, 0.8],
+  "policy_means": {
+    "global_null": [0, 0, 0, 0],
+    "partial_null": [0.25, 0.25, 0.25, 0.5],
+    "positive": [-0.25, -0.25, 0.25, 0.5]
+  },
+  "policy_order": ["local_nominal", "cross_nominal", "local_cost_gate", "cross_cost_gate"],
+  "common_noise_loading": 0.5,
+  "idiosyncratic_noise_loading": 0.5,
+  "minimum_effect_bps": 0,
+  "family_alpha": 0.05,
+  "selection": "Retain all eighteen cells and all trials; no block or scenario is selected."
+}

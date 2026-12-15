@@ -714,3 +714,21 @@ readable conclusion and next action. It does not complete independent enrollment
 fresh qualified acquisition, global selection-history coverage, calibrated
 inference or target execution validation. Those evidence requirements cannot be
 closed by adding more report machinery, and formal advancement remains blocked.
+
+## Test the delivered five-comparison engine against known truths
+
+Stages 3/6/7 now include a [fixed operating-characteristics experiment](FIVE_CONTRAST_BOOTSTRAP_DIAGNOSTIC.md)
+for the unchanged private-case bootstrap and actual memo screen. All 18 conditions
+and 1,800 seeded trials are retained across global-null, partial-null and positive
+truths, with shared policy shocks, persistence stress and every block size.
+Trace-backed false-claim, detection and joint-coverage frequencies retain missing
+interval denominators and pointwise Monte Carlo uncertainty.
+
+The persistent global-null process produces 60/100 any-comparison false claims at
+the shortest block. Even the 20-block configuration covers all five true means in
+only 55/100 trials. Thus the floor and nominal family allocation do not establish
+calibrated coverage; no block is selected or qualified. This closes a method-test
+gap and supplies a concrete limitation, without changing source engines, case
+plans or earlier verdicts. Fresh qualified acquisition, independent registration,
+an empirically justified inferential design and target execution validation remain
+open gates.

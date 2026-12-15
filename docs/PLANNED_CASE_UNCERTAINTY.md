@@ -121,3 +121,14 @@ pin and settings), `GET /model-cases/<id>/uncertainty-plan.json`, and read-only
 `GET /model-cases/<id>/uncertainty/<plan-id>.json` or `.html`. It accepts no source
 paths, outcome-driven tuning or execution action. All use existing origin and
 bounded-JSON guards. A saved plan is not created by reopening or analyzing a case.
+
+## Known-truth stress results for this engine
+
+The [five-comparison operating-characteristics experiment](FIVE_CONTRAST_BOOTSTRAP_DIAGNOSTIC.md)
+now tests this unchanged resampler and the decision-memo screen, separately from
+the older two-control engine. Under a fixed persistent zero-edge process, the
+longest tested block meets the 20-block floor yet has only 55/100 joint interval
+coverage; the shortest has 60/100 trials with at least one false positive claim.
+All 18 cells and every seeded trial remain. These synthetic findings do not
+qualify a block length or establish market behavior. They reinforce the existing
+exploratory status and the requirement for a justified dependence/coverage design.
