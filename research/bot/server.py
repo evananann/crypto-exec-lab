@@ -808,6 +808,36 @@ def handler(store, recordings_dir=None):
                     elif self.path == "/model-cases":
                         self.response(200, model_case.inventory(store / "model-cases"))
                     else:
+                        decision_match = re.fullmatch(
+                            r"/model-cases/([0-9a-f]{32})/decision/([0-9a-f]{64})/(unplanned|[0-9a-f]{64})\.(json|html)",
+                            self.path,
+                        )
+                        if decision_match:
+                            from research.bot import model_case_decision
+
+                            plan_id = (
+                                None if decision_match[3] == "unplanned" else decision_match[3]
+                            )
+                            folder = model_case.case_path(store / "model-cases", decision_match[1])
+                            plan = (
+                                None
+                                if plan_id is None
+                                else model_case.case_path(
+                                    store / "model-uncertainty-plans", decision_match[1]
+                                )
+                            )
+                            result = model_case_decision.build(
+                                folder, decision_match[2], plan, plan_id
+                            )
+                            if decision_match[4] == "html":
+                                self.send(
+                                    200,
+                                    model_case_decision.render(result)[1].encode(),
+                                    "text/html; charset=utf-8",
+                                )
+                            else:
+                                self.response(200, result)
+                            return
                         plan_match = re.fullmatch(
                             r"/model-cases/([0-9a-f]{32})/uncertainty-plan\.json", self.path
                         )
