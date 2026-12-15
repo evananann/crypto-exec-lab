@@ -693,3 +693,24 @@ no interval grants formal-conclusion or promotion authority. Local stage pins
 remain unauthenticated, dependence and coverage remain unverified, and synthetic
 results remain method checks. Independent registration, fresh qualified evidence,
 execution validation and an empirically justified inferential design remain open.
+
+## Finish the private-case conclusion handoff
+
+Stages 2/3/6/7 now include a [combined private decision memo](PRIVATE_CASE_DECISION.md).
+One explicit action verifies the original completion pin, all five original-fee
+comparisons, fixed-decision economics and an explicitly selected original
+uncertainty plan. It reports a scoped conclusion and concrete research action,
+separating absolute quoted value from incremental value versus local information.
+
+Requested invalid evidence blocks the memo; unselected uncertainty is marked
+NOT_SUPPLIED rather than silently treated as nonexistent. Incomplete means,
+benchmark failures, insufficient uncertainty and exploratory positive screens
+remain distinct. Synthetic inputs remain method checks. Private exports reverify
+against original sources; no case, policy, fee, plan or historical verdict is
+modified or selected to improve an outcome.
+
+This completes the software handoff from a supported private experiment to a
+readable conclusion and next action. It does not complete independent enrollment,
+fresh qualified acquisition, global selection-history coverage, calibrated
+inference or target execution validation. Those evidence requirements cannot be
+closed by adding more report machinery, and formal advancement remains blocked.
