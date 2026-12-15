@@ -1,6 +1,6 @@
 # crypto-exec-lab
 
-Start with [five economic questions and verified conclusions](docs/RETAINED_RESEARCH_ANSWERS.md).
+Start with [eight scoped research questions and verified conclusions](docs/SCOPED_RESEARCH_LIBRARY.md).
 The local workbench answers supported questions from retained evidence, shows the
 controls and limitations, and links every conclusion to a reproducible source.
 For a new supported experiment, use the separate [study library and offline
@@ -19,6 +19,19 @@ source failures and the limits of each comparison.
 - **[Read the final two-page memo](reports/v1_closeout_20261201/final-memo.pdf)**
 - **[Open the portfolio](https://evananann.github.io/crypto-exec-lab/)**
 - **[Reproduce V1](docs/V1_CLOSEOUT.md)** · [Structured decision and source hashes](reports/v1_closeout_20261201/v1-decision.json)
+
+## Start the local workbench
+
+From the cloned repository, run `uv sync --frozen` once, then:
+
+```bash
+python workbench.py --check
+python workbench.py
+```
+
+The launcher selects the project environment and a private store beside the
+checkout. From another directory, use the full path to `workbench.py`.
+[Setup, existing stores and troubleshooting](docs/START_WORKBENCH.md).
 
 ## Offline controlled research workflow
 

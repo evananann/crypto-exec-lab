@@ -12,10 +12,16 @@ change the recipe or turn arbitrary questions into valid experiments.
 
 ## Start privately, without account credentials
 
+From the repository folder (the directory containing `workbench.py`):
+
 ```bash
 uv sync --frozen
-uv run python -m research.bot serve --store ../private-model-store
+python workbench.py
 ```
+
+The launcher selects the project environment and the private sibling store
+`../private-model-store`. It can also be run by full path from another directory;
+see [startup and existing stores](START_WORKBENCH.md).
 
 Open the workbench and expand **Fit models and evaluate a private research
 case**. All cases must be outside the repository, including synthetic examples.

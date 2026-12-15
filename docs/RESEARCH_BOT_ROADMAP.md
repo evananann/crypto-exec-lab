@@ -627,3 +627,18 @@ independently. The synthetic example is a method check only, and supplied cases
 remain unauthenticated/descriptive. No new market observations, formal conclusion,
 advancement or deployment are authorized. Qualified hosting and target execution
 validation remain open.
+
+## Launch from the actual checkout without cwd or environment guesses
+
+Stage 2 now includes a [standalone workbench launcher](START_WORKBENCH.md) that
+locates its checkout, prefers the project `.venv`, pins the child working/import
+directory and chooses the established private sibling store. Explicit relative
+stores resolve against the caller's directory; existing stores are never moved.
+A bounded `--check` reports interpreter/module presence and source import identity
+without starting a server, creating the store or installing packages.
+
+The launcher has been exercised from an unrelated directory through the actual
+HTTP workbench and orderly Ctrl+C shutdown. It changes no frozen packaging or
+study engine and supplies no acquisition, account action, host qualification or
+research evidence. The default/private-case path is usable without a persistent
+host; qualified collection and target execution validation remain open.
