@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_assumptions",
+  "opportunity_grid_ms": 10000,
+  "evaluation_points": 120,
+  "variance_upper_bps2": 0.5,
+  "correlation_decay_upper": 0.8,
+  "minimum_effect_bps": 0,
+  "anticipated_effect_bps": 0.25,
+  "family_alpha": 0.05,
+  "family_power": 0.8
+}

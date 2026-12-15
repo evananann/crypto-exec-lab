@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "CONDITIONAL_METHOD_DEVELOPMENT_NOT_MARKET_VALIDATION",
+  "master_seed": 20261216,
+  "trials_per_cell": 100,
+  "sample_counts": [120, 16200],
+  "actual_persistence": [0, 0.8],
+  "variance_upper_bps2": 0.5,
+  "correlation_decay_upper": 0.8,
+  "family_alpha": 0.05,
+  "policy_means": {
+    "global_null": [0, 0, 0, 0],
+    "partial_null": [0.25, 0.25, 0.25, 0.5],
+    "positive": [-0.25, -0.25, 0.25, 0.5]
+  },
+  "selection": "Retain all twelve cells and all 1200 trial rows. This is a newly declared method-development experiment after inspecting the bootstrap diagnostic, not an untouched market holdout."
+}
