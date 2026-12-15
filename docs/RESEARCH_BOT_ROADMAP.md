@@ -642,3 +642,20 @@ HTTP workbench and orderly Ctrl+C shutdown. It changes no frozen packaging or
 study engine and supplies no acquisition, account action, host qualification or
 research evidence. The default/private-case path is usable without a persistent
 host; qualified collection and target execution validation remain open.
+
+## Retain reuse warnings across private model cases
+
+Stages 2/6/7 now include a [read-only private model-history audit](PRIVATE_MODEL_HISTORY.md).
+Completed cases must pass their full existing verifier before normalized
+measurement, training-label and forecast fingerprints are admitted. Renamed cases,
+changed models and cropped declared calendars cannot silently appear as fresh
+measurements. Unfinished and invalid attempts stay visible without being ranked
+or promoted; unfinished numerical inputs are not opened.
+
+The browser exposes an explicit snapshot and clears it after case activity. CLI
+exports reverify against the original private store. At most 20 retained entries
+are inspected, with no automatic truncation or deletion. Declared-clock matching
+is not source authentication; other stores and deleted attempts remain outside
+coverage. Global selection history, independent replication and effective sample
+size remain unresolved. Qualified collection, untouched evaluation and target
+execution validation remain open gates.

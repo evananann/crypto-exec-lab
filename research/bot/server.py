@@ -760,6 +760,42 @@ def handler(store, recordings_dir=None):
                         ),
                     )
                 return
+            if self.path in (
+                "/model-case-history",
+                "/model-case-history.json",
+                "/model-case-history.html",
+            ):
+                from research.bot import model_case_history
+
+                try:
+                    result = model_case_history.inspect(store / "model-cases")
+                    if self.path.endswith(".html"):
+                        self.send(
+                            200,
+                            model_case_history.render(result)[1].encode(),
+                            "text/html; charset=utf-8",
+                        )
+                    else:
+                        self.response(200, result)
+                except core.StudyError as error:
+                    self.response(409, dict(conclusion=error.code, message=str(error)))
+                except (
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                    UnicodeError,
+                ):
+                    self.response(
+                        409,
+                        dict(
+                            conclusion="BLOCKED_MODEL_HISTORY",
+                            message="The private case history could not be verified. Preserve all attempts.",
+                        ),
+                    )
+                return
             if self.path == "/model-cases" or self.path.startswith("/model-cases/"):
                 from research.bot import model_case
 
