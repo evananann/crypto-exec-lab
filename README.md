@@ -54,6 +54,7 @@ repeated analyses do not add independent evidence.
 | [Read one case conclusion](docs/PRIVATE_CASE_DECISION.md) | Combine the original comparisons, fixed-fee economics and selected planned uncertainty into one verified memo with a scoped conclusion and next action. |
 | [Inspect later observed spot fills](docs/OBSERVED_SPOT_REPEAT.md) | Reproduce three new demo round trips, private-source reconciliation and a nonzero replay-price error; keep spot evidence separate from perpetual validation. |
 | [Explain native execution errors](docs/NATIVE_EXECUTION_ERROR_ATTRIBUTION.md) | Separate quantity, price and fee effects exactly; preserve the raw mismatch while checking commissions on realized native charge bases. |
+| [Inspect recorded account fees](docs/OBSERVED_ACCOUNT_FEES.md) | Match demo fee quotes to spot and perpetual instrument groups; keep current planning inputs distinct from historical costs and trading capability. |
 | [Stress-test five-comparison inference](docs/FIVE_CONTRAST_BOOTSTRAP_DIAGNOSTIC.md) | Reproduce all 1,800 known-truth synthetic trials; inspect false claims and coverage failures without selecting a favorable block length. |
 | [Commit policy decisions](docs/COST_GATE_TRIAL_JOURNAL.md) | Fix five policies and all five comparisons on the full calendar before admitting later measurements. |
 | [Interpret missing outcomes](docs/PAIRED_MISSINGNESS_AUDIT.md) | Preserve unknown absolute utilities; distinguish conditional shared-action cancellation from unresolved differences and show algebraic tipping values. |
