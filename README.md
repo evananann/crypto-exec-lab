@@ -1,5 +1,10 @@
 # crypto-exec-lab
 
+Try the [public question-to-conclusion workflow](https://evananann.github.io/crypto-exec-lab/):
+eight explicitly scoped economic questions, retained measurements, controls and
+source-linked decisions. It selects saved results verified during site build;
+new hypotheses use the [local workbench](docs/START_WORKBENCH.md).
+
 Read the [current two-page research decision](reports/current_decision_20261216/research-memo.pdf)
 and its [reproducible evidence](docs/CURRENT_RESEARCH_DECISION.md): mixed incremental
 forecast results, explicit execution costs, observed spot accounting and retained

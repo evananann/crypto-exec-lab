@@ -807,3 +807,18 @@ The workbench starts with this current decision and its four open empirical
 gates. This completes the reviewer handoff for the specified evidence; additional
 software does not substitute for qualified data, target execution validation,
 justified inference or fresh frozen evaluation. Hosting remains deferred.
+
+## Make the supported question workflow publicly reviewable
+
+Stages 2/3/7 now include the [static public research workflow](PUBLIC_RESEARCH_WORKFLOW.md).
+Reviewers select one of eight explicitly scoped questions and inspect the saved
+conclusion, controls, full retained measurement table, limitations and sources.
+The build verifies the parent packages; the browser checks pinned answer bytes
+and rejects missing, corrupt, ambiguous or unsupported selections. It clears
+stale answers during scope changes. The complete V1 site and existing non-home
+URLs remain available.
+
+The existing Pages pipeline builds and verifies the complete allowlisted site
+before deployment. This provides a public demonstration without a collection
+server, account credentials, new market observations or experimental enrollment.
+The four empirical advancement gates and DO_NOT_DEPLOY remain unchanged.

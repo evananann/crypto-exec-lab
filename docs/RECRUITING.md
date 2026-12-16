@@ -1,5 +1,10 @@
 # Presenting the research case study
 
+Use the [public question-to-conclusion workflow](https://evananann.github.io/crypto-exec-lab/)
+for an interactive walkthrough: choose an explicit economic question and show
+its retained measurements, controls, limitations and next action. This is saved
+research verified during build; it does not run new experiments in the browser.
+
 Lead with the [current two-page research decision](../reports/current_decision_20261216/research-memo.pdf)
 and [reproduction guide](CURRENT_RESEARCH_DECISION.md) for the later evidence.
 It combines seven specified packages through December 16, 2026: mixed fixed-model
