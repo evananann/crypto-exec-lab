@@ -1,5 +1,10 @@
 # crypto-exec-lab
 
+Read the [current two-page research decision](reports/current_decision_20261216/research-memo.pdf)
+and its [reproducible evidence](docs/CURRENT_RESEARCH_DECISION.md): mixed incremental
+forecast results, explicit execution costs, observed spot accounting and retained
+inference failures. **Withhold advancement; do not deploy.**
+
 Start with [eight scoped research questions and verified conclusions](docs/SCOPED_RESEARCH_LIBRARY.md).
 The local workbench answers supported questions from retained evidence, shows the
 controls and limitations, and links every conclusion to a reproducible source.

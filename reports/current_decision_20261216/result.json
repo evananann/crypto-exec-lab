@@ -1,0 +1,376 @@
+{
+  "as_of": "2026-12-16",
+  "decision": "DO_NOT_DEPLOY",
+  "deployment_authorized": false,
+  "development": {
+    "combined": {
+      "cross_venue_mae_reduction_vs_local_bps": "0.004538498800",
+      "cross_venue_mae_reduction_vs_zero_bps": "0.057017755738",
+      "metrics": {
+        "cross_venue": {
+          "mae_bps": "2.066859940966",
+          "mse_bps_squared": "9.094655125162"
+        },
+        "local": {
+          "mae_bps": "2.071398439765",
+          "mse_bps_squared": "9.105880701336"
+        },
+        "zero": {
+          "mae_bps": "2.123877696704",
+          "mse_bps_squared": "9.664565228251"
+        }
+      },
+      "observed_beats_both": true,
+      "opportunities": 260
+    },
+    "evaluation_rows": 260,
+    "finding": "DESCRIPTIVE_BENCHMARK_FAILURE",
+    "independent_holdout": false,
+    "sessions": {
+      "2026-12-03": {
+        "cross_venue_mae_reduction_vs_local_bps": "-0.004933213137",
+        "cross_venue_mae_reduction_vs_zero_bps": "0.074344571572",
+        "metrics": {
+          "cross_venue": {
+            "mae_bps": "0.950218775644",
+            "mse_bps_squared": "1.571120461244"
+          },
+          "local": {
+            "mae_bps": "0.945285562507",
+            "mse_bps_squared": "1.572488747398"
+          },
+          "zero": {
+            "mae_bps": "1.024563347216",
+            "mse_bps_squared": "2.017762894062"
+          }
+        },
+        "observed_beats_both": false,
+        "opportunities": 130
+      },
+      "2026-12-04": {
+        "cross_venue_mae_reduction_vs_local_bps": "0.014010210736",
+        "cross_venue_mae_reduction_vs_zero_bps": "0.039690939904",
+        "metrics": {
+          "cross_venue": {
+            "mae_bps": "3.183501106288",
+            "mse_bps_squared": "16.618189789081"
+          },
+          "local": {
+            "mae_bps": "3.197511317024",
+            "mse_bps_squared": "16.639272655274"
+          },
+          "zero": {
+            "mae_bps": "3.223192046192",
+            "mse_bps_squared": "17.311367562440"
+          }
+        },
+        "observed_beats_both": true,
+        "opportunities": 130
+      }
+    },
+    "training_rows": 130
+  },
+  "economic_value": "UNESTABLISHED",
+  "fee_snapshot": {
+    "account_mode": "1",
+    "created_at_utc": "2026-12-16T01:56:00.196155+00:00",
+    "historical_results_repriced": false,
+    "products": [
+      {
+        "equal_notional_two_fill_fee_bps": {
+          "maker_maker": "20",
+          "maker_taker": "30",
+          "taker_taker": "40"
+        },
+        "groupId": "12",
+        "instId": "BTC-USDT",
+        "level": "Lv1",
+        "maker_cost_bps": "10",
+        "maker_signed_fraction": "-0.001",
+        "market": "spot",
+        "provider_return_time_ms": "1797386162018",
+        "status": "INSTRUMENT_GROUP_RATE_REPORTED",
+        "taker_cost_bps": "20",
+        "taker_signed_fraction": "-0.002"
+      },
+      {
+        "equal_notional_two_fill_fee_bps": {
+          "maker_maker": "4",
+          "maker_taker": "7",
+          "taker_taker": "10"
+        },
+        "groupId": "4",
+        "instId": "BTC-USDT-SWAP",
+        "level": "Lv1",
+        "maker_cost_bps": "2",
+        "maker_signed_fraction": "-0.0002",
+        "market": "swap",
+        "provider_return_time_ms": "1797386162606",
+        "status": "INSTRUMENT_GROUP_RATE_REPORTED",
+        "taker_cost_bps": "5",
+        "taker_signed_fraction": "-0.0005"
+      }
+    ],
+    "target_swap_tradability_established": false
+  },
+  "formal_conclusion_authorized": false,
+  "gates": [
+    {
+      "gate": "Acquisition",
+      "requirement": "Qualified continuous capture, clock diagnostics and retained missing-slot dispositions; hosting remains deferred.",
+      "state": "OPEN"
+    },
+    {
+      "gate": "Execution",
+      "requirement": "Target BTC-USDT-SWAP account readiness and out-of-time fill, fee, rejection and cancel evidence; spot fills cannot substitute.",
+      "state": "OPEN"
+    },
+    {
+      "gate": "Inference",
+      "requirement": "Independently justified dependence assumptions, calibrated error control and a feasible evidence budget; synthetic method checks alone cannot qualify market inference.",
+      "state": "OPEN"
+    },
+    {
+      "gate": "Independent evaluation",
+      "requirement": "Freeze the supported question, models, local-only and zero controls, full calendar, execution rules, hurdle and stopping rule before fresh evaluation. Preserve all failures and abstentions.",
+      "state": "OPEN"
+    }
+  ],
+  "kind": "CURRENT_BOUNDED_RESEARCH_DECISION_V1",
+  "methods": {
+    "research/bot/account_fees.py": "96c84360d4d6bfb6dd58039734cf8603a2ea6d8a5dc0ed8ed5aa9e0b1a03e4cc",
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/case_bootstrap_diagnostic.py": "fff305a3e6c56b7041ad20f807aefd9a1599de42f956859670581241b82f69ab",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/current_decision.py": "ba0fe97c752312e119cd8da56c6e86216b950f08f22c198b296f790733e8ea2c",
+    "research/bot/retained_model_ablation.py": "3dad63931f89db35ab94efe3e5508859e08c5cfa1289993dba10ed6ee2a612ca",
+    "research/bot/source_reuse.py": "09c66dddbdf7cac6fa6f01388aa0ed64f93a0a4b7d2110b4a7f6f4bd17d1d89a",
+    "research/bot/spot_error_attribution.py": "7c5efa9d55ea9263946a8c18aa465980b993ea0532b1f33fbf9dde04be6d68ea",
+    "research/v1_closeout.py": "6f631d6cfb848f17271b4ca3a3963cc43a9e7280b9c54c1aa9fc18877aa2aad0"
+  },
+  "new_market_observations": 0,
+  "orders_submitted": 0,
+  "original_campaign": {
+    "completed_sessions": 3,
+    "conclusion": "OBSERVED_BENCHMARK_FAILURE",
+    "expected_sessions": 3
+  },
+  "question": "Does Binance information add economically usable value to an OKX execution decision beyond local information alone?",
+  "quoted_round_trip": {
+    "after_fee_bps": -9.73966721646677,
+    "before_fee_bps": 0.2603643045870017,
+    "common_points": 11441,
+    "dates": 21,
+    "delay_ms": 50,
+    "denominator": "entry-price notional",
+    "fee_bps_per_fill": 5,
+    "scope": "POST_RELEASE_EXPLORATORY_QUOTE_COUNTERFACTUAL"
+  },
+  "research_action": "WITHHOLD_ADVANCEMENT",
+  "research_advancement_authorized": false,
+  "scope": "Seven specified public source packages, not an exhaustive project or global selection-history audit. Distinct studies are not pooled into one backtest.",
+  "source_reuse": {
+    "effective_sample_size": null,
+    "global_selection_history_complete": false,
+    "mapped_answer_scopes": [
+      "forecast_value",
+      "magnitude_scaling",
+      "matured_calibration",
+      "development_models",
+      "training_constants",
+      "development_loss_metrics"
+    ],
+    "unique_indexed_archives": 3,
+    "unique_indexed_target_rows": 390
+  },
+  "source_sha256": {
+    "reports/account_fees_20261216/checksums.json": "f4c92e9afbd851d812644af7dc14e21095487fc56f70a3c11161a4f5bda2a457",
+    "reports/account_fees_20261216/result.json": "9831f9e2f60d6e4ec4259cb2b7edb830c9a87767c97c6f9eb39468cc8ad70c06",
+    "reports/case_bootstrap_diagnostic_v1/checksums.json": "a60fb972bcf00752a1a579b2d0f6406a0e1e7af935062516918dd4cf6daa8af4",
+    "reports/case_bootstrap_diagnostic_v1/result.json": "e168fb925063f4332f678ee089d5002a7d6e7712f2a6c6ef8962a44dc044aef3",
+    "reports/retained_model_ablation_20261214/checksums.json": "f71766326563a946c91b3f2efea25e2ab97ceaac5a65052e82e063d51d2b64b4",
+    "reports/retained_model_ablation_20261214/result.json": "643729e99479685aab34005de9c0d186391ee4a74ede7e400fc4ab81d1bc7f6f",
+    "reports/reviewer_brief_20261204/checksums.json": "34dd44b7e04052331efb88e2b6c72e3a6344c381b6ff8a806853d98fc99ce2c9",
+    "reports/reviewer_brief_20261204/evidence.json": "de4a9dec47f6e092c6f0f7542272b2a37c6a329c90e752d67218df71a94e843d",
+    "reports/source_reuse_20261214/checksums.json": "0238d6d46f325c65d10e71561d67277dc220b5df9e99f8a50234c453e5019a46",
+    "reports/source_reuse_20261214/result.json": "81dcf42870c997e29fd780699f3ff9a014b600ea6a086a017f48f2431ae1185a",
+    "reports/spot_error_attribution_20261215/checksums.json": "f47879d7458ea9df9214a55935c1e5d4a544993eb7cdd5e8cf9e4917b52ea9b3",
+    "reports/spot_error_attribution_20261215/result.json": "ca66a8ce4fb0bd571fde5ff930c4c339df1c10f71df85924ee23ab1034694488",
+    "reports/v1_closeout_20261201/checksums.json": "b0fd5055961be097d540b97e650843164bc12786ccdd0e8e934fbc5a862bab16",
+    "reports/v1_closeout_20261201/v1-decision.json": "a63eeaa13d8cbe31e6a8bb0faf454a22554ab6fe0d8ad2a874578eb2795d7c41"
+  },
+  "spot_accounting": {
+    "cells": [
+      {
+        "assumed_delay_ms": 50,
+        "attributed_orders": 6,
+        "batch": "earlier",
+        "cash_components": {
+          "fee": {
+            "BTC": "0",
+            "USDT": "0.000000055888"
+          },
+          "price": {
+            "BTC": "0",
+            "USDT": "0.001268056"
+          },
+          "quantity": {
+            "BTC": "0",
+            "USDT": "0"
+          }
+        },
+        "cash_error": {
+          "BTC": "0",
+          "USDT": "0.001268111888"
+        },
+        "fee_components": {
+          "observed_basis_residual": {
+            "BTC": "0",
+            "USDT": "0"
+          },
+          "prediction_arithmetic": {
+            "BTC": "0",
+            "USDT": "0"
+          },
+          "price_basis": {
+            "BTC": "0",
+            "USDT": "0.000000055888"
+          },
+          "quantity_basis": {
+            "BTC": "0",
+            "USDT": "0"
+          }
+        },
+        "observed_basis_fee_residual_orders": 0,
+        "parent_raw_fee_mismatch_orders": 1,
+        "raw_fee_error_orders": 1,
+        "status": "COMPLETE",
+        "total_orders": 6
+      },
+      {
+        "assumed_delay_ms": 50,
+        "attributed_orders": 6,
+        "batch": "later",
+        "cash_components": {
+          "fee": {
+            "BTC": "0",
+            "USDT": "0"
+          },
+          "price": {
+            "BTC": "0",
+            "USDT": "-0.00008"
+          },
+          "quantity": {
+            "BTC": "0",
+            "USDT": "0"
+          }
+        },
+        "cash_error": {
+          "BTC": "0",
+          "USDT": "-0.00008"
+        },
+        "fee_components": {
+          "observed_basis_residual": {
+            "BTC": "0",
+            "USDT": "0"
+          },
+          "prediction_arithmetic": {
+            "BTC": "0",
+            "USDT": "0"
+          },
+          "price_basis": {
+            "BTC": "0",
+            "USDT": "0"
+          },
+          "quantity_basis": {
+            "BTC": "0",
+            "USDT": "0"
+          }
+        },
+        "observed_basis_fee_residual_orders": 0,
+        "parent_raw_fee_mismatch_orders": 0,
+        "raw_fee_error_orders": 0,
+        "status": "COMPLETE",
+        "total_orders": 6
+      }
+    ],
+    "reference_delay_ms": 50,
+    "source_order_count": 12,
+    "target_perpetual_execution_validated": false,
+    "trace_rows": 72
+  },
+  "synthetic_inference": {
+    "evidence_kind": "SYNTHETIC_KNOWN_TRUTH_DIAGNOSTIC",
+    "market_coverage_validated": false,
+    "persistent_global_null": [
+      {
+        "block_ms": 10000,
+        "conditional_joint_coverage": {
+          "mc_ci_95": [
+            0.09305985283656631,
+            0.2328355959083236
+          ],
+          "rate": 0.15,
+          "successes": 15,
+          "trials": 100
+        },
+        "false_positive_rate": {
+          "mc_ci_95": [
+            0.5020025867910618,
+            0.6905987135675411
+          ],
+          "rate": 0.6,
+          "successes": 60,
+          "trials": 100
+        },
+        "trials": 100
+      },
+      {
+        "block_ms": 30000,
+        "conditional_joint_coverage": {
+          "mc_ci_95": [
+            0.24563122734128034,
+            0.4269465620490947
+          ],
+          "rate": 0.33,
+          "successes": 33,
+          "trials": 100
+        },
+        "false_positive_rate": {
+          "mc_ci_95": [
+            0.2727122040140433,
+            0.4576459754839126
+          ],
+          "rate": 0.36,
+          "successes": 36,
+          "trials": 100
+        },
+        "trials": 100
+      },
+      {
+        "block_ms": 60000,
+        "conditional_joint_coverage": {
+          "mc_ci_95": [
+            0.4524460299744214,
+            0.6438546202048802
+          ],
+          "rate": 0.55,
+          "successes": 55,
+          "trials": 100
+        },
+        "false_positive_rate": {
+          "mc_ci_95": [
+            0.16691325556948777,
+            0.3323233634981447
+          ],
+          "rate": 0.24,
+          "successes": 24,
+          "trials": 100
+        },
+        "trials": 100
+      }
+    ]
+  },
+  "v1_scientific_conclusion": "inconclusive_missing_coverage_or_precision",
+  "verification": "Parent package verification and derived arithmetic replay; original-archive selection replay remains a separate CI check. Hashes do not independently authenticate venues, accounts, timestamps or preregistration."
+}
