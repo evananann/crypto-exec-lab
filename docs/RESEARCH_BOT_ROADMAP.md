@@ -794,3 +794,16 @@ account still reported spot-only mode despite receiving a swap fee profile;
 profile availability cannot close target execution readiness. The saved workbench
 view is offline and never refreshes the account or places orders. Qualified
 collection, independent registration and target execution remain open.
+
+## Consolidate the economic decision and finish the reviewer handoff
+
+Stages 6/7 now include the [current research decision](CURRENT_RESEARCH_DECISION.md)
+and a deterministic two-page PDF. Seven specified parent packages are verified
+before the memo is regenerated. The synthesis keeps forecast accuracy, quote
+economics, actual spot accounting, fee metadata and synthetic inference separate.
+It preserves both the original inconclusive V1 result and later benchmark failure.
+
+The workbench starts with this current decision and its four open empirical
+gates. This completes the reviewer handoff for the specified evidence; additional
+software does not substitute for qualified data, target execution validation,
+justified inference or fresh frozen evaluation. Hosting remains deferred.

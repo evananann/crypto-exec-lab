@@ -61,6 +61,50 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path in (
+                "/current-decision.html",
+                "/current-decision.json",
+                "/current-decision.pdf",
+            ):
+                from research.bot import current_decision
+                from research.decision_study.okx_demo import DemoError
+
+                try:
+                    result = current_decision.verify(current_decision.PUBLICATION)
+                    if self.path.endswith(".json"):
+                        self.response(200, result)
+                    elif self.path.endswith(".pdf"):
+                        self.send(
+                            200,
+                            current_decision.pdf(current_decision.memo(result)),
+                            "application/pdf",
+                        )
+                    else:
+                        page = current_decision.generated(result)["report.html"]
+                        self.send(
+                            200,
+                            page.replace(
+                                b"href='research-memo.pdf'", b"href='/current-decision.pdf'"
+                            ),
+                            "text/html; charset=utf-8",
+                        )
+                except (
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    core.StudyError,
+                    DemoError,
+                ):
+                    self.response(
+                        409,
+                        dict(
+                            conclusion="BLOCKED_CURRENT_RESEARCH_DECISION",
+                            message="A required source package, method or presentation did not verify.",
+                        ),
+                    )
+                return
             if self.path in ("/account-fees.html", "/account-fees.json"):
                 from research.bot import account_fees
 

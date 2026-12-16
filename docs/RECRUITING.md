@@ -1,6 +1,13 @@
-# Presenting the finished V1 case study
+# Presenting the research case study
 
-Lead with the [final two-page memo](../reports/v1_closeout_20261201/final-memo.pdf),
+Lead with the [current two-page research decision](../reports/current_decision_20261216/research-memo.pdf)
+and [reproduction guide](CURRENT_RESEARCH_DECISION.md) for the later evidence.
+It combines seven specified packages through December 16, 2026: mixed fixed-model
+ablation results, explicit quoted costs, twelve demo spot orders, a fee snapshot
+and a failed synthetic inference diagnostic. These remain separate experiments.
+The current decision is to withhold advancement and not deploy.
+
+The original V1 case study retains its [historical two-page memo](../reports/v1_closeout_20261201/final-memo.pdf),
 [portfolio](https://evananann.github.io/crypto-exec-lab/) and
 [reproducible demonstration](V1_CLOSEOUT.md). V1 is closed with limitations.
 Its scientific conclusion remains inconclusive and the decision is not to deploy.
@@ -8,13 +15,13 @@ Its scientific conclusion remains inconclusive and the decision is not to deploy
 ## A concise explanation
 
 “I investigated whether Binance information improves an OKX execution decision
-after costs. I built source-bound replay and accounting checks, then separated
-forecast quality from execution economics. The registered study had an unfavorable
-observed subset but insufficient coverage. A separate cost replay was negative
-after the declared fees. Fixed historical forecasts showed lower squared error
-but higher absolute error; a diagnostic explained which realized-move groups
-drived that tradeoff. I kept the missing observations and failed source date
-visible and did not claim an executable edge.”
+after costs. A fixed local-versus-augmented forecast ablation had a small pooled
+MAE improvement but failed its per-session screen. A separate quote replay lost
+its gross gain after commissions. I reconciled twelve actual demo spot orders
+and found that a raw fee mismatch came from the fill-price basis. I also tested
+the inference procedure against known synthetic truth and retained its failures
+under dependence. The findings support withholding deployment; they do not
+establish profitable trading or validated perpetual execution.”
 
 ## Five-minute walkthrough
 
@@ -37,12 +44,12 @@ visible and did not claim an executable edge.”
 
 - Built a reproducible BTC cross-venue research lab with frozen hypotheses,
   timestamp and source checks, explicit execution costs, and auditable decisions.
-- Compared fixed local-only and Binance-augmented forecasts across historical
-  evaluation windows; attributed the MAE/MSE tradeoff using training-derived
-  thresholds, zero-return controls and exact loss decomposition.
-- Published execution-cost evidence, documented an inconclusive registered result
-  with 23/56 qualified sessions, and delivered a verified research memo and
-  one-command reproduction with Python 3.11–3.13 CI.
+- Compared fixed local-only and Binance-augmented forecasts against zero-return
+  controls; retained session-level benchmark failures and separated forecast
+  accuracy from fee-adjusted execution economics.
+- Reconciled twelve demo spot orders in native BTC/USDT, tested five-comparison
+  inference under synthetic serial dependence, and published a reproducible
+  two-page decision memo with Python 3.11–3.13 CI.
 
 Use the result you can personally explain and reproduce. Native message counts
 and overlapping evaluation points are not independent statistical observations.
