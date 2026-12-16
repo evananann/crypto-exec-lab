@@ -61,6 +61,26 @@ def handler(store, recordings_dir=None):
             if not self.local():
                 self.response(403, {"error": "Local origin required."})
                 return
+            if self.path in ("/account-fees.html", "/account-fees.json"):
+                from research.bot import account_fees
+
+                try:
+                    result = account_fees.verify(account_fees.PUBLICATION)
+                    if self.path.endswith(".json"):
+                        self.response(200, result)
+                    else:
+                        self.send(
+                            200, account_fees.render(result)[1].encode(), "text/html; charset=utf-8"
+                        )
+                except (OSError, ValueError, KeyError, TypeError, ArithmeticError):
+                    self.response(
+                        409,
+                        dict(
+                            conclusion="BLOCKED_ACCOUNT_FEES",
+                            message="The fixed account fee snapshot, instrument identity or fee-group mapping did not verify.",
+                        ),
+                    )
+                return
             if self.path in ("/spot-error-attribution.html", "/spot-error-attribution.json"):
                 from research.bot import spot_error_attribution
                 from research.decision_study.okx_demo import DemoError

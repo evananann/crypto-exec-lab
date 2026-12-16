@@ -778,3 +778,19 @@ selecting a delay, rewriting a source result or treating accounting identities a
 execution accuracy. It adds no observations and does not advance the hypothesis.
 Target-perpetual evidence, qualified collection and justified inference remain
 unestablished; the research decision remains DO_NOT_DEPLOY.
+
+## Ground future cost assumptions in instrument-matched fee metadata
+
+Stages 2/3/4/7 now include [recorded demo account fee quotes](OBSERVED_ACCOUNT_FEES.md).
+A bounded GET-only capture retained account configuration, both target metadata
+records and both fee profiles. The matched spot group reports 20 bps taker and
+10 bps ordinary maker cost; the linear USDT perpetual group reports 5 and 2 bps.
+Both per-fill quotes and all three same-venue equal-notional fee stencils remain.
+Provider signs, rebates, unsupported groups and identity failures are explicit.
+
+This is point-in-time planning evidence. It does not validate historical fees,
+zero-fee promotions or production tiers, and no completed case is repriced. The
+account still reported spot-only mode despite receiving a swap fee profile;
+profile availability cannot close target execution readiness. The saved workbench
+view is offline and never refreshes the account or places orders. Qualified
+collection, independent registration and target execution remain open.

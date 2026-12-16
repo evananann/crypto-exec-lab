@@ -1,0 +1,131 @@
+{
+  "capture_methods": {
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/fee_profile_capture.py": "ccfc4f5810c11e3b42dd3e073e33b980de964f88abe59523ac6f364c86baca9f",
+    "research/decision_study/okx_demo.py": "2852c67dc31f680d8675091833b2ce6c6a02de371421d2936d7755f9188edfa1"
+  },
+  "created_at_utc": "2026-12-16T01:56:00.196155+00:00",
+  "kind": "RECORDED_DEMO_ACCOUNT_FEE_SNAPSHOT_V1",
+  "lookups": {
+    "account": {
+      "api_error_codes": [],
+      "authenticated": true,
+      "data": [
+        {
+          "acctLv": "1"
+        }
+      ],
+      "params": {},
+      "path": "/api/v5/account/config",
+      "status": "SUCCESS"
+    },
+    "spot_fee": {
+      "api_error_codes": [],
+      "authenticated": true,
+      "data": [
+        {
+          "feeGroup": [
+            {
+              "groupId": "12",
+              "maker": "-0.001",
+              "taker": "-0.002"
+            }
+          ],
+          "instType": "SPOT",
+          "level": "Lv1",
+          "ts": "1797386162018"
+        }
+      ],
+      "params": {
+        "instId": "BTC-USDT",
+        "instType": "SPOT"
+      },
+      "path": "/api/v5/account/trade-fee",
+      "status": "SUCCESS"
+    },
+    "spot_instrument": {
+      "api_error_codes": [],
+      "authenticated": false,
+      "data": [
+        {
+          "baseCcy": "BTC",
+          "ctType": "",
+          "ctValCcy": "",
+          "groupId": "12",
+          "instFamily": "",
+          "instId": "BTC-USDT",
+          "instType": "SPOT",
+          "quoteCcy": "USDT",
+          "settleCcy": "",
+          "state": "live"
+        }
+      ],
+      "params": {
+        "instId": "BTC-USDT",
+        "instType": "SPOT"
+      },
+      "path": "/api/v5/public/instruments",
+      "status": "SUCCESS"
+    },
+    "swap_fee": {
+      "api_error_codes": [],
+      "authenticated": true,
+      "data": [
+        {
+          "feeGroup": [
+            {
+              "groupId": "4",
+              "maker": "-0.0002",
+              "taker": "-0.0005"
+            }
+          ],
+          "instType": "SWAP",
+          "level": "Lv1",
+          "ts": "1797386162606"
+        }
+      ],
+      "params": {
+        "instFamily": "BTC-USDT",
+        "instType": "SWAP"
+      },
+      "path": "/api/v5/account/trade-fee",
+      "status": "SUCCESS"
+    },
+    "swap_instrument": {
+      "api_error_codes": [],
+      "authenticated": false,
+      "data": [
+        {
+          "baseCcy": "",
+          "ctType": "linear",
+          "ctValCcy": "BTC",
+          "groupId": "4",
+          "instFamily": "BTC-USDT",
+          "instId": "BTC-USDT-SWAP",
+          "instType": "SWAP",
+          "quoteCcy": "",
+          "settleCcy": "USDT",
+          "state": "live"
+        }
+      ],
+      "params": {
+        "instId": "BTC-USDT-SWAP",
+        "instType": "SWAP"
+      },
+      "path": "/api/v5/public/instruments",
+      "status": "SUCCESS"
+    }
+  },
+  "origin": "https://eea.okx.com",
+  "private_source_sha256": {
+    "events.jsonl": "f048d26a9dd745707dcfd218116a2a69cb5b91b2cfbf2afaedc25b977865df2e",
+    "header.json": "1f44f8900305522fc369fd2a18544f9a10d1b75b86861a219f053c0299515a73",
+    "manifest.json": "28f632542071d48a8fbd227c386e7c44fbafcd6b6c5b96f842195e070b25bacc",
+    "sources/research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "sources/research/bot/fee_profile_capture.py": "ccfc4f5810c11e3b42dd3e073e33b980de964f88abe59523ac6f364c86baca9f",
+    "sources/research/decision_study/okx_demo.py": "2852c67dc31f680d8675091833b2ce6c6a02de371421d2936d7755f9188edfa1"
+  },
+  "region": "eea",
+  "schema_version": 1,
+  "scope": "Allowlisted parsed client response fields checked against one private GET-only capture. No independent source authentication or historical repricing."
+}

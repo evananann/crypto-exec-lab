@@ -1,0 +1,86 @@
+{
+  "account_mode": "1",
+  "account_mode_changed": false,
+  "all_group_quotes_available": true,
+  "case_cost_assumptions_modified": false,
+  "conclusion": "POINT_IN_TIME_COST_INPUT_ONLY",
+  "created_at_utc": "2026-12-16T01:56:00.196155+00:00",
+  "decision": "DO_NOT_DEPLOY",
+  "deployment_authorized": false,
+  "formal_conclusion_authorized": false,
+  "historical_fee_tier_verified": false,
+  "historical_results_repriced": false,
+  "independent_source_authentication_established": false,
+  "kind": "OBSERVED_DEMO_INSTRUMENT_FEE_PROFILE_V1",
+  "limitations": [
+    "One recorded demo account snapshot. Quoted profile rates are not historical fee validation, guaranteed future charges, production fee tiers or proof of a zero-fee promotion. The official API explicitly does not reflect zero-fee trading programs.",
+    "The primary match uses instrument type and the instrument metadata groupId. Deprecated makerU/takerU and unscoped headline fields are not substituted for a missing or ambiguous matching fee group. Ordinary maker rates are distinct from RPI maker programs.",
+    "Provider maker/taker signs are preserved: negative is commission and positive is rebate. Cost bps reverses that sign. Negative quoted maker cost does not prove a profitable maker policy or that an order will earn maker classification.",
+    "Two-fill fee sums assume equal notionals and the stated liquidity roles on the same venue and market. Exit-notional changes, bid/ask spread, market impact, slippage, funding, borrow and the other venue of a hedge are excluded. This is a planning stencil, not realized round-trip friction or strategy P&L.",
+    "A derivative fee response does not establish account-mode compatibility, instrument trading permissions, wallet readiness or target-instrument fill validation. No account mode is changed and no order is placed.",
+    "Original parsed client data and local timing were checked privately during redaction. The capture is not a raw HTTP/wire journal. Public hashes and replay do not independently authenticate the account, venue or UTC chronology; credentials, native account identifiers and arbitrary response fields are omitted.",
+    "All five declared lookups remain, including errors and unsupported identity. Unknown rates withhold the complete affected fee stencil; another market or legacy field is not used as a fallback. Snapshot refresh is required before a separately planned future experiment. Existing cases and historical costs are not changed."
+  ],
+  "lookups": {
+    "account": "SUCCESS",
+    "spot_fee": "SUCCESS",
+    "spot_instrument": "SUCCESS",
+    "swap_fee": "SUCCESS",
+    "swap_instrument": "SUCCESS"
+  },
+  "methods": {
+    "research/bot/account_fees.py": "96c84360d4d6bfb6dd58039734cf8603a2ea6d8a5dc0ed8ed5aa9e0b1a03e4cc",
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/case_bootstrap_diagnostic.py": "fff305a3e6c56b7041ad20f807aefd9a1599de42f956859670581241b82f69ab",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/fee_profile_capture.py": "ccfc4f5810c11e3b42dd3e073e33b980de964f88abe59523ac6f364c86baca9f",
+    "research/decision_study/okx_demo.py": "2852c67dc31f680d8675091833b2ce6c6a02de371421d2936d7755f9188edfa1"
+  },
+  "official_reference": "https://my.okx.com/docs-v5/en/#trading-account-rest-api-get-fee-rates",
+  "orders_submitted": 0,
+  "packet_sha256": "8fed791c059abcd2eb5e16163b266c452b81bc9dee6d9f732fcff997dde69dd3",
+  "production_fee_tier_verified": false,
+  "products": [
+    {
+      "equal_notional_two_fill_fee_bps": {
+        "maker_maker": "20",
+        "maker_taker": "30",
+        "taker_taker": "40"
+      },
+      "groupId": "12",
+      "instId": "BTC-USDT",
+      "level": "Lv1",
+      "maker_cost_bps": "10",
+      "maker_signed_fraction": "-0.001",
+      "market": "spot",
+      "provider_return_time_ms": "1797386162018",
+      "status": "INSTRUMENT_GROUP_RATE_REPORTED",
+      "taker_cost_bps": "20",
+      "taker_signed_fraction": "-0.002"
+    },
+    {
+      "equal_notional_two_fill_fee_bps": {
+        "maker_maker": "4",
+        "maker_taker": "7",
+        "taker_taker": "10"
+      },
+      "groupId": "4",
+      "instId": "BTC-USDT-SWAP",
+      "level": "Lv1",
+      "maker_cost_bps": "2",
+      "maker_signed_fraction": "-0.0002",
+      "market": "swap",
+      "provider_return_time_ms": "1797386162606",
+      "status": "INSTRUMENT_GROUP_RATE_REPORTED",
+      "taker_cost_bps": "5",
+      "taker_signed_fraction": "-0.0005"
+    }
+  ],
+  "recorded_authenticated_get_successes": 3,
+  "research_advancement_authorized": false,
+  "swap_account_mode_compatible": false,
+  "target_execution_validated": false,
+  "target_swap_tradability_established": false,
+  "transport_requests_measured": null,
+  "zero_fee_promotions_verified": false
+}
