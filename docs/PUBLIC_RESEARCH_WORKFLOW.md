@@ -63,6 +63,25 @@ to `main` through the existing `github-pages` environment. The site runs as stat
 GitHub Pages content and needs no always-on research host. It is not a collector,
 experiment scheduler or trading service.
 
+After deployment, the runner reads the public manifest and every listed file
+back over HTTPS. The manifest must match the SHA-256 pinned by that build, and
+every file must match its listed hash. The checker uses only this repository's
+fixed Pages origin, follows no redirects, limits file counts and sizes, and
+retries complete snapshots during propagation. Unknown or partial content fails
+the deployment check. The `public-site-readback-<attempt>` artifact retains hashes, sizes,
+snapshot date, attempt count and verification time for 14 days. This confirms
+publication bytes; it creates no market observations or account validation.
+
+For an explicitly authorized readback from a host with Pages access:
+
+```bash
+python -S -m research.site_readback --manifest-sha BUILD_MANIFEST_SHA256 --output /tmp/public-site-readback.json
+```
+
+Use the manifest hash from the build output, not a new hash calculated from an
+unverified live manifest. A workspace network allowlist can block `github.io`;
+the deployment-side check still provides a retained public-readback result.
+
 The economic decision remains **DO_NOT_DEPLOY / WITHHOLD_ADVANCEMENT**. Public
 accessibility does not close the qualified-capture, target-execution, inference
 or fresh-evaluation gates in the [current memo](CURRENT_RESEARCH_DECISION.md).
