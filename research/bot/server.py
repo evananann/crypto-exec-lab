@@ -945,6 +945,36 @@ def handler(store, recordings_dir=None):
                     elif self.path == "/model-cases":
                         self.response(200, model_case.inventory(store / "model-cases"))
                     else:
+                        covariance_plan_match = re.fullmatch(
+                            r"/model-cases/([0-9a-f]{32})/covariance-plan\.json", self.path
+                        )
+                        covariance_match = re.fullmatch(
+                            r"/model-cases/([0-9a-f]{32})/covariance/([0-9a-f]{64})/([0-9a-f]{64})\.(json|html)",
+                            self.path,
+                        )
+                        if covariance_plan_match or covariance_match:
+                            from research.bot import case_covariance
+
+                            selected = covariance_plan_match or covariance_match
+                            folder = model_case.case_path(store / "model-cases", selected[1])
+                            plan = model_case.case_path(
+                                store / "model-covariance-plans", selected[1]
+                            )
+                            if covariance_plan_match:
+                                self.response(200, case_covariance.load_plan(folder, plan))
+                            else:
+                                result = case_covariance.inspect(
+                                    folder, selected[2], plan, selected[3]
+                                )
+                                if selected[4] == "html":
+                                    self.send(
+                                        200,
+                                        case_covariance.render(result)[1].encode(),
+                                        "text/html; charset=utf-8",
+                                    )
+                                else:
+                                    self.response(200, result)
+                            return
                         decision_match = re.fullmatch(
                             r"/model-cases/([0-9a-f]{32})/decision/([0-9a-f]{64})/(unplanned|[0-9a-f]{64})\.(json|html)",
                             self.path,
@@ -1579,6 +1609,7 @@ def handler(store, recordings_dir=None):
                 self.response(403, {"error": "Local origin required."})
                 return
             if self.path not in (
+                "/model-cases/covariance-plan",
                 "/model-cases/uncertainty-plan",
                 "/model-cases/prepare",
                 "/model-cases/decide",
@@ -1627,6 +1658,7 @@ def handler(store, recordings_dir=None):
                     else 4096
                     if self.path
                     in (
+                        "/model-cases/covariance-plan",
                         "/research-library/answer",
                         "/research-answer",
                         "/design-budget",
@@ -1645,6 +1677,22 @@ def handler(store, recordings_dir=None):
                     )
                     return
                 try:
+                    if self.path == "/model-cases/covariance-plan":
+                        from research.bot import model_case, case_covariance
+
+                        if set(value) != {"case_id", "expected_stage", "settings"}:
+                            raise ValueError(
+                                "Use the original decision pin and bounded covariance assumptions."
+                            )
+                        folder = model_case.case_path(store / "model-cases", value["case_id"])
+                        plan = model_case.case_path(
+                            store / "model-covariance-plans", value["case_id"]
+                        )
+                        result = case_covariance.prepare(
+                            folder, value["expected_stage"], value["settings"], plan
+                        )
+                        self.response(200, result)
+                        return
                     if self.path == "/model-cases/uncertainty-plan":
                         from research.bot import model_case, model_case_uncertainty
 
