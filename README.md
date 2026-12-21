@@ -1,9 +1,13 @@
 # crypto-exec-lab
 
-Try the [public question-to-conclusion workflow](https://evananann.github.io/crypto-exec-lab/):
-eight explicitly scoped economic questions, retained measurements, controls and
-source-linked decisions. It selects saved results verified during site build;
-new hypotheses use the [local workbench](docs/START_WORKBENCH.md).
+Run a supported economic experiment through **hypothesis → frozen test → audited
+evidence → controls and costs → uncertainty → conclusion**. The
+[researcher workflow](docs/RESEARCHER_WORKFLOW.md) explains the research decisions;
+the [local workbench](docs/START_WORKBENCH.md) fits and evaluates new private cases.
+
+The [public demonstration](https://evananann.github.io/crypto-exec-lab/) contains
+eight retained questions and findings. It illustrates completed analyses;
+creating a new experiment requires its own specification and evidence.
 
 Read the [current two-page research decision](reports/current_decision_20261216/research-memo.pdf)
 and its [reproducible evidence](docs/CURRENT_RESEARCH_DECISION.md): mixed incremental
@@ -61,6 +65,7 @@ repeated analyses do not add independent evidence.
 | [Check private-case reuse](docs/PRIVATE_MODEL_HISTORY.md) | Verify completed attempts, retain unfinished cases and expose exact measurement reuse or cropped declared-window overlap without claiming independent evidence. |
 | [Audit private-case economics](docs/PRIVATE_CASE_ECONOMICS.md) | Reconcile full-calendar utilities and separate absolute value from improvement versus local across a fixed commission grid, without changing decisions. |
 | [Plan private-case uncertainty](docs/PLANNED_CASE_UNCERTAINTY.md) | Freeze the full analysis family before measurement intake; retain paired clock blocks and withhold intervals when support is inadequate. |
+| [Plan conditional covariance bounds](docs/PRIVATE_CASE_COVARIANCE.md) | Bind assumptions before measurements; retain five comparisons, three variance stresses and budget shortfalls without claiming qualified market inference. |
 | [Read one case conclusion](docs/PRIVATE_CASE_DECISION.md) | Combine the original comparisons, fixed-fee economics and selected planned uncertainty into one verified memo with a scoped conclusion and next action. |
 | [Inspect later observed spot fills](docs/OBSERVED_SPOT_REPEAT.md) | Reproduce three new demo round trips, private-source reconciliation and a nonzero replay-price error; keep spot evidence separate from perpetual validation. |
 | [Explain native execution errors](docs/NATIVE_EXECUTION_ERROR_ATTRIBUTION.md) | Separate quantity, price and fee effects exactly; preserve the raw mismatch while checking commissions on realized native charge bases. |

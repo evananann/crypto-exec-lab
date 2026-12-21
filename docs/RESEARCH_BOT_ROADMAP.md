@@ -822,3 +822,19 @@ The existing Pages pipeline builds and verifies the complete allowlisted site
 before deployment. This provides a public demonstration without a collection
 server, account credentials, new market observations or experimental enrollment.
 The four empirical advancement gates and DO_NOT_DEPLOY remain unchanged.
+
+## Researcher workflow and conditional private-case inference
+
+The [researcher workflow](RESEARCHER_WORKFLOW.md) makes new supported experiments
+the working goal; the public questions remain examples of retained findings.
+Stages 3/6 now include [premeasurement covariance plans](PRIVATE_CASE_COVARIANCE.md)
+in the local workbench. An immutable sidecar binds the original decision pin,
+model, journal, calendar, five comparisons and method hashes before measurement
+intake. All variance stresses, exact paired means, outward-rounded endpoints and
+the original ex-ante budget remain. Unknown utility withholds the entire family.
+
+This connects the existing conditional theorem to staged cases while preserving
+the bootstrap plans and original descriptive verdicts. Population bounds and
+independent plan selection remain unqualified. The illustrative 16,200-point
+requirement still exceeds the 1,000-row case cap; no evaluation is extended to
+obtain a favorable outcome. Qualified evidence and execution remain open gates.
