@@ -77,6 +77,11 @@ validation. This illustrates step 6: answer a controlled research question,
 report the evidence against advancement and define what a fresh experiment
 would need to establish.
 
+The [V2 causal OFI/microprice adapter](CAUSAL_MICROSTRUCTURE_FEATURES.md) now provides
+a source-backed feature path for a separately reviewed future ablation. Its
+retained report verifies coverage and arithmetic only; it does not fit a new
+model, select a feature or create fresh evaluation evidence.
+
 ## What still requires research judgment and evidence
 
 The operator must justify the economic mechanism, data suitability, design and

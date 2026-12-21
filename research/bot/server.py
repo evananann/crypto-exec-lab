@@ -274,6 +274,27 @@ def handler(store, recordings_dir=None):
                 except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
                     self.response(409, dict(error="Recorded computation timing did not verify."))
                 return
+            if self.path == "/causal-microstructure.html":
+                from research.bot import source_microstructure
+
+                try:
+                    result = source_microstructure.verify(source_microstructure.PUBLICATION)
+                    self.send(
+                        200,
+                        source_microstructure.render(result)[1].encode(),
+                        "text/html; charset=utf-8",
+                    )
+                except (
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    ArithmeticError,
+                    RecursionError,
+                    EOFError,
+                ):
+                    self.response(409, dict(error="Causal microstructure features did not verify."))
+                return
             if self.path == "/source-model-features.html":
                 from research.bot import source_model_features
 

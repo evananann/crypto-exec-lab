@@ -852,3 +852,20 @@ reused prediction rows are retained. No omission is selected, no independent
 replication or significance is inferred, and the original failed per-session
 screen and DO_NOT_DEPLOY decision remain. This is an actual controlled diagnosis
 of a candidate explanation, not another saved answer scope or a new holdout.
+
+
+## V2 causal OFI and microprice milestone
+
+Stages 3/6 now include a [strict-before L1 feature adapter](CAUSAL_MICROSTRUCTURE_FEATURES.md).
+It reuses the original normalized source path, keeps the boundary predecessor and
+every observed window update, and computes exact OFI, normalized OFI, microprice,
+spread, momentum and imbalance. Snapshot and window availability remain separate
+per venue. The retained 390-opportunity coverage check uses 255,130 existing quote
+witnesses; it is not fresh data, forecast performance or maker profitability.
+
+The original archive replay is separately enforced in CI. Derived quote/witness
+verification, malformed and missing input tests, strict timestamp boundaries,
+connection changes, unit declarations and budgets are explicit. The workbench
+provides a verified read-only report. Original inclusive-time helpers, registered
+studies, models and no-deploy verdicts remain unchanged. Fresh acquisition, target
+execution and inferential qualification remain independent empirical gates.

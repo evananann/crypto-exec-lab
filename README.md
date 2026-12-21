@@ -60,6 +60,7 @@ repeated analyses do not add independent evidence.
 | Step | Reproducible handoff |
 |---|---|
 | [Check original-source features](docs/SOURCE_MODEL_FEATURES.md) | Recompute strictly predecision momentum and imbalance on all 390 retained opportunities; preserve raw witnesses and unknown feature/forecast delivery times. |
+| [Inspect causal OFI and microprice](docs/CAUSAL_MICROSTRUCTURE_FEATURES.md) | Reconstruct every observed L1 window update from pinned source records; retain all opportunities and separate snapshot/window availability without generating forecasts. |
 | [Fit and freeze models](docs/FROZEN_PRELABEL_MODELS.md) | Derive local-only and cross-venue ridge forecasts from pinned training rows and exact coefficients; admit decision-only features separately. |
 | [Run a private model case](docs/PRIVATE_MODEL_CASES.md) | Fit and pin both models, admit features under that pin, then audit later measurements and reopen the saved conclusion. |
 | [Check private-case reuse](docs/PRIVATE_MODEL_HISTORY.md) | Verify completed attempts, retain unfinished cases and expose exact measurement reuse or cropped declared-window overlap without claiming independent evidence. |
