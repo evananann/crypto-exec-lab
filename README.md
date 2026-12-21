@@ -80,7 +80,9 @@ opportunities against zero. The pooled MAE reduction is 0.004538 bps versus loca
 but one session deteriorates. All dates were already inspected: no new holdout,
 trading edge or promotion is claimed. A [training-constant diagnostic](docs/TRAINING_CONSTANT_CONTROLS.md)
 checks mean/median controls and exact squared-error accounting while preserving
-the parent MAE failure.
+the parent MAE failure. A [fixed training-deletion diagnosis](docs/TRAINING_STABILITY.md)
+finds that all five omissions retain a positive pooled gain, while every fit still
+deteriorates on December 3. This narrows one explanation without promoting the model.
 
 The standalone model and policy examples use invented data. The source-feature check
 reuses inspected closed-campaign tapes and adds no forecasts or policy outcomes.

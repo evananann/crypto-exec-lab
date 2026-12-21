@@ -1,0 +1,632 @@
+{
+  "decision": "DO_NOT_DEPLOY",
+  "deployment_authorized": false,
+  "effective_sample_size": null,
+  "finding": "POOLED_GAIN_RETAINED_UNDER_FIXED_DELETIONS",
+  "formal_conclusion_authorized": false,
+  "independent_holdout": false,
+  "independent_replications": null,
+  "kind": "RETAINED_TRAINING_STABILITY_DIAGNOSTIC_V1",
+  "limitations": [
+    "Retrospective development diagnosis on three already-inspected 130-second recordings. No new market observation, untouched evaluation, independent replication, authenticated chronology or forecast delivery is established.",
+    "The recipe was recorded locally before this diagnostic calculation, after the parent findings and dates were already inspected. This is not independent preregistration or a new holdout. All six paired fits and both evaluation sessions remain.",
+    "Five fixed contiguous 26-observation training deletions leave 104 rows each. Overlapping five-second labels, adjacent features and repeated evaluation remain dependent. These deletions do not purge complete market events, create five independent training samples or define a jackknife standard error.",
+    "Both local and augmented models are refitted on the same retained rows with the original exact ridge=1 recipe, scaling and unpenalized intercept. Reduced sample size and removed observations can both change coefficients. The zero control is unchanged; no omission, parameter, date or replacement model is selected.",
+    "Every fit uses the same complete December 3\u20134 evaluation calendar: 260 unique overlapping targets, repeated six times in 1,560 prediction rows. Training uses 130 unique targets, reused in 650 row memberships. None of these counts is effective sample size or evidence of independent replication.",
+    "Pooled and date-specific MAE comparisons measure forecast error, not execution return or profitability. A stable pooled sign would not reverse the parent's failed per-session MAE screen, qualify inferential assumptions or establish an executable edge.",
+    "Verification rechecks derived source packages and recomputes every fit, prediction and metric. Original archive selection and raw-line membership use the separate archive replay. Local hashes do not authenticate venues, source clocks, registration or complete selection history."
+  ],
+  "methods": {
+    "reports/forecast_replication_20261202/archive-members.json": "ef090a438085361d76b1d70249e5a2e9563645f769cafccd131d0e8575fa6d32",
+    "reports/forecast_replication_20261202/archive.json": "2cf4b1814705a4de7ea61ffeaab79b6c4fb1eb2d636fc7c8f87d34ff0ef2a337",
+    "reports/forecast_replication_20261202/first-session.json": "5db3a8252d6c34c311956de5cdd2cbe14e4b9e42ed39d229913534e8ad685d9c",
+    "reports/forecast_replication_20261203/archive-members.json": "8bc515def76892a62eb364076c85b1b7f197de13bf82b02d6f20ba7582a7ab9a",
+    "reports/forecast_replication_20261203/archive.json": "cb8f584b531681d7039ba5e242055918273bf13da2cecf8d6d5e94d23c20e8ed",
+    "reports/forecast_replication_20261203/session-2026-12-03.json": "4676e49a6266317179acf368d69dab9140f3c6168333c0ffd99f74600be2cfbb",
+    "reports/forecast_replication_20261204/archive-members.json": "96cfedd43a868354a9fb6c8dd809c6e75af481f1ba883c8d801c3cc7256da2b7",
+    "reports/forecast_replication_20261204/archive.json": "2741a232cc3c63766ec04ac4f275c3b15ba2fb5f935dd70ef531c796c5a607e0",
+    "reports/forecast_replication_20261204/session-2026-12-04.json": "4250fb4051ff311a67cf327e78e58456e06c555fdbce6c535f8cb3b1cfcc2ee2",
+    "reports/maker_shadow_20261205/run/2026-12-02-protocol.json": "97bbcb65c931a5898469b8f4eb885f6bdcc3fa489398a9f16d1f6cbd5efb5777",
+    "reports/maker_shadow_20261205/run/2026-12-03-protocol.json": "a7b46a9f7d718f24ad71577e30e4605daefec51a7c095195e0d932d0318ff471",
+    "reports/maker_shadow_20261205/run/2026-12-04-protocol.json": "e1795aafc973bf649c1c2b35d836670ba5d71d0d336a94ba393dc24efd1c59a3",
+    "reports/released_execution_20261208/2026-12-02-lineage.jsonl": "a88ad6d14ecaaf466547b31e4cde17a84a753d2b21bffdbb8e35974e2f911b9b",
+    "reports/released_execution_20261208/2026-12-02-packet.json": "a883926cb3323132fd4fc1fd991ccdbf2c2a172923f9baea7c4b9da00afca0a0",
+    "reports/released_execution_20261208/2026-12-02-plan.json": "7164a09fedc65cf02dbd5a03c2aeb759549a2d09f8d0daf4c01e2e43902a1c69",
+    "reports/released_execution_20261208/2026-12-02-quote-metadata.json": "18dbba7f94145cca4ec118d38526a6f9f7887fc6b950a98ec46404a3c72864ea",
+    "reports/released_execution_20261208/2026-12-02-quotes.csv": "b44709aa4dc705f7efd3ea8ac09882a7eec2542b4cbbaaacd10341081fde4a06",
+    "reports/released_execution_20261208/2026-12-03-lineage.jsonl": "f19bd01b6e0d2b35f7ea494028afa33ec84a88ea74ea811f184ce8c694b99eb9",
+    "reports/released_execution_20261208/2026-12-03-packet.json": "d7325193bc3c70099e58e9f131823c76509a093266bb28a2c9d9dec988c40648",
+    "reports/released_execution_20261208/2026-12-03-plan.json": "7164a09fedc65cf02dbd5a03c2aeb759549a2d09f8d0daf4c01e2e43902a1c69",
+    "reports/released_execution_20261208/2026-12-03-quote-metadata.json": "f4fe450eedf5ec27b459ef44af72097925e22124875a771c17d2eefb5b837439",
+    "reports/released_execution_20261208/2026-12-03-quotes.csv": "78385cf0435a07cf4032a6531d55275ca05b36aeed71550a3e83b53ad698660b",
+    "reports/released_execution_20261208/2026-12-04-lineage.jsonl": "b8177a28c2b4ee8d6198d00062d98c4eacf22849f8a7927da532cee9d07dd511",
+    "reports/released_execution_20261208/2026-12-04-packet.json": "f029c20e07adc6a3ea19a02a1a0127a253f19b2c7266c97fd0f0de21be9160e6",
+    "reports/released_execution_20261208/2026-12-04-plan.json": "7164a09fedc65cf02dbd5a03c2aeb759549a2d09f8d0daf4c01e2e43902a1c69",
+    "reports/released_execution_20261208/2026-12-04-quote-metadata.json": "d9c97ba60182c98a2654235b8c15bc38a87b4ad961800bbe03434bace72f522d",
+    "reports/released_execution_20261208/2026-12-04-quotes.csv": "2b21201679321f7c67e9505df25b15ded1d3fbef1f02ae8cf773e2343530f180",
+    "reports/released_execution_20261208/README.md": "901358d9376ffcf753596bd211651931a0d094d6e5eeb02079c6dab9f138efdb",
+    "reports/released_execution_20261208/checksums.json": "a6f06d81ec8eec422d8d5b355271b3409604a0ac39d23f691c22b32ec89b59d7",
+    "reports/released_execution_20261208/report.html": "3b88b8bfeb30cde3f8896de48fcac5f6c437138fa5b3d20b8f8c8368ac6a2335",
+    "reports/released_execution_20261208/result.json": "7f42dc571624b3c0ec9c7b9abda0cc6e6d15acd75df9e925d72880c534f25b93",
+    "reports/retained_model_ablation_20261214/checksums.json": "f71766326563a946c91b3f2efea25e2ab97ceaac5a65052e82e063d51d2b64b4",
+    "reports/retained_model_ablation_20261214/model.json": "674f9835e187b52858bdc5fcd441424f68af541eb15f52567f7c08a9f707b3f5",
+    "reports/retained_model_ablation_20261214/predictions.csv": "26abbd85312e67e62c83355d289f041b73de3b957356e0bad33145c378d94587",
+    "reports/retained_model_ablation_20261214/result.json": "643729e99479685aab34005de9c0d186391ee4a74ede7e400fc4ab81d1bc7f6f",
+    "reports/source_model_features_20261210/2026-12-02-features.csv": "46b4f1ac29b5e798c96dcc3fb47cff2d9cfc832459e21349000599e92adf405c",
+    "reports/source_model_features_20261210/2026-12-02-witness.jsonl": "7ac540a681cb2d4643934f4b40d96cc6ac5187b2229255879934a15e6cad31d4",
+    "reports/source_model_features_20261210/2026-12-03-features.csv": "afd3c74495534ee19907bd02bdd21bfbc6766ea90432fd86165697957116c4c5",
+    "reports/source_model_features_20261210/2026-12-03-witness.jsonl": "b0ad7a62ed684c62fb65c64a75130e7bafd7ab038cc46356c4bbf381cb9af750",
+    "reports/source_model_features_20261210/2026-12-04-features.csv": "1f4c51a3ebbea3e6ab020c0b4f7351c658318b186fd79eb4e076df424ee3de56",
+    "reports/source_model_features_20261210/2026-12-04-witness.jsonl": "73080ff8ecc85c697f1cf32e0b805fc6308f50dad8f40bea8b805bf4ad6e348d",
+    "reports/source_model_features_20261210/README.md": "faff04808333911335401ea268dcaf3e3d1b15cdd825e60a74b0d52e701c3c17",
+    "reports/source_model_features_20261210/checksums.json": "7dab90ed1954e08d78f0a78808d5e173bfeaab4d37fb368127c993e682e2581c",
+    "reports/source_model_features_20261210/report.html": "d83e0b62d565c9ffc2346c6e2daacc9daddff9fab4f0379b5b5b120f432f9726",
+    "reports/source_model_features_20261210/result.json": "dad2a299774acd0a7046801cc211ad67c0fb03846110bf1db6c8b027fdef1b19",
+    "research/autolab/native_forecast.py": "ca371090d45ec045d8b4b307c41c7b536fa6a82494e897819fc5970d4a3db685",
+    "research/autolab/native_grid.py": "acdb1aac4834d748716e1f3e67010284026dd4540e94ddb12acb6e97cfe2d265",
+    "research/autolab/qualification.py": "8548a6b030278623faf880a35f8c58b6d3b294279a60c929eacd0e8349217a47",
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/cost_gate_proposal.py": "63f2db39e3fe776c887e5dcc2559b88407ffe7b5613601ce1f985a892a7f5cbb",
+    "research/bot/cost_gate_trial.py": "248b8bbe4813d18a25bf1903520dcdaa6a4f078d741b9ac96f8b334aed710ed8",
+    "research/bot/decisions.py": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",
+    "research/bot/design_restore.py": "4cece41a3a03cdfc283966dee1f429327755fa862e20947b3c7331b7795dfb15",
+    "research/bot/examples/maker-decisions-synthetic.json": "72f3b235e1dfceda7c0e0527e5d206738f1c2fc66c817aba7a27d731236d4731",
+    "research/bot/examples/maker-shadow-plan.json": "87d7a6d6a4070863306bd896c3738e4336196822bda1847b7276ec652b388c81",
+    "research/bot/examples/predecision-cost-gate-v1.json": "358e35c4a60715d5ece23a961546507d8d0b8c478925de7964660dde44489d5d",
+    "research/bot/examples/released-forecast-execution-plan.json": "7164a09fedc65cf02dbd5a03c2aeb759549a2d09f8d0daf4c01e2e43902a1c69",
+    "research/bot/examples/training-stability.json": "7e748dbf87b6d3e8797e3ac57ec80664ab57eabcf077010a7aacc4a529ba2f23",
+    "research/bot/forecast_execution.py": "4bad1cebb3ee86bc61bde2c9def40b31e43d48a66c105b2692565a4aaf44030b",
+    "research/bot/forecast_packet.py": "56b0683cdc9046dc0e1b7772fe98a2fc10c9c3860feb11e0d03e25463b0d1b13",
+    "research/bot/maker_decisions.py": "7f075f4984ba70b61ff1e97a3d00a00f7292038c89843d5d688d71a85c075069",
+    "research/bot/maker_lifecycle.py": "efd61e5bd25f0731ad31c31cc3ab90b1f94f4863043ee8430669643980f3659e",
+    "research/bot/maker_policy.py": "8fc9bee8063a45f5299d144cbad2cfa1f4a19b1c8449e56460b16f995bb9c8df",
+    "research/bot/maker_shadow.py": "fa6fa47327684d1c02bba84f9d36a82fdb424ac8340856b2a4318e3c21812ad1",
+    "research/bot/market.py": "4a2f9ad3fec69158ac1c1480e05c09e587f969752ccb5e9d63601e7a6fce8242",
+    "research/bot/prelabel_models.py": "1a144726740bc61acd75681bc65d30088fccbafb513221bdb4f484eb5b286b6b",
+    "research/bot/released_execution.py": "31e5105b39070a06986fb6b130939251e92b553be913bcc3a36a98bfbeac744d",
+    "research/bot/retained_model_ablation.py": "3dad63931f89db35ab94efe3e5508859e08c5cfa1289993dba10ed6ee2a612ca",
+    "research/bot/source_model_features.py": "e850ac24a8d5512178449bad95cf179c7edcef3f71be1ca1035b614e71dbbf43",
+    "research/bot/training_stability.py": "c54c194dcd9c7f245acb471d908c93bbfb4e09dbb6665f88e2d66e6d61cedbc0",
+    "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e",
+    "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
+    "research/roadmap/archive_transfer.py": "5ff9c9a444b965afc9e5a4485ad0307c0ab08da1e4453a9df15340ec8aef8528",
+    "research/roadmap/empirical_pipeline.py": "00de5fa27129bbe65d23d63a8df2dd67f7621cf61b3f048426d29ea9d5586f87",
+    "research/roadmap/feed_activity.py": "c0b323369ded11496c33a2503babd2dd83f16a59eb9a02ef3343f944d562c33c",
+    "research/roadmap/public_instruments.py": "0edbb84279d511ac41c761b9e87fa5eee89aca7c131d169b9d1906d344e5a9cd",
+    "uv.lock": "0e4d843c3c53685af45dafca003f7d0944ba4fe324b6c44509b74e4024810cf7"
+  },
+  "model_selected": false,
+  "new_market_observations": 0,
+  "omitted_fits_with_nonpositive_pooled_gain": 0,
+  "omitted_fits_with_positive_pooled_gain": 5,
+  "omitted_gain_range_bps": [
+    "0.004426615727",
+    "0.006088597530"
+  ],
+  "paired_model_fits": 6,
+  "parent_finding": "DESCRIPTIVE_BENCHMARK_FAILURE",
+  "prediction_rows": 1560,
+  "question": "Does the retained model's small pooled incremental forecast gain depend on a particular contiguous training slice?",
+  "recipe": {
+    "candidate": "cross_venue",
+    "controls": [
+      "local",
+      "zero"
+    ],
+    "evaluation_dates": [
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "inference": "None: inspected data, overlapping targets and dependent diagnostic fits",
+    "kind": "FIXED_TRAINING_DELETION_DIAGNOSTIC_V1",
+    "metric": "mae_bps",
+    "new_market_observations": 0,
+    "omission_ranges": [
+      [
+        0,
+        26
+      ],
+      [
+        26,
+        52
+      ],
+      [
+        52,
+        78
+      ],
+      [
+        78,
+        104
+      ],
+      [
+        104,
+        130
+      ]
+    ],
+    "recipe": "Original exact ridge=1, fixed physical scaling and unpenalized intercept; refit both models on identical retained rows",
+    "reference": "all 130 training observations",
+    "screen": "Report exact pooled gain signs and all session results; never select an omission or overwrite the parent screen",
+    "training_date": "2026-12-02",
+    "training_rows": 130
+  },
+  "research_advancement_authorized": false,
+  "source_sha256": {
+    "2026-12-02-features.csv": "46b4f1ac29b5e798c96dcc3fb47cff2d9cfc832459e21349000599e92adf405c",
+    "2026-12-02-targets.csv": "fb925f6617aee9214268416562f3b57eea3a149eed75bdd82d4139e466a0855d",
+    "2026-12-03-features.csv": "afd3c74495534ee19907bd02bdd21bfbc6766ea90432fd86165697957116c4c5",
+    "2026-12-03-targets.csv": "39fc40697061296ac4a2d1de3e2be0fc6d044e1929dc6927e84d59fccf03a39e",
+    "2026-12-04-features.csv": "1f4c51a3ebbea3e6ab020c0b4f7351c658318b186fd79eb4e076df424ee3de56",
+    "2026-12-04-targets.csv": "b4c60d33a7b028833b1d06626c925f1baea5638f10033fc737634eb5b1375629"
+  },
+  "training_row_memberships": 650,
+  "unique_evaluation_rows": 260,
+  "unique_training_rows": 130,
+  "variants": [
+    {
+      "combined": {
+        "cross_venue_mae_reduction_vs_local_bps": "0.004538498800",
+        "cross_venue_mae_reduction_vs_zero_bps": "0.057017755738",
+        "metrics": {
+          "cross_venue": {
+            "mae_bps": "2.066859940966",
+            "mse_bps_squared": "9.094655125162"
+          },
+          "local": {
+            "mae_bps": "2.071398439765",
+            "mse_bps_squared": "9.105880701336"
+          },
+          "zero": {
+            "mae_bps": "2.123877696704",
+            "mse_bps_squared": "9.664565228251"
+          }
+        },
+        "observed_beats_both": true,
+        "opportunities": 260
+      },
+      "exact_pooled_mae_gain": [
+        "59000484396383603",
+        "13000000000000000000"
+      ],
+      "leader_coefficient_per_scaled_feature": "-0.794910343672",
+      "leader_coefficient_sign": -1,
+      "omitted_range": null,
+      "per_session_parent_screen_cleared": false,
+      "pooled_gain_positive": true,
+      "sessions": {
+        "2026-12-03": {
+          "cross_venue_mae_reduction_vs_local_bps": "-0.004933213137",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.074344571572",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "0.950218775644",
+              "mse_bps_squared": "1.571120461244"
+            },
+            "local": {
+              "mae_bps": "0.945285562507",
+              "mse_bps_squared": "1.572488747398"
+            },
+            "zero": {
+              "mae_bps": "1.024563347216",
+              "mse_bps_squared": "2.017762894062"
+            }
+          },
+          "observed_beats_both": false,
+          "opportunities": 130
+        },
+        "2026-12-04": {
+          "cross_venue_mae_reduction_vs_local_bps": "0.014010210736",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.039690939904",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "3.183501106288",
+              "mse_bps_squared": "16.618189789081"
+            },
+            "local": {
+              "mae_bps": "3.197511317024",
+              "mse_bps_squared": "16.639272655274"
+            },
+            "zero": {
+              "mae_bps": "3.223192046192",
+              "mse_bps_squared": "17.311367562440"
+            }
+          },
+          "observed_beats_both": true,
+          "opportunities": 130
+        }
+      },
+      "training_rows": 130,
+      "variant": "full"
+    },
+    {
+      "combined": {
+        "cross_venue_mae_reduction_vs_local_bps": "0.004426615727",
+        "cross_venue_mae_reduction_vs_zero_bps": "0.056530023429",
+        "metrics": {
+          "cross_venue": {
+            "mae_bps": "2.067347673275",
+            "mse_bps_squared": "9.072169522766"
+          },
+          "local": {
+            "mae_bps": "2.071774289002",
+            "mse_bps_squared": "9.082237969027"
+          },
+          "zero": {
+            "mae_bps": "2.123877696704",
+            "mse_bps_squared": "9.664565228251"
+          }
+        },
+        "observed_beats_both": true,
+        "opportunities": 260
+      },
+      "exact_pooled_mae_gain": [
+        "2877300222585939",
+        "650000000000000000"
+      ],
+      "leader_coefficient_per_scaled_feature": "-0.750410947149",
+      "leader_coefficient_sign": -1,
+      "omitted_range": [
+        0,
+        26
+      ],
+      "per_session_parent_screen_cleared": false,
+      "pooled_gain_positive": true,
+      "sessions": {
+        "2026-12-03": {
+          "cross_venue_mae_reduction_vs_local_bps": "-0.004258812827",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.071464473683",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "0.953098873533",
+              "mse_bps_squared": "1.571448516273"
+            },
+            "local": {
+              "mae_bps": "0.948840060706",
+              "mse_bps_squared": "1.574097760957"
+            },
+            "zero": {
+              "mae_bps": "1.024563347216",
+              "mse_bps_squared": "2.017762894062"
+            }
+          },
+          "observed_beats_both": false,
+          "opportunities": 130
+        },
+        "2026-12-04": {
+          "cross_venue_mae_reduction_vs_local_bps": "0.013112044281",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.041595573176",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "3.181596473016",
+              "mse_bps_squared": "16.572890529258"
+            },
+            "local": {
+              "mae_bps": "3.194708517298",
+              "mse_bps_squared": "16.590378177096"
+            },
+            "zero": {
+              "mae_bps": "3.223192046192",
+              "mse_bps_squared": "17.311367562440"
+            }
+          },
+          "observed_beats_both": true,
+          "opportunities": 130
+        }
+      },
+      "training_rows": 104,
+      "variant": "omit_000_025"
+    },
+    {
+      "combined": {
+        "cross_venue_mae_reduction_vs_local_bps": "0.005401955133",
+        "cross_venue_mae_reduction_vs_zero_bps": "0.055066896174",
+        "metrics": {
+          "cross_venue": {
+            "mae_bps": "2.068810800530",
+            "mse_bps_squared": "9.071846712313"
+          },
+          "local": {
+            "mae_bps": "2.074212755663",
+            "mse_bps_squared": "9.086562731720"
+          },
+          "zero": {
+            "mae_bps": "2.123877696704",
+            "mse_bps_squared": "9.664565228251"
+          }
+        },
+        "observed_beats_both": true,
+        "opportunities": 260
+      },
+      "exact_pooled_mae_gain": [
+        "3511270836545533",
+        "650000000000000000"
+      ],
+      "leader_coefficient_per_scaled_feature": "-0.740751352471",
+      "leader_coefficient_sign": -1,
+      "omitted_range": [
+        26,
+        52
+      ],
+      "per_session_parent_screen_cleared": false,
+      "pooled_gain_positive": true,
+      "sessions": {
+        "2026-12-03": {
+          "cross_venue_mae_reduction_vs_local_bps": "-0.003774509806",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.065507080695",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "0.959056266522",
+              "mse_bps_squared": "1.601781972179"
+            },
+            "local": {
+              "mae_bps": "0.955281756715",
+              "mse_bps_squared": "1.602296984240"
+            },
+            "zero": {
+              "mae_bps": "1.024563347216",
+              "mse_bps_squared": "2.017762894062"
+            }
+          },
+          "observed_beats_both": false,
+          "opportunities": 130
+        },
+        "2026-12-04": {
+          "cross_venue_mae_reduction_vs_local_bps": "0.014578420073",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.044626711654",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "3.178565334538",
+              "mse_bps_squared": "16.541911452446"
+            },
+            "local": {
+              "mae_bps": "3.193143754611",
+              "mse_bps_squared": "16.570828479200"
+            },
+            "zero": {
+              "mae_bps": "3.223192046192",
+              "mse_bps_squared": "17.311367562440"
+            }
+          },
+          "observed_beats_both": true,
+          "opportunities": 130
+        }
+      },
+      "training_rows": 104,
+      "variant": "omit_026_051"
+    },
+    {
+      "combined": {
+        "cross_venue_mae_reduction_vs_local_bps": "0.004647347109",
+        "cross_venue_mae_reduction_vs_zero_bps": "0.056844492455",
+        "metrics": {
+          "cross_venue": {
+            "mae_bps": "2.067033204249",
+            "mse_bps_squared": "9.175273049786"
+          },
+          "local": {
+            "mae_bps": "2.071680551358",
+            "mse_bps_squared": "9.185631947959"
+          },
+          "zero": {
+            "mae_bps": "2.123877696704",
+            "mse_bps_squared": "9.664565228251"
+          }
+        },
+        "observed_beats_both": true,
+        "opportunities": 260
+      },
+      "exact_pooled_mae_gain": [
+        "60415512421367489",
+        "13000000000000000000"
+      ],
+      "leader_coefficient_per_scaled_feature": "-0.670866757751",
+      "leader_coefficient_sign": -1,
+      "omitted_range": [
+        52,
+        78
+      ],
+      "per_session_parent_screen_cleared": false,
+      "pooled_gain_positive": true,
+      "sessions": {
+        "2026-12-03": {
+          "cross_venue_mae_reduction_vs_local_bps": "-0.003328962181",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.084524080865",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "0.940039266351",
+              "mse_bps_squared": "1.575010965427"
+            },
+            "local": {
+              "mae_bps": "0.936710304170",
+              "mse_bps_squared": "1.576379991524"
+            },
+            "zero": {
+              "mae_bps": "1.024563347216",
+              "mse_bps_squared": "2.017762894062"
+            }
+          },
+          "observed_beats_both": false,
+          "opportunities": 130
+        },
+        "2026-12-04": {
+          "cross_venue_mae_reduction_vs_local_bps": "0.012623656400",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.029164904045",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "3.194027142147",
+              "mse_bps_squared": "16.775535134145"
+            },
+            "local": {
+              "mae_bps": "3.206650798546",
+              "mse_bps_squared": "16.794883904395"
+            },
+            "zero": {
+              "mae_bps": "3.223192046192",
+              "mse_bps_squared": "17.311367562440"
+            }
+          },
+          "observed_beats_both": true,
+          "opportunities": 130
+        }
+      },
+      "training_rows": 104,
+      "variant": "omit_052_077"
+    },
+    {
+      "combined": {
+        "cross_venue_mae_reduction_vs_local_bps": "0.005214693931",
+        "cross_venue_mae_reduction_vs_zero_bps": "0.050621781278",
+        "metrics": {
+          "cross_venue": {
+            "mae_bps": "2.073255915426",
+            "mse_bps_squared": "9.084553877652"
+          },
+          "local": {
+            "mae_bps": "2.078470609356",
+            "mse_bps_squared": "9.103417110335"
+          },
+          "zero": {
+            "mae_bps": "2.123877696704",
+            "mse_bps_squared": "9.664565228251"
+          }
+        },
+        "observed_beats_both": true,
+        "opportunities": 260
+      },
+      "exact_pooled_mae_gain": [
+        "6779102109896941",
+        "1300000000000000000"
+      ],
+      "leader_coefficient_per_scaled_feature": "-0.438242527433",
+      "leader_coefficient_sign": -1,
+      "omitted_range": [
+        78,
+        104
+      ],
+      "per_session_parent_screen_cleared": false,
+      "pooled_gain_positive": true,
+      "sessions": {
+        "2026-12-03": {
+          "cross_venue_mae_reduction_vs_local_bps": "-0.001989782637",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.071382187698",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "0.953181159518",
+              "mse_bps_squared": "1.579344784750"
+            },
+            "local": {
+              "mae_bps": "0.951191376882",
+              "mse_bps_squared": "1.581005625582"
+            },
+            "zero": {
+              "mae_bps": "1.024563347216",
+              "mse_bps_squared": "2.017762894062"
+            }
+          },
+          "observed_beats_both": false,
+          "opportunities": 130
+        },
+        "2026-12-04": {
+          "cross_venue_mae_reduction_vs_local_bps": "0.012419170498",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.029861374859",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "3.193330671333",
+              "mse_bps_squared": "16.589762970555"
+            },
+            "local": {
+              "mae_bps": "3.205749841831",
+              "mse_bps_squared": "16.625828595088"
+            },
+            "zero": {
+              "mae_bps": "3.223192046192",
+              "mse_bps_squared": "17.311367562440"
+            }
+          },
+          "observed_beats_both": true,
+          "opportunities": 130
+        }
+      },
+      "training_rows": 104,
+      "variant": "omit_078_103"
+    },
+    {
+      "combined": {
+        "cross_venue_mae_reduction_vs_local_bps": "0.006088597530",
+        "cross_venue_mae_reduction_vs_zero_bps": "0.055842487792",
+        "metrics": {
+          "cross_venue": {
+            "mae_bps": "2.068035208913",
+            "mse_bps_squared": "9.143849505933"
+          },
+          "local": {
+            "mae_bps": "2.074123806443",
+            "mse_bps_squared": "9.156969887363"
+          },
+          "zero": {
+            "mae_bps": "2.123877696704",
+            "mse_bps_squared": "9.664565228251"
+          }
+        },
+        "observed_beats_both": true,
+        "opportunities": 260
+      },
+      "exact_pooled_mae_gain": [
+        "79151767892617313",
+        "13000000000000000000"
+      ],
+      "leader_coefficient_per_scaled_feature": "-0.814678169192",
+      "leader_coefficient_sign": -1,
+      "omitted_range": [
+        104,
+        130
+      ],
+      "per_session_parent_screen_cleared": false,
+      "pooled_gain_positive": true,
+      "sessions": {
+        "2026-12-03": {
+          "cross_venue_mae_reduction_vs_local_bps": "-0.003290616803",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.081417138577",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "0.943146208640",
+              "mse_bps_squared": "1.560792877294"
+            },
+            "local": {
+              "mae_bps": "0.939855591837",
+              "mse_bps_squared": "1.563170555753"
+            },
+            "zero": {
+              "mae_bps": "1.024563347216",
+              "mse_bps_squared": "2.017762894062"
+            }
+          },
+          "observed_beats_both": false,
+          "opportunities": 130
+        },
+        "2026-12-04": {
+          "cross_venue_mae_reduction_vs_local_bps": "0.015467811863",
+          "cross_venue_mae_reduction_vs_zero_bps": "0.030267837007",
+          "metrics": {
+            "cross_venue": {
+              "mae_bps": "3.192924209185",
+              "mse_bps_squared": "16.726906134572"
+            },
+            "local": {
+              "mae_bps": "3.208392021049",
+              "mse_bps_squared": "16.750769218974"
+            },
+            "zero": {
+              "mae_bps": "3.223192046192",
+              "mse_bps_squared": "17.311367562440"
+            }
+          },
+          "observed_beats_both": true,
+          "opportunities": 130
+        }
+      },
+      "training_rows": 104,
+      "variant": "omit_104_129"
+    }
+  ]
+}

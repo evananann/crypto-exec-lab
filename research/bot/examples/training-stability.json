@@ -1,0 +1,42 @@
+{
+  "candidate": "cross_venue",
+  "controls": [
+    "local",
+    "zero"
+  ],
+  "evaluation_dates": [
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "inference": "None: inspected data, overlapping targets and dependent diagnostic fits",
+  "kind": "FIXED_TRAINING_DELETION_DIAGNOSTIC_V1",
+  "metric": "mae_bps",
+  "new_market_observations": 0,
+  "omission_ranges": [
+    [
+      0,
+      26
+    ],
+    [
+      26,
+      52
+    ],
+    [
+      52,
+      78
+    ],
+    [
+      78,
+      104
+    ],
+    [
+      104,
+      130
+    ]
+  ],
+  "recipe": "Original exact ridge=1, fixed physical scaling and unpenalized intercept; refit both models on identical retained rows",
+  "reference": "all 130 training observations",
+  "screen": "Report exact pooled gain signs and all session results; never select an omission or overwrite the parent screen",
+  "training_date": "2026-12-02",
+  "training_rows": 130
+}

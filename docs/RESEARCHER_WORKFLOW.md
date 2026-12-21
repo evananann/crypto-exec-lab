@@ -65,6 +65,18 @@ The [case decision memo](PRIVATE_CASE_DECISION.md) combines the original
 descriptive/economic result and its explicitly selected bootstrap plan. The new
 covariance report stays separate, preserving the original decision semantics.
 
+## Example: diagnose an explanation without selecting another model
+
+The [training-deletion diagnosis](TRAINING_STABILITY.md) asks whether the retained
+model's pooled gain depends on one contiguous portion of training data. It
+refits both models under five fixed omissions and keeps both evaluation sessions
+for every fit. All five pooled gains stay positive, while every fit still
+worsens the first session. The diagnosis narrows one explanation and preserves
+the failed screen; it does not produce another selected strategy or independent
+validation. This illustrates step 6: answer a controlled research question,
+report the evidence against advancement and define what a fresh experiment
+would need to establish.
+
 ## What still requires research judgment and evidence
 
 The operator must justify the economic mechanism, data suitability, design and
