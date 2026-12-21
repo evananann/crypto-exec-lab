@@ -838,3 +838,17 @@ the bootstrap plans and original descriptive verdicts. Population bounds and
 independent plan selection remain unqualified. The illustrative 16,200-point
 requirement still exceeds the 1,000-row case cap; no evaluation is extended to
 obtain a favorable outcome. Qualified evidence and execution remain open gates.
+
+
+### Retained-model training sensitivity
+
+Stages 3/6/7 now include a [fixed training-deletion diagnosis](TRAINING_STABILITY.md).
+The original fit is reproduced exactly, then five contiguous 26-row deletions
+refit both models on identical retained rows. Every fit uses the same complete
+260-row evaluation calendar. All five pooled gains stay positive (0.004427 to
+0.006089 bps of MAE reduction), while every fit still deteriorates in the first
+evaluation session. All six fits, both sessions, exact coefficients and 1,560
+reused prediction rows are retained. No omission is selected, no independent
+replication or significance is inferred, and the original failed per-session
+screen and DO_NOT_DEPLOY decision remain. This is an actual controlled diagnosis
+of a candidate explanation, not another saved answer scope or a new holdout.
