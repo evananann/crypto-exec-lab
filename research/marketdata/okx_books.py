@@ -65,7 +65,7 @@ def metadata(payload):
     check(l2.decimal(item["ctMult"], positive=True) == 1, "UNSUPPORTED_CONTRACT_MULTIPLIER")
     values = {name: l2.decimal(item[name], positive=True) for name in ("ctVal", "tickSz", "lotSz")}
     return {
-        **{k: str(v) for k, v in values.items()},
+        **{k: format(v, "f") for k, v in values.items()},
         "source_sha256": sha256(encoded(payload)).hexdigest(),
     }
 

@@ -249,6 +249,23 @@ class NativeBooksTests(unittest.TestCase):
         self.assertEqual(r["status"], "APPLIED")
         self.assertEqual(Fraction(self.view(adapter).bids[0][1]), Fraction(1234567, 10000))
 
+    def test_small_fixed_point_metadata_never_becomes_unsupported_exponent_syntax(self):
+        source = deepcopy(bundle()["metadata_response"])
+        source["data"][0].update(tickSz="0.00000001", lotSz="0.00000001")
+        adapter = native.OKXBooks(
+            source, metadata_available_ns=10, max_metadata_age_ns=10000, clock_id="c"
+        )
+        self.assertEqual(adapter.metadata_summary()["lotSz"], "0.00000001")
+        result = self.apply(
+            adapter,
+            frame(
+                bids=[["100.00000000", "0.00000003", "0", "1"]],
+                asks=[["100.00000001", "0.00000004", "0", "1"]],
+            ),
+        )
+        self.assertEqual(result["status"], "APPLIED")
+        self.assertEqual(self.view(adapter).bids[0][1], Decimal("0.0000000003"))
+
     def test_mutating_supplied_metadata_or_returned_normalized_event_cannot_change_state(self):
         source = deepcopy(bundle()["metadata_response"])
         adapter = native.OKXBooks(

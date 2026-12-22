@@ -39,7 +39,7 @@ maintenance reset is applied and explicitly flagged, with its original IDs.
 These are test inputs, not observed market trades or measured live operation.
 
 CI runs the demo with network access blocked on Python 3.11–3.13 and preserves
-the JSON audit artifact. The native adapter has 28 focused tests. An independent
+the JSON audit artifact. The native adapter has 29 focused tests. An independent
 300-update reference book checks native resets, exact contract-to-BTC conversion
 and reconstructed levels. Existing normalized reconstruction tests remain.
 
