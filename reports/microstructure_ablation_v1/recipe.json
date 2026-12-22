@@ -1,0 +1,246 @@
+{
+  "comparisons": [
+    {
+      "candidate": "cross_base",
+      "control": "local_base",
+      "id": "leader_momentum_base",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "cross_local_ofi",
+      "control": "local_ofi",
+      "id": "leader_momentum_ofi",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "local_ofi",
+      "control": "local_base",
+      "id": "local_gain_ofi",
+      "meaning": "Additional local feature bundle"
+    },
+    {
+      "candidate": "cross_local_ofi",
+      "control": "cross_base",
+      "id": "local_gain_in_cross_ofi",
+      "meaning": "Additional local features with original Binance momentum held fixed"
+    },
+    {
+      "candidate": "cross_full_ofi",
+      "control": "cross_local_ofi",
+      "id": "new_leader_gain_ofi",
+      "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+    },
+    {
+      "candidate": "cross_full_ofi",
+      "control": "cross_base",
+      "id": "full_cross_gain_ofi",
+      "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+    },
+    {
+      "candidate": "cross_full_ofi",
+      "control": "local_ofi",
+      "id": "full_leader_gain_ofi",
+      "meaning": "Full Binance information bundle beyond matched enriched local model"
+    },
+    {
+      "candidate": "cross_local_microprice",
+      "control": "local_microprice",
+      "id": "leader_momentum_microprice",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "local_microprice",
+      "control": "local_base",
+      "id": "local_gain_microprice",
+      "meaning": "Additional local feature bundle"
+    },
+    {
+      "candidate": "cross_local_microprice",
+      "control": "cross_base",
+      "id": "local_gain_in_cross_microprice",
+      "meaning": "Additional local features with original Binance momentum held fixed"
+    },
+    {
+      "candidate": "cross_full_microprice",
+      "control": "cross_local_microprice",
+      "id": "new_leader_gain_microprice",
+      "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+    },
+    {
+      "candidate": "cross_full_microprice",
+      "control": "cross_base",
+      "id": "full_cross_gain_microprice",
+      "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+    },
+    {
+      "candidate": "cross_full_microprice",
+      "control": "local_microprice",
+      "id": "full_leader_gain_microprice",
+      "meaning": "Full Binance information bundle beyond matched enriched local model"
+    },
+    {
+      "candidate": "cross_local_both",
+      "control": "local_both",
+      "id": "leader_momentum_both",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "local_both",
+      "control": "local_base",
+      "id": "local_gain_both",
+      "meaning": "Additional local feature bundle"
+    },
+    {
+      "candidate": "cross_local_both",
+      "control": "cross_base",
+      "id": "local_gain_in_cross_both",
+      "meaning": "Additional local features with original Binance momentum held fixed"
+    },
+    {
+      "candidate": "cross_full_both",
+      "control": "cross_local_both",
+      "id": "new_leader_gain_both",
+      "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+    },
+    {
+      "candidate": "cross_full_both",
+      "control": "cross_base",
+      "id": "full_cross_gain_both",
+      "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+    },
+    {
+      "candidate": "cross_full_both",
+      "control": "local_both",
+      "id": "full_leader_gain_both",
+      "meaning": "Full Binance information bundle beyond matched enriched local model"
+    }
+  ],
+  "constant_controls": [
+    "zero",
+    "training_mean",
+    "training_median"
+  ],
+  "deployment_authorized": false,
+  "descriptive_screen": "Each new model must lower MAE versus its original within-family baseline and all three constants on both sessions; cross models must also beat their feature-matched local model. Report these questions separately; pooled success cannot override session failure.",
+  "eligibility": "All original rows, both venues and feature groups required. Any missing, duplicate, shifted or unavailable row blocks the full benchmark; no pairwise deletion or imputation.",
+  "evaluation_dates": [
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "evaluation_rows_per_date": 130,
+  "feature_bundles": {
+    "base": [],
+    "both": [
+      "ofi",
+      "microprice"
+    ],
+    "microprice": [
+      "microprice"
+    ],
+    "ofi": [
+      "ofi"
+    ]
+  },
+  "hyperparameter_search": false,
+  "independent_holdout": false,
+  "inference": "None: already-inspected short sessions, overlapping labels and multiple dependent development comparisons",
+  "intercept_penalized": false,
+  "kind": "DEVELOPMENT_MICROSTRUCTURE_ABLATION_PLAN_V1",
+  "models": {
+    "cross_base": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "leader_momentum"
+    ],
+    "cross_full_both": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "local_microprice",
+      "leader_momentum",
+      "leader_ofi",
+      "leader_microprice"
+    ],
+    "cross_full_microprice": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_microprice",
+      "leader_momentum",
+      "leader_microprice"
+    ],
+    "cross_full_ofi": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "leader_momentum",
+      "leader_ofi"
+    ],
+    "cross_local_both": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "local_microprice",
+      "leader_momentum"
+    ],
+    "cross_local_microprice": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_microprice",
+      "leader_momentum"
+    ],
+    "cross_local_ofi": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "leader_momentum"
+    ],
+    "local_base": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance"
+    ],
+    "local_both": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "local_microprice"
+    ],
+    "local_microprice": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_microprice"
+    ],
+    "local_ofi": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi"
+    ]
+  },
+  "prediction_rounding": "12 decimal places HALF_EVEN, unchanged parent definition",
+  "primary_metric": "mae_bps",
+  "protocol_status": "Recipe saved locally before this calculation, after parent outcomes and feature coverage were inspected; not independent preregistration",
+  "question": "Do causal normalized OFI and microprice offsets improve existing local and cross-venue five-second forecasts on inspected development data?",
+  "refit_on_evaluation": false,
+  "ridge_penalty": "1",
+  "scaling": {
+    "imbalance": "dimensionless, unchanged parent scale",
+    "microprice": "microprice offset from current midpoint in bps divided by 10",
+    "momentum": "divide bps by 10, unchanged parent scale",
+    "ofi": "dimensionless OFI divided by observed update-weighted mean side depth, no further scaling"
+  },
+  "secondary_metric": "mse_bps_squared",
+  "selection": "Retain all 11 learned models, three constants, 19 feature contrasts and 33 model/control contrasts. No winning model, feature, horizon or scale is selected.",
+  "target": "Unchanged archived five-second OKX midpoint return in bps",
+  "training_date": "2026-12-02",
+  "training_rows": 130
+}

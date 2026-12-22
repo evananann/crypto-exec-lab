@@ -1,0 +1,1902 @@
+{
+  "account_actions_performed": 0,
+  "combined": {
+    "comparisons": {
+      "cross_base_vs_training_mean": {
+        "candidate": "cross_base",
+        "control": "training_mean",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.107008855798",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.394575944777"
+      },
+      "cross_base_vs_training_median": {
+        "candidate": "cross_base",
+        "control": "training_median",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.059726571405",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.554126708421"
+      },
+      "cross_base_vs_zero": {
+        "candidate": "cross_base",
+        "control": "zero",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.057017755738",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.569910103089"
+      },
+      "cross_full_both_vs_training_mean": {
+        "candidate": "cross_full_both",
+        "control": "training_mean",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.102011811282",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.203756378679"
+      },
+      "cross_full_both_vs_training_median": {
+        "candidate": "cross_full_both",
+        "control": "training_median",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.054729526889",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.363307142323"
+      },
+      "cross_full_both_vs_zero": {
+        "candidate": "cross_full_both",
+        "control": "zero",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.052020711223",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.379090536990"
+      },
+      "cross_full_microprice_vs_training_mean": {
+        "candidate": "cross_full_microprice",
+        "control": "training_mean",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.107008765060",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.394575255098"
+      },
+      "cross_full_microprice_vs_training_median": {
+        "candidate": "cross_full_microprice",
+        "control": "training_median",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.059726480666",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.554126018742"
+      },
+      "cross_full_microprice_vs_zero": {
+        "candidate": "cross_full_microprice",
+        "control": "zero",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.057017665000",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.569909413409"
+      },
+      "cross_full_ofi_vs_training_mean": {
+        "candidate": "cross_full_ofi",
+        "control": "training_mean",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.102011784620",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.203756281693"
+      },
+      "cross_full_ofi_vs_training_median": {
+        "candidate": "cross_full_ofi",
+        "control": "training_median",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.054729500226",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.363307045338"
+      },
+      "cross_full_ofi_vs_zero": {
+        "candidate": "cross_full_ofi",
+        "control": "zero",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.052020684560",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.379090440005"
+      },
+      "cross_local_both_vs_training_mean": {
+        "candidate": "cross_local_both",
+        "control": "training_mean",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.098220464793",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.338756254089"
+      },
+      "cross_local_both_vs_training_median": {
+        "candidate": "cross_local_both",
+        "control": "training_median",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.050938180400",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.498307017734"
+      },
+      "cross_local_both_vs_zero": {
+        "candidate": "cross_local_both",
+        "control": "zero",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.048229364733",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.514090412401"
+      },
+      "cross_local_microprice_vs_training_mean": {
+        "candidate": "cross_local_microprice",
+        "control": "training_mean",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.107008853892",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.394575942146"
+      },
+      "cross_local_microprice_vs_training_median": {
+        "candidate": "cross_local_microprice",
+        "control": "training_median",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.059726569499",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.554126705790"
+      },
+      "cross_local_microprice_vs_zero": {
+        "candidate": "cross_local_microprice",
+        "control": "zero",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.057017753833",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.569910100457"
+      },
+      "cross_local_ofi_vs_training_mean": {
+        "candidate": "cross_local_ofi",
+        "control": "training_mean",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.098220465072",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.338756248362"
+      },
+      "cross_local_ofi_vs_training_median": {
+        "candidate": "cross_local_ofi",
+        "control": "training_median",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.050938180679",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.498307012006"
+      },
+      "cross_local_ofi_vs_zero": {
+        "candidate": "cross_local_ofi",
+        "control": "zero",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.048229365013",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.514090406674"
+      },
+      "full_cross_gain_both": {
+        "candidate": "cross_full_both",
+        "control": "cross_base",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.004997044516",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.190819566098"
+      },
+      "full_cross_gain_microprice": {
+        "candidate": "cross_full_microprice",
+        "control": "cross_base",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.000000090739",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.000000689680"
+      },
+      "full_cross_gain_ofi": {
+        "candidate": "cross_full_ofi",
+        "control": "cross_base",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.004997071179",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.190819663084"
+      },
+      "full_leader_gain_both": {
+        "candidate": "cross_full_both",
+        "control": "local_both",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.002070372401",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.164418756783"
+      },
+      "full_leader_gain_microprice": {
+        "candidate": "cross_full_microprice",
+        "control": "local_microprice",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.004538409596",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.011224889574"
+      },
+      "full_leader_gain_ofi": {
+        "candidate": "cross_full_ofi",
+        "control": "local_ofi",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.002070345385",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.164418848043"
+      },
+      "leader_momentum_base": {
+        "candidate": "cross_base",
+        "control": "local_base",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.004538498800",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.011225576174"
+      },
+      "leader_momentum_both": {
+        "candidate": "cross_local_both",
+        "control": "local_both",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.001720974089",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.029418881372"
+      },
+      "leader_momentum_microprice": {
+        "candidate": "cross_local_microprice",
+        "control": "local_microprice",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.004538498429",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.011225576622"
+      },
+      "leader_momentum_ofi": {
+        "candidate": "cross_local_ofi",
+        "control": "local_ofi",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.001720974162",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.029418881374"
+      },
+      "local_base_vs_training_mean": {
+        "candidate": "local_base",
+        "control": "training_mean",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.102470356998",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.383350368603"
+      },
+      "local_base_vs_training_median": {
+        "candidate": "local_base",
+        "control": "training_median",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.055188072605",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.542901132248"
+      },
+      "local_base_vs_zero": {
+        "candidate": "local_base",
+        "control": "zero",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.052479256939",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.558684526915"
+      },
+      "local_both_vs_training_mean": {
+        "candidate": "local_both",
+        "control": "training_mean",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.099941438881",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.368175135462"
+      },
+      "local_both_vs_training_median": {
+        "candidate": "local_both",
+        "control": "training_median",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.052659154488",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.527725899106"
+      },
+      "local_both_vs_zero": {
+        "candidate": "local_both",
+        "control": "zero",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.049950338822",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.543509293773"
+      },
+      "local_gain_both": {
+        "candidate": "local_both",
+        "control": "local_base",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.002528918117",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.015175233142"
+      },
+      "local_gain_in_cross_both": {
+        "candidate": "cross_local_both",
+        "control": "cross_base",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.008788391005",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.055819690688"
+      },
+      "local_gain_in_cross_microprice": {
+        "candidate": "cross_local_microprice",
+        "control": "cross_base",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.000000001906",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.000000002632"
+      },
+      "local_gain_in_cross_ofi": {
+        "candidate": "cross_local_ofi",
+        "control": "cross_base",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.008788390726",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.055819696415"
+      },
+      "local_gain_microprice": {
+        "candidate": "local_microprice",
+        "control": "local_base",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.000000001535",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.000000003079"
+      },
+      "local_gain_ofi": {
+        "candidate": "local_ofi",
+        "control": "local_base",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.002528917764",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.015175238868"
+      },
+      "local_microprice_vs_training_mean": {
+        "candidate": "local_microprice",
+        "control": "training_mean",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.102470355463",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.383350365524"
+      },
+      "local_microprice_vs_training_median": {
+        "candidate": "local_microprice",
+        "control": "training_median",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.055188071070",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.542901129168"
+      },
+      "local_microprice_vs_zero": {
+        "candidate": "local_microprice",
+        "control": "zero",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.052479255403",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.558684523836"
+      },
+      "local_ofi_vs_training_mean": {
+        "candidate": "local_ofi",
+        "control": "training_mean",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.099941439234",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.368175129736"
+      },
+      "local_ofi_vs_training_median": {
+        "candidate": "local_ofi",
+        "control": "training_median",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.052659154841",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.527725893380"
+      },
+      "local_ofi_vs_zero": {
+        "candidate": "local_ofi",
+        "control": "zero",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.049950339174",
+        "mse_lower": true,
+        "mse_reduction_bps_squared": "0.543509288047"
+      },
+      "new_leader_gain_both": {
+        "candidate": "cross_full_both",
+        "control": "cross_local_both",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.003791346489",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.134999875411"
+      },
+      "new_leader_gain_microprice": {
+        "candidate": "cross_full_microprice",
+        "control": "cross_local_microprice",
+        "mae_lower": false,
+        "mae_reduction_bps": "-0.000000088833",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.000000687048"
+      },
+      "new_leader_gain_ofi": {
+        "candidate": "cross_full_ofi",
+        "control": "cross_local_ofi",
+        "mae_lower": true,
+        "mae_reduction_bps": "0.003791319547",
+        "mse_lower": false,
+        "mse_reduction_bps_squared": "-0.134999966669"
+      }
+    },
+    "metrics": {
+      "cross_base": {
+        "mae_bps": "2.066859940966",
+        "mse_bps_squared": "9.094655125162"
+      },
+      "cross_full_both": {
+        "mae_bps": "2.071856985482",
+        "mse_bps_squared": "9.285474691261"
+      },
+      "cross_full_microprice": {
+        "mae_bps": "2.066860031704",
+        "mse_bps_squared": "9.094655814842"
+      },
+      "cross_full_ofi": {
+        "mae_bps": "2.071857012144",
+        "mse_bps_squared": "9.285474788246"
+      },
+      "cross_local_both": {
+        "mae_bps": "2.075648331971",
+        "mse_bps_squared": "9.150474815850"
+      },
+      "cross_local_microprice": {
+        "mae_bps": "2.066859942871",
+        "mse_bps_squared": "9.094655127794"
+      },
+      "cross_local_ofi": {
+        "mae_bps": "2.075648331691",
+        "mse_bps_squared": "9.150474821577"
+      },
+      "local_base": {
+        "mae_bps": "2.071398439765",
+        "mse_bps_squared": "9.105880701336"
+      },
+      "local_both": {
+        "mae_bps": "2.073927357882",
+        "mse_bps_squared": "9.121055934478"
+      },
+      "local_microprice": {
+        "mae_bps": "2.071398441301",
+        "mse_bps_squared": "9.105880704416"
+      },
+      "local_ofi": {
+        "mae_bps": "2.073927357530",
+        "mse_bps_squared": "9.121055940204"
+      },
+      "training_mean": {
+        "mae_bps": "2.173868796764",
+        "mse_bps_squared": "9.489231069940"
+      },
+      "training_median": {
+        "mae_bps": "2.126586512371",
+        "mse_bps_squared": "9.648781833584"
+      },
+      "zero": {
+        "mae_bps": "2.123877696704",
+        "mse_bps_squared": "9.664565228251"
+      }
+    },
+    "opportunities": 260
+  },
+  "constant_controls": 3,
+  "decision": "DO_NOT_DEPLOY",
+  "deployment_authorized": false,
+  "effective_sample_size": null,
+  "feature_contrasts": 19,
+  "feature_delivery_observed": false,
+  "finding": "NO_CONSISTENT_DEVELOPMENT_FEATURE_GAIN",
+  "forecast_delivery_observed": false,
+  "formal_conclusion_authorized": false,
+  "independent_holdout": false,
+  "independent_replications": null,
+  "kind": "DEVELOPMENT_MICROSTRUCTURE_FORECAST_ABLATION_V1",
+  "learned_models": 11,
+  "limitations": [
+    "Retrospective development on three already-inspected 130-second recordings. The recipe was saved locally before this calculation after parent outcomes and feature coverage were inspected; it is not independent preregistration, untouched evaluation or replication.",
+    "Eleven fixed ridge models use the identical 130 December 2 targets, ridge=1, unpenalized intercept and physical feature scales. No parameter, horizon, scale, feature bundle or winning model is selected. Adding columns changes capacity and penalty geometry even at the same ridge parameter.",
+    "OFI uses the dimensionless observed quote-flow/depth ratio; microprice uses offset from midpoint in bps divided by ten. Absolute BTC price levels and raw BTC OFI are not model inputs. These transformations are fixed, not fitted or normalized on evaluation data.",
+    "Microprice offset is algebraically half the relative spread times L1 imbalance before export rounding. It is a spread/imbalance interaction proxy, not an independent measurement or proof of new information. Any improvement can reflect this interaction and regularization geometry.",
+    "Intermediate cross models add only local OFI/microprice while keeping original Binance momentum. Full cross models additionally add the corresponding Binance features. Full-versus-original cross gains combine both venues; the full-versus-intermediate contrast isolates the added Binance feature bundle within this recipe.",
+    "All 260 December 3\u20134 targets, both evaluation sessions, eleven models, three constants, nineteen feature contrasts and thirty-three model/constant contrasts remain. Any missing input blocks the full benchmark; there is no pairwise deletion, zero imputation, clipping or favorable-session selection.",
+    "Primary MAE and secondary MSE use exact errors on twelve-decimal exported forecasts. Positive reduction means lower error. Every per-session comparison remains; pooled improvements and favorable secondary metrics cannot override a failed primary session screen.",
+    "The 130 unique training targets are reused across eleven fits. The 260 overlapping five-second evaluation targets on one-second grids yield 3640 stored forecast values including controls, not independent trades or replications. No p-values, confidence intervals, effective sample size, Sharpe or population conclusion is supplied.",
+    "Original source-feature and target packages are verified before calculation. The separate offline original-archive CI replay checks raw-source membership and selection. Hashes and declared date order do not authenticate venue truth, cross-session UTC chronology or historical model/feature/forecast delivery.",
+    "Forecast accuracy is not execution utility, maker savings or profitability. No new market observation or account action occurs; original studies and verdicts remain unchanged. Fresh qualified evaluation, target-instrument execution and justified inference are required before advancement or deployment."
+  ],
+  "methods": {
+    "reports/causal_microstructure_v1/2026-12-02-audit.jsonl": "521a68b9956e318034e3be9883b29d0afd0a2e8b7550816f487c2f65486fb44a",
+    "reports/causal_microstructure_v1/2026-12-02-features.csv": "31092d05cc1a1879b9586f8da437c3d92d9e598987a1469f98b907fdbfc88b80",
+    "reports/causal_microstructure_v1/2026-12-02-quotes.json.gz": "513ee1856a9d5c2bd615c24918d1302fbac3af7bdbff7c4b41f57c2a8e7d8e25",
+    "reports/causal_microstructure_v1/2026-12-03-audit.jsonl": "8b8f731fdd358a90e2f81787aa21d001d9ed7fb985d9f82cdc4c45540f1a3ad5",
+    "reports/causal_microstructure_v1/2026-12-03-features.csv": "4eb4a16ebaab53abd96b235c265c291bbdaf01faf7ce712dc775ccc389235038",
+    "reports/causal_microstructure_v1/2026-12-03-quotes.json.gz": "538c5208404b1f83afc25d56875a84b9128b3bebeca193d8fc39c460de94cbc7",
+    "reports/causal_microstructure_v1/2026-12-04-audit.jsonl": "80ba65d5c13ee3fb5887c0a4f0363d19f965d74be22d671367c8e828a38114d3",
+    "reports/causal_microstructure_v1/2026-12-04-features.csv": "f3a41bdf3d88818990fff05447f729daaaf52f5c5c31cd53150e41133dbf9aeb",
+    "reports/causal_microstructure_v1/2026-12-04-quotes.json.gz": "17bdb91debb61d5cb26d201128a461db4d3ef2f3340d08a85408efa9e01012d1",
+    "reports/causal_microstructure_v1/README.md": "70387dfff808963f69abac3d814b21e53bb75ee9ec7c3294894d98841e30cddd",
+    "reports/causal_microstructure_v1/checksums.json": "b81baabd0cc35281b1129ef868bb2c7ce1d4468e1b527066562d52885cb0d638",
+    "reports/causal_microstructure_v1/report.html": "f892f73f09fb77a987501f07140cda8d11e9522e1fd020ba0c9c31f07a6854b0",
+    "reports/causal_microstructure_v1/result.json": "0d226898dd2e775667f3533cbf1cd87e4262d8675f5ae4616bb0531ab120b209",
+    "reports/constant_controls_20261214/README.md": "245928b30ebe817ba6e0ba69b1c77bd52165d4b097f14c100ca0fb5e6f5cbe44",
+    "reports/constant_controls_20261214/checksums.json": "6f978296f958952306f6bb6d7de3f6d06ac008749d8040b5fc27f1c440dea58a",
+    "reports/constant_controls_20261214/parent-predictions.csv": "26abbd85312e67e62c83355d289f041b73de3b957356e0bad33145c378d94587",
+    "reports/constant_controls_20261214/predictions.csv": "dcc3a57398f60783e46d4c722c9eec43dba965210c809f8476358f4b7837e273",
+    "reports/constant_controls_20261214/recipe.json": "88c1e63c461042aedc6dbf012bef90296c1859b8eac1658ead89c24ca90b7396",
+    "reports/constant_controls_20261214/report.html": "cc87781c76404f5090fb2bb715ec6e5f3bc7aba2122153414f4c94ccef063fe0",
+    "reports/constant_controls_20261214/result.json": "c7b52c29aad0f1204a5bd0537901de2ae310791b513a713bf4094d1f8ffd5e61",
+    "reports/constant_controls_20261214/training-targets.csv": "fb925f6617aee9214268416562f3b57eea3a149eed75bdd82d4139e466a0855d",
+    "reports/forecast_replication_20261202/archive-members.json": "ef090a438085361d76b1d70249e5a2e9563645f769cafccd131d0e8575fa6d32",
+    "reports/forecast_replication_20261202/archive.json": "2cf4b1814705a4de7ea61ffeaab79b6c4fb1eb2d636fc7c8f87d34ff0ef2a337",
+    "reports/forecast_replication_20261202/first-session.json": "5db3a8252d6c34c311956de5cdd2cbe14e4b9e42ed39d229913534e8ad685d9c",
+    "reports/forecast_replication_20261203/archive-members.json": "8bc515def76892a62eb364076c85b1b7f197de13bf82b02d6f20ba7582a7ab9a",
+    "reports/forecast_replication_20261203/archive.json": "cb8f584b531681d7039ba5e242055918273bf13da2cecf8d6d5e94d23c20e8ed",
+    "reports/forecast_replication_20261203/session-2026-12-03.json": "4676e49a6266317179acf368d69dab9140f3c6168333c0ffd99f74600be2cfbb",
+    "reports/forecast_replication_20261204/archive-members.json": "96cfedd43a868354a9fb6c8dd809c6e75af481f1ba883c8d801c3cc7256da2b7",
+    "reports/forecast_replication_20261204/archive.json": "2741a232cc3c63766ec04ac4f275c3b15ba2fb5f935dd70ef531c796c5a607e0",
+    "reports/forecast_replication_20261204/session-2026-12-04.json": "4250fb4051ff311a67cf327e78e58456e06c555fdbce6c535f8cb3b1cfcc2ee2",
+    "reports/maker_shadow_20261205/run/2026-12-02-protocol.json": "97bbcb65c931a5898469b8f4eb885f6bdcc3fa489398a9f16d1f6cbd5efb5777",
+    "reports/maker_shadow_20261205/run/2026-12-03-protocol.json": "a7b46a9f7d718f24ad71577e30e4605daefec51a7c095195e0d932d0318ff471",
+    "reports/maker_shadow_20261205/run/2026-12-04-protocol.json": "e1795aafc973bf649c1c2b35d836670ba5d71d0d336a94ba393dc24efd1c59a3",
+    "reports/released_execution_20261208/2026-12-02-lineage.jsonl": "a88ad6d14ecaaf466547b31e4cde17a84a753d2b21bffdbb8e35974e2f911b9b",
+    "reports/released_execution_20261208/2026-12-02-packet.json": "a883926cb3323132fd4fc1fd991ccdbf2c2a172923f9baea7c4b9da00afca0a0",
+    "reports/released_execution_20261208/2026-12-02-plan.json": "7164a09fedc65cf02dbd5a03c2aeb759549a2d09f8d0daf4c01e2e43902a1c69",
+    "reports/released_execution_20261208/2026-12-02-quote-metadata.json": "18dbba7f94145cca4ec118d38526a6f9f7887fc6b950a98ec46404a3c72864ea",
+    "reports/released_execution_20261208/2026-12-02-quotes.csv": "b44709aa4dc705f7efd3ea8ac09882a7eec2542b4cbbaaacd10341081fde4a06",
+    "reports/released_execution_20261208/2026-12-03-lineage.jsonl": "f19bd01b6e0d2b35f7ea494028afa33ec84a88ea74ea811f184ce8c694b99eb9",
+    "reports/released_execution_20261208/2026-12-03-packet.json": "d7325193bc3c70099e58e9f131823c76509a093266bb28a2c9d9dec988c40648",
+    "reports/released_execution_20261208/2026-12-03-plan.json": "7164a09fedc65cf02dbd5a03c2aeb759549a2d09f8d0daf4c01e2e43902a1c69",
+    "reports/released_execution_20261208/2026-12-03-quote-metadata.json": "f4fe450eedf5ec27b459ef44af72097925e22124875a771c17d2eefb5b837439",
+    "reports/released_execution_20261208/2026-12-03-quotes.csv": "78385cf0435a07cf4032a6531d55275ca05b36aeed71550a3e83b53ad698660b",
+    "reports/released_execution_20261208/2026-12-04-lineage.jsonl": "b8177a28c2b4ee8d6198d00062d98c4eacf22849f8a7927da532cee9d07dd511",
+    "reports/released_execution_20261208/2026-12-04-packet.json": "f029c20e07adc6a3ea19a02a1a0127a253f19b2c7266c97fd0f0de21be9160e6",
+    "reports/released_execution_20261208/2026-12-04-plan.json": "7164a09fedc65cf02dbd5a03c2aeb759549a2d09f8d0daf4c01e2e43902a1c69",
+    "reports/released_execution_20261208/2026-12-04-quote-metadata.json": "d9c97ba60182c98a2654235b8c15bc38a87b4ad961800bbe03434bace72f522d",
+    "reports/released_execution_20261208/2026-12-04-quotes.csv": "2b21201679321f7c67e9505df25b15ded1d3fbef1f02ae8cf773e2343530f180",
+    "reports/released_execution_20261208/README.md": "901358d9376ffcf753596bd211651931a0d094d6e5eeb02079c6dab9f138efdb",
+    "reports/released_execution_20261208/checksums.json": "a6f06d81ec8eec422d8d5b355271b3409604a0ac39d23f691c22b32ec89b59d7",
+    "reports/released_execution_20261208/report.html": "3b88b8bfeb30cde3f8896de48fcac5f6c437138fa5b3d20b8f8c8368ac6a2335",
+    "reports/released_execution_20261208/result.json": "7f42dc571624b3c0ec9c7b9abda0cc6e6d15acd75df9e925d72880c534f25b93",
+    "reports/retained_model_ablation_20261214/2026-12-02-features.csv": "46b4f1ac29b5e798c96dcc3fb47cff2d9cfc832459e21349000599e92adf405c",
+    "reports/retained_model_ablation_20261214/2026-12-02-targets.csv": "fb925f6617aee9214268416562f3b57eea3a149eed75bdd82d4139e466a0855d",
+    "reports/retained_model_ablation_20261214/2026-12-03-features.csv": "afd3c74495534ee19907bd02bdd21bfbc6766ea90432fd86165697957116c4c5",
+    "reports/retained_model_ablation_20261214/2026-12-03-targets.csv": "39fc40697061296ac4a2d1de3e2be0fc6d044e1929dc6927e84d59fccf03a39e",
+    "reports/retained_model_ablation_20261214/2026-12-04-features.csv": "1f4c51a3ebbea3e6ab020c0b4f7351c658318b186fd79eb4e076df424ee3de56",
+    "reports/retained_model_ablation_20261214/2026-12-04-targets.csv": "b4c60d33a7b028833b1d06626c925f1baea5638f10033fc737634eb5b1375629",
+    "reports/retained_model_ablation_20261214/README.md": "96ab55773f57903f3519714572c13ac821dab91435971e87d9e68b0def6e6f7b",
+    "reports/retained_model_ablation_20261214/checksums.json": "f71766326563a946c91b3f2efea25e2ab97ceaac5a65052e82e063d51d2b64b4",
+    "reports/retained_model_ablation_20261214/model.json": "674f9835e187b52858bdc5fcd441424f68af541eb15f52567f7c08a9f707b3f5",
+    "reports/retained_model_ablation_20261214/predictions.csv": "26abbd85312e67e62c83355d289f041b73de3b957356e0bad33145c378d94587",
+    "reports/retained_model_ablation_20261214/recipe.json": "66dfbc0879d9fa83deda3da3d0a1fd082abe242d6a5a978f169e5f5f0819d08a",
+    "reports/retained_model_ablation_20261214/report.html": "0b4624e4658ed68c7c4c7f1feb5ad47992f40222e4c53ed8cd246ac8737b8962",
+    "reports/retained_model_ablation_20261214/result.json": "643729e99479685aab34005de9c0d186391ee4a74ede7e400fc4ab81d1bc7f6f",
+    "reports/source_model_features_20261210/2026-12-02-features.csv": "46b4f1ac29b5e798c96dcc3fb47cff2d9cfc832459e21349000599e92adf405c",
+    "reports/source_model_features_20261210/2026-12-02-witness.jsonl": "7ac540a681cb2d4643934f4b40d96cc6ac5187b2229255879934a15e6cad31d4",
+    "reports/source_model_features_20261210/2026-12-03-features.csv": "afd3c74495534ee19907bd02bdd21bfbc6766ea90432fd86165697957116c4c5",
+    "reports/source_model_features_20261210/2026-12-03-witness.jsonl": "b0ad7a62ed684c62fb65c64a75130e7bafd7ab038cc46356c4bbf381cb9af750",
+    "reports/source_model_features_20261210/2026-12-04-features.csv": "1f4c51a3ebbea3e6ab020c0b4f7351c658318b186fd79eb4e076df424ee3de56",
+    "reports/source_model_features_20261210/2026-12-04-witness.jsonl": "73080ff8ecc85c697f1cf32e0b805fc6308f50dad8f40bea8b805bf4ad6e348d",
+    "reports/source_model_features_20261210/README.md": "faff04808333911335401ea268dcaf3e3d1b15cdd825e60a74b0d52e701c3c17",
+    "reports/source_model_features_20261210/checksums.json": "7dab90ed1954e08d78f0a78808d5e173bfeaab4d37fb368127c993e682e2581c",
+    "reports/source_model_features_20261210/report.html": "d83e0b62d565c9ffc2346c6e2daacc9daddff9fab4f0379b5b5b120f432f9726",
+    "reports/source_model_features_20261210/result.json": "dad2a299774acd0a7046801cc211ad67c0fb03846110bf1db6c8b027fdef1b19",
+    "research/autolab/native_forecast.py": "ca371090d45ec045d8b4b307c41c7b536fa6a82494e897819fc5970d4a3db685",
+    "research/autolab/native_grid.py": "acdb1aac4834d748716e1f3e67010284026dd4540e94ddb12acb6e97cfe2d265",
+    "research/autolab/qualification.py": "8548a6b030278623faf880a35f8c58b6d3b294279a60c929eacd0e8349217a47",
+    "research/bot/brief.py": "a1092be3e806a464469302af5983e082168a1eb4dbd7e65f7b7863f7f6f45fa9",
+    "research/bot/causal_microstructure.py": "3013c5dff0e5339970fc689729ed8d6edb19c3820cabac7c02039204dbc0c840",
+    "research/bot/constant_controls.py": "ed0388519681a600c71a6de93ebdd5072fc45ca5131641f9c4455b646099b67d",
+    "research/bot/core.py": "ef773db8038c4990c434007f7b104723fd84c906976b356ece6fe56560ec4681",
+    "research/bot/cost_gate_proposal.py": "63f2db39e3fe776c887e5dcc2559b88407ffe7b5613601ce1f985a892a7f5cbb",
+    "research/bot/cost_gate_trial.py": "248b8bbe4813d18a25bf1903520dcdaa6a4f078d741b9ac96f8b334aed710ed8",
+    "research/bot/decisions.py": "840243f76b4f71352204cdf1b8cf9334b89bdce4a15fe7aa135e4e5cfa61e075",
+    "research/bot/design_restore.py": "4cece41a3a03cdfc283966dee1f429327755fa862e20947b3c7331b7795dfb15",
+    "research/bot/examples/maker-decisions-synthetic.json": "72f3b235e1dfceda7c0e0527e5d206738f1c2fc66c817aba7a27d731236d4731",
+    "research/bot/examples/maker-shadow-plan.json": "87d7a6d6a4070863306bd896c3738e4336196822bda1847b7276ec652b388c81",
+    "research/bot/examples/microstructure-ablation.json": "7a4e82aff7e63eb2455a92d564cf6a37c42dd33cd75ff9c2031c3407c5cca61a",
+    "research/bot/examples/predecision-cost-gate-v1.json": "358e35c4a60715d5ece23a961546507d8d0b8c478925de7964660dde44489d5d",
+    "research/bot/examples/released-forecast-execution-plan.json": "7164a09fedc65cf02dbd5a03c2aeb759549a2d09f8d0daf4c01e2e43902a1c69",
+    "research/bot/forecast_execution.py": "4bad1cebb3ee86bc61bde2c9def40b31e43d48a66c105b2692565a4aaf44030b",
+    "research/bot/forecast_packet.py": "56b0683cdc9046dc0e1b7772fe98a2fc10c9c3860feb11e0d03e25463b0d1b13",
+    "research/bot/maker_decisions.py": "7f075f4984ba70b61ff1e97a3d00a00f7292038c89843d5d688d71a85c075069",
+    "research/bot/maker_lifecycle.py": "efd61e5bd25f0731ad31c31cc3ab90b1f94f4863043ee8430669643980f3659e",
+    "research/bot/maker_policy.py": "8fc9bee8063a45f5299d144cbad2cfa1f4a19b1c8449e56460b16f995bb9c8df",
+    "research/bot/maker_shadow.py": "fa6fa47327684d1c02bba84f9d36a82fdb424ac8340856b2a4318e3c21812ad1",
+    "research/bot/market.py": "4a2f9ad3fec69158ac1c1480e05c09e587f969752ccb5e9d63601e7a6fce8242",
+    "research/bot/microstructure_ablation.py": "682fa17810d186950450d23d05e2fe19a88c61d696007c10e25f5d5d33f4408e",
+    "research/bot/prelabel_models.py": "1a144726740bc61acd75681bc65d30088fccbafb513221bdb4f484eb5b286b6b",
+    "research/bot/released_execution.py": "31e5105b39070a06986fb6b130939251e92b553be913bcc3a36a98bfbeac744d",
+    "research/bot/retained_model_ablation.py": "3dad63931f89db35ab94efe3e5508859e08c5cfa1289993dba10ed6ee2a612ca",
+    "research/bot/source_microstructure.py": "838e3ce47bda30da1e57953fe672c38fd95e35fecf24735d850734458ef4515d",
+    "research/bot/source_model_features.py": "e850ac24a8d5512178449bad95cf179c7edcef3f71be1ca1035b614e71dbbf43",
+    "research/bot/uncertainty.py": "ffcb8da87dc9fbb2ce59ba75943e292a52395f3d3001b9c5cb7dcd279ebf673e",
+    "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
+    "research/roadmap/archive_transfer.py": "5ff9c9a444b965afc9e5a4485ad0307c0ab08da1e4453a9df15340ec8aef8528",
+    "research/roadmap/empirical_pipeline.py": "00de5fa27129bbe65d23d63a8df2dd67f7621cf61b3f048426d29ea9d5586f87",
+    "research/roadmap/feed_activity.py": "c0b323369ded11496c33a2503babd2dd83f16a59eb9a02ef3343f944d562c33c",
+    "research/roadmap/public_instruments.py": "0edbb84279d511ac41c761b9e87fa5eee89aca7c131d169b9d1906d344e5a9cd",
+    "uv.lock": "0e4d843c3c53685af45dafca003f7d0944ba4fe324b6c44509b74e4024810cf7"
+  },
+  "model_constant_contrasts": 33,
+  "model_id": "4950c610cab251f06a053b03a0f00fe96a6b68cc252d3638548b60382ce763d8",
+  "model_screens": {
+    "cross_full_both": {
+      "beats_constants_both_sessions": true,
+      "beats_matched_local_both_sessions": false,
+      "clears_descriptive_screen": false,
+      "improves_parent_both_sessions": false
+    },
+    "cross_full_microprice": {
+      "beats_constants_both_sessions": true,
+      "beats_matched_local_both_sessions": false,
+      "clears_descriptive_screen": false,
+      "improves_parent_both_sessions": false
+    },
+    "cross_full_ofi": {
+      "beats_constants_both_sessions": true,
+      "beats_matched_local_both_sessions": false,
+      "clears_descriptive_screen": false,
+      "improves_parent_both_sessions": false
+    },
+    "cross_local_both": {
+      "beats_constants_both_sessions": true,
+      "beats_matched_local_both_sessions": false,
+      "clears_descriptive_screen": false,
+      "improves_parent_both_sessions": false
+    },
+    "cross_local_microprice": {
+      "beats_constants_both_sessions": true,
+      "beats_matched_local_both_sessions": false,
+      "clears_descriptive_screen": false,
+      "improves_parent_both_sessions": false
+    },
+    "cross_local_ofi": {
+      "beats_constants_both_sessions": true,
+      "beats_matched_local_both_sessions": false,
+      "clears_descriptive_screen": false,
+      "improves_parent_both_sessions": false
+    },
+    "local_both": {
+      "beats_constants_both_sessions": true,
+      "beats_matched_local_both_sessions": null,
+      "clears_descriptive_screen": false,
+      "improves_parent_both_sessions": false
+    },
+    "local_microprice": {
+      "beats_constants_both_sessions": true,
+      "beats_matched_local_both_sessions": null,
+      "clears_descriptive_screen": false,
+      "improves_parent_both_sessions": false
+    },
+    "local_ofi": {
+      "beats_constants_both_sessions": true,
+      "beats_matched_local_both_sessions": null,
+      "clears_descriptive_screen": false,
+      "improves_parent_both_sessions": false
+    }
+  },
+  "model_selected": false,
+  "new_market_observations": 0,
+  "recipe": {
+    "comparisons": [
+      {
+        "candidate": "cross_base",
+        "control": "local_base",
+        "id": "leader_momentum_base",
+        "meaning": "Additional Binance momentum at identical local features"
+      },
+      {
+        "candidate": "cross_local_ofi",
+        "control": "local_ofi",
+        "id": "leader_momentum_ofi",
+        "meaning": "Additional Binance momentum at identical local features"
+      },
+      {
+        "candidate": "local_ofi",
+        "control": "local_base",
+        "id": "local_gain_ofi",
+        "meaning": "Additional local feature bundle"
+      },
+      {
+        "candidate": "cross_local_ofi",
+        "control": "cross_base",
+        "id": "local_gain_in_cross_ofi",
+        "meaning": "Additional local features with original Binance momentum held fixed"
+      },
+      {
+        "candidate": "cross_full_ofi",
+        "control": "cross_local_ofi",
+        "id": "new_leader_gain_ofi",
+        "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+      },
+      {
+        "candidate": "cross_full_ofi",
+        "control": "cross_base",
+        "id": "full_cross_gain_ofi",
+        "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+      },
+      {
+        "candidate": "cross_full_ofi",
+        "control": "local_ofi",
+        "id": "full_leader_gain_ofi",
+        "meaning": "Full Binance information bundle beyond matched enriched local model"
+      },
+      {
+        "candidate": "cross_local_microprice",
+        "control": "local_microprice",
+        "id": "leader_momentum_microprice",
+        "meaning": "Additional Binance momentum at identical local features"
+      },
+      {
+        "candidate": "local_microprice",
+        "control": "local_base",
+        "id": "local_gain_microprice",
+        "meaning": "Additional local feature bundle"
+      },
+      {
+        "candidate": "cross_local_microprice",
+        "control": "cross_base",
+        "id": "local_gain_in_cross_microprice",
+        "meaning": "Additional local features with original Binance momentum held fixed"
+      },
+      {
+        "candidate": "cross_full_microprice",
+        "control": "cross_local_microprice",
+        "id": "new_leader_gain_microprice",
+        "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+      },
+      {
+        "candidate": "cross_full_microprice",
+        "control": "cross_base",
+        "id": "full_cross_gain_microprice",
+        "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+      },
+      {
+        "candidate": "cross_full_microprice",
+        "control": "local_microprice",
+        "id": "full_leader_gain_microprice",
+        "meaning": "Full Binance information bundle beyond matched enriched local model"
+      },
+      {
+        "candidate": "cross_local_both",
+        "control": "local_both",
+        "id": "leader_momentum_both",
+        "meaning": "Additional Binance momentum at identical local features"
+      },
+      {
+        "candidate": "local_both",
+        "control": "local_base",
+        "id": "local_gain_both",
+        "meaning": "Additional local feature bundle"
+      },
+      {
+        "candidate": "cross_local_both",
+        "control": "cross_base",
+        "id": "local_gain_in_cross_both",
+        "meaning": "Additional local features with original Binance momentum held fixed"
+      },
+      {
+        "candidate": "cross_full_both",
+        "control": "cross_local_both",
+        "id": "new_leader_gain_both",
+        "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+      },
+      {
+        "candidate": "cross_full_both",
+        "control": "cross_base",
+        "id": "full_cross_gain_both",
+        "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+      },
+      {
+        "candidate": "cross_full_both",
+        "control": "local_both",
+        "id": "full_leader_gain_both",
+        "meaning": "Full Binance information bundle beyond matched enriched local model"
+      }
+    ],
+    "constant_controls": [
+      "zero",
+      "training_mean",
+      "training_median"
+    ],
+    "deployment_authorized": false,
+    "descriptive_screen": "Each new model must lower MAE versus its original within-family baseline and all three constants on both sessions; cross models must also beat their feature-matched local model. Report these questions separately; pooled success cannot override session failure.",
+    "eligibility": "All original rows, both venues and feature groups required. Any missing, duplicate, shifted or unavailable row blocks the full benchmark; no pairwise deletion or imputation.",
+    "evaluation_dates": [
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "evaluation_rows_per_date": 130,
+    "feature_bundles": {
+      "base": [],
+      "both": [
+        "ofi",
+        "microprice"
+      ],
+      "microprice": [
+        "microprice"
+      ],
+      "ofi": [
+        "ofi"
+      ]
+    },
+    "hyperparameter_search": false,
+    "independent_holdout": false,
+    "inference": "None: already-inspected short sessions, overlapping labels and multiple dependent development comparisons",
+    "intercept_penalized": false,
+    "kind": "DEVELOPMENT_MICROSTRUCTURE_ABLATION_PLAN_V1",
+    "models": {
+      "cross_base": [
+        "intercept",
+        "local_momentum",
+        "local_imbalance",
+        "leader_momentum"
+      ],
+      "cross_full_both": [
+        "intercept",
+        "local_momentum",
+        "local_imbalance",
+        "local_ofi",
+        "local_microprice",
+        "leader_momentum",
+        "leader_ofi",
+        "leader_microprice"
+      ],
+      "cross_full_microprice": [
+        "intercept",
+        "local_momentum",
+        "local_imbalance",
+        "local_microprice",
+        "leader_momentum",
+        "leader_microprice"
+      ],
+      "cross_full_ofi": [
+        "intercept",
+        "local_momentum",
+        "local_imbalance",
+        "local_ofi",
+        "leader_momentum",
+        "leader_ofi"
+      ],
+      "cross_local_both": [
+        "intercept",
+        "local_momentum",
+        "local_imbalance",
+        "local_ofi",
+        "local_microprice",
+        "leader_momentum"
+      ],
+      "cross_local_microprice": [
+        "intercept",
+        "local_momentum",
+        "local_imbalance",
+        "local_microprice",
+        "leader_momentum"
+      ],
+      "cross_local_ofi": [
+        "intercept",
+        "local_momentum",
+        "local_imbalance",
+        "local_ofi",
+        "leader_momentum"
+      ],
+      "local_base": [
+        "intercept",
+        "local_momentum",
+        "local_imbalance"
+      ],
+      "local_both": [
+        "intercept",
+        "local_momentum",
+        "local_imbalance",
+        "local_ofi",
+        "local_microprice"
+      ],
+      "local_microprice": [
+        "intercept",
+        "local_momentum",
+        "local_imbalance",
+        "local_microprice"
+      ],
+      "local_ofi": [
+        "intercept",
+        "local_momentum",
+        "local_imbalance",
+        "local_ofi"
+      ]
+    },
+    "prediction_rounding": "12 decimal places HALF_EVEN, unchanged parent definition",
+    "primary_metric": "mae_bps",
+    "protocol_status": "Recipe saved locally before this calculation, after parent outcomes and feature coverage were inspected; not independent preregistration",
+    "question": "Do causal normalized OFI and microprice offsets improve existing local and cross-venue five-second forecasts on inspected development data?",
+    "refit_on_evaluation": false,
+    "ridge_penalty": "1",
+    "scaling": {
+      "imbalance": "dimensionless, unchanged parent scale",
+      "microprice": "microprice offset from current midpoint in bps divided by 10",
+      "momentum": "divide bps by 10, unchanged parent scale",
+      "ofi": "dimensionless OFI divided by observed update-weighted mean side depth, no further scaling"
+    },
+    "secondary_metric": "mse_bps_squared",
+    "selection": "Retain all 11 learned models, three constants, 19 feature contrasts and 33 model/control contrasts. No winning model, feature, horizon or scale is selected.",
+    "target": "Unchanged archived five-second OKX midpoint return in bps",
+    "training_date": "2026-12-02",
+    "training_rows": 130
+  },
+  "research_advancement_authorized": false,
+  "sessions": {
+    "2026-12-03": {
+      "comparisons": {
+        "cross_base_vs_training_mean": {
+          "candidate": "cross_base",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.186889989165",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.588257081414"
+        },
+        "cross_base_vs_training_median": {
+          "candidate": "cross_base",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.080794132683",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.452429956960"
+        },
+        "cross_base_vs_zero": {
+          "candidate": "cross_base",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.074344571572",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.446642432818"
+        },
+        "cross_full_both_vs_training_mean": {
+          "candidate": "cross_full_both",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.175267060494",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.545269494063"
+        },
+        "cross_full_both_vs_training_median": {
+          "candidate": "cross_full_both",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.069171204012",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.409442369608"
+        },
+        "cross_full_both_vs_zero": {
+          "candidate": "cross_full_both",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.062721642902",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.403654845466"
+        },
+        "cross_full_microprice_vs_training_mean": {
+          "candidate": "cross_full_microprice",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.186889867147",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.588256742198"
+        },
+        "cross_full_microprice_vs_training_median": {
+          "candidate": "cross_full_microprice",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.080794010665",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.452429617743"
+        },
+        "cross_full_microprice_vs_zero": {
+          "candidate": "cross_full_microprice",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.074344449555",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.446642093601"
+        },
+        "cross_full_ofi_vs_training_mean": {
+          "candidate": "cross_full_ofi",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.175267120967",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.545269584177"
+        },
+        "cross_full_ofi_vs_training_median": {
+          "candidate": "cross_full_ofi",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.069171264485",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.409442459722"
+        },
+        "cross_full_ofi_vs_zero": {
+          "candidate": "cross_full_ofi",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.062721703375",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.403654935580"
+        },
+        "cross_local_both_vs_training_mean": {
+          "candidate": "cross_local_both",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.184745947947",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.570864076003"
+        },
+        "cross_local_both_vs_training_median": {
+          "candidate": "cross_local_both",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.078650091466",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.435036951548"
+        },
+        "cross_local_both_vs_zero": {
+          "candidate": "cross_local_both",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.072200530355",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.429249427406"
+        },
+        "cross_local_microprice_vs_training_mean": {
+          "candidate": "cross_local_microprice",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.186889989531",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.588257085445"
+        },
+        "cross_local_microprice_vs_training_median": {
+          "candidate": "cross_local_microprice",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.080794133050",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.452429960990"
+        },
+        "cross_local_microprice_vs_zero": {
+          "candidate": "cross_local_microprice",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.074344571939",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.446642436848"
+        },
+        "cross_local_ofi_vs_training_mean": {
+          "candidate": "cross_local_ofi",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.184745946909",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.570864068938"
+        },
+        "cross_local_ofi_vs_training_median": {
+          "candidate": "cross_local_ofi",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.078650090427",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.435036944484"
+        },
+        "cross_local_ofi_vs_zero": {
+          "candidate": "cross_local_ofi",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.072200529316",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.429249420341"
+        },
+        "full_cross_gain_both": {
+          "candidate": "cross_full_both",
+          "control": "cross_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.011622928671",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.042987587352"
+        },
+        "full_cross_gain_microprice": {
+          "candidate": "cross_full_microprice",
+          "control": "cross_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.000000122018",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.000000339217"
+        },
+        "full_cross_gain_ofi": {
+          "candidate": "cross_full_ofi",
+          "control": "cross_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.011622868198",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.042987497238"
+        },
+        "full_leader_gain_both": {
+          "candidate": "cross_full_both",
+          "control": "local_both",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.016198522509",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.036874696078"
+        },
+        "full_leader_gain_microprice": {
+          "candidate": "cross_full_microprice",
+          "control": "local_microprice",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.004933335579",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.001367942961"
+        },
+        "full_leader_gain_ofi": {
+          "candidate": "cross_full_ofi",
+          "control": "local_ofi",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.016198461406",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.036874599120"
+        },
+        "leader_momentum_base": {
+          "candidate": "cross_base",
+          "control": "local_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.004933213137",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.001368286154"
+        },
+        "leader_momentum_both": {
+          "candidate": "cross_local_both",
+          "control": "local_both",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.006719635056",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.011280114137"
+        },
+        "leader_momentum_microprice": {
+          "candidate": "cross_local_microprice",
+          "control": "local_microprice",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.004933213195",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.001368286208"
+        },
+        "leader_momentum_ofi": {
+          "candidate": "cross_local_ofi",
+          "control": "local_ofi",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.006719635464",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.011280114358"
+        },
+        "local_base_vs_training_mean": {
+          "candidate": "local_base",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.191823202301",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.586888795261"
+        },
+        "local_base_vs_training_median": {
+          "candidate": "local_base",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.085727345820",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.451061670806"
+        },
+        "local_base_vs_zero": {
+          "candidate": "local_base",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.079277784709",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.445274146664"
+        },
+        "local_both_vs_training_mean": {
+          "candidate": "local_both",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.191465583003",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.582144190140"
+        },
+        "local_both_vs_training_median": {
+          "candidate": "local_both",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.085369726521",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.446317065686"
+        },
+        "local_both_vs_zero": {
+          "candidate": "local_both",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.078920165411",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.440529541544"
+        },
+        "local_gain_both": {
+          "candidate": "local_both",
+          "control": "local_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.000357619298",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.004744605121"
+        },
+        "local_gain_in_cross_both": {
+          "candidate": "cross_local_both",
+          "control": "cross_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.002144041218",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.017393005412"
+        },
+        "local_gain_in_cross_microprice": {
+          "candidate": "cross_local_microprice",
+          "control": "cross_base",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.000000000367",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.000000004030"
+        },
+        "local_gain_in_cross_ofi": {
+          "candidate": "cross_local_ofi",
+          "control": "cross_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.002144042256",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.017393012477"
+        },
+        "local_gain_microprice": {
+          "candidate": "local_microprice",
+          "control": "local_base",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.000000000425",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.000000003976"
+        },
+        "local_gain_ofi": {
+          "candidate": "local_ofi",
+          "control": "local_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.000357619928",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.004744611964"
+        },
+        "local_microprice_vs_training_mean": {
+          "candidate": "local_microprice",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.191823202726",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.586888799236"
+        },
+        "local_microprice_vs_training_median": {
+          "candidate": "local_microprice",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.085727346244",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.451061674782"
+        },
+        "local_microprice_vs_zero": {
+          "candidate": "local_microprice",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.079277785134",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.445274150640"
+        },
+        "local_ofi_vs_training_mean": {
+          "candidate": "local_ofi",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.191465582373",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.582144183296"
+        },
+        "local_ofi_vs_training_median": {
+          "candidate": "local_ofi",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.085369725891",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.446317058842"
+        },
+        "local_ofi_vs_zero": {
+          "candidate": "local_ofi",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.078920164781",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.440529534700"
+        },
+        "new_leader_gain_both": {
+          "candidate": "cross_full_both",
+          "control": "cross_local_both",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.009478887453",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.025594581940"
+        },
+        "new_leader_gain_microprice": {
+          "candidate": "cross_full_microprice",
+          "control": "cross_local_microprice",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.000000122385",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.000000343247"
+        },
+        "new_leader_gain_ofi": {
+          "candidate": "cross_full_ofi",
+          "control": "cross_local_ofi",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.009478825942",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.025594484761"
+        }
+      },
+      "metrics": {
+        "cross_base": {
+          "mae_bps": "0.950218775644",
+          "mse_bps_squared": "1.571120461244"
+        },
+        "cross_full_both": {
+          "mae_bps": "0.961841704315",
+          "mse_bps_squared": "1.614108048596"
+        },
+        "cross_full_microprice": {
+          "mae_bps": "0.950218897662",
+          "mse_bps_squared": "1.571120800461"
+        },
+        "cross_full_ofi": {
+          "mae_bps": "0.961841643842",
+          "mse_bps_squared": "1.614107958482"
+        },
+        "cross_local_both": {
+          "mae_bps": "0.952362816862",
+          "mse_bps_squared": "1.588513466656"
+        },
+        "cross_local_microprice": {
+          "mae_bps": "0.950218775277",
+          "mse_bps_squared": "1.571120457214"
+        },
+        "cross_local_ofi": {
+          "mae_bps": "0.952362817900",
+          "mse_bps_squared": "1.588513473721"
+        },
+        "local_base": {
+          "mae_bps": "0.945285562507",
+          "mse_bps_squared": "1.572488747398"
+        },
+        "local_both": {
+          "mae_bps": "0.945643181806",
+          "mse_bps_squared": "1.577233352518"
+        },
+        "local_microprice": {
+          "mae_bps": "0.945285562083",
+          "mse_bps_squared": "1.572488743422"
+        },
+        "local_ofi": {
+          "mae_bps": "0.945643182436",
+          "mse_bps_squared": "1.577233359362"
+        },
+        "training_mean": {
+          "mae_bps": "1.137108764808",
+          "mse_bps_squared": "2.159377542659"
+        },
+        "training_median": {
+          "mae_bps": "1.031012908327",
+          "mse_bps_squared": "2.023550418204"
+        },
+        "zero": {
+          "mae_bps": "1.024563347216",
+          "mse_bps_squared": "2.017762894062"
+        }
+      },
+      "opportunities": 130
+    },
+    "2026-12-04": {
+      "comparisons": {
+        "cross_base_vs_training_mean": {
+          "candidate": "cross_base",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.027127722432",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.200894808140"
+        },
+        "cross_base_vs_training_median": {
+          "candidate": "cross_base",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.038659010127",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.655823459883"
+        },
+        "cross_base_vs_zero": {
+          "candidate": "cross_base",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.039690939904",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.693177773360"
+        },
+        "cross_full_both_vs_training_mean": {
+          "candidate": "cross_full_both",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.028756562071",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.137756736705"
+        },
+        "cross_full_both_vs_training_median": {
+          "candidate": "cross_full_both",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.040287849766",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.317171915038"
+        },
+        "cross_full_both_vs_zero": {
+          "candidate": "cross_full_both",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.041319779543",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.354526228515"
+        },
+        "cross_full_microprice_vs_training_mean": {
+          "candidate": "cross_full_microprice",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.027127662973",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.200893767998"
+        },
+        "cross_full_microprice_vs_training_median": {
+          "candidate": "cross_full_microprice",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.038658950668",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.655822419740"
+        },
+        "cross_full_microprice_vs_zero": {
+          "candidate": "cross_full_microprice",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.039690880445",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.693176733217"
+        },
+        "cross_full_ofi_vs_training_mean": {
+          "candidate": "cross_full_ofi",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.028756448272",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.137757020790"
+        },
+        "cross_full_ofi_vs_training_median": {
+          "candidate": "cross_full_ofi",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.040287735967",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.317171630953"
+        },
+        "cross_full_ofi_vs_zero": {
+          "candidate": "cross_full_ofi",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.041319665745",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.354525944430"
+        },
+        "cross_local_both_vs_training_mean": {
+          "candidate": "cross_local_both",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.011694981639",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.106648432176"
+        },
+        "cross_local_both_vs_training_median": {
+          "candidate": "cross_local_both",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.023226269334",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.561577083919"
+        },
+        "cross_local_both_vs_zero": {
+          "candidate": "cross_local_both",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.024258199111",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.598931397396"
+        },
+        "cross_local_microprice_vs_training_mean": {
+          "candidate": "cross_local_microprice",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.027127718254",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.200894798847"
+        },
+        "cross_local_microprice_vs_training_median": {
+          "candidate": "cross_local_microprice",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.038659005949",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.655823450590"
+        },
+        "cross_local_microprice_vs_zero": {
+          "candidate": "cross_local_microprice",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.039690935726",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.693177764067"
+        },
+        "cross_local_ofi_vs_training_mean": {
+          "candidate": "cross_local_ofi",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.011694983236",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.106648427786"
+        },
+        "cross_local_ofi_vs_training_median": {
+          "candidate": "cross_local_ofi",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.023226270931",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.561577079529"
+        },
+        "cross_local_ofi_vs_zero": {
+          "candidate": "cross_local_ofi",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.024258200709",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.598931393006"
+        },
+        "full_cross_gain_both": {
+          "candidate": "cross_full_both",
+          "control": "cross_base",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.001628839639",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.338651544845"
+        },
+        "full_cross_gain_microprice": {
+          "candidate": "cross_full_microprice",
+          "control": "cross_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.000000059459",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.000001040142"
+        },
+        "full_cross_gain_ofi": {
+          "candidate": "cross_full_ofi",
+          "control": "cross_base",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.001628725841",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.338651828930"
+        },
+        "full_leader_gain_both": {
+          "candidate": "cross_full_both",
+          "control": "local_both",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.020339267311",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.291962817489"
+        },
+        "full_leader_gain_microprice": {
+          "candidate": "cross_full_microprice",
+          "control": "local_microprice",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.014010154772",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.021081836186"
+        },
+        "full_leader_gain_ofi": {
+          "candidate": "cross_full_ofi",
+          "control": "local_ofi",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.020339152177",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.291963096965"
+        },
+        "leader_momentum_base": {
+          "candidate": "cross_base",
+          "control": "local_base",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.014010210736",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.021082866194"
+        },
+        "leader_momentum_both": {
+          "candidate": "cross_local_both",
+          "control": "local_both",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.003277686879",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.047557648607"
+        },
+        "leader_momentum_microprice": {
+          "candidate": "cross_local_microprice",
+          "control": "local_microprice",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.014010210053",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.021082867035"
+        },
+        "leader_momentum_ofi": {
+          "candidate": "cross_local_ofi",
+          "control": "local_ofi",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.003277687141",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.047557648389"
+        },
+        "local_base_vs_training_mean": {
+          "candidate": "local_base",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.013117511696",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.179811941946"
+        },
+        "local_base_vs_training_median": {
+          "candidate": "local_base",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.024648799391",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.634740593689"
+        },
+        "local_base_vs_zero": {
+          "candidate": "local_base",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.025680729168",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.672094907166"
+        },
+        "local_both_vs_training_mean": {
+          "candidate": "local_both",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.008417294760",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.154206080784"
+        },
+        "local_both_vs_training_median": {
+          "candidate": "local_both",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.019948582455",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.609134732526"
+        },
+        "local_both_vs_zero": {
+          "candidate": "local_both",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.020980512233",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.646489046003"
+        },
+        "local_gain_both": {
+          "candidate": "local_both",
+          "control": "local_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.004700216936",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.025605861163"
+        },
+        "local_gain_in_cross_both": {
+          "candidate": "cross_local_both",
+          "control": "cross_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.015432740793",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.094246375964"
+        },
+        "local_gain_in_cross_microprice": {
+          "candidate": "cross_local_microprice",
+          "control": "cross_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.000000004178",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.000000009293"
+        },
+        "local_gain_in_cross_ofi": {
+          "candidate": "cross_local_ofi",
+          "control": "cross_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.015432739195",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.094246380354"
+        },
+        "local_gain_microprice": {
+          "candidate": "local_microprice",
+          "control": "local_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.000000003495",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.000000010135"
+        },
+        "local_gain_ofi": {
+          "candidate": "local_ofi",
+          "control": "local_base",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.004700215600",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.025605865771"
+        },
+        "local_microprice_vs_training_mean": {
+          "candidate": "local_microprice",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.013117508201",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.179811931812"
+        },
+        "local_microprice_vs_training_median": {
+          "candidate": "local_microprice",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.024648795896",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.634740583555"
+        },
+        "local_microprice_vs_zero": {
+          "candidate": "local_microprice",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.025680725673",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.672094897031"
+        },
+        "local_ofi_vs_training_mean": {
+          "candidate": "local_ofi",
+          "control": "training_mean",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.008417296096",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.154206076175"
+        },
+        "local_ofi_vs_training_median": {
+          "candidate": "local_ofi",
+          "control": "training_median",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.019948583790",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.609134727918"
+        },
+        "local_ofi_vs_zero": {
+          "candidate": "local_ofi",
+          "control": "zero",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.020980513568",
+          "mse_lower": true,
+          "mse_reduction_bps_squared": "0.646489041395"
+        },
+        "new_leader_gain_both": {
+          "candidate": "cross_full_both",
+          "control": "cross_local_both",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.017061580432",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.244405168881"
+        },
+        "new_leader_gain_microprice": {
+          "candidate": "cross_full_microprice",
+          "control": "cross_local_microprice",
+          "mae_lower": false,
+          "mae_reduction_bps": "-0.000000055281",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.000001030849"
+        },
+        "new_leader_gain_ofi": {
+          "candidate": "cross_full_ofi",
+          "control": "cross_local_ofi",
+          "mae_lower": true,
+          "mae_reduction_bps": "0.017061465036",
+          "mse_lower": false,
+          "mse_reduction_bps_squared": "-0.244405448576"
+        }
+      },
+      "metrics": {
+        "cross_base": {
+          "mae_bps": "3.183501106288",
+          "mse_bps_squared": "16.618189789081"
+        },
+        "cross_full_both": {
+          "mae_bps": "3.181872266649",
+          "mse_bps_squared": "16.956841333926"
+        },
+        "cross_full_microprice": {
+          "mae_bps": "3.183501165747",
+          "mse_bps_squared": "16.618190829223"
+        },
+        "cross_full_ofi": {
+          "mae_bps": "3.181872380447",
+          "mse_bps_squared": "16.956841618011"
+        },
+        "cross_local_both": {
+          "mae_bps": "3.198933847081",
+          "mse_bps_squared": "16.712436165045"
+        },
+        "cross_local_microprice": {
+          "mae_bps": "3.183501110466",
+          "mse_bps_squared": "16.618189798374"
+        },
+        "cross_local_ofi": {
+          "mae_bps": "3.198933845483",
+          "mse_bps_squared": "16.712436169434"
+        },
+        "local_base": {
+          "mae_bps": "3.197511317024",
+          "mse_bps_squared": "16.639272655274"
+        },
+        "local_both": {
+          "mae_bps": "3.202211533959",
+          "mse_bps_squared": "16.664878516437"
+        },
+        "local_microprice": {
+          "mae_bps": "3.197511320519",
+          "mse_bps_squared": "16.639272665409"
+        },
+        "local_ofi": {
+          "mae_bps": "3.202211532624",
+          "mse_bps_squared": "16.664878521045"
+        },
+        "training_mean": {
+          "mae_bps": "3.210628828719",
+          "mse_bps_squared": "16.819084597221"
+        },
+        "training_median": {
+          "mae_bps": "3.222160116414",
+          "mse_bps_squared": "17.274013248964"
+        },
+        "zero": {
+          "mae_bps": "3.223192046192",
+          "mse_bps_squared": "17.311367562440"
+        }
+      },
+      "opportunities": 130
+    }
+  },
+  "source_inputs_sha256": {
+    "2026-12-02-base.csv": "46b4f1ac29b5e798c96dcc3fb47cff2d9cfc832459e21349000599e92adf405c",
+    "2026-12-02-microstructure.csv": "31092d05cc1a1879b9586f8da437c3d92d9e598987a1469f98b907fdbfc88b80",
+    "2026-12-02-targets.csv": "fb925f6617aee9214268416562f3b57eea3a149eed75bdd82d4139e466a0855d",
+    "2026-12-03-base.csv": "afd3c74495534ee19907bd02bdd21bfbc6766ea90432fd86165697957116c4c5",
+    "2026-12-03-microstructure.csv": "4eb4a16ebaab53abd96b235c265c291bbdaf01faf7ce712dc775ccc389235038",
+    "2026-12-03-targets.csv": "39fc40697061296ac4a2d1de3e2be0fc6d044e1929dc6927e84d59fccf03a39e",
+    "2026-12-04-base.csv": "1f4c51a3ebbea3e6ab020c0b4f7351c658318b186fd79eb4e076df424ee3de56",
+    "2026-12-04-microstructure.csv": "f3a41bdf3d88818990fff05447f729daaaf52f5c5c31cd53150e41133dbf9aeb",
+    "2026-12-04-targets.csv": "b4c60d33a7b028833b1d06626c925f1baea5638f10033fc737634eb5b1375629"
+  },
+  "statistical_inference_performed": false,
+  "stored_forecast_values": 3640,
+  "unique_evaluation_rows": 260,
+  "unique_training_rows": 130
+}
