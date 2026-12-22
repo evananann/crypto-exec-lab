@@ -6,9 +6,11 @@ integration. The existing L1 collector, OFI/microprice experiments, fitted model
 and registered conclusions remain unchanged.
 
 **Completed:** deterministic reconstruction, exact top-N imbalance, bounded
-state, invalidation/recovery and fault-injection tests. **Still missing:** native
-Binance/OKX decoders and snapshot bridging, exchange checksum validation, instrument
-metadata conversion, actual L2 capture and clock/host qualification. This is not
+state, invalidation/recovery and fault-injection tests. A separate
+[OKX books adapter](OKX_BOOKS_ADAPTER.md) now supplies reviewed native sequencing
+and metadata-bound contract conversion. **Still missing:** the Binance native
+bridge, original L2 capture, independent book comparisons and clock/host
+qualification. This is not
 a live collector, execution simulator, qualified dataset or empirical finding.
 
 ## Run the synthetic demonstration
@@ -110,11 +112,15 @@ none of these limits establishes production throughput or capacity.
 
 ## Next admission gate
 
-Before using this path for Binance/OKX research, implement and fixture-test each
-venue's actual snapshot bridge, sequence ranges, heartbeats, resets, checksum and
-contract metadata. Venue rules must be checked against accessible official
-specifications; this session did not retrieve those specifications. Preserve raw
-payloads, local receipt/admission times and transport generations. Then compare
-reconstruction with independent exchange snapshots and qualify acquisition
-coverage/clocks before generating an L5/L10 feature dataset. L2 alone cannot
-identify exact queue position, every cancellation or counterfactual fills.
+The [OKX books adapter](OKX_BOOKS_ADAPTER.md) implements the reviewed public data
+contract separately from this normalized core. Its native IDs, documented resets,
+heartbeats and metadata conversion remain in the audit. The reviewed OKX books
+checksum is deprecated and fixed to zero; the adapter does not claim CRC validation
+and rejects other checksum contracts.
+
+The Binance USD-M native snapshot bridge remains required. Before using either
+path for research, preserve original payloads, local receipt/admission times,
+metadata and transport generations. Compare reconstruction with independent
+exchange snapshots and qualify acquisition coverage/clocks before generating an
+L5/L10 feature dataset. L2 alone cannot identify exact queue position, every
+cancellation or counterfactual fills.

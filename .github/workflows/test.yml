@@ -71,6 +71,32 @@ jobs:
           assert all(row['book'] is None for row in result['events'] if row['status'] == 'REJECTED')
           print('VERIFIED_NORMALIZED_L2_DEMO: eight synthetic records; three retained failures; no feed qualification.')
           PY
+      - name: Native OKX books sequence and unit replay (synthetic)
+        run: |
+          uv run --frozen python - <<'PY' > data/raw/ci-okx-books.json
+          import runpy
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network unavailable during native OKX replay')
+          sys.addaudithook(offline)
+          sys.argv = ['okx_books', '--demo']
+          runpy.run_module('research.marketdata.okx_books', run_name='__main__')
+          PY
+          uv run --frozen python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path('data/raw/ci-okx-books.json').read_bytes())
+          assert result['counts'] == {'APPLIED': 6, 'HEARTBEAT': 1, 'DUPLICATE': 1, 'SEQUENCE_ONLY': 0, 'REJECTED': 4}
+          assert result['evidence_kind'] == 'synthetic'
+          assert result['records'][3]['sequence_reset'] is True
+          assert result['records'][3]['native_sequence'] == 3
+          assert result['records'][2]['book_at_capture']['last_book_available_ns'] == 210
+          assert result['checksum_verified'] is False
+          assert result['deployment_authorized'] is False
+          assert result['account_actions'] == 0
+          print('VERIFIED_OKX_BOOKS_DEMO: native sequence reset retained; heartbeat age unchanged; zero-checksum contract; no capture qualification.')
+          PY
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit
