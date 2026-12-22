@@ -119,6 +119,31 @@ jobs:
           Path('data/raw/ci-okx-source-receipt.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
           print('VERIFIED_OBSERVED_OKX_SOURCE: 223 native frames from original spools; all controls retained; 0/6 NTP diagnostics available; no study qualification.')
           PY
+      - name: Compare exact-state OKX references with network disabled
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network unavailable during OKX reference verification')
+          sys.addaudithook(offline)
+          from research.marketdata import okx_reference
+          result = okx_reference.verify(okx_reference.PUBLICATION)
+          assert result['candidate_native_frames'] == 89
+          assert result['scheduled_reference_requests'] == 10
+          assert result['all_depths_equal_requests'] == 6
+          assert result['unmatched_requests'] == 4 and result['mismatched_requests'] == 0
+          assert result['distinct_compared_states'] == 6
+          for depth in ('1', '5', '10', '400'):
+              assert result['depth_summary'][depth] == dict(assessed=6, equal=6, different=0, unavailable=4)
+          assert result['registered_study_sessions_added'] == 0
+          assert result['deployment_authorized'] is False
+          receipt = {key: result[key] for key in ('finding', 'candidate_native_frames', 'scheduled_reference_requests', 'all_depths_equal_requests', 'unmatched_requests', 'depth_summary', 'registered_study_sessions_added', 'deployment_authorized')}
+          Path('data/raw/ci-okx-reference-receipt.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
+          print('VERIFIED_OKX_REFERENCE: six exact-ID snapshot agreements; four unmatched requests retained; all depths and qualification limits preserved.')
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit

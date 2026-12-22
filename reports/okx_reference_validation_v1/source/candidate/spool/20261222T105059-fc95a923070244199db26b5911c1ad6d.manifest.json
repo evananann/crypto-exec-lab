@@ -1,0 +1,27 @@
+{
+  "clock_before": {
+    "monotonic_ns": 16196473348944,
+    "wall_ns": 1797936659507014743,
+    "pair_uncertainty_ns": 431
+  },
+  "clock_after": {
+    "monotonic_ns": 16215564137600,
+    "wall_ns": 1797936678597803455,
+    "pair_uncertainty_ns": 465
+  },
+  "clock_divergence": {
+    "available": true,
+    "elapsed_monotonic_ns": 19090788656,
+    "wall_minus_monotonic_ns": 56,
+    "pair_uncertainty_ns": 896,
+    "apparent_divergence_ppm": 0.0029333518383694375,
+    "scope": "Relative wall/monotonic divergence; includes steps/slew/sampling. Not absolute UTC offset or proof of zero clock steps."
+  },
+  "schema_version": 1,
+  "session_id": "4e05c25a883042fdabcc187d3300b763",
+  "file": "20261222T105059-fc95a923070244199db26b5911c1ad6d.jsonl.gz",
+  "sha256": "e92b2a5a4165fce5df25ddff45abc45b81b1612b13601124baa0bd3adf1ef64d",
+  "records": 91,
+  "sealed_at_utc": "2026-12-22T10:51:18.597866+00:00",
+  "scope": "local raw-wire segment; checksum is integrity, not WORM storage or study eligibility"
+}

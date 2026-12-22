@@ -1,0 +1,112 @@
+[
+  {
+    "available_ns": 16197149363315,
+    "body_file": "references/slot-00.json",
+    "body_sha256": "572485df2ae62dcb26f1844c9ff2335b1d3037951580162e55ab116be36f9125",
+    "http_status": 200,
+    "request_started_ns": 16196695906832,
+    "response_received_ns": 16197148383096,
+    "scheduled_ns": 16196695729791,
+    "slot": 0,
+    "status": "HTTP_OK"
+  },
+  {
+    "available_ns": 16197454777060,
+    "body_file": "references/slot-01.json",
+    "body_sha256": "91bd0ba40ce5b1fe8ee0abedf05e41d9ee90979a8b7eb344bd69e06466c1b408",
+    "http_status": 200,
+    "request_started_ns": 16197149399917,
+    "response_received_ns": 16197454281199,
+    "scheduled_ns": 16197065729791,
+    "slot": 1,
+    "status": "HTTP_OK"
+  },
+  {
+    "available_ns": 16197905171481,
+    "body_file": "references/slot-02.json",
+    "body_sha256": "c763fbfc85b92f231b77bb52641b98181ae516780b911c3b8bc96734c8537aeb",
+    "http_status": 200,
+    "request_started_ns": 16197525921216,
+    "response_received_ns": 16197904847443,
+    "scheduled_ns": 16197525729791,
+    "slot": 2,
+    "status": "HTTP_OK"
+  },
+  {
+    "available_ns": 16198453030050,
+    "body_file": "references/slot-03.json",
+    "body_sha256": "359d0e744a6d21c2ff2a5c55c2b85035664e4fd091502a404da9c2e326e013f5",
+    "http_status": 200,
+    "request_started_ns": 16198105913122,
+    "response_received_ns": 16198452708765,
+    "scheduled_ns": 16198105729791,
+    "slot": 3,
+    "status": "HTTP_OK"
+  },
+  {
+    "available_ns": 16199255362074,
+    "body_file": "references/slot-04.json",
+    "body_sha256": "454df2ff7120aebdcd6570f5c3b2cde575b646f5e22e0aea781cf1a8b0721e05",
+    "http_status": 200,
+    "request_started_ns": 16198825905086,
+    "response_received_ns": 16199255029171,
+    "scheduled_ns": 16198825729791,
+    "slot": 4,
+    "status": "HTTP_OK"
+  },
+  {
+    "available_ns": 16199811407331,
+    "body_file": "references/slot-05.json",
+    "body_sha256": "4d4ae02dcff69b2dcc447a471405b8991e7d4ab66eea9c21d2e9b5242a6f9356",
+    "http_status": 200,
+    "request_started_ns": 16199491566634,
+    "response_received_ns": 16199810568453,
+    "scheduled_ns": 16199485729791,
+    "slot": 5,
+    "status": "HTTP_OK"
+  },
+  {
+    "available_ns": 16200455943526,
+    "body_file": "references/slot-06.json",
+    "body_sha256": "b1700294391755b085543635a4db023896be376fbc2b7b8bc4f458980d488afb",
+    "http_status": 200,
+    "request_started_ns": 16200125908354,
+    "response_received_ns": 16200455386909,
+    "scheduled_ns": 16200125729791,
+    "slot": 6,
+    "status": "HTTP_OK"
+  },
+  {
+    "available_ns": 16201105032831,
+    "body_file": "references/slot-07.json",
+    "body_sha256": "0633d688e1f3e6342f928dd63d39571821c4b2f4c57d6867e42adb906ff97ac3",
+    "http_status": 200,
+    "request_started_ns": 16200865893167,
+    "response_received_ns": 16201104129174,
+    "scheduled_ns": 16200865729791,
+    "slot": 7,
+    "status": "HTTP_OK"
+  },
+  {
+    "available_ns": 16201853895292,
+    "body_file": "references/slot-08.json",
+    "body_sha256": "227d0167db0cbc0dec4b0e21b74ae91feb0f6246cf8f6e3d7128db4d6669d32f",
+    "http_status": 200,
+    "request_started_ns": 16201585891490,
+    "response_received_ns": 16201853467156,
+    "scheduled_ns": 16201585729791,
+    "slot": 8,
+    "status": "HTTP_OK"
+  },
+  {
+    "available_ns": 16202507298910,
+    "body_file": "references/slot-09.json",
+    "body_sha256": "92c835fc3b08f4a3e306727c7dcf066db7d78e6762ee01b0dff83812e873965a",
+    "http_status": 200,
+    "request_started_ns": 16202226023365,
+    "response_received_ns": 16202506885864,
+    "scheduled_ns": 16202225729791,
+    "slot": 9,
+    "status": "HTTP_OK"
+  }
+]
