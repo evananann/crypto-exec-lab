@@ -905,3 +905,19 @@ regularization effect from incremental OFI/microprice information. All variants,
 58 feature/scaling contrasts, 66 constant contrasts and MSE results remain. No
 normalization is selected; these inspected development recordings do not supply
 independent inference, fresh evaluation, execution utility or promotion.
+
+
+## V2 normalized L2 reconstruction foundation
+
+The [offline normalized L2 path](NORMALIZED_L2_REPLAY.md) adds the next book-data
+prerequisite without changing the L1 collector or any empirical verdict. Atomic
+absolute-size updates, strict-before current views, exact top-N imbalance,
+sequence-gap invalidation, reconnect recovery and bounded duplicate handling are
+covered by known-truth and independent 500-update reference tests. An eight-record
+synthetic CI demonstration retains three failures and snapshot recovery.
+
+This completes normalized reconstruction mechanics only. Native Binance/OKX wire
+decoders, snapshot bridging, checksums, contract conversion, actual L2 capture and
+clock/host qualification remain. It supplies no new observations, queue positions,
+fill calibration, economic result or promotion. Those source-admission gates must
+precede adding L5/L10 features to the research program.
