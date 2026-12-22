@@ -1,0 +1,341 @@
+{
+  "all_depths_equal_requests": 6,
+  "ambiguous_requests": 0,
+  "candidate_native_counts": {
+    "APPLIED": 89,
+    "DUPLICATE": 0,
+    "HEARTBEAT": 0,
+    "REJECTED": 0,
+    "SEQUENCE_ONLY": 0
+  },
+  "candidate_native_frames": 89,
+  "clock_diagnostics": {
+    "ntp_available_samples": 0,
+    "samples": 2
+  },
+  "clocks_qualified": false,
+  "deployment_authorized": false,
+  "depth_summary": {
+    "1": {
+      "assessed": 6,
+      "different": 0,
+      "equal": 6,
+      "unavailable": 4
+    },
+    "10": {
+      "assessed": 6,
+      "different": 0,
+      "equal": 6,
+      "unavailable": 4
+    },
+    "400": {
+      "assessed": 6,
+      "different": 0,
+      "equal": 6,
+      "unavailable": 4
+    },
+    "5": {
+      "assessed": 6,
+      "different": 0,
+      "equal": 6,
+      "unavailable": 4
+    }
+  },
+  "distinct_compared_states": 6,
+  "economic_outcomes_computed": 0,
+  "evidence_kind": "observed_engineering_probe",
+  "feature_delivery_observed": false,
+  "finding": "PARTIAL_REFERENCE_AGREEMENT_UNQUALIFIED",
+  "http_ok": 10,
+  "independent_holdout": false,
+  "kind": "OKX_EXACT_STATE_REFERENCE_DIAGNOSTIC_V1",
+  "limitations": [
+    "Only exact reported native sequence IDs are eligible. Unmatched requests are unknown comparisons, not automatic proof of packet loss or successful validation.",
+    "A sequence ID reused across candidate epochs or distinct states is ambiguous; no nearby timestamp or most favorable state is selected.",
+    "REST snapshots are independently requested from the same venue. Both interfaces share captured instrument terms; this is not independent venue authentication or statistical replication.",
+    "All scheduled requests and all declared depths remain. Partial agreement cannot validate every candidate state or the unmatched reference states.",
+    "Receiver and publisher timestamps are retained but never used to invent exchange-to-client latency. Reference prices never become predecision features.",
+    "The probe was an engineering check, not a registered economic experiment. Clock/host qualification, execution calibration and deployment remain withheld."
+  ],
+  "methods": {
+    "research/clock_telemetry.py": "942516bca63e294039fcd70c902e69b98f33a4fca3d38d0b968fbd457fe163d1",
+    "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
+    "research/marketdata/examples/okx-reference-bindings.json": "d22652f51556f4ad56cf9ad930b3bb76a02a10e35ecd38cd92c74ea506b36d9d",
+    "research/marketdata/examples/okx-reference-plan.json": "2d9b34bae17a526b1dcbfccd446e6e2a68feecddd1947e09ab01ccef35de113f",
+    "research/marketdata/examples/okx-source-bindings.json": "4eb4ca078569138f587679849f16dc8d65a269b765b0bfe365554ff60149d43a",
+    "research/marketdata/l2.py": "88cbf52714558dec037f125539ac0eba507025be4651c3a468e21ea7db6215b4",
+    "research/marketdata/okx_books.py": "b3e5fee4452b0d896ac9b1645e568e81a23bc74551b009474909419a6ff4d577",
+    "research/marketdata/okx_reference.py": "2d60005a6baf9ed8e1ab59b760abf58ffbda90aeed69448f246eb2608e703307",
+    "research/marketdata/okx_source.py": "1e50130f0fa42b072efc51de2c89c28975cbc5fc3155d718be513bd357e79bec"
+  },
+  "mismatched_requests": 0,
+  "plan_sha256": "2d9b34bae17a526b1dcbfccd446e6e2a68feecddd1947e09ab01ccef35de113f",
+  "registered_study_sessions_added": 0,
+  "requests": [
+    {
+      "candidate_epoch": 0,
+      "candidate_publisher_ts_ms": "1797936660102",
+      "candidate_source_event_ids": [
+        "4e05c25a883042fdabcc187d3300b763:7"
+      ],
+      "depths": {
+        "1": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "10": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "400": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "5": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        }
+      },
+      "publisher_ts_ms": "1797936660102",
+      "reference_sequence": 368376864342,
+      "request_status": "HTTP_OK",
+      "slot": 0,
+      "status": "EXACT_AGREEMENT"
+    },
+    {
+      "candidate_epoch": 0,
+      "candidate_publisher_ts_ms": "1797936660402",
+      "candidate_source_event_ids": [
+        "4e05c25a883042fdabcc187d3300b763:10"
+      ],
+      "depths": {
+        "1": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "10": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "400": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "5": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        }
+      },
+      "publisher_ts_ms": "1797936660402",
+      "reference_sequence": 368376868704,
+      "request_status": "HTTP_OK",
+      "slot": 1,
+      "status": "EXACT_AGREEMENT"
+    },
+    {
+      "depths": {},
+      "publisher_ts_ms": "1797936660852",
+      "reference_sequence": 368376869054,
+      "request_status": "HTTP_OK",
+      "slot": 2,
+      "status": "UNMATCHED_SEQUENCE"
+    },
+    {
+      "candidate_epoch": 0,
+      "candidate_publisher_ts_ms": "1797936661402",
+      "candidate_source_event_ids": [
+        "4e05c25a883042fdabcc187d3300b763:20"
+      ],
+      "depths": {
+        "1": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "10": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "400": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "5": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        }
+      },
+      "publisher_ts_ms": "1797936661402",
+      "reference_sequence": 368376873233,
+      "request_status": "HTTP_OK",
+      "slot": 3,
+      "status": "EXACT_AGREEMENT"
+    },
+    {
+      "candidate_epoch": 0,
+      "candidate_publisher_ts_ms": "1797936662202",
+      "candidate_source_event_ids": [
+        "4e05c25a883042fdabcc187d3300b763:28"
+      ],
+      "depths": {
+        "1": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "10": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "400": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "5": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        }
+      },
+      "publisher_ts_ms": "1797936662202",
+      "reference_sequence": 368376874902,
+      "request_status": "HTTP_OK",
+      "slot": 4,
+      "status": "EXACT_AGREEMENT"
+    },
+    {
+      "depths": {},
+      "publisher_ts_ms": "1797936662752",
+      "reference_sequence": 368376876049,
+      "request_status": "HTTP_OK",
+      "slot": 5,
+      "status": "UNMATCHED_SEQUENCE"
+    },
+    {
+      "candidate_epoch": 0,
+      "candidate_publisher_ts_ms": "1797936663402",
+      "candidate_source_event_ids": [
+        "4e05c25a883042fdabcc187d3300b763:40"
+      ],
+      "depths": {
+        "1": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "10": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "400": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "5": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        }
+      },
+      "publisher_ts_ms": "1797936663402",
+      "reference_sequence": 368376877717,
+      "request_status": "HTTP_OK",
+      "slot": 6,
+      "status": "EXACT_AGREEMENT"
+    },
+    {
+      "depths": {},
+      "publisher_ts_ms": "1797936664052",
+      "reference_sequence": 368376880803,
+      "request_status": "HTTP_OK",
+      "slot": 7,
+      "status": "UNMATCHED_SEQUENCE"
+    },
+    {
+      "candidate_epoch": 0,
+      "candidate_publisher_ts_ms": "1797936664802",
+      "candidate_source_event_ids": [
+        "4e05c25a883042fdabcc187d3300b763:54"
+      ],
+      "depths": {
+        "1": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "10": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "400": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        },
+        "5": {
+          "different_levels": 0,
+          "examples": [],
+          "status": "EXACT_AGREEMENT"
+        }
+      },
+      "publisher_ts_ms": "1797936664802",
+      "reference_sequence": 368376881442,
+      "request_status": "HTTP_OK",
+      "slot": 8,
+      "status": "EXACT_AGREEMENT"
+    },
+    {
+      "depths": {},
+      "publisher_ts_ms": "1797936665452",
+      "reference_sequence": 368376883380,
+      "request_status": "HTTP_OK",
+      "slot": 9,
+      "status": "UNMATCHED_SEQUENCE"
+    }
+  ],
+  "scheduled_reference_requests": 10,
+  "source_authenticity_independently_verified": false,
+  "source_bindings_sha256": "d22652f51556f4ad56cf9ad930b3bb76a02a10e35ecd38cd92c74ea506b36d9d",
+  "source_files_sha256": {
+    "candidate/config.json": "f9e0724f5953afcee96463e4d584f5f0f3bac9a6f62baba033ed3d35a6f36c86",
+    "candidate/metadata-envelope.json": "7afcfebd12241da36d986453ae6ee7f108fc65be5281e2206e733b5878b7de00",
+    "candidate/metadata-response.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+    "candidate/spool/.capture.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate/spool/20261222T105059-fc95a923070244199db26b5911c1ad6d.jsonl.gz": "e92b2a5a4165fce5df25ddff45abc45b81b1612b13601124baa0bd3adf1ef64d",
+    "candidate/spool/20261222T105059-fc95a923070244199db26b5911c1ad6d.manifest.json": "a4cda00c0d4023774791349b9dcfc549821433b0b46faf9bb697b574f3d00866",
+    "candidate/spool/session-4e05c25a883042fdabcc187d3300b763.clock.jsonl": "31eee38e267a2e912403552a2db07864e5cc4a3a84ab390f1341ee34424a8092",
+    "candidate/spool/session-4e05c25a883042fdabcc187d3300b763.status.json": "afe57440d21e8dd0cecccb36ecfd4b8daee550b435e802d70745b2a5ff277317",
+    "plan.json": "2d9b34bae17a526b1dcbfccd446e6e2a68feecddd1947e09ab01ccef35de113f",
+    "reference-requests.json": "7ec797a738c6c80373497412e5c2394c6263ed8664d72a596806f467073e6bfc",
+    "reference-runtime.json": "866496880f66c593c8fa833a25af5bc8b716cc379dfce976c5c046e57526a1f6",
+    "references/slot-00.json": "572485df2ae62dcb26f1844c9ff2335b1d3037951580162e55ab116be36f9125",
+    "references/slot-01.json": "91bd0ba40ce5b1fe8ee0abedf05e41d9ee90979a8b7eb344bd69e06466c1b408",
+    "references/slot-02.json": "c763fbfc85b92f231b77bb52641b98181ae516780b911c3b8bc96734c8537aeb",
+    "references/slot-03.json": "359d0e744a6d21c2ff2a5c55c2b85035664e4fd091502a404da9c2e326e013f5",
+    "references/slot-04.json": "454df2ff7120aebdcd6570f5c3b2cde575b646f5e22e0aea781cf1a8b0721e05",
+    "references/slot-05.json": "4d4ae02dcff69b2dcc447a471405b8991e7d4ab66eea9c21d2e9b5242a6f9356",
+    "references/slot-06.json": "b1700294391755b085543635a4db023896be376fbc2b7b8bc4f458980d488afb",
+    "references/slot-07.json": "0633d688e1f3e6342f928dd63d39571821c4b2f4c57d6867e42adb906ff97ac3",
+    "references/slot-08.json": "227d0167db0cbc0dec4b0e21b74ae91feb0f6246cf8f6e3d7128db4d6669d32f",
+    "references/slot-09.json": "92c835fc3b08f4a3e306727c7dcf066db7d78e6762ee01b0dff83812e873965a"
+  },
+  "statistical_inference_performed": false,
+  "unattended_host_qualified": false,
+  "unmatched_requests": 4
+}

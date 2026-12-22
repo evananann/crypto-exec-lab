@@ -1,0 +1,27 @@
+{
+  "files_sha256": {
+    "candidate/config.json": "f9e0724f5953afcee96463e4d584f5f0f3bac9a6f62baba033ed3d35a6f36c86",
+    "candidate/metadata-envelope.json": "7afcfebd12241da36d986453ae6ee7f108fc65be5281e2206e733b5878b7de00",
+    "candidate/metadata-response.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+    "candidate/spool/.capture.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate/spool/20261222T105059-fc95a923070244199db26b5911c1ad6d.jsonl.gz": "e92b2a5a4165fce5df25ddff45abc45b81b1612b13601124baa0bd3adf1ef64d",
+    "candidate/spool/20261222T105059-fc95a923070244199db26b5911c1ad6d.manifest.json": "a4cda00c0d4023774791349b9dcfc549821433b0b46faf9bb697b574f3d00866",
+    "candidate/spool/session-4e05c25a883042fdabcc187d3300b763.clock.jsonl": "31eee38e267a2e912403552a2db07864e5cc4a3a84ab390f1341ee34424a8092",
+    "candidate/spool/session-4e05c25a883042fdabcc187d3300b763.status.json": "afe57440d21e8dd0cecccb36ecfd4b8daee550b435e802d70745b2a5ff277317",
+    "plan.json": "2d9b34bae17a526b1dcbfccd446e6e2a68feecddd1947e09ab01ccef35de113f",
+    "reference-requests.json": "7ec797a738c6c80373497412e5c2394c6263ed8664d72a596806f467073e6bfc",
+    "reference-runtime.json": "866496880f66c593c8fa833a25af5bc8b716cc379dfce976c5c046e57526a1f6",
+    "references/slot-00.json": "572485df2ae62dcb26f1844c9ff2335b1d3037951580162e55ab116be36f9125",
+    "references/slot-01.json": "91bd0ba40ce5b1fe8ee0abedf05e41d9ee90979a8b7eb344bd69e06466c1b408",
+    "references/slot-02.json": "c763fbfc85b92f231b77bb52641b98181ae516780b911c3b8bc96734c8537aeb",
+    "references/slot-03.json": "359d0e744a6d21c2ff2a5c55c2b85035664e4fd091502a404da9c2e326e013f5",
+    "references/slot-04.json": "454df2ff7120aebdcd6570f5c3b2cde575b646f5e22e0aea781cf1a8b0721e05",
+    "references/slot-05.json": "4d4ae02dcff69b2dcc447a471405b8991e7d4ab66eea9c21d2e9b5242a6f9356",
+    "references/slot-06.json": "b1700294391755b085543635a4db023896be376fbc2b7b8bc4f458980d488afb",
+    "references/slot-07.json": "0633d688e1f3e6342f928dd63d39571821c4b2f4c57d6867e42adb906ff97ac3",
+    "references/slot-08.json": "227d0167db0cbc0dec4b0e21b74ae91feb0f6246cf8f6e3d7128db4d6669d32f",
+    "references/slot-09.json": "92c835fc3b08f4a3e306727c7dcf066db7d78e6762ee01b0dff83812e873965a"
+  },
+  "kind": "POST_CAPTURE_REFERENCE_SOURCE_BINDINGS_V1",
+  "scope": "Observed engineering source identity after inspection, not independent source attestation, preregistration or a financial holdout."
+}

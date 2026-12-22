@@ -1,0 +1,28 @@
+{
+  "candidate_seconds": 10,
+  "clocks_qualified": false,
+  "depths": [
+    1,
+    5,
+    10,
+    400
+  ],
+  "kind": "OKX_REFERENCE_ENGINEERING_PROBE_V1",
+  "matching": "Exact native sequence ID only; ambiguous or unmatched states remain unavailable. No financial target or inference.",
+  "maximum_lateness_ns": 150000000,
+  "maximum_response_bytes": 262144,
+  "reference_url": "https://www.okx.com/api/v5/market/books?instId=BTC-USDT-SWAP&sz=400",
+  "request_offsets_ns": [
+    1000000000,
+    1370000000,
+    1830000000,
+    2410000000,
+    3130000000,
+    3790000000,
+    4430000000,
+    5170000000,
+    5890000000,
+    6530000000
+  ],
+  "request_timeout_seconds": 1.0
+}

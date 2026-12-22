@@ -954,3 +954,18 @@ accuracy, independent reference book, financial holdout or execution behavior is
 qualified. These are inspected engineering probes, not additional research trials
 or evidence for alpha. All financial findings remain unchanged. The native
 Binance bridge remains blocked on verified contract access in this environment.
+
+
+## V2 exact-state reference comparison
+
+The [OKX reference diagnostic](OKX_REFERENCE_VALIDATION.md) compares independently
+requested public REST snapshots against reconstructed WebSocket books. Six of ten
+scheduled requests have unambiguous matching native IDs and exact price/quantity
+agreement at depths 1/5/10/400 on both sides. Four unmatched IDs remain unassessed;
+all slots, failures and depth results remain visible. Original inputs and offline
+CI reproduction accompany tests for mismatches and ambiguity.
+
+This is conditional engineering evidence for six states from one venue. It adds
+no registered financial sessions, holdout or inference. Zero of two NTP diagnostics
+were available. Native Binance contract access, host/clock qualification, fresh
+research data and execution evidence remain gates before financial conclusions.
