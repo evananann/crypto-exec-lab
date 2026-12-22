@@ -1,0 +1,18 @@
+{
+  "channel": "books",
+  "findings": [
+    "books is an initial full snapshot followed by incremental updates.",
+    "Contract quantities require instrument metadata conversion to BTC.",
+    "The deprecated checksum field is fixed to integer zero; this contract rejects other values rather than inventing a CRC check.",
+    "A new incremental prevSeqId normally equals the previous seqId. Empty unchanged-sequence updates are heartbeats. Maintenance may lower seqId while preserving the previous-sequence link."
+  ],
+  "html_sha256": "2647209dce7eac05c34264daacc48646c5ee800e9653d66b9d2afd602e97d4e7",
+  "instrument_scope": "BTC-USDT-SWAP",
+  "kind": "PUBLIC_SPECIFICATION_REVIEW_V1",
+  "limitations": [
+    "Review receipt identifies the fetched public documentation, not an authenticated publication timestamp or historical feed version.",
+    "No network collector, account action, clock qualification or economic experiment is authorized by this receipt."
+  ],
+  "retrieved_at_utc": "2026-12-22T09:21:34.604040+00:00",
+  "url": "https://www.okx.com/docs-v5/en/#order-book-trading-market-data-ws-order-book-channel"
+}

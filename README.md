@@ -64,6 +64,7 @@ repeated analyses do not add independent evidence.
 | [Test OFI and microprice forecasts](docs/MICROSTRUCTURE_FORECAST_ABLATION.md) | Compare eleven fixed ridge models and three controls on identical development rows; retain added-feature failures, intermediate controls and every session. |
 | [Test training-only feature standardization](docs/TRAINING_ONLY_STANDARDIZATION.md) | Retain all fixed-scale models and eleven standardized counterparts; distinguish scaling gains from feature gains on the same development calendar. |
 | [Reconstruct normalized L2 books](docs/NORMALIZED_L2_REPLAY.md) | Exercise snapshot/delta sequencing, recovery and exact top-N imbalance against synthetic known truth before native-feed integration. |
+| [Validate native OKX books](docs/OKX_BOOKS_ADAPTER.md) | Decode the reviewed public books contract, retain native resets and heartbeats, and convert contracts to BTC using captured instrument terms. |
 | [Fit and freeze models](docs/FROZEN_PRELABEL_MODELS.md) | Derive local-only and cross-venue ridge forecasts from pinned training rows and exact coefficients; admit decision-only features separately. |
 | [Run a private model case](docs/PRIVATE_MODEL_CASES.md) | Fit and pin both models, admit features under that pin, then audit later measurements and reopen the saved conclusion. |
 | [Check private-case reuse](docs/PRIVATE_MODEL_HISTORY.md) | Verify completed attempts, retain unfinished cases and expose exact measurement reuse or cropped declared-window overlap without claiming independent evidence. |

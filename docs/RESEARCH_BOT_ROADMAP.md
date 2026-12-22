@@ -921,3 +921,20 @@ decoders, snapshot bridging, checksums, contract conversion, actual L2 capture a
 clock/host qualification remain. It supplies no new observations, queue positions,
 fill calibration, economic result or promotion. Those source-admission gates must
 precede adding L5/L10 features to the research program.
+
+
+## V2 native OKX books admission
+
+The [offline OKX books adapter](OKX_BOOKS_ADAPTER.md) adds a reviewed native
+contract for BTC-USDT-SWAP. Captured instrument terms control exact contract-to-BTC
+conversion and tick/lot checks. Native sequence links, maintenance resets,
+heartbeats and duplicate frames are retained; separate reconstruction tokens
+preserve the core invariant without hiding native resets. Empty continuity
+messages do not refresh quote age. The reviewed books checksum is deprecated
+and zero, so no obsolete CRC check is presented as integrity evidence.
+
+Known-truth and independent 300-update native tests supplement the normalized
+book tests. A twelve-record offline CI demo keeps every failure and recovery.
+This is software admission, not a live receiver or new empirical study. Native
+Binance bridging, original captures, book comparisons, clock/host qualification
+and execution evidence remain. No model, source campaign or deployment advances.

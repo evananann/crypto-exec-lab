@@ -1,0 +1,112 @@
+{
+  "clock_id": "fixture-clock",
+  "evidence_kind": "synthetic",
+  "max_metadata_age_ns": 100000,
+  "metadata_available_ns": 10,
+  "metadata_response": {
+    "code": "0",
+    "data": [
+      {
+        "ctMult": "1",
+        "ctType": "linear",
+        "ctVal": "0.01",
+        "ctValCcy": "BTC",
+        "instId": "BTC-USDT-SWAP",
+        "instType": "SWAP",
+        "lotSz": "0.01",
+        "settleCcy": "USDT",
+        "state": "live",
+        "tickSz": "0.1",
+        "upcChg": []
+      }
+    ],
+    "msg": ""
+  },
+  "records": [
+    {
+      "available_ns": 110,
+      "connection_id": "c1",
+      "event_id": "capture-1",
+      "raw_json": "{\"action\":\"snapshot\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[[\"100.1\",\"4\",\"0\",\"2\"],[\"100.2\",\"1\",\"0\",\"1\"]],\"bids\":[[\"100.0\",\"2\",\"0\",\"1\"],[\"99.9\",\"1\",\"0\",\"1\"]],\"checksum\":0,\"prevSeqId\":-1,\"seqId\":10,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 100
+    },
+    {
+      "available_ns": 210,
+      "connection_id": "c1",
+      "event_id": "capture-2",
+      "raw_json": "{\"action\":\"update\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[],\"bids\":[[\"100.0\",\"3\",\"0\",\"1\"]],\"checksum\":0,\"prevSeqId\":10,\"seqId\":15,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 200
+    },
+    {
+      "available_ns": 310,
+      "connection_id": "c1",
+      "event_id": "capture-3",
+      "raw_json": "{\"action\":\"update\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[],\"bids\":[],\"checksum\":0,\"prevSeqId\":15,\"seqId\":15,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 300
+    },
+    {
+      "available_ns": 410,
+      "connection_id": "c1",
+      "event_id": "capture-4",
+      "raw_json": "{\"action\":\"update\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[],\"bids\":[[\"100.0\",\"4\",\"0\",\"1\"]],\"checksum\":0,\"prevSeqId\":15,\"seqId\":3,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 400
+    },
+    {
+      "available_ns": 510,
+      "connection_id": "c1",
+      "event_id": "capture-5",
+      "raw_json": "{\"action\":\"update\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[[\"100.1\",\"2\",\"0\",\"1\"]],\"bids\":[],\"checksum\":0,\"prevSeqId\":3,\"seqId\":5,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 500
+    },
+    {
+      "available_ns": 610,
+      "connection_id": "c1",
+      "event_id": "capture-6",
+      "raw_json": "{\"action\":\"update\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[[\"100.1\",\"2\",\"0\",\"1\"]],\"bids\":[],\"checksum\":0,\"prevSeqId\":3,\"seqId\":5,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 600
+    },
+    {
+      "available_ns": 710,
+      "connection_id": "c1",
+      "event_id": "capture-7",
+      "raw_json": "{\"action\":\"update\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[],\"bids\":[],\"checksum\":0,\"prevSeqId\":7,\"seqId\":8,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 700
+    },
+    {
+      "available_ns": 810,
+      "connection_id": "c1",
+      "event_id": "capture-8",
+      "raw_json": "{\"action\":\"update\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[],\"bids\":[],\"checksum\":0,\"prevSeqId\":8,\"seqId\":9,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 800
+    },
+    {
+      "available_ns": 910,
+      "connection_id": "c1",
+      "event_id": "capture-9",
+      "raw_json": "{\"action\":\"snapshot\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[[\"100.1\",\"4\",\"0\",\"2\"],[\"100.2\",\"1\",\"0\",\"1\"]],\"bids\":[[\"100.0\",\"2\",\"0\",\"1\"],[\"99.9\",\"1\",\"0\",\"1\"]],\"checksum\":0,\"prevSeqId\":-1,\"seqId\":20,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 900
+    },
+    {
+      "available_ns": 1010,
+      "connection_id": "c1",
+      "event_id": "capture-10",
+      "raw_json": "{\"action\":\"update\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[],\"bids\":[],\"checksum\":123,\"prevSeqId\":20,\"seqId\":21,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 1000
+    },
+    {
+      "available_ns": 1110,
+      "connection_id": "c2",
+      "event_id": "capture-11",
+      "raw_json": "{\"action\":\"update\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[],\"bids\":[],\"checksum\":0,\"prevSeqId\":20,\"seqId\":21,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 1100
+    },
+    {
+      "available_ns": 1210,
+      "connection_id": "c2",
+      "event_id": "capture-12",
+      "raw_json": "{\"action\":\"snapshot\",\"arg\":{\"channel\":\"books\",\"instId\":\"BTC-USDT-SWAP\"},\"data\":[{\"asks\":[[\"100.1\",\"4\",\"0\",\"2\"],[\"100.2\",\"1\",\"0\",\"1\"]],\"bids\":[[\"100.0\",\"2\",\"0\",\"1\"],[\"99.9\",\"1\",\"0\",\"1\"]],\"checksum\":0,\"prevSeqId\":-1,\"seqId\":1,\"ts\":\"1700000000000\"}]}",
+      "received_ns": 1200
+    }
+  ],
+  "schema_version": "okx-books-replay-v1"
+}
