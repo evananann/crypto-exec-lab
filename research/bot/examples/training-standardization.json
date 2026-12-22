@@ -1,0 +1,580 @@
+{
+  "centering": "Training arithmetic mean, fitted once on December 2 for each shared feature",
+  "comparisons": [
+    {
+      "candidate": "cross_base",
+      "control": "local_base",
+      "id": "leader_momentum_base",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "cross_local_ofi",
+      "control": "local_ofi",
+      "id": "leader_momentum_ofi",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "local_ofi",
+      "control": "local_base",
+      "id": "local_gain_ofi",
+      "meaning": "Additional local feature bundle"
+    },
+    {
+      "candidate": "cross_local_ofi",
+      "control": "cross_base",
+      "id": "local_gain_in_cross_ofi",
+      "meaning": "Additional local features with original Binance momentum held fixed"
+    },
+    {
+      "candidate": "cross_full_ofi",
+      "control": "cross_local_ofi",
+      "id": "new_leader_gain_ofi",
+      "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+    },
+    {
+      "candidate": "cross_full_ofi",
+      "control": "cross_base",
+      "id": "full_cross_gain_ofi",
+      "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+    },
+    {
+      "candidate": "cross_full_ofi",
+      "control": "local_ofi",
+      "id": "full_leader_gain_ofi",
+      "meaning": "Full Binance information bundle beyond matched enriched local model"
+    },
+    {
+      "candidate": "cross_local_microprice",
+      "control": "local_microprice",
+      "id": "leader_momentum_microprice",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "local_microprice",
+      "control": "local_base",
+      "id": "local_gain_microprice",
+      "meaning": "Additional local feature bundle"
+    },
+    {
+      "candidate": "cross_local_microprice",
+      "control": "cross_base",
+      "id": "local_gain_in_cross_microprice",
+      "meaning": "Additional local features with original Binance momentum held fixed"
+    },
+    {
+      "candidate": "cross_full_microprice",
+      "control": "cross_local_microprice",
+      "id": "new_leader_gain_microprice",
+      "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+    },
+    {
+      "candidate": "cross_full_microprice",
+      "control": "cross_base",
+      "id": "full_cross_gain_microprice",
+      "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+    },
+    {
+      "candidate": "cross_full_microprice",
+      "control": "local_microprice",
+      "id": "full_leader_gain_microprice",
+      "meaning": "Full Binance information bundle beyond matched enriched local model"
+    },
+    {
+      "candidate": "cross_local_both",
+      "control": "local_both",
+      "id": "leader_momentum_both",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "local_both",
+      "control": "local_base",
+      "id": "local_gain_both",
+      "meaning": "Additional local feature bundle"
+    },
+    {
+      "candidate": "cross_local_both",
+      "control": "cross_base",
+      "id": "local_gain_in_cross_both",
+      "meaning": "Additional local features with original Binance momentum held fixed"
+    },
+    {
+      "candidate": "cross_full_both",
+      "control": "cross_local_both",
+      "id": "new_leader_gain_both",
+      "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+    },
+    {
+      "candidate": "cross_full_both",
+      "control": "cross_base",
+      "id": "full_cross_gain_both",
+      "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+    },
+    {
+      "candidate": "cross_full_both",
+      "control": "local_both",
+      "id": "full_leader_gain_both",
+      "meaning": "Full Binance information bundle beyond matched enriched local model"
+    },
+    {
+      "candidate": "standardized_cross_base",
+      "control": "standardized_local_base",
+      "id": "standardized_leader_momentum_base",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "standardized_cross_local_ofi",
+      "control": "standardized_local_ofi",
+      "id": "standardized_leader_momentum_ofi",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "standardized_local_ofi",
+      "control": "standardized_local_base",
+      "id": "standardized_local_gain_ofi",
+      "meaning": "Additional local feature bundle"
+    },
+    {
+      "candidate": "standardized_cross_local_ofi",
+      "control": "standardized_cross_base",
+      "id": "standardized_local_gain_in_cross_ofi",
+      "meaning": "Additional local features with original Binance momentum held fixed"
+    },
+    {
+      "candidate": "standardized_cross_full_ofi",
+      "control": "standardized_cross_local_ofi",
+      "id": "standardized_new_leader_gain_ofi",
+      "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+    },
+    {
+      "candidate": "standardized_cross_full_ofi",
+      "control": "standardized_cross_base",
+      "id": "standardized_full_cross_gain_ofi",
+      "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+    },
+    {
+      "candidate": "standardized_cross_full_ofi",
+      "control": "standardized_local_ofi",
+      "id": "standardized_full_leader_gain_ofi",
+      "meaning": "Full Binance information bundle beyond matched enriched local model"
+    },
+    {
+      "candidate": "standardized_cross_local_microprice",
+      "control": "standardized_local_microprice",
+      "id": "standardized_leader_momentum_microprice",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "standardized_local_microprice",
+      "control": "standardized_local_base",
+      "id": "standardized_local_gain_microprice",
+      "meaning": "Additional local feature bundle"
+    },
+    {
+      "candidate": "standardized_cross_local_microprice",
+      "control": "standardized_cross_base",
+      "id": "standardized_local_gain_in_cross_microprice",
+      "meaning": "Additional local features with original Binance momentum held fixed"
+    },
+    {
+      "candidate": "standardized_cross_full_microprice",
+      "control": "standardized_cross_local_microprice",
+      "id": "standardized_new_leader_gain_microprice",
+      "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+    },
+    {
+      "candidate": "standardized_cross_full_microprice",
+      "control": "standardized_cross_base",
+      "id": "standardized_full_cross_gain_microprice",
+      "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+    },
+    {
+      "candidate": "standardized_cross_full_microprice",
+      "control": "standardized_local_microprice",
+      "id": "standardized_full_leader_gain_microprice",
+      "meaning": "Full Binance information bundle beyond matched enriched local model"
+    },
+    {
+      "candidate": "standardized_cross_local_both",
+      "control": "standardized_local_both",
+      "id": "standardized_leader_momentum_both",
+      "meaning": "Additional Binance momentum at identical local features"
+    },
+    {
+      "candidate": "standardized_local_both",
+      "control": "standardized_local_base",
+      "id": "standardized_local_gain_both",
+      "meaning": "Additional local feature bundle"
+    },
+    {
+      "candidate": "standardized_cross_local_both",
+      "control": "standardized_cross_base",
+      "id": "standardized_local_gain_in_cross_both",
+      "meaning": "Additional local features with original Binance momentum held fixed"
+    },
+    {
+      "candidate": "standardized_cross_full_both",
+      "control": "standardized_cross_local_both",
+      "id": "standardized_new_leader_gain_both",
+      "meaning": "Additional Binance feature bundle with identical local features and Binance momentum"
+    },
+    {
+      "candidate": "standardized_cross_full_both",
+      "control": "standardized_cross_base",
+      "id": "standardized_full_cross_gain_both",
+      "meaning": "Joint local and Binance feature enrichment; not a venue-specific attribution"
+    },
+    {
+      "candidate": "standardized_cross_full_both",
+      "control": "standardized_local_both",
+      "id": "standardized_full_leader_gain_both",
+      "meaning": "Full Binance information bundle beyond matched enriched local model"
+    },
+    {
+      "candidate": "standardized_cross_base",
+      "control": "cross_base",
+      "id": "scaling_cross_base",
+      "meaning": "Training-only standardization with identical features"
+    },
+    {
+      "candidate": "standardized_cross_full_both",
+      "control": "cross_full_both",
+      "id": "scaling_cross_full_both",
+      "meaning": "Training-only standardization with identical features"
+    },
+    {
+      "candidate": "standardized_cross_full_microprice",
+      "control": "cross_full_microprice",
+      "id": "scaling_cross_full_microprice",
+      "meaning": "Training-only standardization with identical features"
+    },
+    {
+      "candidate": "standardized_cross_full_ofi",
+      "control": "cross_full_ofi",
+      "id": "scaling_cross_full_ofi",
+      "meaning": "Training-only standardization with identical features"
+    },
+    {
+      "candidate": "standardized_cross_local_both",
+      "control": "cross_local_both",
+      "id": "scaling_cross_local_both",
+      "meaning": "Training-only standardization with identical features"
+    },
+    {
+      "candidate": "standardized_cross_local_microprice",
+      "control": "cross_local_microprice",
+      "id": "scaling_cross_local_microprice",
+      "meaning": "Training-only standardization with identical features"
+    },
+    {
+      "candidate": "standardized_cross_local_ofi",
+      "control": "cross_local_ofi",
+      "id": "scaling_cross_local_ofi",
+      "meaning": "Training-only standardization with identical features"
+    },
+    {
+      "candidate": "standardized_local_base",
+      "control": "local_base",
+      "id": "scaling_local_base",
+      "meaning": "Training-only standardization with identical features"
+    },
+    {
+      "candidate": "standardized_local_both",
+      "control": "local_both",
+      "id": "scaling_local_both",
+      "meaning": "Training-only standardization with identical features"
+    },
+    {
+      "candidate": "standardized_local_microprice",
+      "control": "local_microprice",
+      "id": "scaling_local_microprice",
+      "meaning": "Training-only standardization with identical features"
+    },
+    {
+      "candidate": "standardized_local_ofi",
+      "control": "local_ofi",
+      "id": "scaling_local_ofi",
+      "meaning": "Training-only standardization with identical features"
+    },
+    {
+      "candidate": "standardized_cross_full_both",
+      "control": "cross_base",
+      "id": "standardized_vs_fixed_family_cross_full_both",
+      "meaning": "Standardized enriched model versus the original fixed-scale family baseline"
+    },
+    {
+      "candidate": "standardized_cross_full_microprice",
+      "control": "cross_base",
+      "id": "standardized_vs_fixed_family_cross_full_microprice",
+      "meaning": "Standardized enriched model versus the original fixed-scale family baseline"
+    },
+    {
+      "candidate": "standardized_cross_full_ofi",
+      "control": "cross_base",
+      "id": "standardized_vs_fixed_family_cross_full_ofi",
+      "meaning": "Standardized enriched model versus the original fixed-scale family baseline"
+    },
+    {
+      "candidate": "standardized_cross_local_both",
+      "control": "cross_base",
+      "id": "standardized_vs_fixed_family_cross_local_both",
+      "meaning": "Standardized enriched model versus the original fixed-scale family baseline"
+    },
+    {
+      "candidate": "standardized_cross_local_microprice",
+      "control": "cross_base",
+      "id": "standardized_vs_fixed_family_cross_local_microprice",
+      "meaning": "Standardized enriched model versus the original fixed-scale family baseline"
+    },
+    {
+      "candidate": "standardized_cross_local_ofi",
+      "control": "cross_base",
+      "id": "standardized_vs_fixed_family_cross_local_ofi",
+      "meaning": "Standardized enriched model versus the original fixed-scale family baseline"
+    },
+    {
+      "candidate": "standardized_local_both",
+      "control": "local_base",
+      "id": "standardized_vs_fixed_family_local_both",
+      "meaning": "Standardized enriched model versus the original fixed-scale family baseline"
+    },
+    {
+      "candidate": "standardized_local_microprice",
+      "control": "local_base",
+      "id": "standardized_vs_fixed_family_local_microprice",
+      "meaning": "Standardized enriched model versus the original fixed-scale family baseline"
+    },
+    {
+      "candidate": "standardized_local_ofi",
+      "control": "local_base",
+      "id": "standardized_vs_fixed_family_local_ofi",
+      "meaning": "Standardized enriched model versus the original fixed-scale family baseline"
+    }
+  ],
+  "constant_controls": [
+    "zero",
+    "training_mean",
+    "training_median"
+  ],
+  "deployment_authorized": false,
+  "descriptive_screen": "Report same-feature scaling gains, gains versus standardized family baselines, gains versus fixed original family baselines, matched standardized local controls and constants separately. An enriched joint screen requires strict MAE gains on both sessions on all these comparisons; pooled gains cannot override a session failure.",
+  "eligibility": "All original rows, both venues and feature groups required. Any missing, duplicate, shifted or unavailable row blocks the full benchmark; no pairwise deletion or imputation.",
+  "evaluation_dates": [
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "evaluation_rows_per_date": 130,
+  "exact_representation": "Solve centered normal equations in original fixed physical coordinates with diagonal penalty lambda * training population variance; this equals ordinary ridge on z-scores without rounding irrational square roots. Export equivalent raw-coordinate coefficients.",
+  "fixed_models": [
+    "cross_base",
+    "cross_full_both",
+    "cross_full_microprice",
+    "cross_full_ofi",
+    "cross_local_both",
+    "cross_local_microprice",
+    "cross_local_ofi",
+    "local_base",
+    "local_both",
+    "local_microprice",
+    "local_ofi"
+  ],
+  "hyperparameter_search": false,
+  "independent_holdout": false,
+  "inference": "None: reused inspected development data and dependent overlapping targets. Changing scaling changes the regularization geometry; feature gains do not prove independent information.",
+  "intercept": "Unscaled and unpenalized",
+  "kind": "TRAINING_ONLY_STANDARDIZATION_DEVELOPMENT_PLAN_V1",
+  "models": {
+    "cross_base": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "leader_momentum"
+    ],
+    "cross_full_both": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "local_microprice",
+      "leader_momentum",
+      "leader_ofi",
+      "leader_microprice"
+    ],
+    "cross_full_microprice": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_microprice",
+      "leader_momentum",
+      "leader_microprice"
+    ],
+    "cross_full_ofi": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "leader_momentum",
+      "leader_ofi"
+    ],
+    "cross_local_both": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "local_microprice",
+      "leader_momentum"
+    ],
+    "cross_local_microprice": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_microprice",
+      "leader_momentum"
+    ],
+    "cross_local_ofi": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "leader_momentum"
+    ],
+    "local_base": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance"
+    ],
+    "local_both": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "local_microprice"
+    ],
+    "local_microprice": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_microprice"
+    ],
+    "local_ofi": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi"
+    ],
+    "standardized_cross_base": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "leader_momentum"
+    ],
+    "standardized_cross_full_both": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "local_microprice",
+      "leader_momentum",
+      "leader_ofi",
+      "leader_microprice"
+    ],
+    "standardized_cross_full_microprice": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_microprice",
+      "leader_momentum",
+      "leader_microprice"
+    ],
+    "standardized_cross_full_ofi": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "leader_momentum",
+      "leader_ofi"
+    ],
+    "standardized_cross_local_both": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "local_microprice",
+      "leader_momentum"
+    ],
+    "standardized_cross_local_microprice": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_microprice",
+      "leader_momentum"
+    ],
+    "standardized_cross_local_ofi": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "leader_momentum"
+    ],
+    "standardized_local_base": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance"
+    ],
+    "standardized_local_both": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi",
+      "local_microprice"
+    ],
+    "standardized_local_microprice": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_microprice"
+    ],
+    "standardized_local_ofi": [
+      "intercept",
+      "local_momentum",
+      "local_imbalance",
+      "local_ofi"
+    ]
+  },
+  "parent_recipe_sha256": "7a4e82aff7e63eb2455a92d564cf6a37c42dd33cd75ff9c2031c3407c5cca61a",
+  "prediction_rounding": "12 decimal places HALF_EVEN, unchanged parent definition",
+  "primary_metric": "mae_bps",
+  "protocol_status": "Introduced after inspection of the fixed-scale ablation; saved locally before standardized calculations. Not independent preregistration or a holdout.",
+  "question": "Does training-only feature standardization improve the fixed-scale OFI/microprice development ablation?",
+  "refit_on_evaluation": false,
+  "ridge_penalty": "1",
+  "scale": "Positive square root of the exact training variance; no evaluation refit or adaptive scale",
+  "secondary_metric": "mse_bps_squared",
+  "selection": "Retain all eleven fixed-scale and eleven standardized models, three unchanged constants, 58 feature/scaling contrasts and 66 model/constant contrasts; no scale, lambda, horizon, model or winning normalization is selected.",
+  "standardized_feature_order": [
+    "local_momentum",
+    "local_imbalance",
+    "local_ofi",
+    "local_microprice",
+    "leader_momentum",
+    "leader_ofi",
+    "leader_microprice"
+  ],
+  "standardized_models": [
+    "standardized_cross_base",
+    "standardized_cross_full_both",
+    "standardized_cross_full_microprice",
+    "standardized_cross_full_ofi",
+    "standardized_cross_local_both",
+    "standardized_cross_local_microprice",
+    "standardized_cross_local_ofi",
+    "standardized_local_base",
+    "standardized_local_both",
+    "standardized_local_microprice",
+    "standardized_local_ofi"
+  ],
+  "target_standardized": false,
+  "training_date": "2026-12-02",
+  "training_rows": 130,
+  "variance": "Training population variance, divisor N (ddof=0); exact rational moments",
+  "zero_variance": "A constant training feature has standardized value zero and raw coefficient zero; later variation cannot refit it. Missing inputs still block."
+}

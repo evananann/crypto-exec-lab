@@ -887,3 +887,21 @@ Microprice-only changes are near-neutral under the fixed physical scaling and
 ridge penalty. These are inspected development recordings, not fresh evidence
 or a general rejection of either feature. All variants and MSE results remain,
 with no selection, inference, advancement, account action or deployment.
+
+
+## V2 training-only feature standardization
+
+The [controlled standardization follow-up](TRAINING_ONLY_STANDARDIZATION.md)
+retains all eleven fixed-scale models and adds eleven counterparts, with shared
+December 2 feature means and population variances. The original three controls,
+training/evaluation calendars and sum-loss ridge parameter remain. Exact rational
+variance-weighted normal equations reproduce conventional z-score ridge;
+independent NumPy fits, leakage tests and offline source replay verify the result.
+
+None of eleven counterparts improves its fixed version in both sessions; none
+of nine enriched variants clears the joint feature screen. Simple standardized
+baselines improve pooled error but worsen the first session. This separates a
+regularization effect from incremental OFI/microprice information. All variants,
+58 feature/scaling contrasts, 66 constant contrasts and MSE results remain. No
+normalization is selected; these inspected development recordings do not supply
+independent inference, fresh evaluation, execution utility or promotion.

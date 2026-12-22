@@ -274,6 +274,19 @@ def handler(store, recordings_dir=None):
                 except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
                     self.response(409, dict(error="Recorded computation timing did not verify."))
                 return
+            if self.path == "/training-standardization.html":
+                from research.bot import training_standardization
+
+                try:
+                    result = training_standardization.verify(training_standardization.PUBLICATION)
+                    self.send(
+                        200,
+                        training_standardization.render(result)[1].encode(),
+                        "text/html; charset=utf-8",
+                    )
+                except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
+                    self.response(409, dict(error="Training-only standardization did not verify."))
+                return
             if self.path == "/microstructure-ablation.html":
                 from research.bot import microstructure_ablation
 

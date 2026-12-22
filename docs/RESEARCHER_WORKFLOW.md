@@ -89,6 +89,14 @@ of nine additions improves its original family in both sessions. The failed
 candidates remain; no scale tuning or model promotion follows from these
 already-inspected dates.
 
+The [training-only standardization follow-up](TRAINING_ONLY_STANDARDIZATION.md)
+then retains the fixed study and adds eleven standardized counterparts. Shared
+scalers use December 2 features only. Both standardized baselines and original
+fixed baselines remain, so rescaling cannot masquerade as new information. Some
+pooled baseline errors improve, but none of eleven models improves its fixed
+counterpart in both sessions; no feature or normalization is selected. This is
+a controlled follow-up on inspected development data, with no fresh inference.
+
 ## What still requires research judgment and evidence
 
 The operator must justify the economic mechanism, data suitability, design and
