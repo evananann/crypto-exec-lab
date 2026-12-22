@@ -1,0 +1,8 @@
+{
+  "available_monotonic_ns": 13205138804526,
+  "clock_id": "native-smoke-858302210ced49b78e777638b3587b01",
+  "clock_qualified": false,
+  "request_started_monotonic_ns": 13204786524274,
+  "response_received_monotonic_ns": 13205138247710,
+  "url": "https://www.okx.com/api/v5/public/instruments?instType=SWAP&instId=BTC-USDT-SWAP"
+}

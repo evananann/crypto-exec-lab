@@ -135,3 +135,9 @@ L2 capture, independent snapshot comparisons, qualified receipt/processing clock
 restart/overflow handling in a collector and target execution evidence. The
 adapter supports software interoperability with the reviewed contract; it does
 not close those empirical or operational gates.
+
+
+The [observed original-spool diagnostic](OBSERVED_OKX_BOOKS.md) now tests this
+adapter against three short public captures. It retains the deprecated-port
+notice, migrated endpoint and every clock limitation, with no promotion or
+financial inference.

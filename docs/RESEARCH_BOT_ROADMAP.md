@@ -938,3 +938,19 @@ book tests. A twelve-record offline CI demo keeps every failure and recovery.
 This is software admission, not a live receiver or new empirical study. Native
 Binance bridging, original captures, book comparisons, clock/host qualification
 and execution evidence remain. No model, source campaign or deployment advances.
+
+
+## V2 observed OKX original-spool interoperability
+
+The [source-backed OKX probes](OBSERVED_OKX_BOOKS.md) now exercise the new native
+adapter on retained public L2 input. Three bounded captures retain 230 original
+records and replay all 223 book frames without native rejections. The first
+source includes a service notice retiring port 8443; the current 443 profile and
+its finite CLI proof are retained alongside it. Original metadata, source-line
+IDs, controls, manifests and unavailable clock samples remain reproducible offline.
+
+NTP diagnostics were unavailable in all six samples. No always-on host, UTC
+accuracy, independent reference book, financial holdout or execution behavior is
+qualified. These are inspected engineering probes, not additional research trials
+or evidence for alpha. All financial findings remain unchanged. The native
+Binance bridge remains blocked on verified contract access in this environment.

@@ -1,0 +1,25 @@
+{
+  "feeds": [
+    {
+      "name": "okx-books",
+      "subscribe": [
+        {
+          "args": [
+            {
+              "channel": "books",
+              "instId": "BTC-USDT-SWAP"
+            }
+          ],
+          "op": "subscribe"
+        }
+      ],
+      "url": "wss://ws.okx.com:8443/ws/v5/public"
+    }
+  ],
+  "maximum_frame_bytes": 262144,
+  "maximum_queue_bytes": 2000000,
+  "maximum_silence_seconds": 15,
+  "maximum_spool_bytes": 8000000,
+  "reserve_free_bytes": 100000000,
+  "segment_seconds": 30
+}
