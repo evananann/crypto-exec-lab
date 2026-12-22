@@ -82,6 +82,13 @@ a source-backed feature path for a separately reviewed future ablation. Its
 retained report verifies coverage and arithmetic only; it does not fit a new
 model, select a feature or create fresh evaluation evidence.
 
+The [development OFI/microprice ablation](MICROSTRUCTURE_FORECAST_ABLATION.md)
+then tests those features with eleven fixed ridge models and three constant
+controls. Intermediate controls isolate local and Binance contributions. None
+of nine additions improves its original family in both sessions. The failed
+candidates remain; no scale tuning or model promotion follows from these
+already-inspected dates.
+
 ## What still requires research judgment and evidence
 
 The operator must justify the economic mechanism, data suitability, design and

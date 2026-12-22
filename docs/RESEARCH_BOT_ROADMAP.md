@@ -869,3 +869,21 @@ connection changes, unit declarations and budgets are explicit. The workbench
 provides a verified read-only report. Original inclusive-time helpers, registered
 studies, models and no-deploy verdicts remain unchanged. Fresh acquisition, target
 execution and inferential qualification remain independent empirical gates.
+
+
+## V2 development forecast feature ablation
+
+Stages 3/6/7 now include the [fixed OFI/microprice ablation](MICROSTRUCTURE_FORECAST_ABLATION.md).
+Eleven ridge models, three constants, nineteen feature contrasts and thirty-three
+model/constant contrasts share the original 130-row training and 260-row
+evaluation calendars. Intermediate cross controls separate local feature
+changes from additional Binance features. Existing retained-model coefficients
+and predictions reproduce exactly. No parameter, scale or horizon search occurs.
+
+None of the nine added-feature variants improves its original family baseline
+in both sessions; all nine pooled MAEs are also higher. All beat the simple
+constant controls, which does not clear the stronger incremental comparison.
+Microprice-only changes are near-neutral under the fixed physical scaling and
+ridge penalty. These are inspected development recordings, not fresh evidence
+or a general rejection of either feature. All variants and MSE results remain,
+with no selection, inference, advancement, account action or deployment.

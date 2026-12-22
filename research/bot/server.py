@@ -274,6 +274,19 @@ def handler(store, recordings_dir=None):
                 except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
                     self.response(409, dict(error="Recorded computation timing did not verify."))
                 return
+            if self.path == "/microstructure-ablation.html":
+                from research.bot import microstructure_ablation
+
+                try:
+                    result = microstructure_ablation.verify(microstructure_ablation.PUBLICATION)
+                    self.send(
+                        200,
+                        microstructure_ablation.render(result)[1].encode(),
+                        "text/html; charset=utf-8",
+                    )
+                except (OSError, ValueError, KeyError, TypeError, ArithmeticError, RecursionError):
+                    self.response(409, dict(error="Development feature ablation did not verify."))
+                return
             if self.path == "/causal-microstructure.html":
                 from research.bot import source_microstructure
 
