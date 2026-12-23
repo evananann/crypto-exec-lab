@@ -69,6 +69,7 @@ repeated analyses do not add independent evidence.
 | [Compare exact-state OKX reference snapshots](docs/OKX_REFERENCE_VALIDATION.md) | Reproduce six matching REST/WebSocket states at depths 1/5/10/400, retaining four unmatched requests and all qualification limits. |
 | [Measure causal L2 feature delivery](docs/L2_FEATURE_DELIVERY.md) | Reproduce local L1/L5/L10 imbalance and microprice with recorded computation/selection times; retain all 200 slots, including stale and missed decisions. |
 | [Verify L2 feature performance](docs/L2_FEATURE_PERFORMANCE.md) | Compare exact outputs on all 90 retained views and seven paired timing rounds; keep component speed separate from live delivery. |
+| [Compare end-to-end feature delivery](docs/PAIRED_FEATURE_DELIVERY.md) | Reproduce two same-source, independent-worker runs with fixed limits: candidate 2/400 READY, reference 0/400, and 182 exact feature matches. |
 | [Fit and freeze models](docs/FROZEN_PRELABEL_MODELS.md) | Derive local-only and cross-venue ridge forecasts from pinned training rows and exact coefficients; admit decision-only features separately. |
 | [Run a private model case](docs/PRIVATE_MODEL_CASES.md) | Fit and pin both models, admit features under that pin, then audit later measurements and reopen the saved conclusion. |
 | [Check private-case reuse](docs/PRIVATE_MODEL_HISTORY.md) | Verify completed attempts, retain unfinished cases and expose exact measurement reuse or cropped declared-window overlap without claiming independent evidence. |

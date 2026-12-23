@@ -1,0 +1,21 @@
+{
+  "anchor_ns": 23257146704584,
+  "failure_class": null,
+  "outcome": "COMPLETED",
+  "parent_clock_implementation": "clock_gettime(CLOCK_MONOTONIC)",
+  "raw_frames": 92,
+  "ready_clocks": [
+    {
+      "clock_implementation": "clock_gettime(CLOCK_MONOTONIC)",
+      "variant": "reference"
+    },
+    {
+      "clock_implementation": "clock_gettime(CLOCK_MONOTONIC)",
+      "variant": "candidate"
+    }
+  ],
+  "worker_launch_order": [
+    "reference",
+    "candidate"
+  ]
+}

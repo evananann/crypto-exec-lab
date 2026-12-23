@@ -1,0 +1,178 @@
+{
+  "account_actions": 0,
+  "candidate_minus_reference_ready": 2,
+  "clocks_qualified": false,
+  "decision": "Retain research status. Faster local computation does not establish usable 20 ms cross-venue delivery, execution economics or deployment readiness.",
+  "declared_paired_opportunities": 400,
+  "deployment_authorized": false,
+  "economic_outcomes_computed": 0,
+  "evidence_kind": "observed_paired_engineering_runs",
+  "exact_feature_matches": 182,
+  "finding": "NO_OPERATIONAL_ADVANCEMENT_FROM_THIS_SHORT_COMPARISON",
+  "independent_holdout": false,
+  "kind": "PAIRED_END_TO_END_L2_DELIVERY_V1",
+  "legs": [
+    {
+      "clock_diagnostics": {
+        "ntp_available_samples": 0,
+        "samples": 2
+      },
+      "common_source_frames": 92,
+      "declared_opportunities": 200,
+      "exact_feature_matches": 91,
+      "feature_parity_passed": true,
+      "leg": 0,
+      "matched_computed_frames": 91,
+      "outcome": "COMPLETED",
+      "paired_ready_counts": {
+        "both_ready": 0,
+        "candidate_only": 2,
+        "neither_ready": 198,
+        "reference_only": 0
+      },
+      "receive_to_feature_complete_ns": {
+        "candidate": {
+          "count": 91,
+          "maximum": 32116321,
+          "minimum": 1272788,
+          "p50": 2119404,
+          "p95": 7923357,
+          "p99": 32116321
+        },
+        "reference": {
+          "count": 91,
+          "maximum": 43942071,
+          "minimum": 3442761,
+          "p50": 4272226,
+          "p95": 8902905,
+          "p99": 43942071
+        }
+      },
+      "status_counts": {
+        "candidate": {
+          "MISSED_SLOT": 2,
+          "NO_VALID_FEATURE": 21,
+          "READY": 2,
+          "STALE_FEATURE": 175
+        },
+        "reference": {
+          "MISSED_SLOT": 3,
+          "NO_VALID_FEATURE": 21,
+          "STALE_FEATURE": 176
+        }
+      },
+      "unmatched_computed_frames": {
+        "candidate": 0,
+        "reference": 0
+      }
+    },
+    {
+      "clock_diagnostics": {
+        "ntp_available_samples": 0,
+        "samples": 2
+      },
+      "common_source_frames": 92,
+      "declared_opportunities": 200,
+      "exact_feature_matches": 91,
+      "feature_parity_passed": true,
+      "leg": 1,
+      "matched_computed_frames": 91,
+      "outcome": "COMPLETED",
+      "paired_ready_counts": {
+        "both_ready": 0,
+        "candidate_only": 0,
+        "neither_ready": 200,
+        "reference_only": 0
+      },
+      "receive_to_feature_complete_ns": {
+        "candidate": {
+          "count": 91,
+          "maximum": 28894515,
+          "minimum": 1096766,
+          "p50": 2485157,
+          "p95": 9479006,
+          "p99": 28894515
+        },
+        "reference": {
+          "count": 91,
+          "maximum": 37000770,
+          "minimum": 3553760,
+          "p50": 4889306,
+          "p95": 10211363,
+          "p99": 37000770
+        }
+      },
+      "status_counts": {
+        "candidate": {
+          "MISSED_SLOT": 1,
+          "NO_VALID_FEATURE": 21,
+          "STALE_FEATURE": 178
+        },
+        "reference": {
+          "MISSED_SLOT": 1,
+          "NO_VALID_FEATURE": 21,
+          "STALE_FEATURE": 178
+        }
+      },
+      "unmatched_computed_frames": {
+        "candidate": 0,
+        "reference": 0
+      }
+    }
+  ],
+  "matched_computed_frames": 182,
+  "optimized_path_selected_for_production": false,
+  "paired_ready_counts": {
+    "both_ready": 0,
+    "candidate_only": 2,
+    "neither_ready": 398,
+    "reference_only": 0
+  },
+  "publication_methods": {
+    "research/marketdata/examples/paired-delivery-bindings.json": "1502403823d1b9d1e0e809671e8f07b5436abca4459027fbd934a7abba6cf97c",
+    "research/marketdata/paired_delivery_report.py": "f62c283d4802fbcfde857550c25a58b33c39503479e22cef544c15ea9b8377d2"
+  },
+  "scope": "Two same-host worker processes share a public source and fixed calendar. Launch and dispatch order counterbalanced; CPU, OS and IPC contention remain. This is an inspected local engineering comparison, not isolated-production causality, exchange one-way latency, maker fills or alpha.",
+  "source_bindings_sha256": "1502403823d1b9d1e0e809671e8f07b5436abca4459027fbd934a7abba6cf97c",
+  "source_files_sha256": {
+    "leg-00/candidate-status.json": "cbac4ffff5a570a17b6421491f923cf61f39eaceff14adc7eec813bd9fad83f8",
+    "leg-00/candidate.jsonl": "a159568b4346d2fd8f3d2833f8d9c85b6eb91da6c73167bdbfa7e8a9e3192e52",
+    "leg-00/clock.jsonl": "81e3ba3762fe357f0db01739e304a74051029ad84f5182b22860afb50ce83bf7",
+    "leg-00/dispatch.jsonl": "3261eef9b4c80afe3d8b82150b698085530190c4d5a18cc48c221a6dfe44a18e",
+    "leg-00/metadata-envelope.json": "220572040f00c9b9968b01817ee7b9d49cbaf17c5f5c1b6c5321960317037233",
+    "leg-00/metadata-response.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+    "leg-00/preflight.json": "b630a646ef32d77dcec0c71399b59ac8bbc9844291463762966108199368b785",
+    "leg-00/raw.jsonl": "2032b470dc1034df15081e9513b7143f516f1c96e317edc6b436a922c9a92424",
+    "leg-00/reference-status.json": "4a09c4571ea74832b6e0af813db33bbbb992a47d2824534182d66d770a028355",
+    "leg-00/reference.jsonl": "7bc1646f147529d3934abbb5f7eee16253f82c743f82b93362ae9edd792eb548",
+    "leg-00/status.json": "81f61bbf38a16ebbf4a2422aa7233744c4d0ff23191d73f102bddde1b846fc30",
+    "leg-01/candidate-status.json": "c53efbe5d2e6bb2a4cb994184dfb187f6c71baff6e73c5a9dda856d37566a289",
+    "leg-01/candidate.jsonl": "b1d1cc48205837c47ccb74385e92d7552ad78697476531aebcc64fc94231a1a3",
+    "leg-01/clock.jsonl": "1baba1fde18b711b0811523b78602baa362804e767b4e4ac8b13a3ee8188a0a2",
+    "leg-01/dispatch.jsonl": "e6eccd9c876658b8ba6dd5ef9931c9da660d2482a038ade5f91cbc0908f3ab01",
+    "leg-01/metadata-envelope.json": "17738ea41bab1937d6c3d4a0684ad081b99478005458f8bf56bdc84aa4281ffd",
+    "leg-01/metadata-response.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+    "leg-01/preflight.json": "b630a646ef32d77dcec0c71399b59ac8bbc9844291463762966108199368b785",
+    "leg-01/raw.jsonl": "73b3e84343427e6c87f032355cf6a2857c306dd38c8822ad825ae764809fb019",
+    "leg-01/reference-status.json": "429cc860abfb25adf05b0927ad34d4a61b6a34cacc137ce55d061ba3d771d718",
+    "leg-01/reference.jsonl": "d5c829a0262bd8b7954500c7769b59980edb60a481dc9dd6c048ec3c5188d71d",
+    "leg-01/status.json": "3dae73efe640c5db9089f9d4d526bed0eb7ae7afbbc72ff6ad296fc0195ca8b2",
+    "methods.json": "1c9c89b31e87b9a9777d58bc22eee923e0c9e91b09c17f74db39e1b601371e81",
+    "plan.json": "42ad0a9bc01321e81b7db5d901a8ead7762be0062360ce4a64b47f0102ada319"
+  },
+  "statistical_inference_performed": false,
+  "status_counts": {
+    "candidate": {
+      "MISSED_SLOT": 3,
+      "NO_VALID_FEATURE": 42,
+      "READY": 2,
+      "STALE_FEATURE": 353
+    },
+    "reference": {
+      "MISSED_SLOT": 4,
+      "NO_VALID_FEATURE": 42,
+      "STALE_FEATURE": 354
+    }
+  },
+  "unattended_host_qualified": false
+}
