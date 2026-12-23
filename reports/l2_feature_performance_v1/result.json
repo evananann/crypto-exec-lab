@@ -1,0 +1,81 @@
+{
+  "candidate_batch_ns": {
+    "count": 7,
+    "maximum": 28168198,
+    "minimum": 26508900,
+    "p50": 27829611,
+    "p95": 28168198,
+    "p99": 28168198
+  },
+  "clocks_qualified": false,
+  "deployment_authorized": false,
+  "finding": "EXACT_COMPONENT_OUTPUTS_WITH_RECORDED_OFFLINE_TIMINGS",
+  "fresh_financial_observations": 0,
+  "independent_holdout": false,
+  "kind": "PAIRED_L2_FEATURE_COMPUTE_BENCHMARK_V1",
+  "live_delivery_remeasured": false,
+  "median_paired_batch_speedup": "8.8041",
+  "methods": {
+    "research/marketdata/l2_feature_benchmark.py": "18e1b80ef20a1759f1e3ffc098a49139915ed5ac826855d9a97123f0ebac2689",
+    "research/marketdata/l2_feature_performance.py": "ed8cd0ac8a68f4a034098e5a7a96ccc7b21fa1f282953b166f823832be7cabbd",
+    "research/marketdata/l2_features.py": "53534919a6dab4511c6050793afbb8a94a466391f0f07bff35d28fe7fe8d63a1",
+    "research/marketdata/l2_features_fast.py": "9cfa27ab4edd1bec98b90aefd8f16dc633e472b96f7121cd37393f4b66a1e83b"
+  },
+  "optimized_path_selected_for_live_use": false,
+  "outputs_sha256": "40a47ec9efaab847e601467dd7de128904ff6df1328cede01bcd04469d84ae4a",
+  "paired_batch_speedup_ratios": [
+    [
+      "239359550",
+      "27408093"
+    ],
+    [
+      "238727451",
+      "28168198"
+    ],
+    [
+      "31393451",
+      "2650890"
+    ],
+    [
+      "258363107",
+      "26930674"
+    ],
+    [
+      "80302773",
+      "9322142"
+    ],
+    [
+      "245014699",
+      "27829611"
+    ],
+    [
+      "24438138",
+      "2556473"
+    ]
+  ],
+  "paired_rounds": 7,
+  "prior_ready_slots": 6,
+  "prior_scheduled_slots": 200,
+  "reference_batch_ns": {
+    "count": 7,
+    "maximum": 313934510,
+    "minimum": 238727451,
+    "p50": 245014699,
+    "p95": 313934510,
+    "p99": 313934510
+  },
+  "runtime": {
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "implementation": "CPython",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "source_files_sha256": {
+    "measurements.json": "5e8e0a7134962bf87136b94cb6ad28acbb590a9d559c5d9789180a3023fe4cfb",
+    "methods.json": "7f06121af58a7d5941f187078942ed50a994dd692e31a2f4199adcf3547a9548",
+    "plan.json": "fe7d9a7de27a18f07700291fc2f43bf28d2ae25a1e5d109d3b7007991f3935b1"
+  },
+  "statistical_inference_performed": false,
+  "timed_scope": "Feature computation on preconstructed immutable views only. Validation included; no decoding, book reconstruction, serialization, scheduling or network.",
+  "view_count": 90
+}

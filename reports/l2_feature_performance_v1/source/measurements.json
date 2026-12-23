@@ -1,0 +1,90 @@
+{
+  "original_observed_result_sha256": "c72a84d939cf5dd358ebc24e312be12b68fa3f7e6ad313f37bb14952a4d62dde",
+  "outputs_sha256": "40a47ec9efaab847e601467dd7de128904ff6df1328cede01bcd04469d84ae4a",
+  "rounds": [
+    {
+      "batch_ns": {
+        "candidate": 27408093,
+        "reference": 239359550
+      },
+      "order": [
+        "reference",
+        "candidate"
+      ],
+      "round": 0
+    },
+    {
+      "batch_ns": {
+        "candidate": 28168198,
+        "reference": 238727451
+      },
+      "order": [
+        "candidate",
+        "reference"
+      ],
+      "round": 1
+    },
+    {
+      "batch_ns": {
+        "candidate": 26508900,
+        "reference": 313934510
+      },
+      "order": [
+        "reference",
+        "candidate"
+      ],
+      "round": 2
+    },
+    {
+      "batch_ns": {
+        "candidate": 26930674,
+        "reference": 258363107
+      },
+      "order": [
+        "candidate",
+        "reference"
+      ],
+      "round": 3
+    },
+    {
+      "batch_ns": {
+        "candidate": 27966426,
+        "reference": 240908319
+      },
+      "order": [
+        "reference",
+        "candidate"
+      ],
+      "round": 4
+    },
+    {
+      "batch_ns": {
+        "candidate": 27829611,
+        "reference": 245014699
+      },
+      "order": [
+        "candidate",
+        "reference"
+      ],
+      "round": 5
+    },
+    {
+      "batch_ns": {
+        "candidate": 28121203,
+        "reference": 268819518
+      },
+      "order": [
+        "reference",
+        "candidate"
+      ],
+      "round": 6
+    }
+  ],
+  "runtime": {
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "implementation": "CPython",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "view_count": 90
+}
