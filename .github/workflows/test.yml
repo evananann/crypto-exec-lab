@@ -144,6 +144,29 @@ jobs:
           Path('data/raw/ci-okx-reference-receipt.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
           print('VERIFIED_OKX_REFERENCE: six exact-ID snapshot agreements; four unmatched requests retained; all depths and qualification limits preserved.')
           PYCODE
+      - name: Reproduce causal L2 feature delivery with network disabled
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network unavailable during L2 feature-delivery verification')
+          sys.addaudithook(offline)
+          from research.marketdata import okx_shadow_report
+          result = okx_shadow_report.verify(okx_shadow_report.PUBLICATION)
+          assert result['scheduled_opportunities'] == 200
+          assert result['decision_status_counts'] == dict(MISSED_SLOT=27, NO_VALID_FEATURE=11, READY=6, STALE_FEATURE=156)
+          assert result['computed_feature_packets'] == 90 and result['wire_frames'] == 91
+          assert result['local_feature_delivery_observed'] is True
+          assert result['clocks_qualified'] is False and result['cross_venue_delivery_observed'] is False
+          assert result['registered_study_sessions_added'] == result['economic_outcomes_computed'] == result['account_actions'] == 0
+          assert result['deployment_authorized'] is False
+          receipt = {key: result[key] for key in ('finding', 'scheduled_opportunities', 'decision_status_counts', 'receive_to_feature_complete_ns', 'clock_diagnostics', 'account_actions', 'deployment_authorized')}
+          Path('data/raw/ci-l2-feature-delivery.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
+          print('VERIFIED_OKX_FEATURE_DELIVERY: all 200 slots retained; 6 READY; timing and arithmetic reproduced; no orders or qualification.')
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit

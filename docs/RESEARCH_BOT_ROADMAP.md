@@ -969,3 +969,20 @@ This is conditional engineering evidence for six states from one venue. It adds
 no registered financial sessions, holdout or inference. Zero of two NTP diagnostics
 were available. Native Binance contract access, host/clock qualification, fresh
 research data and execution evidence remain gates before financial conclusions.
+
+
+## V2 measured local L2 feature delivery
+
+The [finite feature-delivery observer](L2_FEATURE_DELIVERY.md) connects admitted
+OKX books to exact L1/L5/L10 imbalance and microprice, recording local computation
+completion and consumer selection start/finish. The inspected ten-second probe
+retains all 200 slots: six READY, 156 stale, 27 missed and 11 initially unavailable.
+Fixed deadline/freshness rules, no-order fallback, original payloads and offline
+reproduction prevent arithmetic availability from being mistaken for timely input.
+
+These are measured local software timings, not NIC or one-way exchange latency.
+No NTP diagnostics were available in two samples. Earlier preflight failures are
+retained; bindings were made after inspection. No registered financial sessions,
+new forecasts, maker fills, independent inference or deployment were added.
+Native Binance admission, measured cross-venue delivery, qualified sustained
+collection and fresh paired economic evidence remain gates.
