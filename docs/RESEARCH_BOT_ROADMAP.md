@@ -1002,3 +1002,22 @@ counterfactual faster values, and the prior 6/200 READY result remains unchanged
 The observer, registered models and financial verdicts are unchanged. Live-path
 selection, end-to-end paired delivery, native Binance admission, qualified fresh
 data and execution calibration remain necessary before economic advancement.
+
+
+## V2 fixed-limit paired end-to-end delivery
+
+The [independent-worker comparison](PAIRED_FEATURE_DELIVERY.md) measures both paths
+from common source receipt through queue admission, decoding, reconstruction,
+features and consumer selection. Two predetermined legs reverse launch order;
+frame dispatch alternates. The original 50 ms cadence, 5 ms lateness and 20 ms
+freshness limits remain fixed. All 400 paired slots and 182 exact feature matches
+remain: candidate READY 2, reference READY 0. Most slots are stale in both paths.
+
+The candidate has lower observed receipt-to-feature medians in both legs, but
+component acceleration does not qualify fast delivery. Retain research status;
+do not advance this configuration. This is a short same-host software comparison,
+not isolated-production causality or a financial result. Source phase, OS/CPU/IPC
+contention and unavailable NTP diagnostics (0/4 samples) remain limitations. No
+threshold was retuned, timestamp replaced or historical observer finding changed.
+Qualified source cadence, native Binance admission, sustained collection and fresh
+paired execution evidence remain gates toward the flagship economic question.
