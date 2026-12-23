@@ -1,0 +1,10 @@
+{
+  "kind": "PAIRED_L2_FEATURE_COMPUTE_BENCHMARK_V1",
+  "maximum_views": 1000,
+  "missing_or_failed_variant": "Block publication; do not omit a round or input.",
+  "order": "Reference first in even rounds; candidate first in odd rounds; every view in original order.",
+  "rounds": 7,
+  "source": "reports/okx_feature_delivery_v1/source/probe",
+  "timed_scope": "Feature computation on preconstructed immutable views only. Validation included; no decoding, book reconstruction, serialization, scheduling or network.",
+  "warmup_passes": 1
+}

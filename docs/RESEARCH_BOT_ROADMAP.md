@@ -986,3 +986,19 @@ retained; bindings were made after inspection. No registered financial sessions,
 new forecasts, maker fills, independent inference or deployment were added.
 Native Binance admission, measured cross-venue delivery, qualified sustained
 collection and fresh paired economic evidence remain gates.
+
+
+## V2 exact feature-component performance
+
+The [paired feature benchmark](L2_FEATURE_PERFORMANCE.md) addresses avoidable
+full-depth fraction conversion and sorting found during profiling. A separate
+optional Decimal-native implementation validates every level, then computes exact
+L1/L5/L10 and microprice features using only the required top ten. All 90 retained
+views match the unchanged reference exactly. Seven alternating-order rounds remain;
+the recorded median batch speed ratio is 8.8041× for this component and runtime.
+
+This is not an end-to-end or live speed claim. No timestamps were replaced with
+counterfactual faster values, and the prior 6/200 READY result remains unchanged.
+The observer, registered models and financial verdicts are unchanged. Live-path
+selection, end-to-end paired delivery, native Binance admission, qualified fresh
+data and execution calibration remain necessary before economic advancement.

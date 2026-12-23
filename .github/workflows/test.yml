@@ -167,6 +167,27 @@ jobs:
           Path('data/raw/ci-l2-feature-delivery.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
           print('VERIFIED_OKX_FEATURE_DELIVERY: all 200 slots retained; 6 READY; timing and arithmetic reproduced; no orders or qualification.')
           PYCODE
+      - name: Verify exact L2 feature benchmark with network disabled
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network unavailable during L2 feature benchmark verification')
+          sys.addaudithook(offline)
+          from research.marketdata import l2_feature_performance
+          result = l2_feature_performance.verify(l2_feature_performance.PUBLICATION)
+          assert result['view_count'] == 90 and result['paired_rounds'] == 7
+          assert len(result['paired_batch_speedup_ratios']) == 7
+          assert result['live_delivery_remeasured'] is False
+          assert result['optimized_path_selected_for_live_use'] is False
+          assert result['fresh_financial_observations'] == 0 and result['deployment_authorized'] is False
+          receipt = {key: result[key] for key in ('finding', 'view_count', 'paired_rounds', 'outputs_sha256', 'median_paired_batch_speedup', 'live_delivery_remeasured', 'deployment_authorized')}
+          Path('data/raw/ci-l2-feature-performance.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
+          print('VERIFIED_L2_FEATURE_PERFORMANCE: 90 exact output matches; all 7 paired rounds; no live-delivery or economic claim.')
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit
