@@ -1,0 +1,6 @@
+{
+  "calendar_started": false,
+  "error_class": "HTTPError",
+  "http_status": 403,
+  "recording": "Retrospective transcription of diagnostic tool output; original HTTP response was not retained."
+}

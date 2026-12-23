@@ -67,6 +67,7 @@ repeated analyses do not add independent evidence.
 | [Validate native OKX books](docs/OKX_BOOKS_ADAPTER.md) | Decode the reviewed public books contract, retain native resets and heartbeats, and convert contracts to BTC using captured instrument terms. |
 | [Replay observed OKX L2 source](docs/OBSERVED_OKX_BOOKS.md) | Reproduce 223 native book frames from three retained probes, preserve the port-retirement notice and unavailable clock diagnostics, and run a finite public-data check. |
 | [Compare exact-state OKX reference snapshots](docs/OKX_REFERENCE_VALIDATION.md) | Reproduce six matching REST/WebSocket states at depths 1/5/10/400, retaining four unmatched requests and all qualification limits. |
+| [Measure causal L2 feature delivery](docs/L2_FEATURE_DELIVERY.md) | Reproduce local L1/L5/L10 imbalance and microprice with recorded computation/selection times; retain all 200 slots, including stale and missed decisions. |
 | [Fit and freeze models](docs/FROZEN_PRELABEL_MODELS.md) | Derive local-only and cross-venue ridge forecasts from pinned training rows and exact coefficients; admit decision-only features separately. |
 | [Run a private model case](docs/PRIVATE_MODEL_CASES.md) | Fit and pin both models, admit features under that pin, then audit later measurements and reopen the saved conclusion. |
 | [Check private-case reuse](docs/PRIVATE_MODEL_HISTORY.md) | Verify completed attempts, retain unfinished cases and expose exact measurement reuse or cropped declared-window overlap without claiming independent evidence. |

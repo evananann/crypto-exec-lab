@@ -1,0 +1,87 @@
+{
+  "account_actions": 0,
+  "capture_outcome": "COMPLETED",
+  "clock_diagnostics": {
+    "ntp_available_samples": 0,
+    "samples": 2
+  },
+  "clocks_qualified": false,
+  "computed_feature_packets": 90,
+  "cross_venue_delivery_observed": false,
+  "decision_finish_lateness_ns": {
+    "count": 200,
+    "maximum": 628348258,
+    "minimum": 12872,
+    "p50": 1174821,
+    "p95": 128541201,
+    "p99": 528470263
+  },
+  "decision_status_counts": {
+    "MISSED_SLOT": 27,
+    "NO_VALID_FEATURE": 11,
+    "READY": 6,
+    "STALE_FEATURE": 156
+  },
+  "deployment_authorized": false,
+  "earlier_preflight_attempts": [
+    {
+      "attempt": 1,
+      "error_cause_independently_established": false,
+      "original_console_retained": true,
+      "outcome": "BLOCKED_BEFORE_CALENDAR"
+    },
+    {
+      "attempt": 2,
+      "diagnostic_note_retrospectively_transcribed": true,
+      "original_response_retained": false,
+      "outcome": "HTTP_403_BEFORE_CALENDAR"
+    }
+  ],
+  "economic_outcomes_computed": 0,
+  "evidence_kind": "observed_engineering_probe",
+  "finding": "MEASURED_LOCAL_DELIVERY_ONLY",
+  "independent_holdout": false,
+  "interpretation": "Six of 200 scheduled slots were READY in one inspected ten-second local engineering probe. No timing limit was retuned after observing the result. This is not a fill rate, win rate, session qualification or economic conclusion.",
+  "kind": "OKX_L2_FEATURE_DELIVERY_ENGINEERING_V1",
+  "limits": "Local sequential software completion and consumer observation only; no NIC timestamps, one-way latency, persistent host, cross-venue simultaneity, maker fills or alpha. Late slots cannot be READY. Missing depth and stale features trigger no-order fallback. Timing fields are supplied declarations unless original capture provenance is established.",
+  "local_feature_delivery_observed": true,
+  "methods": {
+    "research/clock_telemetry.py": "942516bca63e294039fcd70c902e69b98f33a4fca3d38d0b968fbd457fe163d1",
+    "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
+    "research/marketdata/examples/okx-shadow-bindings.json": "04a8fc4a93e186abe4ef188894d1ee34118953090d11a7c90ffbb48a164db0df",
+    "research/marketdata/examples/okx-source-bindings.json": "4eb4ca078569138f587679849f16dc8d65a269b765b0bfe365554ff60149d43a",
+    "research/marketdata/l2.py": "88cbf52714558dec037f125539ac0eba507025be4651c3a468e21ea7db6215b4",
+    "research/marketdata/l2_features.py": "53534919a6dab4511c6050793afbb8a94a466391f0f07bff35d28fe7fe8d63a1",
+    "research/marketdata/okx_books.py": "b3e5fee4452b0d896ac9b1645e568e81a23bc74551b009474909419a6ff4d577",
+    "research/marketdata/okx_shadow.py": "d1d458c092cca08860cc91aeacf072f5f19701f29861ae4d5c1266621ac00eaf",
+    "research/marketdata/okx_shadow_report.py": "4e3386e00c890b26ad99746577d637e456b243427b990c8c67df752f29ada93c",
+    "research/marketdata/okx_source.py": "1e50130f0fa42b072efc51de2c89c28975cbc5fc3155d718be513bd357e79bec"
+  },
+  "native_status_counts": {
+    "APPLIED": 90,
+    "SUBSCRIBED": 1
+  },
+  "receive_to_feature_complete_ns": {
+    "count": 90,
+    "maximum": 21004602,
+    "minimum": 3221375,
+    "p50": 5051956,
+    "p95": 13791711,
+    "p99": 21004602
+  },
+  "registered_study_sessions_added": 0,
+  "scheduled_opportunities": 200,
+  "source_bindings_sha256": "04a8fc4a93e186abe4ef188894d1ee34118953090d11a7c90ffbb48a164db0df",
+  "source_files_sha256": {
+    "clock.jsonl": "2bebdafc68d59a2302d49f4100d797296bc52b6c5e205f02124e7480b00637fd",
+    "journal.jsonl": "0bdfb0c9e84111e309f1656f955eb1423f30092b283b2edb2a6038d45bf69530",
+    "metadata-envelope.json": "f6bf729117bf506354482d5dc9da78a720777832a46c4110788f6f4f29832f52",
+    "metadata-response.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+    "plan.json": "4ff40c347aaa434405d800e6a4461c06043d5c5603f3260880ca361c948cec0d",
+    "preflight.json": "2fd6c05116669fc32c11a14ca1f167457153e89fae2c1f1448cb1b0b4f2aef7e",
+    "status.json": "0838985a424b86e7941f8a95a880a4fd04cc4bed08aca28ac14d3a81b1b68fd9"
+  },
+  "statistical_inference_performed": false,
+  "unattended_host_qualified": false,
+  "wire_frames": 91
+}
