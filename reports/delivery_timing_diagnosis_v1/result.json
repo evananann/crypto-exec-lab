@@ -1,0 +1,334 @@
+{
+  "account_actions": 0,
+  "actual_ready_counts": {
+    "candidate": 2,
+    "reference": 0
+  },
+  "actual_statuses_modified": false,
+  "analysis_scope": "Post-hoc diagnostic decomposition of already inspected engineering tapes; no causal intervention, fresh run or inference.",
+  "clocks_qualified": false,
+  "deployment_authorized": false,
+  "economic_outcomes_computed": 0,
+  "exchange_to_receiver_latency_identified": false,
+  "fixed_observer_limits": {
+    "interval_ns": 50000000,
+    "maximum_feature_age_ns": 20000000,
+    "maximum_lateness_ns": 5000000,
+    "slots": 200
+  },
+  "hypothetical_timestamps_substituted": false,
+  "kind": "FIXED_LIMIT_DELIVERY_TIMING_DIAGNOSIS_V1",
+  "legs": [
+    {
+      "leg": 0,
+      "observed_book_updates": 91,
+      "source_windows": {
+        "NO_BOOK_RECEIPT_BY_WINDOW_END": 21,
+        "NO_FRESH_RECEIPT_IN_WINDOW": 91,
+        "RECEIPT_WINDOW_POSSIBLE": 87,
+        "RIGHT_CENSORED_SOURCE_WINDOW": 1
+      }
+    },
+    {
+      "leg": 1,
+      "observed_book_updates": 91,
+      "source_windows": {
+        "NO_BOOK_RECEIPT_BY_WINDOW_END": 21,
+        "NO_FRESH_RECEIPT_IN_WINDOW": 94,
+        "RECEIPT_WINDOW_POSSIBLE": 84,
+        "RIGHT_CENSORED_SOURCE_WINDOW": 1
+      }
+    }
+  ],
+  "limitations": [
+    "Receipt-window feasibility is a retrospective necessary condition using validated logged receipts through the original latest finish. It is not an actual READY result, a future feature, or a recommended policy change.",
+    "No feasible logged receipt after the guaranteed source horizon is censored rather than attributed to cadence. No data is imputed and no timing limit is moved.",
+    "Observed receipt gaps include publisher cadence, network, receiver polling, producer work and host scheduling. Publisher timestamp differences do not identify exchange-to-receiver one-way latency.",
+    "Dispatch-to-processing includes IPC, queue wait, worker deserialization, journaling and OS scheduling. Operation-interval overlap is measured elapsed time, not CPU time; the residual cannot be assigned exclusively to the OS or queue.",
+    "Diagnostic partition priority is explicit; late-selection flags and source conditions overlap. The partition is an accounting classification, not mutually exclusive causal effects. Stage medians are not additive; per-record durations and cached-age totals are.",
+    "Two short same-host runs remain unqualified for sustained operation, independent inference, cross-venue execution or trading profitability."
+  ],
+  "methods": {
+    "research/marketdata/delivery_diagnosis.py": "9e36480e1f827605385ddcc97f3baf2f3f74859bbd2660501f286f3fa9afb3af",
+    "research/marketdata/delivery_diagnosis_report.py": "0f3d342597249a93977c6077ba864136c7f58f7a28568516e2967433deec06d1"
+  },
+  "observed_book_receipt_gap_ns": {
+    "count": 180,
+    "maximum": 167130670,
+    "minimum": 740517,
+    "p50": 99973444,
+    "p95": 102808241,
+    "p99": 120239098
+  },
+  "observer_decisions": 800,
+  "optimized_path_selected_for_production": false,
+  "packet_records": 364,
+  "paired_opportunities": 400,
+  "publisher_book_timestamp_gap_ms": {
+    "count": 180,
+    "maximum": 100,
+    "minimum": 100,
+    "p50": 100,
+    "p95": 100,
+    "p99": 100
+  },
+  "publisher_nonpositive_gap_count": 0,
+  "pure_ipc_queue_vs_os_delay_identified": false,
+  "retrospective_receipt_bound_is_policy_result": false,
+  "source_publication": "reports/paired_feature_delivery_v1",
+  "source_window_counts": {
+    "NO_BOOK_RECEIPT_BY_WINDOW_END": 42,
+    "NO_FRESH_RECEIPT_IN_WINDOW": 185,
+    "RECEIPT_WINDOW_POSSIBLE": 171,
+    "RIGHT_CENSORED_SOURCE_WINDOW": 2
+  },
+  "statistical_inference_performed": false,
+  "timing_limits_modified": false,
+  "upstream_result_sha256": "4f8d8753b270f4e8a23ce563191d15b019ed85371211e4f9b6fce15ea3f954c1",
+  "variants": {
+    "candidate": {
+      "actual_status_counts": {
+        "MISSED_SLOT": 3,
+        "NO_VALID_FEATURE": 42,
+        "READY": 2,
+        "STALE_FEATURE": 353
+      },
+      "age_conservation_verified": true,
+      "cached_age_parts_total_ns": {
+        "completed_feature_wait_ns": 24844516340,
+        "decode_reconstruction_ns": 615577622,
+        "dispatch_to_processing_ns": 187201499,
+        "receipt_to_dispatch_ns": 40718709,
+        "selection_service_ns": 3629670,
+        "view_feature_ns": 242961817
+      },
+      "cached_age_records": 358,
+      "cached_age_total_ns": 25934605657,
+      "decisions": 400,
+      "diagnostic_partition_counts": {
+        "DISPATCH_TO_WORKER_PENDING": 2,
+        "FRESH_RECEIPT_AFTER_SELECTION_START": 162,
+        "NO_BOOK_RECEIPT_BY_WINDOW_END": 42,
+        "NO_FRESH_RECEIPT_IN_WINDOW": 185,
+        "PRODUCER_DISPATCH_PENDING": 3,
+        "READY": 2,
+        "RIGHT_CENSORED_SOURCE_WINDOW": 2,
+        "SELECTION_LATE_WITH_RECEIPT_WINDOW": 2
+      },
+      "packet_stage_ns": {
+        "decode_reconstruction_ns": {
+          "count": 182,
+          "maximum": 24921752,
+          "minimum": 299908,
+          "p50": 1030116,
+          "p95": 5430515,
+          "p99": 23789129
+        },
+        "dispatch_to_processing_ns": {
+          "count": 182,
+          "maximum": 26721845,
+          "minimum": 179337,
+          "p50": 306595,
+          "p95": 830668,
+          "p99": 25889767
+        },
+        "dispatch_wait_overlap_with_observed_operations_ns": {
+          "count": 182,
+          "maximum": 24604416,
+          "minimum": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 24557014
+        },
+        "dispatch_wait_unattributed_ns": {
+          "count": 182,
+          "maximum": 3706821,
+          "minimum": 179337,
+          "p50": 306595,
+          "p95": 830668,
+          "p99": 2164831
+        },
+        "receipt_to_dispatch_ns": {
+          "count": 182,
+          "maximum": 1154493,
+          "minimum": 41465,
+          "p50": 93492,
+          "p95": 230832,
+          "p99": 472048
+        },
+        "receive_to_feature_complete_ns": {
+          "count": 182,
+          "maximum": 32116321,
+          "minimum": 1096766,
+          "p50": 2283039,
+          "p95": 8157136,
+          "p99": 28894515
+        },
+        "view_feature_ns": {
+          "count": 182,
+          "maximum": 3020418,
+          "minimum": 390298,
+          "p50": 563791,
+          "p95": 1139662,
+          "p99": 2846610
+        }
+      },
+      "selection_finished_late": 3,
+      "selection_started_late": 3,
+      "selection_timing_ns": {
+        "selection_service_ns": {
+          "count": 400,
+          "maximum": 470225,
+          "minimum": 2069,
+          "p50": 7475,
+          "p95": 10220,
+          "p99": 45477
+        },
+        "selection_start_delay_overlap_with_observed_operations_ns": {
+          "count": 400,
+          "maximum": 23868213,
+          "minimum": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 9786
+        },
+        "selection_start_delay_unattributed_ns": {
+          "count": 400,
+          "maximum": 50641474,
+          "minimum": 7104,
+          "p50": 630442,
+          "p95": 1088007,
+          "p99": 1391714
+        },
+        "selection_start_lateness_ns": {
+          "count": 400,
+          "maximum": 50641474,
+          "minimum": 7104,
+          "p50": 630442,
+          "p95": 1088007,
+          "p99": 3159903
+        }
+      }
+    },
+    "reference": {
+      "actual_status_counts": {
+        "MISSED_SLOT": 4,
+        "NO_VALID_FEATURE": 42,
+        "STALE_FEATURE": 354
+      },
+      "age_conservation_verified": true,
+      "cached_age_parts_total_ns": {
+        "completed_feature_wait_ns": 24177412739,
+        "decode_reconstruction_ns": 525367232,
+        "dispatch_to_processing_ns": 199565750,
+        "receipt_to_dispatch_ns": 41301232,
+        "selection_service_ns": 3318311,
+        "view_feature_ns": 1208845603
+      },
+      "cached_age_records": 358,
+      "cached_age_total_ns": 26155810867,
+      "decisions": 400,
+      "diagnostic_partition_counts": {
+        "FRESH_RECEIPT_AFTER_SELECTION_START": 169,
+        "NO_BOOK_RECEIPT_BY_WINDOW_END": 42,
+        "NO_FRESH_RECEIPT_IN_WINDOW": 185,
+        "RIGHT_CENSORED_SOURCE_WINDOW": 2,
+        "SELECTION_LATE_WITH_RECEIPT_WINDOW": 2
+      },
+      "packet_stage_ns": {
+        "decode_reconstruction_ns": {
+          "count": 182,
+          "maximum": 24667331,
+          "minimum": 298530,
+          "p50": 999401,
+          "p95": 4697420,
+          "p99": 24275450
+        },
+        "dispatch_to_processing_ns": {
+          "count": 182,
+          "maximum": 35074338,
+          "minimum": 189390,
+          "p50": 311313,
+          "p95": 718561,
+          "p99": 33379122
+        },
+        "dispatch_wait_overlap_with_observed_operations_ns": {
+          "count": 182,
+          "maximum": 33839383,
+          "minimum": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 32260593
+        },
+        "dispatch_wait_unattributed_ns": {
+          "count": 182,
+          "maximum": 3447408,
+          "minimum": 189390,
+          "p50": 311313,
+          "p95": 718561,
+          "p99": 3218507
+        },
+        "receipt_to_dispatch_ns": {
+          "count": 182,
+          "maximum": 1186262,
+          "minimum": 37261,
+          "p50": 97971,
+          "p95": 250669,
+          "p99": 493532
+        },
+        "receive_to_feature_complete_ns": {
+          "count": 182,
+          "maximum": 43942071,
+          "minimum": 3442761,
+          "p50": 4641465,
+          "p95": 9532010,
+          "p99": 37000770
+        },
+        "view_feature_ns": {
+          "count": 182,
+          "maximum": 9167703,
+          "minimum": 2619598,
+          "p50": 3017127,
+          "p95": 4955732,
+          "p99": 8912095
+        }
+      },
+      "selection_finished_late": 4,
+      "selection_started_late": 4,
+      "selection_timing_ns": {
+        "selection_service_ns": {
+          "count": 400,
+          "maximum": 294858,
+          "minimum": 2033,
+          "p50": 7624,
+          "p95": 10180,
+          "p99": 35760
+        },
+        "selection_start_delay_overlap_with_observed_operations_ns": {
+          "count": 400,
+          "maximum": 33498640,
+          "minimum": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "selection_start_delay_unattributed_ns": {
+          "count": 400,
+          "maximum": 58192938,
+          "minimum": 18303,
+          "p50": 631424,
+          "p95": 1078533,
+          "p99": 1270627
+        },
+        "selection_start_lateness_ns": {
+          "count": 400,
+          "maximum": 58192938,
+          "minimum": 18303,
+          "p50": 631424,
+          "p95": 1082046,
+          "p99": 1513369
+        }
+      }
+    }
+  }
+}

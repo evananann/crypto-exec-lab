@@ -210,6 +210,29 @@ jobs:
           Path('data/raw/ci-paired-feature-delivery.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
           print('VERIFIED_PAIRED_DELIVERY: 400 paired slots; 182 exact states; candidate READY 2, reference 0; fixed limits, no orders or qualification.')
           PYCODE
+      - name: Diagnose fixed-limit delivery timing with network disabled
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network unavailable during delivery timing diagnosis')
+          sys.addaudithook(offline)
+          from research.marketdata import delivery_diagnosis_report
+          result = delivery_diagnosis_report.verify(delivery_diagnosis_report.PUBLICATION)
+          assert (result['paired_opportunities'], result['observer_decisions'], result['packet_records']) == (400, 800, 364)
+          assert result['source_window_counts'] == dict(NO_BOOK_RECEIPT_BY_WINDOW_END=42, NO_FRESH_RECEIPT_IN_WINDOW=185, RECEIPT_WINDOW_POSSIBLE=171, RIGHT_CENSORED_SOURCE_WINDOW=2)
+          assert result['actual_ready_counts'] == dict(reference=0, candidate=2)
+          assert all(v['age_conservation_verified'] for v in result['variants'].values())
+          assert result['timing_limits_modified'] is False and result['hypothetical_timestamps_substituted'] is False
+          assert result['pure_ipc_queue_vs_os_delay_identified'] is False
+          assert result['account_actions'] == result['economic_outcomes_computed'] == 0 and result['deployment_authorized'] is False
+          receipt = {key: result[key] for key in ('paired_opportunities', 'observer_decisions', 'packet_records', 'source_window_counts', 'actual_ready_counts', 'pure_ipc_queue_vs_os_delay_identified', 'timing_limits_modified', 'deployment_authorized')}
+          Path('data/raw/ci-delivery-timing-diagnosis.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
+          print('VERIFIED_DELIVERY_DIAGNOSIS: 400 source windows; 800 original decisions; 364 packet decompositions; limits and READY counts unchanged.')
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit
