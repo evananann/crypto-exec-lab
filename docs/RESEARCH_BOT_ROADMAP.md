@@ -1042,3 +1042,26 @@ OS run-queue delay cannot be identified from the available stamps; no fabricated
 split or one-way network latency is reported. Keep research status and investigate
 source/calendar compatibility in a separately specified causal scheduling study.
 The diagnosis adds no new recording, economic outcome, inference or deployment.
+
+
+## V2 fresh bounded-wait policy trial
+
+The [fresh four-leg comparison](BOUNDED_QUOTE_WAITING.md) tests immediate polling
+against waiting for an eligible completed quote, with the same fast computation
+in both workers. The 50 ms calendar, 5 ms lateness and 20 ms freshness gates are
+unchanged. Waiting stops at scheduled +4 ms; overrun computation or wakeups still
+face the original actual-finish gate. The source covers the final legal deadline.
+
+All four predeclared legs and 800 paired slots remain. Immediate READY is 123;
+waiting READY is 144. Deadline misses increase from four to 150. The per-leg READY
+differences are 0, 0, −1 and +22; all 359 computed states match exactly. Eligibility
+checks are audited against their input prefix, not interpreted as successful
+policy outcomes. There is no success-only retry, retrospective cap tuning or
+hidden removal of stale, late or initially unavailable slots.
+
+Keep research status. The pooled gain is concentrated in one leg and does not
+qualify bounded waiting for production. Four short same-host runs leave source
+phase and OS/IPC effects uncontrolled; NTP diagnostics are unavailable in all eight
+samples. No financial holdout, statistical inference, maker fill or trading outcome
+is added. The mixed deadline/readiness trade-off is preserved for future research
+rather than converted into a post-hoc objective or promotion decision.
