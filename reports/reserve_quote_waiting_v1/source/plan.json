@@ -1,0 +1,76 @@
+{
+  "clock_scope": "Same-host Linux monotonic software observations, not NIC/exchange one-way latency.",
+  "development_evidence": "reports/bounded_quote_waiting_v1: 91/150 no-new-frame late resumptions and 34 in-flight crossings motivate 2ms rather than 4ms awaiting; fixed before fresh trials.",
+  "development_source_result_sha256": "c9284f3ca25fa67f4d50f6c783cf38127e57b0627959a252e580b2726f558ee3",
+  "feature_path": "Identical fast features for all three policies",
+  "join_timeout_seconds": 3,
+  "kind": "FIXED_GATE_RESERVE_WAIT_TRIAL_V1",
+  "legs": 6,
+  "maximum_checks_per_slot": 64,
+  "maximum_source_frames": 1000,
+  "observer_limits": {
+    "depths": [
+      1,
+      5,
+      10
+    ],
+    "endpoint": "wss://ws.okx.com:443/ws/v5/public",
+    "instrument": "BTC-USDT-SWAP",
+    "interval_ns": 50000000,
+    "kind": "OKX_L2_FEATURE_DELIVERY_ENGINEERING_V1",
+    "maximum_feature_age_ns": 20000000,
+    "maximum_frame_bytes": 262144,
+    "maximum_journal_bytes": 8000000,
+    "maximum_lateness_ns": 5000000,
+    "maximum_rows": 1500,
+    "metadata_headers": {
+      "Accept": "application/json",
+      "User-Agent": "crypto-exec-lab/0.1 (public instrument research)"
+    },
+    "metadata_url": "https://www.okx.com/api/v5/public/instruments?instType=SWAP&instId=BTC-USDT-SWAP",
+    "orders_enabled": false,
+    "slots": 200
+  },
+  "orders_enabled": false,
+  "queue_capacity_frames": 32,
+  "safety_screen": "Descriptive screen only: reserve has no more misses than 4ms in every leg and strictly fewer pooled. Report READY separately; no post-hoc utility weights or production promotion.",
+  "source_window": "All policies receive through the last original +5ms finish deadline.",
+  "stopping_rule": "Six declared legs once each, regardless of outcomes; no outcome-driven retries or cap tuning.",
+  "wait_caps_ns": {
+    "bounded_wait": 4000000,
+    "immediate": 0,
+    "reserve_wait": 2000000
+  },
+  "worker_launch_orders": [
+    [
+      "immediate",
+      "bounded_wait",
+      "reserve_wait"
+    ],
+    [
+      "bounded_wait",
+      "reserve_wait",
+      "immediate"
+    ],
+    [
+      "reserve_wait",
+      "immediate",
+      "bounded_wait"
+    ],
+    [
+      "immediate",
+      "reserve_wait",
+      "bounded_wait"
+    ],
+    [
+      "reserve_wait",
+      "bounded_wait",
+      "immediate"
+    ],
+    [
+      "bounded_wait",
+      "immediate",
+      "reserve_wait"
+    ]
+  ]
+}

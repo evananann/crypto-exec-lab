@@ -1065,3 +1065,19 @@ phase and OS/IPC effects uncontrolled; NTP diagnostics are unavailable in all ei
 samples. No financial holdout, statistical inference, maker fill or trading outcome
 is added. The mixed deadline/readiness trade-off is preserved for future research
 rather than converted into a post-hoc objective or promotion decision.
+
+## V2 deadline diagnosis and reserve-aware waiting
+
+The [deadline diagnosis and fresh three-policy trial](RESERVE_QUOTE_WAITING.md)
+partitions the prior 150 misses without assigning an unsupported OS cause. A
+2 ms await target was fixed from that development evidence, retaining immediate
+and 4 ms controls, identical fast features and the original 50/5/20 ms limits.
+Six new launch-balanced runs retain 1,200 common slots and 3,600 decisions.
+Deadline misses are 13/197/16 for immediate/4 ms/2 ms; all three have 98 READY.
+All 536 shared feature states match. The 2 ms candidate passes the predefined
+descriptive miss screen against 4 ms in every leg, but adds no pooled READY over
+immediate. Immediate remains the research reference, with both wait variants
+unpromoted. New inbox call/return witnesses support a more precise interval audit;
+this is not a pure OS-delay measurement, statistical or economic finding, or
+qualified-host result. Stages requiring sustained capture and execution evidence
+remain open.

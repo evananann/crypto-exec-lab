@@ -1,0 +1,1437 @@
+{
+  "account_actions": 0,
+  "await_timing": {
+    "bounded_wait": {
+      "observed_operations": 1092,
+      "timeout_return_after_deadline": 155,
+      "timeout_return_offset_ns": {
+        "count": 1088,
+        "maximum": 10799065,
+        "minimum": 87994,
+        "p50": 616494,
+        "p95": 1091654,
+        "p99": 1866467
+      }
+    },
+    "immediate": {
+      "observed_operations": 0,
+      "timeout_return_after_deadline": 0,
+      "timeout_return_offset_ns": {
+        "count": 0,
+        "maximum": null,
+        "minimum": null,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    "reserve_wait": {
+      "observed_operations": 1081,
+      "timeout_return_after_deadline": 1,
+      "timeout_return_offset_ns": {
+        "count": 1079,
+        "maximum": 6662877,
+        "minimum": 91064,
+        "p50": 611058,
+        "p95": 1078918,
+        "p99": 1534137
+      }
+    }
+  },
+  "clocks_qualified": false,
+  "decision": "The 2ms policy passes the predefined descriptive miss-reduction screen against 4ms waiting, but does not increase pooled READY over immediate polling. Retain immediate as the research reference and both waiting variants as unpromoted experiments. No production or financial policy is selected.",
+  "declared_paired_triplets": 1200,
+  "deployment_authorized": false,
+  "descriptive_deadline_safety_screen": true,
+  "economic_outcomes_computed": 0,
+  "evidence_kind": "old_data_diagnosis_and_fresh_fixed_budget_trial",
+  "exact_feature_matches": 536,
+  "feature_implementation_identical": true,
+  "fixed_timing_limits": {
+    "interval_ns": 50000000,
+    "maximum_feature_age_ns": 20000000,
+    "maximum_lateness_ns": 5000000,
+    "slots": 200
+  },
+  "fresh_interval_categories": {
+    "bounded_wait": {
+      "AFTER_FINAL_CHECK_CROSSES_DEADLINE": 22,
+      "IN_FLIGHT_WORK_CROSSES_DEADLINE": 4,
+      "LATE_AT_FIRST_CHECK": 10,
+      "NOT_MISSED": 1003,
+      "NO_NEW_FRAME_RESUME_AFTER_DEADLINE": 161
+    },
+    "immediate": {
+      "LATE_AT_FIRST_CHECK": 13,
+      "NOT_MISSED": 1187
+    },
+    "reserve_wait": {
+      "IN_FLIGHT_WORK_CROSSES_DEADLINE": 2,
+      "LATE_AT_FIRST_CHECK": 13,
+      "NOT_MISSED": 1184,
+      "NO_NEW_FRAME_RESUME_AFTER_DEADLINE": 1
+    }
+  },
+  "kind": "FIXED_GATE_RESERVE_WAIT_TRIAL_V1",
+  "legs": [
+    {
+      "clock_diagnostics": {
+        "ntp_available_samples": 0,
+        "samples": 2
+      },
+      "common_source_frames": 90,
+      "exact_feature_matches": 89,
+      "leg": 0,
+      "matched_computed_frames": 89,
+      "missed_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 0,
+          "left_only": 31,
+          "neither": 169,
+          "right_only": 0
+        },
+        "immediate__bounded_wait": {
+          "both": 1,
+          "left_only": 0,
+          "neither": 169,
+          "right_only": 30
+        },
+        "immediate__reserve_wait": {
+          "both": 0,
+          "left_only": 1,
+          "neither": 199,
+          "right_only": 0
+        }
+      },
+      "outcome": "COMPLETED",
+      "policy_details": {
+        "bounded_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 4447394,
+            "minimum": 21054,
+            "p50": 4137894,
+            "p95": 4244217,
+            "p99": 4332900
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 30131743,
+            "minimum": 1349803,
+            "p50": 2575482,
+            "p95": 15508163,
+            "p99": 30131743
+          },
+          "release_counts": {
+            "WAIT_BOUND_REACHED": 200
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 13335126,
+            "minimum": 4103029,
+            "p50": 4595854,
+            "p95": 5079364,
+            "p99": 5588328
+          },
+          "slots_with_wait_check": 199,
+          "timeout_return_offset_ns": {
+            "count": 198,
+            "maximum": 1866467,
+            "minimum": 87994,
+            "p50": 565482,
+            "p95": 1060007,
+            "p99": 1106003
+          }
+        },
+        "immediate": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 195067,
+            "minimum": 13857,
+            "p50": 20267,
+            "p95": 67266,
+            "p99": 140981
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 30629638,
+            "minimum": 1304508,
+            "p50": 2848183,
+            "p95": 9531234,
+            "p99": 30629638
+          },
+          "release_counts": {
+            "IMMEDIATE": 200
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 13601107,
+            "minimum": 24996,
+            "p50": 597981,
+            "p95": 1147300,
+            "p99": 1896118
+          },
+          "slots_with_wait_check": 0,
+          "timeout_return_offset_ns": {
+            "count": 0,
+            "maximum": null,
+            "minimum": null,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "reserve_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 2325439,
+            "minimum": 12797,
+            "p50": 2126619,
+            "p95": 2229545,
+            "p99": 2266538
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 23176386,
+            "minimum": 1312037,
+            "p50": 2466581,
+            "p95": 13919952,
+            "p99": 23176386
+          },
+          "release_counts": {
+            "FRESH_FEATURE": 1,
+            "WAIT_BOUND_REACHED": 199
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 3213773,
+            "minimum": 543358,
+            "p50": 2600561,
+            "p95": 3050807,
+            "p99": 3121247
+          },
+          "slots_with_wait_check": 197,
+          "timeout_return_offset_ns": {
+            "count": 197,
+            "maximum": 1202731,
+            "minimum": 97513,
+            "p50": 579654,
+            "p95": 1042202,
+            "p99": 1106721
+          }
+        }
+      },
+      "ready_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 0,
+          "left_only": 0,
+          "neither": 199,
+          "right_only": 1
+        },
+        "immediate__bounded_wait": {
+          "both": 0,
+          "left_only": 1,
+          "neither": 199,
+          "right_only": 0
+        },
+        "immediate__reserve_wait": {
+          "both": 0,
+          "left_only": 1,
+          "neither": 198,
+          "right_only": 1
+        }
+      },
+      "status_counts": {
+        "bounded_wait": {
+          "MISSED_SLOT": 31,
+          "NO_VALID_FEATURE": 19,
+          "STALE_FEATURE": 150
+        },
+        "immediate": {
+          "MISSED_SLOT": 1,
+          "NO_VALID_FEATURE": 26,
+          "READY": 1,
+          "STALE_FEATURE": 172
+        },
+        "reserve_wait": {
+          "NO_VALID_FEATURE": 26,
+          "READY": 1,
+          "STALE_FEATURE": 173
+        }
+      }
+    },
+    {
+      "clock_diagnostics": {
+        "ntp_available_samples": 0,
+        "samples": 2
+      },
+      "common_source_frames": 91,
+      "exact_feature_matches": 90,
+      "leg": 1,
+      "matched_computed_frames": 90,
+      "missed_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 1,
+          "left_only": 32,
+          "neither": 167,
+          "right_only": 0
+        },
+        "immediate__bounded_wait": {
+          "both": 1,
+          "left_only": 3,
+          "neither": 164,
+          "right_only": 32
+        },
+        "immediate__reserve_wait": {
+          "both": 0,
+          "left_only": 4,
+          "neither": 195,
+          "right_only": 1
+        }
+      },
+      "outcome": "COMPLETED",
+      "policy_details": {
+        "bounded_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 11985049,
+            "minimum": 14768,
+            "p50": 4144013,
+            "p95": 4433384,
+            "p99": 6966114
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 90,
+            "maximum": 15769555,
+            "minimum": 1198800,
+            "p50": 2673741,
+            "p95": 8100041,
+            "p99": 15769555
+          },
+          "release_counts": {
+            "FRESH_FEATURE": 4,
+            "WAIT_BOUND_REACHED": 196
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 14832531,
+            "minimum": 237195,
+            "p50": 4683855,
+            "p95": 5178836,
+            "p99": 9172755
+          },
+          "slots_with_wait_check": 195,
+          "timeout_return_offset_ns": {
+            "count": 195,
+            "maximum": 10799065,
+            "minimum": 121758,
+            "p50": 668663,
+            "p95": 1147492,
+            "p99": 5152234
+          }
+        },
+        "immediate": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 593440,
+            "minimum": 3329,
+            "p50": 18682,
+            "p95": 27651,
+            "p99": 90031
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 90,
+            "maximum": 31767757,
+            "minimum": 1195381,
+            "p50": 2356414,
+            "p95": 8949691,
+            "p99": 31767757
+          },
+          "release_counts": {
+            "IMMEDIATE": 200
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 64295615,
+            "minimum": 22333,
+            "p50": 596677,
+            "p95": 1136692,
+            "p99": 14415818
+          },
+          "slots_with_wait_check": 0,
+          "timeout_return_offset_ns": {
+            "count": 0,
+            "maximum": null,
+            "minimum": null,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "reserve_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 4325813,
+            "minimum": 15244,
+            "p50": 2129097,
+            "p95": 2205091,
+            "p99": 2293276
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 90,
+            "maximum": 24372123,
+            "minimum": 1365160,
+            "p50": 3045870,
+            "p95": 8949542,
+            "p99": 24372123
+          },
+          "release_counts": {
+            "FRESH_FEATURE": 4,
+            "WAIT_BOUND_REACHED": 196
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 8729741,
+            "minimum": 563747,
+            "p50": 2606108,
+            "p95": 3088959,
+            "p99": 3558016
+          },
+          "slots_with_wait_check": 192,
+          "timeout_return_offset_ns": {
+            "count": 192,
+            "maximum": 2755941,
+            "minimum": 103815,
+            "p50": 598891,
+            "p95": 1072752,
+            "p99": 1534137
+          }
+        }
+      },
+      "ready_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 4,
+          "left_only": 0,
+          "neither": 196,
+          "right_only": 0
+        },
+        "immediate__bounded_wait": {
+          "both": 4,
+          "left_only": 0,
+          "neither": 196,
+          "right_only": 0
+        },
+        "immediate__reserve_wait": {
+          "both": 4,
+          "left_only": 0,
+          "neither": 196,
+          "right_only": 0
+        }
+      },
+      "status_counts": {
+        "bounded_wait": {
+          "MISSED_SLOT": 33,
+          "NO_VALID_FEATURE": 22,
+          "READY": 4,
+          "STALE_FEATURE": 141
+        },
+        "immediate": {
+          "MISSED_SLOT": 4,
+          "NO_VALID_FEATURE": 22,
+          "READY": 4,
+          "STALE_FEATURE": 170
+        },
+        "reserve_wait": {
+          "MISSED_SLOT": 1,
+          "NO_VALID_FEATURE": 24,
+          "READY": 4,
+          "STALE_FEATURE": 171
+        }
+      }
+    },
+    {
+      "clock_diagnostics": {
+        "ntp_available_samples": 0,
+        "samples": 2
+      },
+      "common_source_frames": 90,
+      "exact_feature_matches": 89,
+      "leg": 2,
+      "matched_computed_frames": 89,
+      "missed_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 1,
+          "left_only": 19,
+          "neither": 179,
+          "right_only": 1
+        },
+        "immediate__bounded_wait": {
+          "both": 0,
+          "left_only": 1,
+          "neither": 179,
+          "right_only": 20
+        },
+        "immediate__reserve_wait": {
+          "both": 1,
+          "left_only": 0,
+          "neither": 198,
+          "right_only": 1
+        }
+      },
+      "outcome": "COMPLETED",
+      "policy_details": {
+        "bounded_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 6125616,
+            "minimum": 13475,
+            "p50": 3163484,
+            "p95": 4229782,
+            "p99": 4618785
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 13344933,
+            "minimum": 1212985,
+            "p50": 2221495,
+            "p95": 7494690,
+            "p99": 13344933
+          },
+          "release_counts": {
+            "FRESH_FEATURE": 86,
+            "WAIT_BOUND_REACHED": 114
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 6911600,
+            "minimum": 51281,
+            "p50": 4230408,
+            "p95": 5068171,
+            "p99": 5151405
+          },
+          "slots_with_wait_check": 114,
+          "timeout_return_offset_ns": {
+            "count": 113,
+            "maximum": 2883856,
+            "minimum": 98892,
+            "p50": 569058,
+            "p95": 1083078,
+            "p99": 1132333
+          }
+        },
+        "immediate": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 287538,
+            "minimum": 12009,
+            "p50": 20132,
+            "p95": 62106,
+            "p99": 146045
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 27544543,
+            "minimum": 1384120,
+            "p50": 2951192,
+            "p95": 11584068,
+            "p99": 27544543
+          },
+          "release_counts": {
+            "IMMEDIATE": 200
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 11310351,
+            "minimum": 24219,
+            "p50": 667763,
+            "p95": 1120019,
+            "p99": 3564779
+          },
+          "slots_with_wait_check": 0,
+          "timeout_return_offset_ns": {
+            "count": 0,
+            "maximum": null,
+            "minimum": null,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "reserve_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 7384827,
+            "minimum": 13842,
+            "p50": 1287145,
+            "p95": 2323917,
+            "p99": 2923885
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 23146063,
+            "minimum": 1683010,
+            "p50": 2951262,
+            "p95": 11584075,
+            "p99": 23146063
+          },
+          "release_counts": {
+            "FRESH_FEATURE": 83,
+            "WAIT_BOUND_REACHED": 117
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 11310472,
+            "minimum": 27648,
+            "p50": 2260064,
+            "p95": 3120736,
+            "p99": 3708049
+          },
+          "slots_with_wait_check": 113,
+          "timeout_return_offset_ns": {
+            "count": 112,
+            "maximum": 1687598,
+            "minimum": 117982,
+            "p50": 647821,
+            "p95": 1093127,
+            "p99": 1290753
+          }
+        }
+      },
+      "ready_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 86,
+          "left_only": 0,
+          "neither": 114,
+          "right_only": 0
+        },
+        "immediate__bounded_wait": {
+          "both": 85,
+          "left_only": 0,
+          "neither": 114,
+          "right_only": 1
+        },
+        "immediate__reserve_wait": {
+          "both": 85,
+          "left_only": 0,
+          "neither": 114,
+          "right_only": 1
+        }
+      },
+      "status_counts": {
+        "bounded_wait": {
+          "MISSED_SLOT": 20,
+          "NO_VALID_FEATURE": 23,
+          "READY": 86,
+          "STALE_FEATURE": 71
+        },
+        "immediate": {
+          "MISSED_SLOT": 1,
+          "NO_VALID_FEATURE": 26,
+          "READY": 85,
+          "STALE_FEATURE": 88
+        },
+        "reserve_wait": {
+          "MISSED_SLOT": 2,
+          "NO_VALID_FEATURE": 26,
+          "READY": 86,
+          "STALE_FEATURE": 86
+        }
+      }
+    },
+    {
+      "clock_diagnostics": {
+        "ntp_available_samples": 0,
+        "samples": 2
+      },
+      "common_source_frames": 91,
+      "exact_feature_matches": 90,
+      "leg": 3,
+      "matched_computed_frames": 90,
+      "missed_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 5,
+          "left_only": 29,
+          "neither": 163,
+          "right_only": 3
+        },
+        "immediate__bounded_wait": {
+          "both": 2,
+          "left_only": 2,
+          "neither": 164,
+          "right_only": 32
+        },
+        "immediate__reserve_wait": {
+          "both": 3,
+          "left_only": 1,
+          "neither": 191,
+          "right_only": 5
+        }
+      },
+      "outcome": "COMPLETED",
+      "policy_details": {
+        "bounded_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 6354774,
+            "minimum": 12269,
+            "p50": 4137980,
+            "p95": 4264799,
+            "p99": 4412469
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 90,
+            "maximum": 22484386,
+            "minimum": 1215974,
+            "p50": 2993175,
+            "p95": 13421042,
+            "p99": 22484386
+          },
+          "release_counts": {
+            "FRESH_FEATURE": 4,
+            "WAIT_BOUND_REACHED": 196
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 20108228,
+            "minimum": 569280,
+            "p50": 4665297,
+            "p95": 5156170,
+            "p99": 9523882
+          },
+          "slots_with_wait_check": 191,
+          "timeout_return_offset_ns": {
+            "count": 190,
+            "maximum": 1258746,
+            "minimum": 103543,
+            "p50": 647246,
+            "p95": 1060497,
+            "p99": 1149456
+          }
+        },
+        "immediate": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 121511,
+            "minimum": 10947,
+            "p50": 19002,
+            "p95": 44794,
+            "p99": 99075
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 90,
+            "maximum": 25907217,
+            "minimum": 1357943,
+            "p50": 3087986,
+            "p95": 13421067,
+            "p99": 25907217
+          },
+          "release_counts": {
+            "IMMEDIATE": 200
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 27421668,
+            "minimum": 22706,
+            "p50": 656483,
+            "p95": 1175125,
+            "p99": 10403277
+          },
+          "slots_with_wait_check": 0,
+          "timeout_return_offset_ns": {
+            "count": 0,
+            "maximum": null,
+            "minimum": null,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "reserve_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 12585103,
+            "minimum": 10846,
+            "p50": 2120859,
+            "p95": 2196910,
+            "p99": 2508880
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 90,
+            "maximum": 23873845,
+            "minimum": 1102983,
+            "p50": 2319808,
+            "p95": 15696487,
+            "p99": 23873845
+          },
+          "release_counts": {
+            "FRESH_FEATURE": 3,
+            "WAIT_BOUND_REACHED": 197
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 13012296,
+            "minimum": 323238,
+            "p50": 2629780,
+            "p95": 3109786,
+            "p99": 11631656
+          },
+          "slots_with_wait_check": 190,
+          "timeout_return_offset_ns": {
+            "count": 189,
+            "maximum": 6662877,
+            "minimum": 91064,
+            "p50": 609246,
+            "p95": 1062696,
+            "p99": 1151905
+          }
+        }
+      },
+      "ready_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 3,
+          "left_only": 1,
+          "neither": 195,
+          "right_only": 1
+        },
+        "immediate__bounded_wait": {
+          "both": 3,
+          "left_only": 1,
+          "neither": 195,
+          "right_only": 1
+        },
+        "immediate__reserve_wait": {
+          "both": 3,
+          "left_only": 1,
+          "neither": 195,
+          "right_only": 1
+        }
+      },
+      "status_counts": {
+        "bounded_wait": {
+          "MISSED_SLOT": 34,
+          "NO_VALID_FEATURE": 18,
+          "READY": 4,
+          "STALE_FEATURE": 144
+        },
+        "immediate": {
+          "MISSED_SLOT": 4,
+          "NO_VALID_FEATURE": 21,
+          "READY": 4,
+          "STALE_FEATURE": 171
+        },
+        "reserve_wait": {
+          "MISSED_SLOT": 8,
+          "NO_VALID_FEATURE": 21,
+          "READY": 4,
+          "STALE_FEATURE": 167
+        }
+      }
+    },
+    {
+      "clock_diagnostics": {
+        "ntp_available_samples": 0,
+        "samples": 2
+      },
+      "common_source_frames": 90,
+      "exact_feature_matches": 89,
+      "leg": 4,
+      "matched_computed_frames": 89,
+      "missed_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 2,
+          "left_only": 27,
+          "neither": 169,
+          "right_only": 2
+        },
+        "immediate__bounded_wait": {
+          "both": 1,
+          "left_only": 1,
+          "neither": 170,
+          "right_only": 28
+        },
+        "immediate__reserve_wait": {
+          "both": 2,
+          "left_only": 0,
+          "neither": 196,
+          "right_only": 2
+        }
+      },
+      "outcome": "COMPLETED",
+      "policy_details": {
+        "bounded_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 6908018,
+            "minimum": 13771,
+            "p50": 4156211,
+            "p95": 4359619,
+            "p99": 5471766
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 28869426,
+            "minimum": 1451352,
+            "p50": 3311893,
+            "p95": 21420775,
+            "p99": 28869426
+          },
+          "release_counts": {
+            "FRESH_FEATURE": 4,
+            "WAIT_BOUND_REACHED": 196
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 8448027,
+            "minimum": 574630,
+            "p50": 4587538,
+            "p95": 5160712,
+            "p99": 7943585
+          },
+          "slots_with_wait_check": 194,
+          "timeout_return_offset_ns": {
+            "count": 193,
+            "maximum": 3919352,
+            "minimum": 126404,
+            "p50": 569024,
+            "p95": 1105903,
+            "p99": 3553629
+          }
+        },
+        "immediate": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 1235553,
+            "minimum": 11911,
+            "p50": 19513,
+            "p95": 27102,
+            "p99": 88784
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 29386928,
+            "minimum": 1330628,
+            "p50": 2863588,
+            "p95": 12252553,
+            "p99": 29386928
+          },
+          "release_counts": {
+            "IMMEDIATE": 200
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 25503543,
+            "minimum": 18764,
+            "p50": 622281,
+            "p95": 1100432,
+            "p99": 2639388
+          },
+          "slots_with_wait_check": 0,
+          "timeout_return_offset_ns": {
+            "count": 0,
+            "maximum": null,
+            "minimum": null,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "reserve_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 2813747,
+            "minimum": 14447,
+            "p50": 2129766,
+            "p95": 2261410,
+            "p99": 2476032
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 36536823,
+            "minimum": 1445716,
+            "p50": 3590331,
+            "p95": 25609128,
+            "p99": 36536823
+          },
+          "release_counts": {
+            "FRESH_FEATURE": 3,
+            "WAIT_BOUND_REACHED": 197
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 15591465,
+            "minimum": 385998,
+            "p50": 2617204,
+            "p95": 3115947,
+            "p99": 10028922
+          },
+          "slots_with_wait_check": 190,
+          "timeout_return_offset_ns": {
+            "count": 190,
+            "maximum": 1721523,
+            "minimum": 94059,
+            "p50": 601216,
+            "p95": 1086171,
+            "p99": 1592950
+          }
+        }
+      },
+      "ready_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 3,
+          "left_only": 1,
+          "neither": 196,
+          "right_only": 0
+        },
+        "immediate__bounded_wait": {
+          "both": 3,
+          "left_only": 0,
+          "neither": 196,
+          "right_only": 1
+        },
+        "immediate__reserve_wait": {
+          "both": 3,
+          "left_only": 0,
+          "neither": 197,
+          "right_only": 0
+        }
+      },
+      "status_counts": {
+        "bounded_wait": {
+          "MISSED_SLOT": 29,
+          "NO_VALID_FEATURE": 22,
+          "READY": 4,
+          "STALE_FEATURE": 145
+        },
+        "immediate": {
+          "MISSED_SLOT": 2,
+          "NO_VALID_FEATURE": 26,
+          "READY": 3,
+          "STALE_FEATURE": 169
+        },
+        "reserve_wait": {
+          "MISSED_SLOT": 4,
+          "NO_VALID_FEATURE": 26,
+          "READY": 3,
+          "STALE_FEATURE": 167
+        }
+      }
+    },
+    {
+      "clock_diagnostics": {
+        "ntp_available_samples": 0,
+        "samples": 2
+      },
+      "common_source_frames": 90,
+      "exact_feature_matches": 89,
+      "leg": 5,
+      "matched_computed_frames": 89,
+      "missed_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 1,
+          "left_only": 49,
+          "neither": 150,
+          "right_only": 0
+        },
+        "immediate__bounded_wait": {
+          "both": 1,
+          "left_only": 0,
+          "neither": 150,
+          "right_only": 49
+        },
+        "immediate__reserve_wait": {
+          "both": 0,
+          "left_only": 1,
+          "neither": 198,
+          "right_only": 1
+        }
+      },
+      "outcome": "COMPLETED",
+      "policy_details": {
+        "bounded_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 7009684,
+            "minimum": 17356,
+            "p50": 4160319,
+            "p95": 4367701,
+            "p99": 5516941
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 27333007,
+            "minimum": 1828093,
+            "p50": 3367959,
+            "p95": 13874730,
+            "p99": 27333007
+          },
+          "release_counts": {
+            "WAIT_BOUND_REACHED": 200
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 13067397,
+            "minimum": 4122798,
+            "p50": 4634156,
+            "p95": 5214533,
+            "p99": 6616162
+          },
+          "slots_with_wait_check": 199,
+          "timeout_return_offset_ns": {
+            "count": 199,
+            "maximum": 3744740,
+            "minimum": 110438,
+            "p50": 613483,
+            "p95": 1198071,
+            "p99": 2592474
+          }
+        },
+        "immediate": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 194074,
+            "minimum": 13278,
+            "p50": 20779,
+            "p95": 37720,
+            "p99": 110999
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 16030750,
+            "minimum": 1281389,
+            "p50": 2189073,
+            "p95": 11085724,
+            "p99": 16030750
+          },
+          "release_counts": {
+            "IMMEDIATE": 200
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 18812076,
+            "minimum": 30535,
+            "p50": 622565,
+            "p95": 1078154,
+            "p99": 1254109
+          },
+          "slots_with_wait_check": 0,
+          "timeout_return_offset_ns": {
+            "count": 0,
+            "maximum": null,
+            "minimum": null,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "reserve_wait": {
+          "early_timeout_returns": 0,
+          "observed_check_to_selection_ns": {
+            "count": 200,
+            "maximum": 4253104,
+            "minimum": 18749,
+            "p50": 2141146,
+            "p95": 2411411,
+            "p99": 3416389
+          },
+          "observed_decisions": 200,
+          "receive_to_feature_complete_ns": {
+            "count": 89,
+            "maximum": 28318501,
+            "minimum": 1727968,
+            "p50": 3359635,
+            "p95": 14137528,
+            "p99": 28318501
+          },
+          "release_counts": {
+            "WAIT_BOUND_REACHED": 200
+          },
+          "selection_start_lateness_ns": {
+            "count": 200,
+            "maximum": 9110807,
+            "minimum": 2100497,
+            "p50": 2645342,
+            "p95": 3217977,
+            "p99": 4370217
+          },
+          "slots_with_wait_check": 199,
+          "timeout_return_offset_ns": {
+            "count": 199,
+            "maximum": 2371453,
+            "minimum": 91479,
+            "p50": 623838,
+            "p95": 1202065,
+            "p99": 2345860
+          }
+        }
+      },
+      "ready_pairs": {
+        "bounded_wait__reserve_wait": {
+          "both": 0,
+          "left_only": 0,
+          "neither": 200,
+          "right_only": 0
+        },
+        "immediate__bounded_wait": {
+          "both": 0,
+          "left_only": 1,
+          "neither": 199,
+          "right_only": 0
+        },
+        "immediate__reserve_wait": {
+          "both": 0,
+          "left_only": 1,
+          "neither": 199,
+          "right_only": 0
+        }
+      },
+      "status_counts": {
+        "bounded_wait": {
+          "MISSED_SLOT": 50,
+          "NO_VALID_FEATURE": 19,
+          "STALE_FEATURE": 131
+        },
+        "immediate": {
+          "MISSED_SLOT": 1,
+          "NO_VALID_FEATURE": 25,
+          "READY": 1,
+          "STALE_FEATURE": 173
+        },
+        "reserve_wait": {
+          "MISSED_SLOT": 1,
+          "NO_VALID_FEATURE": 25,
+          "STALE_FEATURE": 174
+        }
+      }
+    }
+  ],
+  "matched_computed_frames": 536,
+  "missed_pairs": {
+    "bounded_wait__reserve_wait": {
+      "both": 10,
+      "left_only": 187,
+      "neither": 997,
+      "right_only": 6
+    },
+    "immediate__bounded_wait": {
+      "both": 6,
+      "left_only": 7,
+      "neither": 996,
+      "right_only": 191
+    },
+    "immediate__reserve_wait": {
+      "both": 6,
+      "left_only": 7,
+      "neither": 1177,
+      "right_only": 10
+    }
+  },
+  "new_financial_holdout": false,
+  "observer_decisions": 3600,
+  "prior_diagnosis": {
+    "interval_categories": {
+      "bounded_wait": {
+        "AFTER_FINAL_CHECK_CROSSES_DEADLINE": 12,
+        "IN_FLIGHT_WORK_CROSSES_DEADLINE": 34,
+        "LATE_AT_FIRST_CHECK": 9,
+        "NOT_MISSED": 650,
+        "NO_NEW_FRAME_RESUME_AFTER_DEADLINE": 91,
+        "POST_WORK_OR_RESUME_GAP": 4
+      },
+      "immediate": {
+        "LATE_AT_FIRST_CHECK": 4,
+        "NOT_MISSED": 796
+      }
+    },
+    "kind": "PRIOR_BOUNDED_WAIT_MISS_DIAGNOSIS_V1",
+    "new_captures": 0,
+    "observer_decisions": 1600,
+    "original_status_counts": {
+      "bounded_wait": {
+        "MISSED_SLOT": 150,
+        "NO_VALID_FEATURE": 75,
+        "READY": 144,
+        "STALE_FEATURE": 431
+      },
+      "immediate": {
+        "MISSED_SLOT": 4,
+        "NO_VALID_FEATURE": 97,
+        "READY": 123,
+        "STALE_FEATURE": 576
+      }
+    },
+    "pure_os_queue_cause_identified": false,
+    "scope": "Priority partition of observed intervals, not exclusive causal effects. Earlier logs lack inbox call/return times, so no-new-frame late resumption is not proof of a specific timeout/OS mechanism.",
+    "source_result_sha256": "c9284f3ca25fa67f4d50f6c783cf38127e57b0627959a252e580b2726f558ee3",
+    "timing_limits_modified": false
+  },
+  "production_policy_selected": false,
+  "publication_methods": {
+    "research/marketdata/examples/reserve-waiting-bindings.json": "d6e58489b349aed52ca3d47ad2617fde6640be5e13b19537629e7dfedf139c32",
+    "research/marketdata/reserve_waiting_report.py": "1cc062f1ee68b614ccbf8a63c4d8f0d62da32eded596a276cb6ca5a2c50b3b80"
+  },
+  "pure_os_queue_cause_identified": false,
+  "ready_pairs": {
+    "bounded_wait__reserve_wait": {
+      "both": 96,
+      "left_only": 2,
+      "neither": 1100,
+      "right_only": 2
+    },
+    "immediate__bounded_wait": {
+      "both": 95,
+      "left_only": 3,
+      "neither": 1099,
+      "right_only": 3
+    },
+    "immediate__reserve_wait": {
+      "both": 95,
+      "left_only": 3,
+      "neither": 1099,
+      "right_only": 3
+    }
+  },
+  "scope": "Six fixed-budget fresh same-source legs, three independent processes and identical fast features. Launch/dispatch order balance does not isolate shared-host contention or source phase. Only the wait target changes; original actual-finish gates remain. Safety screen is descriptive and READY is reported separately. No financial or deployment conclusion.",
+  "source_bindings_sha256": "d6e58489b349aed52ca3d47ad2617fde6640be5e13b19537629e7dfedf139c32",
+  "source_files_sha256": {
+    "leg-00/bounded_wait-status.json": "c346d06c1afe18c21c67fe0cde102bd5b3a53f57a07120cabb9c95f216b97b33",
+    "leg-00/bounded_wait.jsonl": "01bdf512dfba714851219717d74de68df6f7af255eaf9c0f46bbac38e1d33fd0",
+    "leg-00/clock.jsonl": "671e463a026c0b6de89bf1aca27a0832cf241e49288707c3fde7e93b63bc369f",
+    "leg-00/dispatch.jsonl": "2be4031653c448a34638b6edf783ad5596dbf23092421fb06dcfbd4d2038872d",
+    "leg-00/immediate-status.json": "d14bf86296321c97bbd64804f2cca78fafd8aae28ee33e82bdd480430f850531",
+    "leg-00/immediate.jsonl": "ede58060cf829f945cdceff86f576f0a1a4a4cb264126801898facd32add0c7f",
+    "leg-00/metadata-envelope.json": "49a20bf2243e3d5e8404e9110063cd347da0e6e9e7330259a917b558b67acf24",
+    "leg-00/metadata-response.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+    "leg-00/preflight.json": "b630a646ef32d77dcec0c71399b59ac8bbc9844291463762966108199368b785",
+    "leg-00/raw.jsonl": "e656049e94ff633c2bfa63c0292bda528e508335d446a397070fdcdc9bb6588a",
+    "leg-00/reserve_wait-status.json": "36678817bebded2ede0d1b8184292fee6d116a7b1245a28b85b3fa4c0292773f",
+    "leg-00/reserve_wait.jsonl": "a67c59ccd5367ab126d9c60e14510876a8671f2d1efff561a3c957a6c2442ba1",
+    "leg-00/status.json": "0c2e49a9a46545b0ea93686de46a10909d71d929190ec8fb049d88dad7f690fa",
+    "leg-01/bounded_wait-status.json": "880a2b64d19feaba30542bf0c1a64cc643b8be6f4c28ab7b0aae9de193ce4cbd",
+    "leg-01/bounded_wait.jsonl": "f25d70131ee23ab1666694704e1d86a050a555a70dbf81edddd5d51aba587d3e",
+    "leg-01/clock.jsonl": "f73f2cfb7012d19695b475d0128ac5db120753ac015788268b1b0c1675380248",
+    "leg-01/dispatch.jsonl": "904a8ce0977d8fb128dcfdee6b7f2701766c9aa11bc8df3921eb26f3d3bd7ac8",
+    "leg-01/immediate-status.json": "908fdeb04bd1f93004e672bf64afb7f7bd0e4f751732c1a8dc7e6c6bda0fae25",
+    "leg-01/immediate.jsonl": "c6a1ac921ee5a380980d98b395495c687e2c4ccdace8644c83eb38d0ab4e589f",
+    "leg-01/metadata-envelope.json": "2a5ea95409c0cde2998718c01647dccb26766a7338f30b64d30aa039cb8d1be7",
+    "leg-01/metadata-response.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+    "leg-01/preflight.json": "b630a646ef32d77dcec0c71399b59ac8bbc9844291463762966108199368b785",
+    "leg-01/raw.jsonl": "2c2fe14e5cf96cda6ae5f8348f0419e15383b4f60cf921fc193f586518790744",
+    "leg-01/reserve_wait-status.json": "94f920b647997b90af0cdaabeed88dd32ffbea0a9953734dada068a6d0d3c1e8",
+    "leg-01/reserve_wait.jsonl": "fb61a14e5ef04799b06957eb2013fddf73709019f1e46ebdc57308d4f10de340",
+    "leg-01/status.json": "7469b4804ee0969c1741903e0d1721821945b930ee01300e3cdc6fc22035f584",
+    "leg-02/bounded_wait-status.json": "630107cbb88118aa084d979f965e368d8a5749f5651245e8bcdffb6d8aa2ab8d",
+    "leg-02/bounded_wait.jsonl": "8dbfa472ce19aea2d2031e9d6a00131ad0cd99df0d3a41b002870f7089008a2c",
+    "leg-02/clock.jsonl": "f4c25d38b371c629f0335a4ed70861694181bf051750035f786c5ccb78343bf3",
+    "leg-02/dispatch.jsonl": "57098e31a54b67e73f7766ceb977933450bb5b2ac6bb230873c647a2a60bb002",
+    "leg-02/immediate-status.json": "5ddeae6ef339b0a50b0ef4dfdb57ebfba5a5174122562c71fa626f1bbe254e9e",
+    "leg-02/immediate.jsonl": "c1e20c8d93be861d0e885dc7a70711a140bf4861c4e36ed68651ef1440bf9db6",
+    "leg-02/metadata-envelope.json": "82e89e01ec44ece4b76277b97c50481a23255d9d5adc10775d1bca1bc7032968",
+    "leg-02/metadata-response.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+    "leg-02/preflight.json": "b630a646ef32d77dcec0c71399b59ac8bbc9844291463762966108199368b785",
+    "leg-02/raw.jsonl": "8d59ad4ec37032c6d53c3f475d21a310d180e62fe48140a41eb2baf54fa888a9",
+    "leg-02/reserve_wait-status.json": "4d65707c759dfbc28c02016bef653b1f1c1c07d36dffdd6bebf04a4293e9e8c7",
+    "leg-02/reserve_wait.jsonl": "1c7636c47a4f058d797d612286447ccc24ba7058de433f00f32b9229d8d34de7",
+    "leg-02/status.json": "aef3b67f6f28e59b9701ab78eed222074b6d143f7adabfa5387975442e6e3e34",
+    "leg-03/bounded_wait-status.json": "c16aacab0fd838a6171eaa54badbee2ee2a4adefcc6531c24f5b7579c19ad353",
+    "leg-03/bounded_wait.jsonl": "851e1785882ff4989fe5e77ec062292f042b17d5507372c609003138d5bc3938",
+    "leg-03/clock.jsonl": "23c70d51ec7c13bae3f0179d610d520d32c991ace5eac102020f340a801a8133",
+    "leg-03/dispatch.jsonl": "923b73b557dfd1c2ec0ccc79cd692afbf3859c9482c4c527f16e923b94a64520",
+    "leg-03/immediate-status.json": "9f02f3f1d7f523f7dc3a6c454940e0791f4165af5c5cf8fbb76a68c38f0e3316",
+    "leg-03/immediate.jsonl": "f5a2d912a698e82b3899ca245134986a52799acb761bab1385831ea7d2c8ce5d",
+    "leg-03/metadata-envelope.json": "2e08373b425314860d02b9e16af85fcd69665190f3a170dca6ce8fa013801d83",
+    "leg-03/metadata-response.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+    "leg-03/preflight.json": "b630a646ef32d77dcec0c71399b59ac8bbc9844291463762966108199368b785",
+    "leg-03/raw.jsonl": "3a702d1d49dee315130611c54b78e77b69456d6ccdcaeabe3f542ea1bbe7cb73",
+    "leg-03/reserve_wait-status.json": "06f4019de59040883fb7ffa9832ad95ccc1b1989d2b74a723ceab725fb7ba91d",
+    "leg-03/reserve_wait.jsonl": "7b44140e4bc84527247f5b064347ab6c01eb4e1b31356104f06a617062cc3660",
+    "leg-03/status.json": "962c33c397b3ca71f6dad448c749332b694b0623c5ef81906bb97a0541501752",
+    "leg-04/bounded_wait-status.json": "8babe45fb0e2c9685196e8a1e8563fca4d0a4cf7dc1a51131dcf10a9f0ab7a1d",
+    "leg-04/bounded_wait.jsonl": "6398d330009527b5b3705830586e149d2e1ae6f23f9c471c00fa128b1dc360fd",
+    "leg-04/clock.jsonl": "0ae2a5ac43737b2635d3fa72fbdd2e5ead4fd857798f6cbe0c5ca068e137dbb9",
+    "leg-04/dispatch.jsonl": "cd521eacb1bff48e541e198469978c62fabfcee476dcb87fe1ed049254ad08e3",
+    "leg-04/immediate-status.json": "5445e42e91f63375979fbecfc85a693d691c64e084c0be749993294aff97133a",
+    "leg-04/immediate.jsonl": "ae1a18dc3d0c5357ed02dbdeb0d0ae89627fd9475735b60c55046a886b20fa7f",
+    "leg-04/metadata-envelope.json": "6144044b7f42e095516fb6a3b4c261558a35653d2fc2d188547dcfc76f8661a1",
+    "leg-04/metadata-response.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+    "leg-04/preflight.json": "b630a646ef32d77dcec0c71399b59ac8bbc9844291463762966108199368b785",
+    "leg-04/raw.jsonl": "72a55cc6819383e149ba1d768246cb93d3b0dbb694629c1c90945a4a35f416a4",
+    "leg-04/reserve_wait-status.json": "cf0dd8108ef99519181bee2240eed999e01f482ea719185e287b687bbffa336e",
+    "leg-04/reserve_wait.jsonl": "a5842d28f78c9c199e49b3220f49f424a15a071d9b4b96d875cac076a872a6c1",
+    "leg-04/status.json": "e3f0c6f44775c3f33814032f0c5a2181c72cd34cdbd9ff4c282d4bffd4f0b58a",
+    "leg-05/bounded_wait-status.json": "17c93f53d0bfea5f5e36ecbbf20d7aa272fd3cde20cd98746c0bc8ec798a3c11",
+    "leg-05/bounded_wait.jsonl": "37496cfd537573d44937a5c23150c36c7aebd64cb20abe246a7d119dbef3ef2e",
+    "leg-05/clock.jsonl": "76d26dc0b510d4a32703da5d94f850491a42d9d61e929e3d29da17f9d9ec4e0f",
+    "leg-05/dispatch.jsonl": "c46691a155a6a5bb6b611ade0b21d3ce54675677a060afb664fea6730627797b",
+    "leg-05/immediate-status.json": "45a5bd714d8eb7b2a7fa343be3d56231c34788665763ba9a98f56db533508c20",
+    "leg-05/immediate.jsonl": "31ac5dc2e588e777615255b8013f3510e1d4effe3dcb86012c02e5b243542be5",
+    "leg-05/metadata-envelope.json": "4e99ae67dc1d73d86f4f7adadb6fa3312b3ac800b93c1bb23cae3ea39871e4a8",
+    "leg-05/metadata-response.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+    "leg-05/preflight.json": "b630a646ef32d77dcec0c71399b59ac8bbc9844291463762966108199368b785",
+    "leg-05/raw.jsonl": "ceda779cb7ae1c1142cf3cd67e213488bfd55f323b170cf45c55ff3194ffff5f",
+    "leg-05/reserve_wait-status.json": "5efd4b3b2673a17d7503a674d9df72ec2ceaa460a38df9964ef11166d8d194b3",
+    "leg-05/reserve_wait.jsonl": "73a4bbc7af10803ff150795d7f285be7038edd6a6b4c5b9da60fea041983fb84",
+    "leg-05/status.json": "1b8ba44db2e010928aa2de36ccd5e2206642156b305c7c040c0da018540ba854",
+    "methods.json": "4fc683618703ac73ed0f9513d3de4845c49f352dca0d0d3b22ef533c5681cba3",
+    "plan.json": "0664e362e1939722df1c3d4eff413a2bb5f0d22a2e200a0d38ff35b80fbbb9af"
+  },
+  "statistical_inference_performed": false,
+  "status_counts": {
+    "bounded_wait": {
+      "MISSED_SLOT": 197,
+      "NO_VALID_FEATURE": 123,
+      "READY": 98,
+      "STALE_FEATURE": 782
+    },
+    "immediate": {
+      "MISSED_SLOT": 13,
+      "NO_VALID_FEATURE": 146,
+      "READY": 98,
+      "STALE_FEATURE": 943
+    },
+    "reserve_wait": {
+      "MISSED_SLOT": 16,
+      "NO_VALID_FEATURE": 148,
+      "READY": 98,
+      "STALE_FEATURE": 938
+    }
+  },
+  "wait_caps_ns": {
+    "bounded_wait": 4000000,
+    "immediate": 0,
+    "reserve_wait": 2000000
+  }
+}

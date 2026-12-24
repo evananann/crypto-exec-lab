@@ -1,0 +1,26 @@
+{
+  "anchor_ns": 3600823182567,
+  "failure_class": null,
+  "outcome": "COMPLETED",
+  "parent_clock_implementation": "clock_gettime(CLOCK_MONOTONIC)",
+  "raw_frames": 91,
+  "ready_clocks": [
+    {
+      "clock_implementation": "clock_gettime(CLOCK_MONOTONIC)",
+      "variant": "immediate"
+    },
+    {
+      "clock_implementation": "clock_gettime(CLOCK_MONOTONIC)",
+      "variant": "reserve_wait"
+    },
+    {
+      "clock_implementation": "clock_gettime(CLOCK_MONOTONIC)",
+      "variant": "bounded_wait"
+    }
+  ],
+  "worker_launch_order": [
+    "immediate",
+    "reserve_wait",
+    "bounded_wait"
+  ]
+}
