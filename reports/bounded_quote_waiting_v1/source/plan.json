@@ -1,0 +1,55 @@
+{
+  "feature_path": "candidate fast computation for both policies",
+  "join_timeout_seconds": 3,
+  "kind": "FIXED_LIMIT_BOUNDED_QUOTE_WAIT_V1",
+  "legs": 4,
+  "maximum_checks_per_slot": 64,
+  "maximum_source_frames": 1000,
+  "maximum_wait_ns": 4000000,
+  "observer_limits": {
+    "depths": [
+      1,
+      5,
+      10
+    ],
+    "endpoint": "wss://ws.okx.com:443/ws/v5/public",
+    "instrument": "BTC-USDT-SWAP",
+    "interval_ns": 50000000,
+    "kind": "OKX_L2_FEATURE_DELIVERY_ENGINEERING_V1",
+    "maximum_feature_age_ns": 20000000,
+    "maximum_frame_bytes": 262144,
+    "maximum_journal_bytes": 8000000,
+    "maximum_lateness_ns": 5000000,
+    "maximum_rows": 1500,
+    "metadata_headers": {
+      "Accept": "application/json",
+      "User-Agent": "crypto-exec-lab/0.1 (public instrument research)"
+    },
+    "metadata_url": "https://www.okx.com/api/v5/public/instruments?instType=SWAP&instId=BTC-USDT-SWAP",
+    "orders_enabled": false,
+    "slots": 200
+  },
+  "orders_enabled": false,
+  "queue_capacity_frames": 32,
+  "source_window": "Collect through the last original +5ms finish deadline for both policies.",
+  "stopping_rule": "Run every declared leg once regardless of READY outcomes; no outcome-driven retry.",
+  "waiting_rule": "Release on an eligible completed feature, or at scheduled+4ms. Stop awaiting at the cap; in-flight computation and OS delay can overrun and must fail the original deadline if late.",
+  "worker_launch_orders": [
+    [
+      "immediate",
+      "bounded_wait"
+    ],
+    [
+      "bounded_wait",
+      "immediate"
+    ],
+    [
+      "bounded_wait",
+      "immediate"
+    ],
+    [
+      "immediate",
+      "bounded_wait"
+    ]
+  ]
+}
