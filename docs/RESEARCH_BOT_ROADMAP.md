@@ -1021,3 +1021,24 @@ contention and unavailable NTP diagnostics (0/4 samples) remain limitations. No
 threshold was retuned, timestamp replaced or historical observer finding changed.
 Qualified source cadence, native Binance admission, sustained collection and fresh
 paired execution evidence remain gates toward the flagship economic question.
+
+
+## V2 fixed-limit delivery timing diagnosis
+
+The [original-tape diagnosis](DELIVERY_TIMING_DIAGNOSIS.md) separates receipt cadence,
+source/calendar phase, producer fanout, dispatch-to-worker wait, decode/feature work
+and selection lateness. It reconstructs every one of 400 source windows and 800
+original decisions, with 364 packet stage records and exact cached-age identities.
+
+Forty-two slots precede a book receipt; 185 have no fresh receipt in the complete
+allowed window; two terminal windows remain unknown. Of 171 windows with a logged
+receipt satisfying a necessary input condition, most selections had already started
+when that fresh receipt arrived (169 reference, 162 candidate). This retrospective
+bound is not an actual policy result or a hypothetical faster timestamp. Original
+READY counts remain 0/400 and 2/400. No limit, schedule or feature value is retuned.
+
+Observed worker waiting and selection lateness are retained. Pure IPC queue versus
+OS run-queue delay cannot be identified from the available stamps; no fabricated
+split or one-way network latency is reported. Keep research status and investigate
+source/calendar compatibility in a separately specified causal scheduling study.
+The diagnosis adds no new recording, economic outcome, inference or deployment.
