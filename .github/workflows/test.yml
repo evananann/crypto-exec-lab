@@ -258,6 +258,34 @@ jobs:
           Path('data/raw/ci-bounded-quote-waiting.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
           print('VERIFIED_BOUNDED_WAIT: 800 fresh pairs; 359 exact states; READY 123 vs 144; missed 4 vs 150; fixed gates, no production selection.')
           PYCODE
+      - name: Reproduce wait deadline diagnosis and fresh reserve policy with network disabled
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network unavailable during reserve-wait reproduction')
+          sys.addaudithook(offline)
+          from research.marketdata import reserve_waiting_report
+          result = reserve_waiting_report.verify(reserve_waiting_report.PUBLICATION)
+          assert result['declared_paired_triplets'] == 1200 and result['observer_decisions'] == 3600
+          assert result['status_counts']['immediate'] == dict(MISSED_SLOT=13, NO_VALID_FEATURE=146, READY=98, STALE_FEATURE=943)
+          assert result['status_counts']['bounded_wait'] == dict(MISSED_SLOT=197, NO_VALID_FEATURE=123, READY=98, STALE_FEATURE=782)
+          assert result['status_counts']['reserve_wait'] == dict(MISSED_SLOT=16, NO_VALID_FEATURE=148, READY=98, STALE_FEATURE=938)
+          assert result['matched_computed_frames'] == result['exact_feature_matches'] == 536
+          assert all(leg['outcome'] == 'COMPLETED' for leg in result['legs'])
+          assert result['descriptive_deadline_safety_screen'] is True
+          assert result['wait_caps_ns'] == dict(immediate=0, bounded_wait=4000000, reserve_wait=2000000)
+          assert result['fixed_timing_limits'] == dict(slots=200, interval_ns=50000000, maximum_lateness_ns=5000000, maximum_feature_age_ns=20000000)
+          assert result['prior_diagnosis']['interval_categories']['bounded_wait']['NO_NEW_FRAME_RESUME_AFTER_DEADLINE'] == 91
+          assert result['feature_implementation_identical'] is True and result['production_policy_selected'] is False
+          assert result['account_actions'] == result['economic_outcomes_computed'] == 0 and result['deployment_authorized'] is False
+          receipt = {key: result[key] for key in ('declared_paired_triplets', 'status_counts', 'ready_pairs', 'missed_pairs', 'matched_computed_frames', 'wait_caps_ns', 'descriptive_deadline_safety_screen', 'production_policy_selected', 'deployment_authorized')}
+          Path('data/raw/ci-reserve-quote-waiting.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
+          print('VERIFIED_RESERVE_WAIT: 150 old misses audited; 1200 fresh triplets; 536 exact states; misses 13/197/16; READY 98 each; fixed gates, no promotion.')
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit
