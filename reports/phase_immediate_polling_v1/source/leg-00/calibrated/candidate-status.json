@@ -1,0 +1,8 @@
+{
+  "anchor_ns": 38447494485089,
+  "clock_implementation": "clock_gettime(CLOCK_MONOTONIC)",
+  "failure_class": null,
+  "outcome": "COMPLETED",
+  "processed_frames": 120,
+  "variant": "candidate"
+}
