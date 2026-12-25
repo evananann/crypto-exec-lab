@@ -73,6 +73,7 @@ repeated analyses do not add independent evidence.
 | [Diagnose low READY coverage](docs/DELIVERY_TIMING_DIAGNOSIS.md) | Separate observed source cadence and polling phase from producer, worker and selection delays, without changing timing limits or original results. |
 | [Test bounded quote waiting](docs/BOUNDED_QUOTE_WAITING.md) | Reproduce four fresh fixed-limit runs: READY 123→144, deadline misses 4→150; retain all legs and the mixed policy trade-off. |
 | [Diagnose wait deadline misses](docs/RESERVE_QUOTE_WAITING.md) | Audit 150 earlier misses; reproduce six fresh controls: 2 ms waiting reduces misses 197→16 versus 4 ms, but all policies have 98/1,200 READY. Immediate remains the research reference. |
+| [Improve immediate READY coverage](docs/PHASE_IMMEDIATE_POLLING.md) | Warm-up-only phase calibration: 543/1,200 READY versus 256 unshifted and 190 fixed-shift; timing gates unchanged, different poll timestamps within shared buckets. |
 | [Fit and freeze models](docs/FROZEN_PRELABEL_MODELS.md) | Derive local-only and cross-venue ridge forecasts from pinned training rows and exact coefficients; admit decision-only features separately. |
 | [Run a private model case](docs/PRIVATE_MODEL_CASES.md) | Fit and pin both models, admit features under that pin, then audit later measurements and reopen the saved conclusion. |
 | [Check private-case reuse](docs/PRIVATE_MODEL_HISTORY.md) | Verify completed attempts, retain unfinished cases and expose exact measurement reuse or cropped declared-window overlap without claiming independent evidence. |

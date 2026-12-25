@@ -1081,3 +1081,22 @@ unpromoted. New inbox call/return witnesses support a more precise interval audi
 this is not a pure OS-delay measurement, statistical or economic finding, or
 qualified-host result. Stages requiring sustained capture and execution evidence
 remain open.
+
+## V2 causal phase calibration for immediate polling
+
+The [fresh phase-calibration experiment](PHASE_IMMEDIATE_POLLING.md) addresses
+source/calendar compatibility using only a separate warm-up prefix. The last 16
+admitted receipt phases determine a circular medoid plus fixed 10 ms headroom;
+all future calendar origins are frozen before evaluation. The unchanged fast
+immediate worker runs against unshifted and fixed +25 ms controls on one common
+stream. Six launch-balanced runs retain 1,200 shared 50 ms buckets and 3,600
+decisions with the original 50/5/20 ms timing gates. Bucket timestamps differ by
+policy; this is not an identical-time economic comparison.
+
+READY is 256/190/543 for unshifted/fixed-shift/calibrated, with 7/10/4 misses.
+All 717 shared feature states match. Calibration gains against unshifted in four
+of six legs and loses one READY in each remaining leg; the predeclared descriptive
+screen passes. Every slot, control, phase and original input remains reproducible
+offline. Calibration is an experimental delivery option, with the unshifted
+research reference retained. No production policy, statistical inference, host/UTC
+qualification, financial holdout, forecast utility or execution economics advances.
