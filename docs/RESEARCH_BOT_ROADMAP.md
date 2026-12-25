@@ -1100,3 +1100,24 @@ screen passes. Every slot, control, phase and original input remains reproducibl
 offline. Calibration is an experimental delivery option, with the unshifted
 research reference retained. No production policy, statistical inference, host/UTC
 qualification, financial holdout, forecast utility or execution economics advances.
+
+## V2 longer-run phase stability
+
+The [one-minute stability study](PHASE_STABILITY.md) freezes the same warm-up
+phase through six continuous sixty-second runs. All 7,200 common buckets and
+21,600 decisions remain, with original 50/5/20 ms gates. Separate unchanged-term
+metadata renewal preserves the existing 30 s expiry without resetting book,
+quote or phase state. All 18 renewal GETs and 54 worker applications are audited.
+
+READY is 631/2,114/3,172 for unshifted/fixed-shift/calibrated, with 56/70/46
+misses. Calibration leads both controls in every pooled time segment; first/last
+calibrated READY is 510/540 per 1,200. All 3,711 shared states match. The fixed
+descriptive persistence screen passes; maximum circular medoid displacement is
+0.447025 ms and no segment medoid exceeds 10 ms headroom. No rephasing, retries
+or outcome-driven extension occurs. A separate replay auditor preserves and
+validates all periodic clock samples, correcting the frozen collector's two-row
+post-capture assumption without rerunning or changing source data.
+
+These remain short same-host engineering observations, with unavailable NTP at
+all 24 samples. Bucket timestamps differ by policy. No stationarity inference,
+qualified sustained host, forecast/economic result or production policy advances.
