@@ -1121,3 +1121,22 @@ post-capture assumption without rerunning or changing source data.
 These remain short same-host engineering observations, with unavailable NTP at
 all 24 samples. Bucket timestamps differ by policy. No stationarity inference,
 qualified sustained host, forecast/economic result or production policy advances.
+
+## V2 fresh sessions and planned reconnects
+
+The [session/reconnect comparison](PHASE_RECONNECTS.md) keeps the warm-up phase
+frozen through six new one-minute sessions with a preannounced +30 s cutover each.
+All 7,200 buckets and 21,600 decisions continue, including gaps. All workers
+invalidate old caches, retain retired queued frames and require a new connection's
+full snapshot before post-cutover READY. Timing/metadata limits and phase controls
+remain fixed. The capture and replay source hashes precede collection.
+
+Calibrated post READY is 1,291/3,600 versus 529 unshifted and 864 fixed-shift.
+The descriptive screens pass, but calibrated absolute coverage falls from 46.42%
+to 35.86%, loses to unshifted in two sessions, and incurs more deadline misses.
+Eleven initial post-reconnect snapshot features miss the original 20 ms age gate.
+All 3,653 common feature values match; all admissions, failures, gaps and recovery
+stages remain. No phase is retuned or automatically adapted. This is a planned,
+preannounced cutover study without a concurrent no-reconnect arm; unannounced
+outage handling, isolated causality, host/UTC qualification, inference and financial
+value remain unestablished. No production policy is selected.

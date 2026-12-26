@@ -348,6 +348,41 @@ jobs:
           Path('data/raw/ci-phase-stability.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
           print(phase_stability_report.MARKER)
           PYCODE
+      - name: Reproduce fresh sessions and planned reconnects with network disabled
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network unavailable during phase-reconnect reproduction')
+          sys.addaudithook(offline)
+          from research.marketdata import phase_reconnect_report
+          result = phase_reconnect_report.verify(phase_reconnect_report.PUBLICATION)
+          assert result['declared_buckets'] == 7200 and result['observer_decisions'] == 21600
+          assert result['planned_reconnects'] == result['completed_reconnects'] == 6
+          assert result['status_counts']['unshifted'] == dict(MISSED_SLOT=58, NO_VALID_FEATURE=165, READY=851, STALE_FEATURE=6126)
+          assert result['status_counts']['fixed_shift'] == dict(MISSED_SLOT=76, NO_VALID_FEATURE=163, READY=2176, STALE_FEATURE=4785)
+          assert result['status_counts']['calibrated'] == dict(MISSED_SLOT=85, NO_VALID_FEATURE=164, READY=2962, STALE_FEATURE=3989)
+          assert [result['half_counts']['post'][p]['READY'] for p in ['unshifted', 'fixed_shift', 'calibrated']] == [529, 864, 1291]
+          assert all(sum(result['half_counts'][half][p].values()) == 3600 for half in ['pre', 'post'] for p in ['unshifted', 'fixed_shift', 'calibrated'])
+          assert result['matched_computed_frames'] == result['exact_feature_matches'] == 3653
+          assert result['noncommon_computed_frames'] == 0
+          assert result['descriptive_session_screen'] is True and result['descriptive_post_reconnect_screen'] is True
+          assert result['calibrated_post_losing_sessions'] == [1, 5] and result['calibrated_post_minus_pre_ready'] == -380
+          assert result['snapshot_features_past_age_limit'] == 11
+          assert all(leg['outcome'] == 'COMPLETED' and len(leg['cutovers']) == 3 and len(leg['recovery']) == 3 for leg in result['legs'])
+          assert result['phase_recalibrations_during_evaluation'] == 0 and result['identical_scheduled_timestamps'] is False
+          assert result['timing_limits'] == dict(interval_ns=50000000, maximum_lateness_ns=5000000, maximum_feature_age_ns=20000000)
+          assert result['metadata_age_limit_ns'] == 30000000000 and result['metadata_used'] == 18
+          assert result['clock_samples'] == 24 and result['periodic_clock_samples'] == 12 and result['capture_cli']['exit_code'] == 0
+          assert result['production_policy_selected'] is False and result['statistical_inference_performed'] is False
+          assert result['account_actions'] == result['economic_outcomes_computed'] == 0 and result['deployment_authorized'] is False
+          receipt = {key: result[key] for key in ('declared_buckets', 'status_counts', 'half_counts', 'matched_computed_frames', 'noncommon_computed_frames', 'completed_reconnects', 'calibrated_post_losing_sessions', 'snapshot_features_past_age_limit', 'timing_limits', 'metadata_age_limit_ns', 'production_policy_selected')}
+          Path('data/raw/ci-phase-reconnects.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
+          print(phase_reconnect_report.MARKER)
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit
