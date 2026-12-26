@@ -315,6 +315,39 @@ jobs:
           Path('data/raw/ci-phase-immediate-polling.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
           print(phase_polling_report.MARKER)
           PYCODE
+      - name: Reproduce longer frozen-phase stability with network disabled
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network unavailable during phase-stability reproduction')
+          sys.addaudithook(offline)
+          from research.marketdata import phase_stability_report
+          result = phase_stability_report.verify(phase_stability_report.PUBLICATION)
+          assert result['declared_buckets'] == 7200 and result['observer_decisions'] == 21600
+          assert result['status_counts']['unshifted'] == dict(MISSED_SLOT=56, READY=631, STALE_FEATURE=6513)
+          assert result['status_counts']['fixed_shift'] == dict(MISSED_SLOT=70, READY=2114, STALE_FEATURE=5016)
+          assert result['status_counts']['calibrated'] == dict(MISSED_SLOT=46, READY=3172, STALE_FEATURE=3982)
+          assert result['matched_computed_frames'] == result['exact_feature_matches'] == 3711
+          assert [row['calibrated']['READY'] for row in result['segments']] == [510, 546, 487, 559, 530, 540]
+          assert result['descriptive_persistence_screen'] is True
+          assert all(leg['outcome'] == 'COMPLETED' for leg in result['legs'])
+          assert result['phase_recalibrations_during_evaluation'] == 0 and result['identical_scheduled_timestamps'] is False
+          assert result['timing_limits'] == dict(interval_ns=50000000, maximum_lateness_ns=5000000, maximum_feature_age_ns=20000000)
+          assert result['metadata_age_limit_ns'] == 30000000000
+          assert result['metadata_attempts'] == result['metadata_used'] == 18
+          assert result['clock_samples'] == 24 and result['periodic_clock_samples'] == 12
+          assert result['capture_cli_exit_code'] == 2
+          assert result['maximum_absolute_medoid_shift_ns'] == 447025 and result['segments_exceeding_headroom'] == 0
+          assert result['production_policy_selected'] is False and result['statistical_inference_performed'] is False
+          assert result['account_actions'] == result['economic_outcomes_computed'] == 0 and result['deployment_authorized'] is False
+          receipt = {key: result[key] for key in ('declared_buckets', 'status_counts', 'segments', 'matched_computed_frames', 'timing_limits', 'metadata_age_limit_ns', 'metadata_attempts', 'clock_samples', 'capture_cli_exit_code', 'descriptive_persistence_screen', 'production_policy_selected')}
+          Path('data/raw/ci-phase-stability.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
+          print(phase_stability_report.MARKER)
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit
