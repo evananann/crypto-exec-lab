@@ -1140,3 +1140,36 @@ stages remain. No phase is retuned or automatically adapted. This is a planned,
 preannounced cutover study without a concurrent no-reconnect arm; unannounced
 outage handling, isolated causality, host/UTC qualification, inference and financial
 value remain unestablished. No production policy is selected.
+
+
+## V2 causal recalibration after reconnects
+
+The [causal phase comparison](CAUSAL_PHASE_RECALIBRATION.md) runs six fresh
+one-minute paired sessions. Both workers start at the same calibrated phase and
+share all input, metadata and planned reconnects. One fixed two-second window
+uses only new-connection native-admitted receipts; both workers validate its
+proposal. Only the candidate can apply it, to original buckets beginning at least
+250 ms after the parent freeze. Late/unsuccessful controls keep the old phase.
+There are no retries, deleted gap slots or retrospectively changed decisions.
+
+All 7,200 original buckets / 14,400 decisions remain, including outage, training,
+activation lead and transition slots. The 5 ms start/finish, 20 ms receipt-age and
+30 s metadata limits stay fixed. One phase transition changes its inter-poll
+spacing within (0,100 ms); every bucket still has exactly one poll. Frozen and
+candidate timestamps can differ after activation.
+
+The full post half yields 1,564 versus 1,342 READY and 28 versus 56 misses.
+Both prespecified descriptive screens pass, with READY gains in four sessions;
+180 of the net 222 gain comes from session 2, which also has more misses. Two
+sessions lose narrowly. All 3,650 common feature outputs match exactly, with no
+noncommon computations. All 18 metadata renewals and 24 clock rows remain.
+The source-bound publication and network-disabled CI replay preserve each
+proposal, activation, fallback rule, connection gap and admission.
+
+Three inherited narrative plan fields still describe the prior three-worker
+study; the new explicit policy/design fields and pre-capture code define this
+implemented two-worker comparison. The inconsistency is disclosed, with the
+original captured plan/code unchanged. This is not a pristine standalone
+preregistration. No production policy, qualified host, financial inference,
+order submission or later roadmap stage is claimed. Keep both variants; future
+unannounced-failure and cross-session testing needs a separately declared design.
