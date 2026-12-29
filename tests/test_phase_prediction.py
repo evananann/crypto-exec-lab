@@ -101,6 +101,30 @@ class ForecastTests(unittest.TestCase):
         )
         self.assertEqual(p.forecast(altered, schedule), expected)
 
+    def test_circular_wrap_and_absolute_window_phase_are_respected(self):
+        proposal, schedule = inputs(old_phase=45000000, new_phase=8000000, receipt_phase=48000000)
+        forecast = p.forecast(proposal, schedule)
+        self.assertEqual(forecast["alignment_hits"], dict(frozen=0, recalibrated=16))
+        # Shift the grid origin but compensate the offsets: absolute poll phases
+        # and the forecast must remain unchanged, including wrap through zero.
+        shifted = deepcopy(proposal)
+        shifted["new_offset_ns"] = (proposal["new_offset_ns"] - 7000000) % p.INTERVAL
+        shifted["activation_ns"] += 7000000
+        shifted_schedule = dict(
+            window_start_ns=schedule["window_start_ns"] + 7000000,
+            initial_offset_ns=(schedule["initial_offset_ns"] - 7000000) % p.INTERVAL,
+        )
+        self.assertEqual(p.forecast(shifted, shifted_schedule), forecast)
+
+    def test_slower_calibration_cadence_dilutes_count_forecast(self):
+        proposal, schedule = inputs(n=8)
+        first = proposal["result"]["calibration"]["selected"][0]["received_ns"]
+        for i, row in enumerate(proposal["result"]["calibration"]["selected"]):
+            row["received_ns"] = first + i * 200000000
+        forecast = p.forecast(proposal, schedule)
+        self.assertEqual(forecast["mean_update_rate_per_bucket_capped"], 0.25)
+        self.assertEqual(forecast["predicted_full_post_ready_difference"], 137.5)
+
     def test_missing_proposal_is_unavailable_not_zero_forecast(self):
         proposal, schedule = inputs()
         proposal["result"]["status"] = "FAILED"
