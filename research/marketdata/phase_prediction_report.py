@@ -11,7 +11,7 @@ from research.marketdata import phase_concentration_report as artifacts
 
 PUBLICATION = p.PUBLICATION
 BINDINGS = Path(__file__).with_name("examples") / "phase-prediction-bindings.json"
-BINDINGS_SHA256 = "68c2b280d80fa06fe3b94559a660886498a25f6c043dd35471c1001710e1e77b"
+BINDINGS_SHA256 = "dce4a2d842d3cd1e7c3f4147b8dff8c7bbdbde581b4c1c2e7c263e84fce7912b"
 MARKER = "VERIFIED_PHASE_PREDICTION: 18 planned fresh sessions; 21600 buckets / 43200 decision slots; all 10800 post slots per arm; fixed receipt-only prefix forecast; unchanged timing gates; no promotion."
 check, strict_equal = p.check, p.strict_equal
 encoded = artifacts.encoded
@@ -153,7 +153,7 @@ def render(data):
             ),
         )
         plt.close(fig)
-    return output.getvalue()
+    return b"\n".join(line.rstrip() for line in output.getvalue().splitlines()) + b"\n"
 
 
 def bindings():

@@ -1,6 +1,6 @@
 {
   "artifacts_sha256": {
-    "figures/prediction-vs-observed.svg": "4fefc4fa1d093b84de699380deea44158287fe0fef70b008b41c6ff1da84b21f",
+    "figures/prediction-vs-observed.svg": "01917623321289c5ced3d6ad8339a15d78bd7b19b17c1797fd36945796dc010b",
     "slot-audit.jsonl.gz": "0d23c3fa58980049d64c21bed3419e71c33ca3cb219ee7a5997ad92a7e025a2d"
   },
   "capture_cli": {
