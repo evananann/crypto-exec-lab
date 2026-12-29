@@ -1173,3 +1173,34 @@ original captured plan/code unchanged. This is not a pristine standalone
 preregistration. No production policy, qualified host, financial inference,
 order submission or later roadmap stage is claimed. Keep both variants; future
 unannounced-failure and cross-session testing needs a separately declared design.
+
+
+## V2 fresh-batch replication of causal phase recalibration
+
+The [three-batch replication](PHASE_REPLICATION.md) reuses the immutable causal
+phase experiment across 18 new one-minute sessions and planned reconnects.
+Every 50 ms bucket, 5 ms start/finish deadline, 20 ms receipt-age bound, 30 s
+metadata expiry, calibration/activation rule and gap slot is preserved.
+All 21,600 new buckets / 43,200 decisions remain, including all 10,800 full-post
+slots per policy. The earlier six sessions stay a separate development reference.
+
+Candidate post READY is 4,869 versus 4,565 frozen, with 117 versus 146 misses.
+The pooled availability gain is positive, but **the predeclared three-batch
+replication rule fails**: only two batches pass the original four-of-six-session
+screen. Ten sessions win, five lose and three tie; one session supplies 202 of
+the net 304 extra READY decisions. All three deadline screens pass separately.
+Keep adaptation experimental and retain the frozen control; pooled gain is not
+permission to override a failed consistency screen.
+
+All 18 candidate activations are causal/timely. All 10,887 common feature outputs
+match exactly, with zero noncommon computations. The report retains all 54
+renewals, 72 clock rows, source/worker/admission/control records and per-batch
+chronology. A standalone explicit parent plan precedes capture; nested original
+plans/code, including their disclosed legacy prose, remain unchanged. The CLI
+capture output and independent offline replay also match by hash.
+
+These are consecutive same-host batches, not independent market regimes,
+multi-day proof, unannounced outage handling, qualified clocks/host, economic
+inference or production promotion. No financial holdout or account action is
+claimed. Any new policy must use a separately declared experiment rather than
+tuning these sessions.
