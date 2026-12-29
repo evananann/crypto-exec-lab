@@ -1,0 +1,39 @@
+{
+  "accounting": "At each policy's own recorded schedule, receipt opportunity -> recorded completion-qualified timing cache -> actual start timing cache -> actual candidate fresh at finish -> depth qualification -> recorded READY. Differences telescope to the measured READY difference. The order is declared and attribution is order-dependent, observational accounting, not an isolated causal effect or realizable retiming backtest.",
+  "buckets": 21600,
+  "cache_screen": "Read-only reconstruction from recorded feature completions, original cache replacement and planned cutover. A packet completed exactly at selection is in cache but not ready. The end screen holds the actual start candidate fixed; no later packet is substituted. Preserve recorded timestamps and every slot.",
+  "components": [
+    "scheduled_receipt_opportunity",
+    "recorded_completion_gap",
+    "start_clock_drift",
+    "decision_age_erosion",
+    "depth_qualification",
+    "deadline_qualification"
+  ],
+  "concentration": "Report all eighteen sessions and both arms. Display phase changes and actual source cadence, receipt opportunity differences, availability losses and deadline differences. Top-two gain labels are retrospective, not a new predictive threshold or selected trading subset.",
+  "delay_accounting": "Integrate disjoint recorded wire/metadata/calibration/cutover intervals intersecting scheduled-to-actual-start time. Remainder includes loop, journal, queue and OS time and is not labeled pure OS scheduling. Add decision service for exact finish lateness. Summed per-slot delay exposure can reuse intervals across late slots; it is not CPU utilization or wall-time consumption.",
+  "denominator": "Keep all 1200 buckets per session and all 600 post-reconnect slots, including outage, snapshot, calibration, lead, transition, stale, missed and no-valid-feature decisions. Region and conditional latency summaries never replace the full post denominator. Missing/unobserved or unreconcilable records block diagnosis; none are silently dropped.",
+  "input_bindings_sha256": "48c3c796e0c07b0089d0f51d4c2e56dcdacd0005b791a9829b1793169ae52d64",
+  "input_result_sha256": "2d731026e86232799b0804c17ba5b437a1070887f1d5a298eddf87edc1cfc819",
+  "interval_ns": 50000000,
+  "kind": "PHASE_GAIN_CONCENTRATION_DIAGNOSIS_V1",
+  "limits": "No new market capture, threshold sweep, independent hypothesis test, policy tuning, financial holdout, production selection or account action. Preserve the original failed three-batch replication decision. Same-host recorded-completion screens do not identify counterfactual execution or separate pure queueing from OS scheduling.",
+  "maximum_feature_age_ns": 20000000,
+  "maximum_lateness_ns": 5000000,
+  "metadata_age_limit_ns": 30000000000,
+  "new_market_observations": 0,
+  "observer_decisions": 43200,
+  "orders_enabled": false,
+  "post_slots_per_policy": 10800,
+  "receipt_bound": "Native admission at captured receipt time with genuinely available unchanged-term metadata and planned connection retirement. Receipt availability is only a necessary input condition, never feature completion or executable READY. Reject malformed admissions. No view, feature values or future receipt enters this bound.",
+  "retrospective": true,
+  "sessions": 18,
+  "stages": [
+    "receipt_scheduled",
+    "cache_scheduled",
+    "cache_started",
+    "candidate_finished",
+    "depth_qualified",
+    "ready"
+  ]
+}

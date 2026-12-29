@@ -1,0 +1,12 @@
+{
+  "input_bindings_sha256": "48c3c796e0c07b0089d0f51d4c2e56dcdacd0005b791a9829b1793169ae52d64",
+  "input_result_sha256": "2d731026e86232799b0804c17ba5b437a1070887f1d5a298eddf87edc1cfc819",
+  "plan_sha256": "302b554fe9a382bb594c5ede55d0276c9b8442ffd91dc42081bccfbabde73273",
+  "plot_data_sha256": "713d2e631930a3dd5ccecbd83ee73a2dac0d6f4856e52d1722ea73fe3bf9b79d",
+  "rendered_artifacts_sha256": {
+    "figures/gain-accounting.svg": "4b0c0d9a056ba15ca1635b777ce253c4c40dd44e4a6c768916ac21e620640154",
+    "figures/phase-vs-coverage.svg": "8722d4b69e9d732bd8c22b6a8416316883584fafd518c406f61aca3388c9c467",
+    "slot-audit.jsonl.gz": "63accd8df1f255142ea3b66580c94c056e40a5e9520f697aa4e42ce255c6ab39",
+    "source-admissions.jsonl.gz": "28ff7a636e35df0c5007e986351b17d128b2ce6d024d3b2f44c319887c593ec8"
+  }
+}

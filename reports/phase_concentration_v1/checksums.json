@@ -1,0 +1,12 @@
+{
+  "README.md": "9c0cce7640afb9ae5f975249ecc639c178d4ff8de1cac8cb69ac75a7b118faa5",
+  "figures/gain-accounting.svg": "4b0c0d9a056ba15ca1635b777ce253c4c40dd44e4a6c768916ac21e620640154",
+  "figures/phase-vs-coverage.svg": "8722d4b69e9d732bd8c22b6a8416316883584fafd518c406f61aca3388c9c467",
+  "plan.json": "302b554fe9a382bb594c5ede55d0276c9b8442ffd91dc42081bccfbabde73273",
+  "plot-data.json": "713d2e631930a3dd5ccecbd83ee73a2dac0d6f4856e52d1722ea73fe3bf9b79d",
+  "result.json": "dc2a53f163b7e2b74918937367348d934611bf9c0757628225e9ffe3a9130a0b",
+  "sessions.csv": "c06a825d4063cf88de2bf153e1ef8d7834ea9be368b4ab1324894cd3d590c4d1",
+  "slot-audit.jsonl.gz": "63accd8df1f255142ea3b66580c94c056e40a5e9520f697aa4e42ce255c6ab39",
+  "source-admissions.jsonl.gz": "28ff7a636e35df0c5007e986351b17d128b2ce6d024d3b2f44c319887c593ec8",
+  "stages.jsonl": "f299f36233dd247cbdad7c9becb1bc3740ee100c0aabd80c0467a6de8df42107"
+}

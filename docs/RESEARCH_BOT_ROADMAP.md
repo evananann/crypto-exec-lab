@@ -1204,3 +1204,36 @@ multi-day proof, unannounced outage handling, qualified clocks/host, economic
 inference or production promotion. No financial holdout or account action is
 claimed. Any new policy must use a separately declared experiment rather than
 tuning these sessions.
+
+
+## V2 retrospective concentration diagnosis
+
+The [all-slot timing diagnosis](PHASE_GAIN_DIAGNOSIS.md) uses the bound original
+18-session tapes without new captures, threshold sweeps or policy changes.
+Every one of the 21,600 buckets / 43,200 decisions and all 10,800 post slots per
+arm remains. Receipt admission, recorded feature completion, actual decision
+start, finish age, depth and the unchanged deadline are reconciled per slot.
+
+The two leading sessions supply 248 of 264 extra scheduled receipt-fresh
+opportunities and 259 of the net 304 READY gain. In session 15 a roughly +13 ms
+phase update moves a poll from just before the new receipt-phase medoid to the
+original +10 ms headroom. Receipt-fresh scheduled slots rise 5→210 and READY
+4→206 despite slightly slower update receipt-to-feature p95. Most other sessions
+have little measured fresh-input headroom from changing phase.
+
+The complete ordered account is +264 source opportunity, +228 completion gap,
+−213 actual start-clock drift, +1 finish-age erosion, 0 depth and +24 deadline
+qualification = +304. Completion/start effects largely cancel: late starts can
+catch recorded completions while sometimes remaining inside the same 5 ms gate.
+The accounting is order-dependent and observational, not an independent causal
+effect or executable retiming backtest. No receipt is substituted for real feature
+completion. Work/queue/scheduling residuals, missing ages, snapshot latency and
+all gap/calibration/lead slots are exposed rather than deleted.
+
+The failed original three-batch consistency result remains failed. Keep the
+frozen control and adaptation experimental; a new condition-dependent rule needs
+a separately frozen fresh-data test. Software receive timestamps cannot locate
+phase changes within exchange batching, network transport or pre-callback
+buffering/scheduling. No new inference, financial holdout, host qualification,
+order or production promotion is claimed. CI reproduces the bound diagnosis with
+networking disabled and checks every stage, age and delay identity.

@@ -1,0 +1,153 @@
+{
+  "components": {
+    "deadline_qualification": 24,
+    "decision_age_erosion": 1,
+    "depth_qualification": 0,
+    "recorded_completion_gap": 228,
+    "scheduled_receipt_opportunity": 264,
+    "start_clock_drift": -213
+  },
+  "components_order": [
+    "scheduled_receipt_opportunity",
+    "recorded_completion_gap",
+    "start_clock_drift",
+    "decision_age_erosion",
+    "depth_qualification",
+    "deadline_qualification"
+  ],
+  "input_result_sha256": "2d731026e86232799b0804c17ba5b437a1070887f1d5a298eddf87edc1cfc819",
+  "post_slots_per_policy": 10800,
+  "ready_difference": 304,
+  "sessions": [
+    {
+      "batch": 0,
+      "phase_shift_ms": -4.240272,
+      "ready_gain": -7,
+      "receipt_opportunity_gain": -3,
+      "session": 0
+    },
+    {
+      "batch": 0,
+      "phase_shift_ms": 0.278,
+      "ready_gain": -1,
+      "receipt_opportunity_gain": 0,
+      "session": 1
+    },
+    {
+      "batch": 0,
+      "phase_shift_ms": 5.140862,
+      "ready_gain": 18,
+      "receipt_opportunity_gain": 7,
+      "session": 2
+    },
+    {
+      "batch": 0,
+      "phase_shift_ms": 1.001226,
+      "ready_gain": 0,
+      "receipt_opportunity_gain": 0,
+      "session": 3
+    },
+    {
+      "batch": 0,
+      "phase_shift_ms": 4.655601,
+      "ready_gain": 0,
+      "receipt_opportunity_gain": 2,
+      "session": 4
+    },
+    {
+      "batch": 0,
+      "phase_shift_ms": 1.191785,
+      "ready_gain": 4,
+      "receipt_opportunity_gain": 0,
+      "session": 5
+    },
+    {
+      "batch": 1,
+      "phase_shift_ms": -3.362573,
+      "ready_gain": -2,
+      "receipt_opportunity_gain": -1,
+      "session": 6
+    },
+    {
+      "batch": 1,
+      "phase_shift_ms": -7.949698,
+      "ready_gain": 8,
+      "receipt_opportunity_gain": 0,
+      "session": 7
+    },
+    {
+      "batch": 1,
+      "phase_shift_ms": 5.526932,
+      "ready_gain": 13,
+      "receipt_opportunity_gain": 4,
+      "session": 8
+    },
+    {
+      "batch": 1,
+      "phase_shift_ms": 1.004942,
+      "ready_gain": 0,
+      "receipt_opportunity_gain": 0,
+      "session": 9
+    },
+    {
+      "batch": 1,
+      "phase_shift_ms": 0.012273,
+      "ready_gain": 2,
+      "receipt_opportunity_gain": 0,
+      "session": 10
+    },
+    {
+      "batch": 1,
+      "phase_shift_ms": 4.054388,
+      "ready_gain": 4,
+      "receipt_opportunity_gain": 1,
+      "session": 11
+    },
+    {
+      "batch": 2,
+      "phase_shift_ms": -0.217477,
+      "ready_gain": -3,
+      "receipt_opportunity_gain": 0,
+      "session": 12
+    },
+    {
+      "batch": 2,
+      "phase_shift_ms": 3.894704,
+      "ready_gain": 3,
+      "receipt_opportunity_gain": 5,
+      "session": 13
+    },
+    {
+      "batch": 2,
+      "phase_shift_ms": 3.543204,
+      "ready_gain": 7,
+      "receipt_opportunity_gain": 1,
+      "session": 14
+    },
+    {
+      "batch": 2,
+      "phase_shift_ms": 12.974052,
+      "ready_gain": 202,
+      "receipt_opportunity_gain": 205,
+      "session": 15
+    },
+    {
+      "batch": 2,
+      "phase_shift_ms": 7.812774,
+      "ready_gain": 57,
+      "receipt_opportunity_gain": 43,
+      "session": 16
+    },
+    {
+      "batch": 2,
+      "phase_shift_ms": 0.132348,
+      "ready_gain": -1,
+      "receipt_opportunity_gain": 0,
+      "session": 17
+    }
+  ],
+  "top_two_gain_sessions": [
+    15,
+    16
+  ]
+}
