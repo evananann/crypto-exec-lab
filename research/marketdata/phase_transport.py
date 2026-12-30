@@ -51,6 +51,7 @@ PLAN.update(
     startup_budget_ns=15000000000,
     worker_start_timeout_seconds=25,
     handshake_denials="401/403/404 or unsupported Retry-After do not retry; no alternate URL or proxy. Expired source-window budgets cannot start further attempts.",
+    engineering_abort="de62b38: blind abort of mechanically invalid connection-id retirement; preserve raw pilot and original code, no READY/model outcome inspection or inclusion in new endpoint",
     previous_result_sha256="096e589b9acb9790488b48cbf2943c438c75def6aa93643265ddc450670d3547",
     stopping_rule="Attempt exactly 18 sessions once, no outcome inspection between sessions, replacements, parameter tuning or outcome-driven extension. Handshake retries are bounded transport attempts within a session, not new sample attempts. Initial failure leaves 1200 unknown slots; in-window transport exhaustion keeps the original calendar and marks the trial incomplete.",
     chronology="Commit source/predictor/transport policy and save plan plus method hashes before first capture. Forecasts are reconstructed offline from the causal prefix, not represented as live-written or externally timestamped registration.",
@@ -99,7 +100,8 @@ class Engine(old.Engine):
         if control["reason"] == "DISCONNECT":
             check(cid is None)
             if not ignored:
-                self.retired.add(self.active_connection)
+                if self.active_connection in self.connected_ids:
+                    self.retired.add(self.active_connection)
                 self.active_connection = None
         else:
             native.identifier(cid)

@@ -190,6 +190,27 @@ class EngineTests(unittest.TestCase):
                 connection_id=self.connections["reconnected"],
             )
 
+    def test_planned_cutover_disconnect_does_not_retire_the_reserved_id(self):
+        e, ts = self.seeded()
+        e.now = iter([self.cutover_ns, self.cutover_ns + 1]).__next__
+        e.cutover()
+        for i, (reason, cid) in enumerate(
+            [("DISCONNECT", None), ("CONNECTED", self.connections["reconnected"])]
+        ):
+            now = self.cutover_ns + 10 + i * 10
+            e.now = iter([now, now + 1]).__next__
+            e.recover(dict(available_ns=now, connection_id=cid, era="post", reason=reason))
+        self.assertEqual(e.active_connection, self.connections["reconnected"])
+        self.assertNotIn(e.active_connection, e.retired)
+        received = self.cutover_ns + 100
+        e.now = iter([received + 1, received + 2, received + 3]).__next__
+        event = e.wire(
+            base64.b64decode(self.snapshot["payload_base64"]),
+            received_ns=received,
+            connection_id=self.connections["reconnected"],
+        )
+        self.assertEqual(event["receipt"]["status"], "APPLIED")
+
     def test_ready_still_obeys_original_five_and_twenty_ms_gates(self):
         e, ts = self.seeded()
         e.now = iter([ts + 20000001, ts + 20000002]).__next__
