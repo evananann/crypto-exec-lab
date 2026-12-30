@@ -1,0 +1,74 @@
+{
+  "batches": [
+    {
+      "batch": 0,
+      "complete": true,
+      "deadline_non_worsening": {
+        "frozen": true,
+        "recalibrated": false
+      },
+      "equivalent": false,
+      "guarded_activations": 2,
+      "guarded_rollbacks": 2,
+      "passes": false,
+      "post_misses": {
+        "frozen": 57,
+        "guarded": 55,
+        "recalibrated": 24
+      },
+      "post_ready": {
+        "frozen": 1263,
+        "guarded": 1269,
+        "recalibrated": 1536
+      },
+      "ready_improves_frozen": true
+    },
+    {
+      "batch": 1,
+      "complete": true,
+      "deadline_non_worsening": {
+        "frozen": false,
+        "recalibrated": true
+      },
+      "equivalent": true,
+      "guarded_activations": 2,
+      "guarded_rollbacks": 2,
+      "passes": false,
+      "post_misses": {
+        "frozen": 35,
+        "guarded": 38,
+        "recalibrated": 51
+      },
+      "post_ready": {
+        "frozen": 1050,
+        "guarded": 1113,
+        "recalibrated": 1513
+      },
+      "ready_improves_frozen": true
+    },
+    {
+      "batch": 2,
+      "complete": true,
+      "deadline_non_worsening": {
+        "frozen": false,
+        "recalibrated": true
+      },
+      "equivalent": true,
+      "guarded_activations": 1,
+      "guarded_rollbacks": 1,
+      "passes": false,
+      "post_misses": {
+        "frozen": 38,
+        "guarded": 42,
+        "recalibrated": 55
+      },
+      "post_ready": {
+        "frozen": 1326,
+        "guarded": 1494,
+        "recalibrated": 1588
+      },
+      "ready_improves_frozen": true
+    }
+  ],
+  "plan_sha256": "05959d557ed2a3952caf5a74b96aaab1aefb3feca30ea590770ab5ad1cafdc14"
+}
