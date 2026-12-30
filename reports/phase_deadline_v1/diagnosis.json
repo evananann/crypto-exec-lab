@@ -1,0 +1,358 @@
+{
+  "batches": [
+    {
+      "batch": 0,
+      "both_missed": 22,
+      "frozen_only": 18,
+      "policies": {
+        "frozen": {
+          "dominant_exposure_counts": {
+            "processed": 11,
+            "recalibrated": 3,
+            "unattributed": 26
+          },
+          "exposure_ns": {
+            "processed": 110653385,
+            "recalibrated": 95341122,
+            "unattributed": 944038747
+          },
+          "max_start_late_ns": 136423066,
+          "misses": 40,
+          "near_activation": 0,
+          "region_counts": {
+            "active": 33,
+            "lead": 7
+          },
+          "service_only_over_deadline": 0,
+          "start_over_deadline": 40
+        },
+        "recalibrated": {
+          "dominant_exposure_counts": {
+            "processed": 14,
+            "recalibrated": 3,
+            "unattributed": 27
+          },
+          "exposure_ns": {
+            "processed": 139852115,
+            "recalibrated": 89106877,
+            "unattributed": 738724466
+          },
+          "max_start_late_ns": 70343591,
+          "misses": 44,
+          "near_activation": 0,
+          "region_counts": {
+            "active": 37,
+            "lead": 7
+          },
+          "service_only_over_deadline": 0,
+          "start_over_deadline": 44
+        }
+      },
+      "recalibrated_only": 22
+    },
+    {
+      "batch": 1,
+      "both_missed": 12,
+      "frozen_only": 21,
+      "policies": {
+        "frozen": {
+          "dominant_exposure_counts": {
+            "processed": 10,
+            "recalibrated": 3,
+            "unattributed": 20
+          },
+          "exposure_ns": {
+            "processed": 171477135,
+            "recalibrated": 115397431,
+            "unattributed": 388759764
+          },
+          "max_start_late_ns": 77912136,
+          "misses": 33,
+          "near_activation": 0,
+          "region_counts": {
+            "active": 26,
+            "lead": 7
+          },
+          "service_only_over_deadline": 0,
+          "start_over_deadline": 33
+        },
+        "recalibrated": {
+          "dominant_exposure_counts": {
+            "processed": 13,
+            "recalibrated": 3,
+            "unattributed": 16
+          },
+          "exposure_ns": {
+            "processed": 131161919,
+            "recalibrated": 115838242,
+            "unattributed": 307080951
+          },
+          "max_start_late_ns": 51653637,
+          "misses": 32,
+          "near_activation": 0,
+          "region_counts": {
+            "active": 24,
+            "lead": 8
+          },
+          "service_only_over_deadline": 0,
+          "start_over_deadline": 32
+        }
+      },
+      "recalibrated_only": 20
+    },
+    {
+      "batch": 2,
+      "both_missed": 15,
+      "frozen_only": 19,
+      "policies": {
+        "frozen": {
+          "dominant_exposure_counts": {
+            "processed": 14,
+            "recalibrated": 3,
+            "unattributed": 17
+          },
+          "exposure_ns": {
+            "processed": 99715715,
+            "recalibrated": 91943100,
+            "unattributed": 209719375
+          },
+          "max_start_late_ns": 38982056,
+          "misses": 34,
+          "near_activation": 0,
+          "region_counts": {
+            "active": 26,
+            "lead": 8
+          },
+          "service_only_over_deadline": 0,
+          "start_over_deadline": 34
+        },
+        "recalibrated": {
+          "dominant_exposure_counts": {
+            "processed": 10,
+            "recalibrated": 3,
+            "unattributed": 13
+          },
+          "exposure_ns": {
+            "processed": 96747945,
+            "recalibrated": 85003048,
+            "unattributed": 235342923
+          },
+          "max_start_late_ns": 34445713,
+          "misses": 26,
+          "near_activation": 0,
+          "region_counts": {
+            "active": 19,
+            "lead": 7
+          },
+          "service_only_over_deadline": 0,
+          "start_over_deadline": 26
+        }
+      },
+      "recalibrated_only": 11
+    }
+  ],
+  "causal_attribution_established": false,
+  "exposure_is_wall_cpu_time": false,
+  "previous_result_sha256": "b43f376ced50a9b9658448fbf252410a532a9c778ef76714a283ac5ca0bf0f1f",
+  "retrospective": true,
+  "sessions": [
+    {
+      "batch": 0,
+      "both_missed": 8,
+      "frozen_only": 2,
+      "post_misses": {
+        "frozen": 10,
+        "recalibrated": 10
+      },
+      "recalibrated_only": 2,
+      "session": 0
+    },
+    {
+      "batch": 0,
+      "both_missed": 2,
+      "frozen_only": 5,
+      "post_misses": {
+        "frozen": 7,
+        "recalibrated": 2
+      },
+      "recalibrated_only": 0,
+      "session": 1
+    },
+    {
+      "batch": 0,
+      "both_missed": 3,
+      "frozen_only": 1,
+      "post_misses": {
+        "frozen": 4,
+        "recalibrated": 8
+      },
+      "recalibrated_only": 5,
+      "session": 2
+    },
+    {
+      "batch": 0,
+      "both_missed": 0,
+      "frozen_only": 0,
+      "post_misses": {
+        "frozen": 0,
+        "recalibrated": 0
+      },
+      "recalibrated_only": 0,
+      "session": 3
+    },
+    {
+      "batch": 0,
+      "both_missed": 3,
+      "frozen_only": 10,
+      "post_misses": {
+        "frozen": 13,
+        "recalibrated": 12
+      },
+      "recalibrated_only": 9,
+      "session": 4
+    },
+    {
+      "batch": 0,
+      "both_missed": 6,
+      "frozen_only": 0,
+      "post_misses": {
+        "frozen": 6,
+        "recalibrated": 12
+      },
+      "recalibrated_only": 6,
+      "session": 5
+    },
+    {
+      "batch": 1,
+      "both_missed": 5,
+      "frozen_only": 8,
+      "post_misses": {
+        "frozen": 13,
+        "recalibrated": 11
+      },
+      "recalibrated_only": 6,
+      "session": 6
+    },
+    {
+      "batch": 1,
+      "both_missed": 1,
+      "frozen_only": 4,
+      "post_misses": {
+        "frozen": 5,
+        "recalibrated": 5
+      },
+      "recalibrated_only": 4,
+      "session": 7
+    },
+    {
+      "batch": 1,
+      "both_missed": 0,
+      "frozen_only": 6,
+      "post_misses": {
+        "frozen": 6,
+        "recalibrated": 7
+      },
+      "recalibrated_only": 7,
+      "session": 8
+    },
+    {
+      "batch": 1,
+      "both_missed": 1,
+      "frozen_only": 3,
+      "post_misses": {
+        "frozen": 4,
+        "recalibrated": 2
+      },
+      "recalibrated_only": 1,
+      "session": 9
+    },
+    {
+      "batch": 1,
+      "both_missed": 0,
+      "frozen_only": 0,
+      "post_misses": {
+        "frozen": 0,
+        "recalibrated": 0
+      },
+      "recalibrated_only": 0,
+      "session": 10
+    },
+    {
+      "batch": 1,
+      "both_missed": 5,
+      "frozen_only": 0,
+      "post_misses": {
+        "frozen": 5,
+        "recalibrated": 7
+      },
+      "recalibrated_only": 2,
+      "session": 11
+    },
+    {
+      "batch": 2,
+      "both_missed": 4,
+      "frozen_only": 1,
+      "post_misses": {
+        "frozen": 5,
+        "recalibrated": 6
+      },
+      "recalibrated_only": 2,
+      "session": 12
+    },
+    {
+      "batch": 2,
+      "both_missed": 1,
+      "frozen_only": 3,
+      "post_misses": {
+        "frozen": 4,
+        "recalibrated": 5
+      },
+      "recalibrated_only": 4,
+      "session": 13
+    },
+    {
+      "batch": 2,
+      "both_missed": 3,
+      "frozen_only": 8,
+      "post_misses": {
+        "frozen": 11,
+        "recalibrated": 3
+      },
+      "recalibrated_only": 0,
+      "session": 14
+    },
+    {
+      "batch": 2,
+      "both_missed": 1,
+      "frozen_only": 4,
+      "post_misses": {
+        "frozen": 5,
+        "recalibrated": 5
+      },
+      "recalibrated_only": 4,
+      "session": 15
+    },
+    {
+      "batch": 2,
+      "both_missed": 5,
+      "frozen_only": 3,
+      "post_misses": {
+        "frozen": 8,
+        "recalibrated": 5
+      },
+      "recalibrated_only": 0,
+      "session": 16
+    },
+    {
+      "batch": 2,
+      "both_missed": 1,
+      "frozen_only": 0,
+      "post_misses": {
+        "frozen": 1,
+        "recalibrated": 2
+      },
+      "recalibrated_only": 1,
+      "session": 17
+    }
+  ]
+}

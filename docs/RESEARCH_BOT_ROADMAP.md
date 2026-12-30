@@ -1311,3 +1311,36 @@ in every fixed batch. The descriptive predictive screen passes. Post READY is
 batch 0 misses 40→44, although pooled misses are 107→102. All 36 handshakes
 succeed with no retries or live upgrade notices; handler recovery is evidenced
 by regressions, not a live failure event. Keep adaptation experimental.
+
+
+## V2 batch-0 deadline diagnosis and guarded recalibration
+
+The [source-bound diagnosis and fresh safety trial](../reports/phase_deadline_v1/README.md)
+accounts for every old decision and every new three-arm bucket. All 40 frozen
+and 44 unconditional batch-0 misses started beyond the unchanged 5 ms deadline;
+none was a service-only overrun or within one bucket of activation. The +4 net
+excess concentrates in sessions 2 and 5, with offsets elsewhere. Measured wire
+and validation overlap explains some exposure; remaining wait cannot distinguish
+queue, loop, journal and OS scheduling. Phase retiming is not established as a
+causal explanation.
+
+A pre-capture commit freezes eighteen once-only fresh sessions with frozen,
+unconditional and guarded arms. Guarded requires the unchanged prefix forecast
+to be positive, then schedules one future-only rollback after the first observed
+post-activation deadline miss. Original 50 ms buckets, 5/20 ms gates, 30 s metadata
+expiry, original medoid fit and >=250 ms lead remain fixed. All gap and rollback
+slots remain; all six launch/dispatch permutations balance three-worker load.
+
+All eighteen sessions complete. Guarded activates and rolls back in five.
+READY gains versus frozen are +6, +63 and +168 by batch, but miss counts are
+55/38/42 versus frozen 57/35/38 and unconditional 24/51/55. The deadline
+conjunction fails in every batch. One pre-cutover frame is computed by only two
+workers; all 10,933 common computations match. That retained discrepancy blocks
+the strict equivalence gate, so the screen is inconclusive, not a safer-policy
+success. No resampling, replacement sessions, financial inference or promotion.
+
+Next gate: resolve the shared-input cutover boundary in a separately frozen
+engineering protocol, with an explicit receipt-versus-processing admission
+rule and mandatory retirement tests before another finite fresh comparison.
+Investigate measured control/loop wait without relaxing timing. Do not keep
+adding adaptive heuristics or collecting until a favorable result appears.
