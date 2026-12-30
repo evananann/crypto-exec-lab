@@ -1,0 +1,8 @@
+{
+  "declared_buckets": 21600,
+  "declared_sessions": 18,
+  "disposition": "Mechanically invalid engineering build; raw files and unattempted/missing budget retained.",
+  "empirical_outcomes_computed": false,
+  "endpoint_inclusion": false,
+  "slots_per_session": 1200
+}
