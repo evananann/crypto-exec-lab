@@ -1,0 +1,132 @@
+{
+  "full_post_slots_per_policy": 10800,
+  "plan_sha256": "c70582eec213052b433185bc84f11fe0e9c35183a0703d4e399cbb3699fcd26b",
+  "sessions": [
+    {
+      "actual_ready": -4,
+      "actual_receipt_opportunity": -3,
+      "batch": 0,
+      "prediction": 0.0,
+      "session": 0
+    },
+    {
+      "actual_ready": 14,
+      "actual_receipt_opportunity": -4,
+      "batch": 0,
+      "prediction": 0.0,
+      "session": 1
+    },
+    {
+      "actual_ready": -2,
+      "actual_receipt_opportunity": 0,
+      "batch": 0,
+      "prediction": 0.0,
+      "session": 2
+    },
+    {
+      "actual_ready": 4,
+      "actual_receipt_opportunity": 3,
+      "batch": 0,
+      "prediction": 0.0,
+      "session": 3
+    },
+    {
+      "actual_ready": -4,
+      "actual_receipt_opportunity": -3,
+      "batch": 0,
+      "prediction": -17.542852197662196,
+      "session": 4
+    },
+    {
+      "actual_ready": -2,
+      "actual_receipt_opportunity": 0,
+      "batch": 0,
+      "prediction": 0.0,
+      "session": 5
+    },
+    {
+      "actual_ready": 1,
+      "actual_receipt_opportunity": -1,
+      "batch": 1,
+      "prediction": 0.0,
+      "session": 6
+    },
+    {
+      "actual_ready": -4,
+      "actual_receipt_opportunity": -2,
+      "batch": 1,
+      "prediction": 0.0,
+      "session": 7
+    },
+    {
+      "actual_ready": 30,
+      "actual_receipt_opportunity": 17,
+      "batch": 1,
+      "prediction": 16.753164393534533,
+      "session": 8
+    },
+    {
+      "actual_ready": 0,
+      "actual_receipt_opportunity": null,
+      "batch": 1,
+      "prediction": null,
+      "session": 9
+    },
+    {
+      "actual_ready": 0,
+      "actual_receipt_opportunity": null,
+      "batch": 1,
+      "prediction": null,
+      "session": 10
+    },
+    {
+      "actual_ready": 0,
+      "actual_receipt_opportunity": null,
+      "batch": 1,
+      "prediction": null,
+      "session": 11
+    },
+    {
+      "actual_ready": 0,
+      "actual_receipt_opportunity": null,
+      "batch": 2,
+      "prediction": null,
+      "session": 12
+    },
+    {
+      "actual_ready": 0,
+      "actual_receipt_opportunity": null,
+      "batch": 2,
+      "prediction": null,
+      "session": 13
+    },
+    {
+      "actual_ready": 0,
+      "actual_receipt_opportunity": null,
+      "batch": 2,
+      "prediction": null,
+      "session": 14
+    },
+    {
+      "actual_ready": 0,
+      "actual_receipt_opportunity": null,
+      "batch": 2,
+      "prediction": null,
+      "session": 15
+    },
+    {
+      "actual_ready": 0,
+      "actual_receipt_opportunity": null,
+      "batch": 2,
+      "prediction": null,
+      "session": 16
+    },
+    {
+      "actual_ready": 0,
+      "actual_receipt_opportunity": null,
+      "batch": 2,
+      "prediction": null,
+      "session": 17
+    }
+  ]
+}

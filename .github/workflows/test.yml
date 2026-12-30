@@ -487,6 +487,39 @@ jobs:
           Path('data/raw/ci-phase-concentration.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
           print(phase_concentration_report.MARKER)
           PYCODE
+      - name: Reproduce fresh receipt-alignment prediction with network disabled
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network unavailable during phase prediction replay')
+          sys.addaudithook(offline)
+          from research.marketdata import phase_prediction_report as report
+          result = report.verify(report.PUBLICATION)
+          assert result['declared_buckets'] == 21600 and result['observer_decisions'] == 43200
+          assert result['post_slots_per_policy'] == 10800 and len(result['sessions']) == 18
+          assert result['timing_limits'] == dict(interval_ns=50000000, maximum_lateness_ns=5000000, maximum_feature_age_ns=20000000)
+          assert result['metadata_age_limit_ns'] == 30000000000
+          assert result['original_replication_screen'] is False and result['old_results_in_new_endpoint'] is False
+          assert result['per_session_predictions_written_live'] is False
+          assert result['completed_sessions'] == result['forecast_available_sessions'] == 9
+          assert result['predictive_screen']['status'] == 'INCONCLUSIVE_INCOMPLETE'
+          assert result['predictive_screen']['ready'] is None
+          assert result['unobserved_post_slots_per_policy'] == dict(frozen=5400, recalibrated=5400)
+          assert result['legacy_wrapper_status'] == 'BLOCKED_EARLY_TERMINATION_ENVELOPE'
+          assert result['failure_accounting_added_after_capture'] is True
+          assert result['operational_failures'][0]['source_notice']['code'] == '64008'
+          assert result['production_policy_selected'] is False and result['statistical_inference_performed'] is False
+          assert result['financial_holdout_used'] is False and result['deployment_authorized'] is False
+          assert result['account_actions'] == result['thresholds_swept'] == 0
+          assert result['predictive_screen'] == report.audit.screen(result['sessions'])
+          receipt = {key: result[key] for key in ('declared_buckets', 'observer_decisions', 'post_slots_per_policy', 'post_ready_difference', 'predictive_screen', 'completed_sessions', 'timely_candidate_activations', 'timing_limits', 'original_replication_screen', 'production_policy_selected')}
+          Path('data/raw/ci-phase-prediction.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
+          print(report.MARKER)
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit

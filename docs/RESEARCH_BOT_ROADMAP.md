@@ -1237,3 +1237,43 @@ phase changes within exchange batching, network transport or pre-callback
 buffering/scheduling. No new inference, financial holdout, host qualification,
 order or production promotion is claimed. CI reproduces the bound diagnosis with
 networking disabled and checks every stage, age and delay identity.
+
+
+## V2 fresh prediction of phase-alignment gains
+
+The [receipt-alignment prediction test](PHASE_ALIGNMENT_PREDICTION.md) freezes a
+receipt-only forecast before three fresh six-session batches. It compares the
+forecast's full-post incremental READY error against a fixed zero-gain baseline,
+with rank/sign agreement and each batch reported separately. It uses only the
+original proposal's two-second new-connection calibration prefix and unchanged
+poll phases. No measured feature completion, later receipt, READY outcome or
+realized activation success enters a prediction. Per-session forecasts are
+reconstructed offline from their causal prefixes, not claimed as live-written
+predictions or externally timestamped preregistration.
+
+The original workers and capture are reused without changes. All 21,600 fresh
+buckets / 43,200 decisions and all 10,800 post slots per arm remain, including
+outage, snapshot, calibration, activation lead, transition, misses and fallback.
+The 50 ms grid, 5 ms start/finish deadline, 20 ms receipt-age bound, 30 s metadata
+expiry and original calibration/headroom/activation rules stay fixed. Actual
+READY is validated by the original full offline worker replay, separately from
+receipt-fresh input opportunity. CI reproduces the new source-bound report with
+network access disabled.
+
+Predictive support requires lower READY MAE than zero both pooled and in every
+batch, positive rank agreement/variation, and complete/equivalent data and
+forecasts in all eighteen sessions. Missing data or invariant ranks remain
+inconclusive; an unsuccessful test is retained without tuning or rerunning the
+fresh sessions. The published report contains the measured result and all errors.
+Neither a passing prediction screen nor new pooled READY gain overrides the
+previous failed replication or selects a production policy. These are dependent
+same-host engineering observations, with no financial holdout, economic return,
+host/clock qualification, account action or deployment claim.
+
+Recorded outcome: **INCONCLUSIVE_INCOMPLETE**. Only nine sessions completed;
+OKX upgrade notice 64008 terminated the next session and later handshakes failed.
+All 5,400 unobserved post slots per arm remain. The original wrapper's early-end
+envelope obstruction remains blocked and explicitly disclosed. Post-capture
+failure-aware accounting reuses unchanged leaf validators and preserves missing
+suffixes; no available-case score, retry, threshold change or positive predictive
+claim replaces the frozen primary screen.
