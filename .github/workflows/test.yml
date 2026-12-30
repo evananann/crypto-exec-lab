@@ -15,7 +15,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -571,6 +571,26 @@ jobs:
           assert result['production_policy_selected'] is False and result['orders_enabled'] is False
           assert result['account_actions'] == result['thresholds_swept'] == 0
           Path('data/raw/ci-phase-deadline.json').write_text(json.dumps({k:result[k] for k in ('completed_sessions','policy_screen','transport_summary','timing_limits','noncommon_computed_frames')},sort_keys=True,indent=2)+'\n')
+          print(report.MARKER)
+          PYCODE
+      - name: Reproduce FIFO cutover guarded retest with network disabled
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          import sys
+          from pathlib import Path
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network disabled in cutover verification')
+          sys.addaudithook(offline)
+          from research.marketdata import phase_cutover_report as report
+          result = report.verify(report.PUBLICATION)
+          assert result['observer_decisions'] == 64800 and result['post_slots_per_policy'] == 10800
+          assert result['timing_limits'] == dict(interval_ns=50000000, maximum_lateness_ns=5000000, maximum_feature_age_ns=20000000)
+          assert result['policy_screen'] == report.audit.screen(result['sessions'])
+          assert result['production_policy_selected'] is False and result['orders_enabled'] is False
+          assert result['account_actions'] == result['thresholds_swept'] == 0
+          Path('data/raw/ci-phase-cutover.json').write_text(json.dumps({k:result[k] for k in ('completed_sessions','policy_screen','transport_summary','timing_limits','noncommon_computed_frames')},sort_keys=True,indent=2)+'\n')
           print(report.MARKER)
           PYCODE
       - name: Prospective power and synthetic execution audits

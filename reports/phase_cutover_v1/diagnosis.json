@@ -1,0 +1,137 @@
+{
+  "noncommon_details": [
+    {
+      "frame_id": 321,
+      "policies": {
+        "frozen": {
+          "completed_ns": 5935664665942,
+          "computed": false,
+          "cutover": {
+            "active_connection_id": "78a40db97b3c48788b77c884a59f27ec",
+            "finished_ns": 5935664458628,
+            "invalidated_event_id": "wire-320",
+            "invalidated_received_ns": 5935556683143,
+            "kind": "scheduled_cutover",
+            "retired_connection_id": "b57cb361958c4bd5899de96d41109314",
+            "scheduled_ns": 5935664203473,
+            "started_ns": 5935664364481
+          },
+          "processing_started_ns": 5935664544214,
+          "receipt_status": "DISCONNECTED_SKIP"
+        },
+        "guarded": {
+          "completed_ns": 5935663393097,
+          "computed": true,
+          "cutover": {
+            "active_connection_id": "78a40db97b3c48788b77c884a59f27ec",
+            "finished_ns": 5935666792715,
+            "invalidated_event_id": "wire-321",
+            "invalidated_received_ns": 5935660527592,
+            "kind": "scheduled_cutover",
+            "retired_connection_id": "b57cb361958c4bd5899de96d41109314",
+            "scheduled_ns": 5935664203473,
+            "started_ns": 5935666751347
+          },
+          "processing_started_ns": 5935661094131,
+          "receipt_status": "APPLIED"
+        },
+        "recalibrated": {
+          "completed_ns": 5935666184190,
+          "computed": true,
+          "cutover": {
+            "active_connection_id": "78a40db97b3c48788b77c884a59f27ec",
+            "finished_ns": 5935666495622,
+            "invalidated_event_id": "wire-321",
+            "invalidated_received_ns": 5935660527592,
+            "kind": "scheduled_cutover",
+            "retired_connection_id": "b57cb361958c4bd5899de96d41109314",
+            "scheduled_ns": 5935664203473,
+            "started_ns": 5935666473149
+          },
+          "processing_started_ns": 5935663757626,
+          "receipt_status": "APPLIED"
+        }
+      }
+    }
+  ],
+  "original_buckets_retained": 21600,
+  "previous_policy_screen": {
+    "batches": [
+      {
+        "batch": 0,
+        "complete": true,
+        "deadline_non_worsening": {
+          "frozen": true,
+          "recalibrated": false
+        },
+        "equivalent": false,
+        "guarded_activations": 2,
+        "guarded_rollbacks": 2,
+        "passes": false,
+        "post_misses": {
+          "frozen": 57,
+          "guarded": 55,
+          "recalibrated": 24
+        },
+        "post_ready": {
+          "frozen": 1263,
+          "guarded": 1269,
+          "recalibrated": 1536
+        },
+        "ready_improves_frozen": true
+      },
+      {
+        "batch": 1,
+        "complete": true,
+        "deadline_non_worsening": {
+          "frozen": false,
+          "recalibrated": true
+        },
+        "equivalent": true,
+        "guarded_activations": 2,
+        "guarded_rollbacks": 2,
+        "passes": false,
+        "post_misses": {
+          "frozen": 35,
+          "guarded": 38,
+          "recalibrated": 51
+        },
+        "post_ready": {
+          "frozen": 1050,
+          "guarded": 1113,
+          "recalibrated": 1513
+        },
+        "ready_improves_frozen": true
+      },
+      {
+        "batch": 2,
+        "complete": true,
+        "deadline_non_worsening": {
+          "frozen": false,
+          "recalibrated": true
+        },
+        "equivalent": true,
+        "guarded_activations": 1,
+        "guarded_rollbacks": 1,
+        "passes": false,
+        "post_misses": {
+          "frozen": 38,
+          "guarded": 42,
+          "recalibrated": 55
+        },
+        "post_ready": {
+          "frozen": 1326,
+          "guarded": 1494,
+          "recalibrated": 1588
+        },
+        "ready_improves_frozen": true
+      }
+    ],
+    "formal_inference": false,
+    "passes": false,
+    "policy_promoted": false,
+    "status": "INCONCLUSIVE"
+  },
+  "previous_result_sha256": "0984d3488bf5279691e1ddc84069afbfe069350132199086e2c766ef2e63bd81",
+  "previous_trial_pooled": false
+}
