@@ -1277,3 +1277,37 @@ envelope obstruction remains blocked and explicitly disclosed. Post-capture
 failure-aware accounting reuses unchanged leaf validators and preserves missing
 suffixes; no available-case score, retry, threshold change or positive predictive
 claim replaces the frozen primary screen.
+
+
+## V2 transport-aware fresh prediction test
+
+The [bounded recovery study](TRANSPORT_PHASE_PREDICTION.md) routes observed OKX
+64008 notices outside book admission, invalidates the cache, requires a new
+physical connection/snapshot, and records bounded handshake attempts with safe
+HTTP status and retry timing. Authorization denials are not retried or bypassed.
+Both workers receive the same controls; clock/freshness gates, original buckets,
+calibration rule and activation lead remain fixed. Recovery does not add a fit,
+extend an interval, replace a session or omit any gap slot.
+
+A separately committed corrected protocol attempts eighteen fresh sessions once,
+using the unchanged receipt-only predictor and the same all-batch scoring rule.
+Report every original slot, unavailable forecast, actual deadline miss and
+physical-generation transition. Distinguish synthetic handler regressions from
+live observed recovery counts and from the predictive endpoint. The report is
+source-bound and reproduced offline in CI.
+
+The initial engineering build is retained as a blind mechanical abort, including
+raw files and original source; no model/READY outcome was used to stop it. Its
+reserved-connection retirement bug has an explicit regression test. It is not
+pooled into the corrected endpoint or assigned an empirical performance claim.
+The prior incomplete prediction trial and failed replication remain unchanged.
+A favorable engineering score would still not qualify a host, establish market
+alpha, unlock a financial holdout or promote recalibration to production.
+
+Measured corrected endpoint: all eighteen sessions complete; fixed forecast MAE
+11.955 slots versus 67.889 for zero, rank agreement 0.784, with MAE improvement
+in every fixed batch. The descriptive predictive screen passes. Post READY is
+3,644→4,838 across all 10,800 slots per arm. Deadline consistency still fails:
+batch 0 misses 40→44, although pooled misses are 107→102. All 36 handshakes
+succeed with no retries or live upgrade notices; handler recovery is evidenced
+by regressions, not a live failure event. Keep adaptation experimental.

@@ -520,6 +520,36 @@ jobs:
           Path('data/raw/ci-phase-prediction.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
           print(report.MARKER)
           PYCODE
+      - name: Reproduce transport-aware fresh phase prediction with network disabled
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          import sys
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network disabled during transport phase replay')
+          sys.addaudithook(offline)
+          from research.marketdata import phase_transport_report as report
+          result = report.verify(report.PUBLICATION)
+          assert result['declared_buckets'] == 21600 and result['observer_decisions'] == 43200
+          assert result['post_slots_per_policy'] == 10800 and len(result['sessions']) == 18
+          assert result['timing_limits'] == dict(interval_ns=50000000, maximum_lateness_ns=5000000, maximum_feature_age_ns=20000000)
+          assert result['metadata_age_limit_ns'] == 30000000000
+          assert result['predictive_screen'] == report.audit.scoring.screen(result['sessions'])
+          assert result['completed_sessions'] == 18 and result['predictive_screen']['status'] == 'DESCRIPTIVE_SUPPORT'
+          assert result['half_counts']['post']['frozen']['READY'] == 3644 and result['half_counts']['post']['recalibrated']['READY'] == 4838
+          assert result['post_ready_difference'] == 1194 and result['matched_computed_frames'] == result['exact_feature_matches'] == 10892
+          assert result['consistent_deadline_non_worsening'] is False and result['deadline_batches'][0]['non_worsening'] is False
+          assert result['transport_summary']['handshake_attempts'] == result['transport_summary']['successful_connections'] == 36
+          assert result['transport_summary']['upgrade_recoveries_attempted'] == result['transport_summary']['failed_handshakes'] == 0
+          assert result['original_replication_screen'] is False and result['previous_predictive_status'] == 'INCONCLUSIVE_INCOMPLETE'
+          assert result['engineering_abort']['model_outcomes_inspected'] is False
+          assert result['production_policy_selected'] is False and result['financial_holdout_used'] is False
+          assert result['orders_enabled'] is False and result['account_actions'] == result['thresholds_swept'] == 0
+          Path('data/raw/ci-phase-transport.json').write_text(json.dumps({k:result[k] for k in ('completed_sessions','predictive_screen','transport_summary','post_ready_difference','timing_limits','post_slots_per_policy')},sort_keys=True,indent=2)+'\n')
+          print(report.MARKER)
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit

@@ -1,0 +1,7 @@
+{
+  "kind": "BLIND_ENGINEERING_ABORT",
+  "commit": "de62b38",
+  "reason": "planned cutover reserves the new id before DISCONNECT; retire only an established connection",
+  "model_outcomes_inspected": false,
+  "aborted_at_monotonic_ns": 1376600335307
+}
