@@ -486,8 +486,16 @@ for a 0.25 bps anticipated improvement. All 1,200 synthetic trials are retained;
 population assumptions and market profitability remain unvalidated.
 
 
-The latest V2 [deadline diagnosis and guarded recalibration trial](reports/phase_deadline_v1/README.md)
+The preceding V2 [deadline diagnosis and guarded recalibration trial](reports/phase_deadline_v1/README.md)
 retains all 64,800 fresh decision slots. Guarding improved READY coverage but did
 not meet the deadline safety requirements; a retained cutover-frame discrepancy
 also blocks strict equivalence. The policy remains experimental. Reproduce the
 source-bound result offline with `python -m research.marketdata.phase_deadline_report verify --out reports/phase_deadline_v1`.
+
+
+The V2 [FIFO cutover retest](reports/phase_cutover_v1/README.md) resolves the
+computed-frame discrepancy in the historical regression and eighteen fresh
+sessions: all 10,912 common computations match, with zero noncommon frames.
+Old-generation drain work cannot serve post-cutover decisions. Guarded-policy
+safety remains inconclusive because batch 0 had no eligible activation; timing
+limits and all 64,800 decision slots remain unchanged.

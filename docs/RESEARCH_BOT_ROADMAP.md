@@ -1344,3 +1344,37 @@ engineering protocol, with an explicit receipt-versus-processing admission
 rule and mandatory retirement tests before another finite fresh comparison.
 Investigate measured control/loop wait without relaxing timing. Do not keep
 adding adaptive heuristics or collecting until a favorable result appears.
+
+
+## V2 FIFO stream cutover and guarded-policy retest
+
+The [cutover retest](../reports/phase_cutover_v1/README.md) separates fixed-time
+decision eligibility from shared FIFO physical-generation retirement. Scheduled
+cutover clears the decision cache immediately, while queued stream frames drain
+in their original order. A late old-generation computation is retained for
+parity and cannot populate that cache. Post-boundary READY needs a physically
+connected post-era generation and snapshot. Initial recovery controls use source
+availability time for retirement classification, independent of worker lag.
+
+The exact historical frame-321 regression now computes identically under all
+three recorded schedules, with late computation barred from decisions. A local
+pre-capture commit freezes eighteen new once-only sessions, the same three arms,
+same predictor and guarded policy, same scoring conjunction and fixed timing.
+All eighteen sessions complete: 10,912 common computed frames match exactly,
+noncommon frames are zero, and each arm records one ineligible drain computation.
+All 21,600 buckets / 64,800 decisions and every gap remain. No earlier endpoint
+is rewritten or pooled with this retest.
+
+The policy endpoint remains INCONCLUSIVE: batch 0 has no guarded activation;
+batch 1 alone meets the observed conjunction, and batch 2 has more guarded
+misses than either control. Pooled post READY is frozen 4,231 / unconditional
+4,737 / guarded 4,475; misses are 84 / 75 / 81. Pooled improvement cannot replace
+the frozen every-batch criteria. No additional sessions, gate changes, production
+promotion or financial-alpha conclusion follow from this result.
+
+Next gate: explain the unchanged forecast's zero/negative activation decisions
+from causal prefix geometry, with all eighteen sessions included. Define any
+new eligibility study prospectively; keep the repaired boundary, complete bucket
+budget and existing controls fixed. Missing excitation is a research limitation,
+not permission to collect until the policy activates or rename abstentions as
+support.
