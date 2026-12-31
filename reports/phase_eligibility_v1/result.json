@@ -1,0 +1,120 @@
+{
+  "available_prefixes": 18,
+  "categories": {
+    "NEGATIVE_NET_HITS": 2,
+    "POSITIVE_NET_HITS": 2,
+    "ZERO_IDENTICAL_HIT_MASK": 14
+  },
+  "decision": "Keep guarded recalibration experimental. Missing activation in batch 0 is explained by prefix hit geometry, not missing data. No lower gate, replacement sample or production selection is justified by this retrospective diagnosis.",
+  "declared_buckets": 21600,
+  "declared_sessions": 18,
+  "financial_holdout_used": false,
+  "kind": "RECEIPT_ELIGIBILITY_DIAGNOSIS_V1",
+  "methods": {
+    "research/marketdata/examples/phase-eligibility-bindings.json": "2a4faff6468841d5124cafe3c693224aa79060eb8aaa7308e5095d3f1de680ef",
+    "research/marketdata/phase_eligibility.py": "2c0771a23533a9501aaa3bbc43be1848cf732b806ee2a716008b02142cbd20fb",
+    "research/marketdata/phase_eligibility_report.py": "9530cd0b87a5769e52f83e2a47944f88b8ae2bef7ccd6afebc771d95db01a521",
+    "research/marketdata/phase_prediction.py": "f25da149d5626faf2548c1fe194f485bb4d04f4fd3edd3463e8642b6eafbcd5b",
+    "research/marketdata/phase_prediction_audit.py": "834f62e1b9208e65fdc7b9a9dc6e008444c1d124cdc40d0e3c4ed68c2a97606c"
+  },
+  "new_sessions": 0,
+  "nonzero_phase_shifts": 18,
+  "observer_decisions": 64800,
+  "orders_enabled": false,
+  "post_slots_per_policy": 10800,
+  "production_policy_selected": false,
+  "rate_cap_engaged_sessions": 0,
+  "reference_common_computations": 10912,
+  "reference_completed_sessions": 18,
+  "reference_noncommon_computations": 0,
+  "reference_policy_screen": {
+    "batches": [
+      {
+        "batch": 0,
+        "complete": true,
+        "deadline_non_worsening": {
+          "frozen": false,
+          "recalibrated": false
+        },
+        "equivalent": true,
+        "guarded_activations": 0,
+        "guarded_rollbacks": 0,
+        "passes": false,
+        "post_misses": {
+          "frozen": 25,
+          "guarded": 33,
+          "recalibrated": 26
+        },
+        "post_ready": {
+          "frozen": 1585,
+          "guarded": 1578,
+          "recalibrated": 1597
+        },
+        "ready_improves_frozen": false
+      },
+      {
+        "batch": 1,
+        "complete": true,
+        "deadline_non_worsening": {
+          "frozen": true,
+          "recalibrated": true
+        },
+        "equivalent": true,
+        "guarded_activations": 1,
+        "guarded_rollbacks": 1,
+        "passes": true,
+        "post_misses": {
+          "frozen": 38,
+          "guarded": 25,
+          "recalibrated": 27
+        },
+        "post_ready": {
+          "frozen": 1325,
+          "guarded": 1536,
+          "recalibrated": 1567
+        },
+        "ready_improves_frozen": true
+      },
+      {
+        "batch": 2,
+        "complete": true,
+        "deadline_non_worsening": {
+          "frozen": false,
+          "recalibrated": false
+        },
+        "equivalent": true,
+        "guarded_activations": 1,
+        "guarded_rollbacks": 1,
+        "passes": false,
+        "post_misses": {
+          "frozen": 21,
+          "guarded": 23,
+          "recalibrated": 22
+        },
+        "post_ready": {
+          "frozen": 1321,
+          "guarded": 1361,
+          "recalibrated": 1573
+        },
+        "ready_improves_frozen": true
+      }
+    ],
+    "formal_inference": false,
+    "passes": false,
+    "policy_promoted": false,
+    "status": "INCONCLUSIVE"
+  },
+  "retrospective": true,
+  "source_bindings_sha256": "2a4faff6468841d5124cafe3c693224aa79060eb8aaa7308e5095d3f1de680ef",
+  "source_result_sha256": "923560a0cbc6d9e3f1220a9eba3218443fb58d523d8c93322eac088125c0a5d3",
+  "statistical_inference_performed": false,
+  "thresholds_swept": 0,
+  "timing_limits": {
+    "interval_ns": 50000000,
+    "maximum_feature_age_ns": 20000000,
+    "maximum_lateness_ns": 5000000
+  },
+  "unavailable_prefixes": 0,
+  "zero_partial": 9,
+  "zero_saturated": 5
+}

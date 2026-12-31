@@ -1378,3 +1378,35 @@ new eligibility study prospectively; keep the repaired boundary, complete bucket
 budget and existing controls fixed. Missing excitation is a research limitation,
 not permission to collect until the policy activates or rename abstentions as
 support.
+
+
+## V2 retrospective prefix-eligibility diagnosis
+
+The [source-bound diagnosis](../reports/phase_eligibility_v1/README.md) replays
+the published FIFO endpoint and independently decomposes the unchanged receipt
+forecast with integer hit masks and rational rate/horizon factors. It accepts
+only the original causal proposal prefix and schedule; outcomes and actual
+activation are attached afterwards as descriptive references. Every original
+session, receipt selection and all 21,600 buckets / 64,800 decisions remain.
+
+All eighteen prefixes are available and all proposed phase shifts are nonzero.
+Fourteen zero forecasts have exactly identical old/new freshness masks: five
+are saturated, nine are partial plateaus. There is no gain/loss cancellation in
+these observed zeros. Sessions 3/11 lose two/one hits; sessions 6/12 gain net
+ten/fourteen. All rate factors and activation horizons are positive; no rate cap
+engages. Thus missing excitation comes from unchanged binary receipt geometry,
+not absent quotes or a zero multiplier. The medoid-plus-headroom rule does not
+optimize incremental hit count and can move along a plateau or lose outliers.
+
+This is retrospective mechanism accounting, not independent replication,
+statistical inference, financial alpha or a new eligibility rule. The original
+policy endpoint stays INCONCLUSIVE. Keep the positive gate frozen; no replacement
+sessions, lowered threshold or successful-subset score is introduced.
+
+Next gate: before any replacement proxy is tested, define its decision target,
+input availability, fixed attempt budget and complete-slot comparison
+prospectively. Select windows independently of the forecast and observed READY;
+an unexcited batch remains inconclusive. A replacement proxy must improve actual
+execution decisions, not only receipt geometry. Stop phase-heuristic tuning when
+these data cannot establish that value, and retain the repaired frozen observer
+as the research control.

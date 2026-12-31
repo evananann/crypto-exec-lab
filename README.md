@@ -499,3 +499,10 @@ sessions: all 10,912 common computations match, with zero noncommon frames.
 Old-generation drain work cannot serve post-cutover decisions. Guarded-policy
 safety remains inconclusive because batch 0 had no eligible activation; timing
 limits and all 64,800 decision slots remain unchanged.
+
+
+The [prefix eligibility diagnosis](reports/phase_eligibility_v1/README.md)
+explains the retest's missing activation without new sampling or a lower gate:
+14 zero forecasts preserve the same receipt hit mask, two lose hits and two gain
+net hits. Every original session and decision slot remains; this is an explanation
+of the frozen proxy, not new evidence of trading value or policy safety.
