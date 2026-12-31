@@ -506,3 +506,11 @@ explains the retest's missing activation without new sampling or a lower gate:
 14 zero forecasts preserve the same receipt hit mask, two lose hits and two gain
 net hits. Every original session and decision slot remains; this is an explanation
 of the frozen proxy, not new evidence of trading value or policy safety.
+
+
+A [prospective execution-aware eligibility study](reports/execution_eligibility_protocol_v1/README.md)
+is now specified against the repaired frozen baseline, with the existing controls
+retained. It predefines 24 attempts, four balanced workers, completion/latency/depth
+inputs, all-slot scoring and fixed stopping rules. **Collection has not started:**
+the capture adapter, exact packet replay and a separate runtime/start-manifest
+freeze are required first. Synthetic contract tests provide no empirical edge.

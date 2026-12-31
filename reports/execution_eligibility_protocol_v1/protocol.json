@@ -1,0 +1,246 @@
+{
+  "activation": "Packet assembled, scoring interval completed and validated source packet available before the original nominal activation, with next unconsumed slot <= activation bucket. The proposal still has >=250ms lead from its original freeze. Actual scoring finish must be recorded after computation, not inferred from assembly. Late/unknown/invalid controls leave the original frozen phase and retain all lead/gap slots. No extra time to qualify and no phase offset change after observing future outcomes.",
+  "arms": [
+    "frozen",
+    "recalibrated",
+    "guarded",
+    "execution_guarded"
+  ],
+  "assumptions": "The fixed empirical cross-product assumes observed prefix feature lags and poll costs are representative and phase-invariant, and combines them independently. It loses their original joint burst dependence and cannot observe how a shifted poll changes queueing, compute contention, cache selection or READY service cost. Future depth, metadata and sequence validity can change; only actual engine outcomes establish their availability. Abstention-path service may underestimate READY work. The proxy is neither a lower bound nor a causal estimate of an unobserved execution. Test these assumptions only against subsequent genuine outcomes; no assumption grants promotion.",
+  "attempts": 24,
+  "availability": "Packet assembly occurs at/after cutoff in the ordinary phase-control path. Only inputs observable by cutoff enter timing features. Each arm computes the receipt and execution scores on its own packet with the same code/work type inside a measured control interval. No other worker's outcomes, later receipt, post-activation READY, deadline result or historical future label enters a gate. Raw journals and an independent source replay must reconstruct packets; caller-provided clock fields alone are not authenticity evidence.",
+  "baseline": "Use the repaired FIFO engine and original initial two-second medoid-plus-10ms phase. Hold that phase for every bucket, including after reconnect. Same actual 5ms start/finish and 20ms receipt-age gates; no retiming, extra waiting, cache refresh or skipped slot.",
+  "baseline_methods_sha256": {
+    "research/clock_telemetry.py": "942516bca63e294039fcd70c902e69b98f33a4fca3d38d0b968fbd457fe163d1",
+    "research/continuous_capture.py": "42bee409a8120cb2f75e4ffc9dced04ddb24aa916fa3f2453fc900745ffd91fb",
+    "research/marketdata/bounded_waiting.py": "ed5ee56373dc31f0b11d88c9b1bdee1b4df20fbfb64de060eee83a1ec31ab05c",
+    "research/marketdata/examples/okx-source-bindings.json": "4eb4ca078569138f587679849f16dc8d65a269b765b0bfe365554ff60149d43a",
+    "research/marketdata/l2.py": "88cbf52714558dec037f125539ac0eba507025be4651c3a468e21ea7db6215b4",
+    "research/marketdata/l2_features.py": "53534919a6dab4511c6050793afbb8a94a466391f0f07bff35d28fe7fe8d63a1",
+    "research/marketdata/l2_features_fast.py": "9cfa27ab4edd1bec98b90aefd8f16dc633e472b96f7121cd37393f4b66a1e83b",
+    "research/marketdata/okx_books.py": "b3e5fee4452b0d896ac9b1645e568e81a23bc74551b009474909419a6ff4d577",
+    "research/marketdata/okx_shadow.py": "d1d458c092cca08860cc91aeacf072f5f19701f29861ae4d5c1266621ac00eaf",
+    "research/marketdata/okx_source.py": "1e50130f0fa42b072efc51de2c89c28975cbc5fc3155d718be513bd357e79bec",
+    "research/marketdata/okx_transport.py": "b10c45d76f627f008d4121034050dd83754719d68352a2bc2819573183b3aeb9",
+    "research/marketdata/paired_delivery.py": "e3049f5b0a679ebecc3b9df302d99ed6cee582e73e66eb4ef4f658496d13d358",
+    "research/marketdata/phase_cutover_capture.py": "a03f60ff2286e05bda2f9a723c427ced02dc041ee847f96af33d3c706881bec4",
+    "research/marketdata/phase_cutover_engine.py": "ac775b29b3e012c28a9ea8e6f0d15af634ebe636f402b989c2ef85c425bc4d4f",
+    "research/marketdata/phase_deadline_capture.py": "194636151f919c5dbd92fc1373d14277882da16106b3f3c94fdb648ce056b764",
+    "research/marketdata/phase_deadline_policy.py": "bfabb3906e7de8fa7958ff684fbaaa5eff8e9172b40ffb79bc1d9f4e4f72d4c0",
+    "research/marketdata/phase_polling.py": "188c12775f2d1b2a8d0b39eb680e040b7247204ac3bdbb6e4b7d8c1151acd533",
+    "research/marketdata/phase_prediction.py": "f25da149d5626faf2548c1fe194f485bb4d04f4fd3edd3463e8642b6eafbcd5b",
+    "research/marketdata/phase_recalibration.py": "6f3c9d21a6dea8eb41dadcdabb47f353ea4f8cbe7099566740e00b73ed73a6ce",
+    "research/marketdata/phase_recalibration_audit.py": "db398be82b673e737367dcaef795b813e1fd3d7974380b0c26e1388d3ace28aa",
+    "research/marketdata/phase_reconnect.py": "870c097cffeab73ba8719c9fdb2ce710d722ba942ebb8fb5f27ea557f6b7a0ec",
+    "research/marketdata/phase_reconnect_audit.py": "93a8f0643f36bc9602d91ea6c09c6528c3b5fe7cdd7eb817fb783b26a0253241",
+    "research/marketdata/phase_replication.py": "f92bf0b4b09012a486fc9b7fabcfe2228bdd39116f81359909aeb9181ece0db4",
+    "research/marketdata/phase_stability.py": "af3e75c8b877e42f96e0a41edf8b0e31ab101193e58080b81743f7249bcc1923",
+    "research/marketdata/phase_transport.py": "23f5bbc5a52f44a34a37bf6238bab778fdebb7778f74ffefe2f922ee5638492a",
+    "research/marketdata/reserve_waiting.py": "93cad0a5da8fd299f074c09692d292b0bd122127641846fab1041854eda6b982",
+    "research/marketdata/waiting_miss_diagnosis.py": "2bbe89f7529899b46c89bd94333233847b56ccd3ec621493cfad71fd31c7d9f6"
+  },
+  "batches": 3,
+  "candidate": "execution_guarded replaces only the activation proxy. It uses its own causally available original post-subscription-prefix feature and poll timing packet, a strictly positive exact execution-aware score, the unchanged nominal proposal phase/activation, and the same single deadline-triggered rollback. No rearm, refit, additional fit window, waiting for a favorable prefix or rescheduled activation.",
+  "capture_entrypoint": null,
+  "controls": "Retain unconditional original phase recalibration and the unchanged positive receipt-forecast guard with its one first-post-activation-miss future-only rollback. Their model, activation, rollback and source-admission behavior remain frozen. All four arms use the same repaired FIFO engine and genuine independent clocks.",
+  "declared_buckets": 28800,
+  "dispatch": "Cycle the same 24 launch-order permutations for fanout with a session-index rotation. Accepted partial dispatch and queue-full failures remain logged. Do not drop events or slots to improve balance. Launch positions balance twice per arm/position in each fixed eight-session batch.",
+  "empirical_results": null,
+  "estimator": "Uniformly cross every selected feature lag L=C-R with every prefix poll's start/finish lateness (s,f). At phase q let a=(q-R) mod 50ms. Modeled readiness is 1 exactly when a>0, s<=5ms, f<=5ms, L<a+s, and a+f<=20ms, with sufficient required book depth. Completion equal to start is excluded, matching the frozen observer. With N frames and K=40 polls, delta=min(1,50ms*(N-1)/prefix_span)*(count_new-count_old)/(N*K). Forecast zero before nominal activation and delta afterwards on all 600 post buckets. Use exact rational arithmetic, no coefficient fit, hyperparameter choice or alternative phase search.",
+  "evaluation_ns": 60000000000,
+  "fairness": "One ordered public stream, metadata and transport controls fan out to four independent workers. All perform both score computations and journal the measured work, even when the score is not used by that arm. Actual timing packets may differ across workers; this is declared local latency evidence, not identical realized inputs. Balanced launch/dispatch, common raw IDs, complete output-set/value parity and source replay are required. Four-worker contention differs from earlier three-worker trials; never pool or claim isolated old/new speed gains.",
+  "financial_holdout_used": false,
+  "frozen_dependency_methods_sha256": {
+    "research/marketdata/phase_prediction_audit.py": "834f62e1b9208e65fdc7b9a9dc6e008444c1d124cdc40d0e3c4ed68c2a97606c"
+  },
+  "initial_fit_ns": 2000000000,
+  "kind": "PROSPECTIVE_EXECUTION_AVAILABILITY_ELIGIBILITY",
+  "launch_orders": [
+    [
+      "frozen",
+      "recalibrated",
+      "guarded",
+      "execution_guarded"
+    ],
+    [
+      "recalibrated",
+      "guarded",
+      "execution_guarded",
+      "frozen"
+    ],
+    [
+      "guarded",
+      "execution_guarded",
+      "frozen",
+      "recalibrated"
+    ],
+    [
+      "execution_guarded",
+      "frozen",
+      "recalibrated",
+      "guarded"
+    ],
+    [
+      "frozen",
+      "recalibrated",
+      "execution_guarded",
+      "guarded"
+    ],
+    [
+      "recalibrated",
+      "execution_guarded",
+      "guarded",
+      "frozen"
+    ],
+    [
+      "execution_guarded",
+      "guarded",
+      "frozen",
+      "recalibrated"
+    ],
+    [
+      "guarded",
+      "frozen",
+      "recalibrated",
+      "execution_guarded"
+    ],
+    [
+      "frozen",
+      "guarded",
+      "recalibrated",
+      "execution_guarded"
+    ],
+    [
+      "guarded",
+      "recalibrated",
+      "execution_guarded",
+      "frozen"
+    ],
+    [
+      "recalibrated",
+      "execution_guarded",
+      "frozen",
+      "guarded"
+    ],
+    [
+      "execution_guarded",
+      "frozen",
+      "guarded",
+      "recalibrated"
+    ],
+    [
+      "frozen",
+      "guarded",
+      "execution_guarded",
+      "recalibrated"
+    ],
+    [
+      "guarded",
+      "execution_guarded",
+      "recalibrated",
+      "frozen"
+    ],
+    [
+      "execution_guarded",
+      "recalibrated",
+      "frozen",
+      "guarded"
+    ],
+    [
+      "recalibrated",
+      "frozen",
+      "guarded",
+      "execution_guarded"
+    ],
+    [
+      "frozen",
+      "execution_guarded",
+      "recalibrated",
+      "guarded"
+    ],
+    [
+      "execution_guarded",
+      "recalibrated",
+      "guarded",
+      "frozen"
+    ],
+    [
+      "recalibrated",
+      "guarded",
+      "frozen",
+      "execution_guarded"
+    ],
+    [
+      "guarded",
+      "frozen",
+      "execution_guarded",
+      "recalibrated"
+    ],
+    [
+      "frozen",
+      "execution_guarded",
+      "guarded",
+      "recalibrated"
+    ],
+    [
+      "execution_guarded",
+      "guarded",
+      "recalibrated",
+      "frozen"
+    ],
+    [
+      "guarded",
+      "recalibrated",
+      "frozen",
+      "execution_guarded"
+    ],
+    [
+      "recalibrated",
+      "frozen",
+      "execution_guarded",
+      "guarded"
+    ]
+  ],
+  "medoid_headroom_ns": 10000000,
+  "metadata_age_limit_ns": 30000000000,
+  "minimum_future_lead_ns": 250000000,
+  "motivation_result_sha256": "eedacc1616e30be31ccb621ef3fc879384ab602d1bade5096618561147dbd98d",
+  "new_sessions": 0,
+  "observer_decisions": 115200,
+  "orders_enabled": false,
+  "packet": "For the original selected native-admitted last-16/minimum-8 receipts in [subscription,subscription+2s), preserve exact source IDs and receipt times. For each, require own-worker processing start and feature completion <= cutoff plus decision eligibility on the connected planned post generation. Also carry the known depth-sufficiency bit computed from all required imbalance levels; False is a known non-ready scenario kept in the denominator. Include every original frozen-phase poll scheduled inside that two-second interval (exactly 40). Require its own recorded start/finish <= cutoff. Any unobserved/ineligible component makes the score UNAVAILABLE. Unknown is not zero, a miss, or an available-case denominator. An event completed after cutoff must be exported with all timing/eligibility fields None, even if known at packet assembly.",
+  "planned_cutover_offset_ns": 30000000000,
+  "post_slots_per_arm": 14400,
+  "post_slots_per_session": 600,
+  "post_subscription_fit_ns": 2000000000,
+  "primary": "All 600 original post buckets per arm/attempt, all 14400 per arm. Support requires all 24 attempts complete and equivalent, at least one timely execution_guarded activation in each fixed batch, execution_guarded READY strictly above frozen in every batch, and execution_guarded misses <= EACH of frozen, unconditional and receipt-guarded separately in every batch. No weighted trade-off, available-case substitute, pooled override, p-value or production decision. Missing completion/equivalence/excitation is INCONCLUSIVE; an otherwise complete failed conjunction is NOT_SUPPORTED; a pass is descriptive engineering support requiring independent replication.",
+  "production_policy_selected": false,
+  "question": "Does a pre-activation completion/decision-cost proxy select useful post-reconnect poll-phase changes versus the repaired frozen observer, under unchanged actual execution-availability gates?",
+  "readiness_blockers": [
+    "Versioned four-arm capture adapter and exact packet builder/replay do not exist yet.",
+    "Synthetic scorer tests do not validate live timing, launch balance, cutoff export, watchdog or recovery.",
+    "A host, future UTC start and immutable execution manifest must be supplied and frozen before collection.",
+    "Commit all runtime methods plus this bundle digest before the first network request; verify old-source disjointness and startup/restart behavior."
+  ],
+  "schema_version": "execution-eligibility-study-v1",
+  "scope": "Engineering READY availability, not actual exchange fills, investment returns or trading alpha. The proxy is a prediction, never an observed counterfactual.",
+  "secondary": "Report every prefix availability reason, receipt versus execution score, actual activation/rollback, complete pre/post status counts and per-session/batch READY/miss differences. Compare forecasts descriptively with the parallel unconditional-minus-frozen outcome across the full cohort, including inactive candidate sessions; mark unknown forecasts/outcomes unavailable. That parallel-worker outcome is a measured surrogate, not the candidate worker's unobserved counterfactual. No successful-subset forecast score or secondary result can rescue the primary screen.",
+  "selected_last_maximum": 16,
+  "selected_minimum": 8,
+  "sessions_per_batch": 8,
+  "slots_per_session": 1200,
+  "specification_methods": {
+    "research/marketdata/execution_eligibility.py": "0d80e78e7fbf3b5e30daf6ed28547cfaef08f88391df091120200dea1dc203f7",
+    "research/marketdata/execution_eligibility_protocol.py": "d48c4e046c7bfa8fb924fba03696c43fbf3d66fdcd305a6be2846e5f6eeafc77",
+    "research/marketdata/phase_prediction_audit.py": "834f62e1b9208e65fdc7b9a9dc6e008444c1d124cdc40d0e3c4ed68c2a97606c"
+  },
+  "status": "SPECIFIED_NOT_STARTED_NOT_CAPTURE_READY",
+  "stopping": "Exactly 24 precommitted attempts once. No interim outcome inspection, significance stopping, new sessions after unexcited batches, replacements, gate lowering, proxy tuning or promotion. Integrity errors halt inference, preserve original source and all declared budget, and require a separately versioned prospective protocol before another experiment.",
+  "timing_limits": {
+    "interval_ns": 50000000,
+    "maximum_feature_age_ns": 20000000,
+    "maximum_lateness_ns": 5000000
+  },
+  "transport": "Inherited fixed planned +30s decision cutover, shared FIFO decoder retirement, snapshot requirements, 32-frame queue, bounded original startup and handshake policy, at most two unplanned recoveries. Recovery cannot add calibration, widen timing, restart a session, switch hosts after denial or omit an outage slot.",
+  "window_selection": "Before any market connection, an execution manifest must commit a future UTC cohort start T0 chosen for host/operator availability, not forecasts or READY. Attempt s has absolute slot T0+s*150s for s=0..23, a startup admission budget ending at slot+15s and an overall attempt hard stop at slot+120s. Keep original bounded setup/handshake/worker deadlines inside that envelope. Late wake, failed setup or stop retains the full unknown/unobserved budget; never shift the UTC slot, catch up, replace or extend. Failure to stop a prior worker safely cancels remaining attempts into explicit unavailable rows; no overlapping cohorts. Record wall-to-monotonic mapping and actual startup lateness. The original 60s evaluation calendar begins from the normal causal initial-fit schedule and never moves after it is frozen."
+}

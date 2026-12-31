@@ -1410,3 +1410,40 @@ an unexcited batch remains inconclusive. A replacement proxy must improve actual
 execution decisions, not only receipt geometry. Stop phase-heuristic tuning when
 these data cannot establish that value, and retain the repaired frozen observer
 as the research control.
+
+
+## V2 prospective execution-aware eligibility definition
+
+The [prospective definition](../reports/execution_eligibility_protocol_v1/README.md)
+freezes the question and a timing-aware proxy before any new collection. The
+repaired frozen observer remains baseline; unconditional recalibration and the
+unchanged receipt guard stay as controls. A fourth execution-aware arm uses its
+own original two-second prefix's feature completion lags, required-depth state
+and all forty scheduled poll costs. A fixed uniform cross-product tests completion
+before projected start, 5 ms start/finish deadlines and 20 ms age at finish.
+Unknown inputs are unavailable rather than zero, and known depth/miss failures
+stay in the denominator. The phase-invariance and independence assumptions are
+explicit; this is not an observed counterfactual or a proven execution model.
+
+The future budget is 24 once-only attempts in three fixed batches of eight,
+covering all four-worker launch permutations with within-batch position balance.
+All 28,800 buckets / 115,200 decisions and 14,400 post slots per arm remain,
+including every outage and unavailable attempt. Precommitted UTC attempt slots
+are independent of forecast/READY observations. Original decision timing,
+metadata expiry, two-second fits, medoid, headroom and activation/rollback lead
+remain fixed; no new calibration window or late activation is allowed.
+
+The primary requires complete/equivalent audited records, excitation in every
+batch, READY above frozen in every batch, and misses no greater than each of
+three controls separately. Missing excitation is inconclusive; mechanical errors
+block comparisons. No pooled score, successful subset, p-value or secondary
+metric rescues failure. No empirical sample, financial holdout or production
+permission is created by this definition.
+
+Next gate: implement a separately versioned four-arm collector, immutable
+prefix-packet export and independent exact replay, including cutoff censorship,
+all-slot failures, balanced dispatch and watchdog/restart behavior. Qualify that
+adapter without selecting on model outcomes, then commit runtime methods plus
+host/start manifest and bundle digest before a market request. The protocol is
+explicitly NOT CAPTURE READY until those blockers are resolved. Do not reuse
+inspected historical outcomes as prospective evidence.
