@@ -1,0 +1,7 @@
+{
+  "artifacts_sha256": {
+    "figures/receipt-transitions.svg": "b0e88d5a0ee8b8b0e9d46887f8b3b5b17ec2813ee3befac32d062a1039ad5e9d",
+    "slot-audit.jsonl.gz": "3b59dfaf5d2430b30119bf7c574c4a824dbdd9cb33d83b3935bf43553bcb0e35"
+  },
+  "input_result_sha256": "923560a0cbc6d9e3f1220a9eba3218443fb58d523d8c93322eac088125c0a5d3"
+}

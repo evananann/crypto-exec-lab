@@ -593,6 +593,26 @@ jobs:
           Path('data/raw/ci-phase-cutover.json').write_text(json.dumps({k:result[k] for k in ('completed_sessions','policy_screen','transport_summary','timing_limits','noncommon_computed_frames')},sort_keys=True,indent=2)+'\n')
           print(report.MARKER)
           PYCODE
+      - name: Reproduce prefix eligibility diagnosis with network disabled
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          import sys
+          from pathlib import Path
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network disabled in eligibility diagnosis')
+          sys.addaudithook(offline)
+          from research.marketdata import phase_eligibility_report as report
+          result = report.verify(report.PUBLICATION)
+          assert result['available_prefixes'] == 18
+          assert result['categories'] == dict(NEGATIVE_NET_HITS=2, POSITIVE_NET_HITS=2, ZERO_IDENTICAL_HIT_MASK=14)
+          assert result['observer_decisions'] == 64800 and result['post_slots_per_policy'] == 10800
+          assert result['new_sessions'] == result['thresholds_swept'] == 0
+          assert result['production_policy_selected'] is False and result['orders_enabled'] is False
+          Path('data/raw/ci-phase-eligibility.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+          print(report.MARKER)
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit

@@ -1,0 +1,185 @@
+{
+  "input_result_sha256": "923560a0cbc6d9e3f1220a9eba3218443fb58d523d8c93322eac088125c0a5d3",
+  "sessions": [
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 0,
+      "transitions": {
+        "BOTH_FRESH": 14,
+        "BOTH_OUTSIDE": 2,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 1,
+      "transitions": {
+        "BOTH_FRESH": 15,
+        "BOTH_OUTSIDE": 1,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 2,
+      "transitions": {
+        "BOTH_FRESH": 14,
+        "BOTH_OUTSIDE": 2,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "NEGATIVE_NET_HITS",
+      "session": 3,
+      "transitions": {
+        "BOTH_FRESH": 14,
+        "BOTH_OUTSIDE": 0,
+        "GAINED": 0,
+        "LOST": 2
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 4,
+      "transitions": {
+        "BOTH_FRESH": 16,
+        "BOTH_OUTSIDE": 0,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 5,
+      "transitions": {
+        "BOTH_FRESH": 15,
+        "BOTH_OUTSIDE": 1,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "POSITIVE_NET_HITS",
+      "session": 6,
+      "transitions": {
+        "BOTH_FRESH": 0,
+        "BOTH_OUTSIDE": 0,
+        "GAINED": 13,
+        "LOST": 3
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 7,
+      "transitions": {
+        "BOTH_FRESH": 13,
+        "BOTH_OUTSIDE": 2,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 8,
+      "transitions": {
+        "BOTH_FRESH": 14,
+        "BOTH_OUTSIDE": 2,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 9,
+      "transitions": {
+        "BOTH_FRESH": 15,
+        "BOTH_OUTSIDE": 1,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 10,
+      "transitions": {
+        "BOTH_FRESH": 16,
+        "BOTH_OUTSIDE": 0,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "NEGATIVE_NET_HITS",
+      "session": 11,
+      "transitions": {
+        "BOTH_FRESH": 15,
+        "BOTH_OUTSIDE": 0,
+        "GAINED": 0,
+        "LOST": 1
+      }
+    },
+    {
+      "category": "POSITIVE_NET_HITS",
+      "session": 12,
+      "transitions": {
+        "BOTH_FRESH": 0,
+        "BOTH_OUTSIDE": 2,
+        "GAINED": 14,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 13,
+      "transitions": {
+        "BOTH_FRESH": 15,
+        "BOTH_OUTSIDE": 1,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 14,
+      "transitions": {
+        "BOTH_FRESH": 16,
+        "BOTH_OUTSIDE": 0,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 15,
+      "transitions": {
+        "BOTH_FRESH": 16,
+        "BOTH_OUTSIDE": 0,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 16,
+      "transitions": {
+        "BOTH_FRESH": 16,
+        "BOTH_OUTSIDE": 0,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    },
+    {
+      "category": "ZERO_IDENTICAL_HIT_MASK",
+      "session": 17,
+      "transitions": {
+        "BOTH_FRESH": 15,
+        "BOTH_OUTSIDE": 1,
+        "GAINED": 0,
+        "LOST": 0
+      }
+    }
+  ]
+}
