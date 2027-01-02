@@ -108,6 +108,7 @@ class CalendarTests(unittest.TestCase):
             a.assess(p)
             b.assess(p)
             start = packet["assembled_ns"]
+            a.prepare_control(p, 640, score, start + 1)
             self.assertEqual(
                 a.accept_control(p, 640, start, start + 2, score, start + 1),
                 b.accept(p, 640, start, start + 2),
@@ -120,6 +121,7 @@ class CalendarTests(unittest.TestCase):
         c = calendar.Calendar(s["window_start_ns"], s["initial_offset_ns"], "execution_guarded")
         c.assess(p)
         start = packet["assembled_ns"]
+        c.prepare_control(p, 640, score, start + 1)
         self.assertTrue(c.accept_control(p, 640, start, start + 2, score, start + 1)["applied"])
         slot = p["activation_bucket"]
         old_slots = [c.at(i) for i in range(1200)]
@@ -139,6 +141,7 @@ class CalendarTests(unittest.TestCase):
         c.assess(p)
         score = model.assess(packet, p, s)
         start = packet["assembled_ns"]
+        c.prepare_control(p, 640, score, start + 1)
         self.assertFalse(
             c.accept_control(p, 640, start, p["activation_ns"], score, start + 1)["applied"]
         )
@@ -194,7 +197,9 @@ class SyntheticInbox:
         raise Empty
 
 
-def synthetic_attempt(root, *, offset=12000000, feature_lag=0, inject_miss=False):
+def synthetic_attempt(
+    root, *, offset=12000000, feature_lag=0, inject_miss=False, assessment_delay=0
+):
     """Actual worker loop, recorded native bytes, synthetic timing; no network."""
     native_fixture.EngineTests.setUpClass()
     q = native_fixture.EngineTests
@@ -278,7 +283,16 @@ def synthetic_attempt(root, *, offset=12000000, feature_lag=0, inject_miss=False
                 (window + 60000000000, ("end", True)),
             ],
         )
-        with patch.object(r.time, "monotonic_ns", clock.now):
+        original_prepare = calendar.Calendar.prepare_control
+
+        def measured_prepare(instance, *args):
+            original_prepare(instance, *args)
+            clock.value += assessment_delay
+
+        with (
+            patch.object(r.time, "monotonic_ns", clock.now),
+            patch.object(calendar.Calendar, "prepare_control", measured_prepare),
+        ):
             r.worker(path, meta, env, connections, arm, inbox, Queue())
         status = audit.load(path / "status.json")
         assert status["outcome"] == "COMPLETED", status
@@ -484,3 +498,19 @@ class ActivatedWorkerReplayTests(unittest.TestCase):
             with patch.object(r, "read_rows", return_value=missing):
                 with self.assertRaises(ValueError):
                     audit.worker(root, "execution_guarded", **inputs)
+
+
+class AssessmentCompletionTests(unittest.TestCase):
+    def test_actual_gate_validation_crossing_deadline_cannot_activate(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            inputs = synthetic_attempt(
+                root, offset=8000000, feature_lag=8000000, assessment_delay=300000000
+            )
+            for arm in r.POLICIES:
+                result = audit.worker(root, arm, **inputs)
+                phase = result[4][0]
+                self.assertGreaterEqual(phase["finished_ns"], inputs["proposal"]["activation_ns"])
+                self.assertFalse(phase["applied"])
+                self.assertFalse(phase["timely"])
+                self.assertEqual(len(result[0]), 1200)

@@ -210,6 +210,7 @@ def worker(root, metadata, envelope, connections, policy, inbox, ready):
                             initial_offset_ns=calendar.initial_offset,
                         ),
                     )
+                    calendar.prepare_control(proposal, slot, score, assessment_started)
                     finished_control = l2.integer(engine.now())
                     check(started_control <= exported <= assessment_started <= finished_control)
                     e = calendar.accept_control(

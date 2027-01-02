@@ -14,14 +14,25 @@ class Calendar(old.Calendar):
         super().__init__(window, offset, "guarded" if arm == "execution_guarded" else arm)
         self.arm = arm
 
+    def prepare_control(self, proposal, next_slot, assessment, assessment_started):
+        # Validate the full binding before the caller records assessment finish.
+        # Timeliness here is provisional; accept_control also enforces the real
+        # final timestamp through the unchanged base-calendar deadline gate.
+        gate = model.activation_allowed(
+            assessment, proposal, next_slot, assessment_started, assessment_started
+        )
+        self._prepared_control = (proposal, next_slot, assessment, assessment_started, gate)
+
     def accept_control(
         self, proposal, next_slot, started, finished, assessment, assessment_started
     ):
+        prepared = self._prepared_control
+        check(prepared[0] is proposal and prepared[1] == next_slot)
+        check(prepared[2] is assessment and prepared[3] == assessment_started)
+        check(assessment_started <= finished)
         event = super().accept(proposal, next_slot, started, finished)
         if self.arm == "execution_guarded":
-            allowed = model.activation_allowed(
-                assessment, proposal, next_slot, assessment_started, finished
-            )
+            allowed = prepared[4]
             self.applied = event["timely"] and allowed
             event.update(
                 applied=self.applied,

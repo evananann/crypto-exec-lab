@@ -185,6 +185,7 @@ def worker(
                 calendar.assess(proposal)
                 score = execution.assess(packet, proposal, schedule)
                 strict_equal(score, row["execution_assessment"])
+                calendar.prepare_control(proposal, len(events), score, assessment_started)
                 strict_equal(
                     event,
                     calendar.accept_control(
