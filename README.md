@@ -512,5 +512,7 @@ A [prospective execution-aware eligibility study](reports/execution_eligibility_
 is now specified against the repaired frozen baseline, with the existing controls
 retained. It predefines 24 attempts, four balanced workers, completion/latency/depth
 inputs, all-slot scoring and fixed stopping rules. **Collection has not started:**
-the capture adapter, exact packet replay and a separate runtime/start-manifest
-freeze are required first. Synthetic contract tests provide no empirical edge.
+the [four-arm adapter and exact cutoff-packet replay](reports/four_arm_adapter_v1/README.md)
+now pass synthetic engineering qualification. Live parent-path qualification,
+cohort admission/cancellation, and a separate host/runtime/start-manifest freeze
+are still required. Synthetic tests provide no empirical edge.

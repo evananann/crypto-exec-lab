@@ -1447,3 +1447,29 @@ adapter without selecting on model outcomes, then commit runtime methods plus
 host/start manifest and bundle digest before a market request. The protocol is
 explicitly NOT CAPTURE READY until those blockers are resolved. Do not reuse
 inspected historical outcomes as prospective evidence.
+
+
+## V2 four-arm capture adapter and cutoff-safe replay
+
+The [adapter qualification](../reports/four_arm_adapter_v1/README.md) implements
+frozen, unconditional recalibration, receipt-guarded and execution-guarded
+workers on the shared FIFO stream. All arms export and score their own prefix;
+only the fourth arm uses the execution score to gate activation. The original
+calendars, decision limits, two-second fit, original activation deadline and
+first-miss future-only rollback remain fixed. Launch and dispatch use all 24
+permutations, with the original six-session dither repeated without tuning.
+
+Export keeps every selected frame and all 40 expected frozen-phase prefix polls.
+Any evidence incomplete at cutoff is censored to unavailable, even if completed
+by export time. Actual assembly and assessment finish must precede activation.
+Independent replay validates native events before rebuilding the packet and
+score; edited packets, scores, source bytes and clocks fail. Synthetic actual
+worker-loop replay retains all 4,800 decisions and proves identical native
+features across four arms. Failure tests preserve every missing slot.
+
+A network-disabled-by-default single-attempt qualification entry point writes
+its method manifest before capture and owns a 120-second Linux process-group
+watchdog. No prospective cohort has started. Parent network/process and watchdog
+qualification on the intended host, cohort admission/cancellation, and a separate
+host/runtime/start-manifest freeze remain outstanding. Synthetic evidence does
+not establish READY gains, live safety, financial alpha or promotion.
