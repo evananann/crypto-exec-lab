@@ -1473,3 +1473,36 @@ watchdog. No prospective cohort has started. Parent network/process and watchdog
 qualification on the intended host, cohort admission/cancellation, and a separate
 host/runtime/start-manifest freeze remain outstanding. Synthetic evidence does
 not establish READY gains, live safety, financial alpha or promotion.
+
+
+## V2 fresh adapter qualification and runtime/start preparation
+
+The [fresh qualification report](../reports/four_arm_live_qualification_v1/README.md)
+retains four once-only UTC engineering attempts in a balanced Latin block,
+including every missed/canceled attempt: 19,200 observer decisions and 2,400
+post slots per arm. All four attempts completed; 2,430 common native feature
+computations matched across all four workers with no noncommon computations,
+and all 16 live prefix packets replayed exactly. Source methods, the boot-scoped
+host/runtime and all starts are committed before collection. No model sign, READY gain or activation
+determines engineering qualification, and no replacement attempt is permitted.
+
+The parent bounds the whole owned process group by each original slot's
+120-second deadline, including actual startup lateness. An exclusive admission
+journal refuses request replay on restart; an unsafe stop cancels remaining
+slots. A separate no-network stalled-child test exercises the real 120-second
+watchdog, recording actual trigger overshoot and group quiescence. These controls
+do not relax the original decision limits, calibration or activation gates.
+
+The [runtime/start freeze](FOUR_ARM_RUNTIME_FREEZE.md) binds source-bundle,
+protocol, interpreter, lock and host identities in a **PREPARED_NOT_ARMED**
+artifact. It leaves future UTC start, all 24 future slots and merged runtime
+commit unset. Even a valid engineering result is specific to this ephemeral
+boot; persistence and UTC synchronization are not attested. No prospective
+study or production permission is created, and these inspected observations
+cannot become a holdout.
+
+Next gate: use the report's actual result, qualify the full cohort's admission,
+durable-state and stop/cancellation behavior on the intended host, then bind
+the merged runtime and a genuinely future immutable UTC start manifest before
+any prospective request. A failed qualification remains a blocker; never rescue
+it by selecting successful sessions, omitting gaps or widening timing limits.

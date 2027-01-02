@@ -509,10 +509,20 @@ of the frozen proxy, not new evidence of trading value or policy safety.
 
 
 A [prospective execution-aware eligibility study](reports/execution_eligibility_protocol_v1/README.md)
-is now specified against the repaired frozen baseline, with the existing controls
+is specified against the repaired frozen baseline, with the existing controls
 retained. It predefines 24 attempts, four balanced workers, completion/latency/depth
-inputs, all-slot scoring and fixed stopping rules. **Collection has not started:**
-the [four-arm adapter and exact cutoff-packet replay](reports/four_arm_adapter_v1/README.md)
-now pass synthetic engineering qualification. Live parent-path qualification,
-cohort admission/cancellation, and a separate host/runtime/start-manifest freeze
-are still required. Synthetic tests provide no empirical edge.
+inputs, all-slot scoring and fixed stopping rules. **The prospective study has not started.**
+
+The [four-arm adapter](reports/four_arm_adapter_v1/README.md) passes synthetic
+replay, and [fresh engineering qualification](reports/four_arm_live_qualification_v1/README.md)
+passed on the recorded boot/runtime: four complete fixed attempts, all 19,200
+observer decisions retained, 2,430 common native feature computations exactly
+matched across four workers, and all 16 live prefix packets replayed. A real
+no-network watchdog probe also stopped its process group; its measured trigger
+overshoot is reported rather than hidden.
+
+The [runtime/start freeze](docs/FOUR_ARM_RUNTIME_FREEZE.md) is **PREPARED_NOT_ARMED**.
+Full-cohort admission/cancellation and durable-state qualification on the intended
+host, the final runtime binding and a genuinely future UTC start manifest remain
+required. This ephemeral-boot qualification grants no persistent-host guarantee,
+scientific endpoint, trading action or production permission.

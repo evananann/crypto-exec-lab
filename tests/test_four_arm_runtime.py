@@ -167,3 +167,104 @@ class StartFreezeTests(unittest.TestCase):
             mutate(bad)
             with self.assertRaises(ValueError):
                 r.validate_start(bad, now, identity)
+
+
+class CancellationTests(unittest.TestCase):
+    def test_unsafe_stop_retains_three_canceled_attempts_without_more_requests(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            p = plan()
+            (root / "qualification-plan.json").write_bytes(r.encoded(p))
+            with (
+                patch.object(r, "check_plan"),
+                patch.object(r.time, "time_ns", return_value=p["start_utc_ns"]),
+                patch.object(r.time, "monotonic_ns", return_value=p["start_monotonic_ns"]),
+                patch.object(r, "runtime_identity", return_value={}),
+                patch.object(r, "run_attempt", return_value=dict(stopped=False)) as request,
+            ):
+                r.run(root, allow_public_network=True)
+            request.assert_called_once()
+            rows = [
+                r.capture.l2.decode(line)
+                for line in (root / "admissions.jsonl").read_bytes().splitlines()
+            ]
+            self.assertEqual([x["status"] for x in rows], ["ADMIT"] + ["CANCELED_UNSAFE_STOP"] * 3)
+            self.assertTrue(all(x["original_slots_per_arm"] == 1200 for x in rows))
+            self.assertFalse(r.load(root / "completion.json")["safe"])
+
+    def test_all_missed_starts_keep_fixed_budget_without_catchup(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            p = plan()
+            (root / "qualification-plan.json").write_bytes(r.encoded(p))
+            with (
+                patch.object(r, "check_plan"),
+                patch.object(r.time, "time_ns", return_value=p["start_utc_ns"] + 4 * r.SPACING),
+                patch.object(
+                    r.time, "monotonic_ns", return_value=p["start_monotonic_ns"] + 4 * r.SPACING
+                ),
+                patch.object(r, "runtime_identity", return_value={}),
+                patch.object(r, "run_attempt") as request,
+            ):
+                r.run(root, allow_public_network=True)
+            request.assert_not_called()
+            rows = [
+                r.capture.l2.decode(line)
+                for line in (root / "admissions.jsonl").read_bytes().splitlines()
+            ]
+            self.assertEqual([x["status"] for x in rows], ["MISSED_START"] * 4)
+            self.assertEqual(sum(x["original_slots_per_arm"] * 4 for x in rows), 19200)
+
+
+class FreshPublicationTests(unittest.TestCase):
+    def test_full_fixed_budget_replays_without_collecting_new_data(self):
+        from research.marketdata import four_arm_live_report as report
+
+        with patch.object(
+            r, "run_attempt", side_effect=AssertionError("No new requests during replay")
+        ):
+            result = report.verify()
+        self.assertEqual(result["observer_decisions"], 19200)
+        self.assertEqual(result["attempts"], 4)
+        self.assertEqual(result["post_slots_per_arm"], 2400)
+        self.assertTrue(result["all_gap_slots_retained"])
+        self.assertTrue(all(sum(c.values()) == 4800 for c in result["status_counts"].values()))
+        self.assertEqual(len(result["attempts_detail"]), 4)
+        self.assertIsNone(result["scientific_endpoint"])
+        self.assertEqual(result["prospective_sessions"], 0)
+        self.assertFalse(result["study_started"])
+        self.assertFalse(result["capture_ready"])
+        self.assertFalse(result["orders_enabled"])
+
+    def test_rehashed_inconsistent_start_mapping_cannot_be_replayed(self):
+        from research.marketdata import four_arm_live_report as report
+        import shutil
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "report"
+            shutil.copytree(report.PUBLICATION, root)
+            path = root / "source/qualification-plan.json"
+            value = r.load(path)
+            value["start_monotonic_ns"] += 1
+            path.write_bytes(r.encoded(value))
+            checksums = {
+                str(p.relative_to(root)): r.sha256(p.read_bytes()).hexdigest()
+                for p in root.rglob("*")
+                if p.is_file() and p.name != "checksums.json"
+            }
+            (root / "checksums.json").write_bytes(r.encoded(checksums))
+            with self.assertRaises(ValueError):
+                report.verify(root)
+
+    def test_prepared_manifest_is_bound_to_actual_qualification_result(self):
+        from research.marketdata import four_arm_live_report as report
+
+        value = r.load(report.PUBLICATION / "result.json")
+        draft = r.load(report.PUBLICATION / "runtime-start-freeze.json")
+        self.assertEqual(draft["qualification_passed"], value["qualification_passed"])
+        self.assertEqual(draft["status"], "PREPARED_NOT_ARMED")
+        self.assertIsNone(draft["future_start_utc_ns"])
+        self.assertEqual(draft["utc_attempt_slots"], [])
+        self.assertIsNone(draft["runtime_commit"])
+        with self.assertRaises(ValueError):
+            r.validate_start(draft, 0, value["runtime"])

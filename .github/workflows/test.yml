@@ -654,6 +654,29 @@ jobs:
           Path('data/raw/ci-four-arm-adapter.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
           print('Verified synthetic actual-worker and exact packet replay; no live study or promotion.')
           PYCODE
+      - name: Verify fresh four-arm qualification and unarmed freeze offline
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          import sys
+          from pathlib import Path
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network disabled in fresh qualification replay')
+          sys.addaudithook(offline)
+          from research.marketdata import four_arm_live_report as report
+          result = report.verify()
+          assert result['attempts'] == 4 and result['observer_decisions'] == 19200
+          assert result['post_slots_per_arm'] == 2400 and result['all_gap_slots_retained']
+          assert all(sum(v.values()) == 4800 for v in result['status_counts'].values())
+          assert result['prospective_sessions'] == 0 and result['scientific_endpoint'] is None
+          assert not result['study_started'] and not result['capture_ready'] and not result['orders_enabled']
+          draft = report.runtime.load(report.PUBLICATION / 'runtime-start-freeze.json')
+          assert draft['status'] == 'PREPARED_NOT_ARMED' and draft['future_start_utc_ns'] is None
+          assert draft['utc_attempt_slots'] == [] and draft['qualification_passed'] == result['qualification_passed']
+          Path('data/raw/ci-four-arm-live-qualification.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+          print('Replayed every qualification attempt and gap slot; future start remains unarmed.')
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit
