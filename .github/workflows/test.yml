@@ -634,6 +634,26 @@ jobs:
           Path('data/raw/ci-execution-eligibility-protocol.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
           print('Verified prospective definition only; no collection or empirical result.')
           PYCODE
+      - name: Verify four-arm cutoff packet replay offline
+        run: |
+          uv run --frozen python - <<'PYCODE'
+          import json
+          import sys
+          from pathlib import Path
+          def offline(event, args):
+              if event in ('socket.connect', 'socket.getaddrinfo'):
+                  raise RuntimeError('Network disabled in four-arm adapter replay')
+          sys.addaudithook(offline)
+          from research.marketdata import four_arm_report as report
+          result = report.verify()
+          assert result['status'] == 'SYNTHETIC_REPLAY_VERIFIED_NOT_LIVE_QUALIFIED'
+          assert result['observer_decisions'] == 4800 and result['slots_per_arm'] == 1200
+          assert result['post_slots_per_arm'] == 600 and result['exact_feature_parity']
+          assert result['prospective_sessions'] == 0 and result['empirical_results'] is None
+          assert not result['study_started'] and not result['capture_ready'] and not result['orders_enabled']
+          Path('data/raw/ci-four-arm-adapter.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+          print('Verified synthetic actual-worker and exact packet replay; no live study or promotion.')
+          PYCODE
       - name: Prospective power and synthetic execution audits
         run: |
           uv run --frozen python -m scripts.power_audit --out data/raw/ci-power-audit
